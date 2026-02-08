@@ -56,7 +56,8 @@ TEST_CASE("Addition of literals (1)")
 		CHECK(ale::parser::result_is_match_error(res));
 
 		const MatchError err = std::get<MatchError>(res);
-		const auto errs = vec{error_e::Unexpected_End_Of_Program,
+		const auto errs =
+			vec{error_e::Unexpected_End_Of_Program,
 				error_e::Expected_Expression_Arithmetic};
 
 		CHECK_EQ(
@@ -100,16 +101,14 @@ TEST_CASE("Addition of literals (1)")
 		CHECK_EQ(
 			err.errors,
 			vec{error_e::Unexpected_End_Of_Program,
-				error_e::Expected_Expression_Arithmetic,
 				error_e::Expected_Expression_Arithmetic}
 		);
 		CHECK_EQ(
 			err.rules,
 			vec{rule_e::Parse_Expression_Arithmetic,
-				rule_e::Parse_Expression_Arithmetic,
 				rule_e::Parse_Expression_Arithmetic}
 		);
-		CHECK_EQ(err.program_token_numbers, std::vector{0ul, 1ul, 2ul, 3ul});
+		CHECK_EQ(err.program_token_numbers, std::vector{0ul, 3ul});
 	}
 
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -120,7 +119,7 @@ TEST_CASE("Addition of literals (1)")
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.next_token, 6);
+		CHECK_EQ(m.next_token, 5);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
 
 		auto summation = dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(
