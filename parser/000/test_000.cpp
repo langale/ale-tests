@@ -29,26 +29,23 @@
  *
  ********************************************************************/
 
-#define DOCTEST_CONFIG_IMPLEMENT
-#include <doctest/doctest.h>
+#include <tests/utils.hpp>
 
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/detail/any_type.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
-#include <tests/utils.hpp>
-
 #define TEST_LITERAL(type, actual_value)                                       \
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);                 \
 	CHECK(ale::parser::result_is_matched_rule(res));                           \
                                                                                \
-	auto node = std::move(std::get<ale::parser::MatchedRule>(res));            \
-	CHECK_NE(node.node, nullptr);                                              \
-	CHECK_EQ(node.next_token, 1);                                              \
-	CHECK_EQ(node.node->get_node_type(), ale::ast::node_type_t::Literal);      \
+	auto m = std::move(std::get<ale::parser::MatchedRule>(res));               \
+	CHECK_NE(m.node, nullptr);                                                 \
+	CHECK_EQ(m.next_token, 1);                                                 \
+	CHECK_EQ(m.node->get_node_type(), ale::ast::node_type_e::Literal);         \
                                                                                \
 	auto node_literal =                                                        \
-		dynamic_unique_cast<ale::ast::LiteralNode>(std::move(node.node));      \
+		dynamic_unique_cast<ale::ast::LiteralNode>(std::move(m.node));         \
 	CHECK_NE(node_literal, nullptr);                                           \
                                                                                \
 	const auto value_optional = node_literal->get_value();                     \
