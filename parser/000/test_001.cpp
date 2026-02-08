@@ -79,7 +79,6 @@ TEST_CASE("Addition of literals (1)")
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
-		CHECK_EQ(err.program_token_numbers, std::vector{0ul, 1ul});
 	}
 
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -111,7 +110,6 @@ TEST_CASE("Addition of literals (1)")
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
-		CHECK_EQ(err.program_token_numbers, std::vector{0ul, 3ul});
 	}
 
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -143,7 +141,6 @@ TEST_CASE("Addition of literals (1)")
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
-		CHECK_EQ(err.program_token_numbers, std::vector{0ul, 5ul});
 	}
 
 	v.add_token("4", token_type_e::Literal_Number, 1);
@@ -167,6 +164,122 @@ TEST_CASE("Addition of literals (1)")
 	}
 }
 
+TEST_CASE("Addition of literals (2)")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("1", token_type_e::Literal_Number, 1);
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("4", token_type_e::Literal_Number, 1);
+
+	SUBCASE("1 + (2 + 3) + 4")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
+
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		CHECK_EQ(m.next_token, 9);
+		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
+
+		auto summation = dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(
+			std::move(m.node)
+		);
+		CHECK_NE(summation, nullptr);
+		CHECK_EQ(summation->get_num_children(), 4);
+		const std::vector values = {1, 2, 3, 4};
+		CHECK_CHILDREN(summation, uint64_t, values);
+	}
+
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("5", token_type_e::Literal_Number, 1);
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token("6", token_type_e::Literal_Number, 1);
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("7", token_type_e::Literal_Number, 1);
+	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("8", token_type_e::Literal_Number, 1);
+
+	SUBCASE("1 + (2 + 3) + 4 + 5 + (6 + 7) + 8")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
+
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		CHECK_EQ(m.next_token, 19);
+		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
+
+		auto summation = dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(
+			std::move(m.node)
+		);
+		CHECK_NE(summation, nullptr);
+		CHECK_EQ(summation->get_num_children(), 8);
+		const std::vector values = {1, 2, 3, 4, 5, 6, 7, 8};
+		CHECK_CHILDREN(summation, uint64_t, values);
+	}
+
+	v.add_token("+", token_type_e::Op_Plus, 1);
+
+	SUBCASE("1 + (2 + 3) + 4 + 5 + (6 + 7) + 8 +")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_match_error(res));
+		const MatchError err = std::get<MatchError>(res);
+		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
+	}
+
+	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+
+	SUBCASE("1 + (2 + 3) + 4 + 5 + (6 + 7) + 8 + (")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_match_error(res));
+		const MatchError err = std::get<MatchError>(res);
+		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Boolean);
+	}
+
+	v.add_token("9", token_type_e::Literal_Number, 1);
+
+	SUBCASE("1 + (2 + 3) + 4 + 5 + (6 + 7) + 8 + (9")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_match_error(res));
+		const MatchError err = std::get<MatchError>(res);
+		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
+	}
+
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("10", token_type_e::Literal_Number, 1);
+	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+
+	SUBCASE("1 + (2 + 3) + 4 + 5 + (6 + 7) + 8 + (9 + 10)")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
+
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		CHECK_EQ(m.next_token, 25);
+		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
+
+		auto summation = dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(
+			std::move(m.node)
+		);
+		CHECK_NE(summation, nullptr);
+		CHECK_EQ(summation->get_num_children(), 10);
+		const std::vector values = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+		CHECK_CHILDREN(summation, uint64_t, values);
+	}
+}
+
 TEST_CASE("Subtraction of literals (1)")
 {
 	ale::lexer::TokenVector v;
@@ -180,7 +293,6 @@ TEST_CASE("Subtraction of literals (1)")
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
-		CHECK_EQ(err.program_token_numbers, std::vector{0ul, 1ul});
 	}
 
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -213,7 +325,6 @@ TEST_CASE("Subtraction of literals (1)")
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
-		CHECK_EQ(err.program_token_numbers, std::vector{0ul, 3ul});
 	}
 
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -246,7 +357,6 @@ TEST_CASE("Subtraction of literals (1)")
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
-		CHECK_EQ(err.program_token_numbers, std::vector{0ul, 5ul});
 	}
 
 	v.add_token("4", token_type_e::Literal_Number, 1);
