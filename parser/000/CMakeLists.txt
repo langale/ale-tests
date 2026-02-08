@@ -1,5 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
 
-add_executable(test_000 test_000.cpp)
-configure_test_executable(test_000)
-add_test(NAME test_000 COMMAND test_000)
+function(add_new_test test_name)
+    message(STATUS "    Adding new test ${test_name}")
+    add_executable(${test_name} ${test_name}.cpp)
+    configure_test_executable(${test_name})
+    add_test(NAME ${test_name} COMMAND ${test_name})
+endfunction(add_new_test)
+
+add_new_test(test_000)
+add_new_test(test_001)
