@@ -31,6 +31,13 @@
 
 #pragma once
 
+#define DOCTEST_CONFIG_IMPLEMENT
+#include <doctest/doctest.h>
+
+#include <sstream>
+#include <memory>
+#include <vector>
+
 #define MAIN_TESTS                                                             \
 	int main(int argc, char **argv)                                            \
 	{                                                                          \
@@ -39,14 +46,54 @@
 		return context.run();                                                  \
 	}
 
-template <typename To, typename From, typename Deleter>
-std::unique_ptr<To, Deleter>
-dynamic_unique_cast(std::unique_ptr<From, Deleter>&& p)
+template <typename to_t, typename from_t, typename deleter_t>
+[[nodiscard]] std::unique_ptr<to_t, deleter_t>
+dynamic_unique_cast(std::unique_ptr<from_t, deleter_t>&& p)
 {
-	if (To *cast = dynamic_cast<To *>(p.get())) {
-		std::unique_ptr<To, Deleter> result(cast, std::move(p.get_deleter()));
+	if (to_t *cast = dynamic_cast<to_t *>(p.get())) {
+		std::unique_ptr<to_t, deleter_t> result(
+			cast, std::move(p.get_deleter())
+		);
 		p.release();
 		return result;
 	}
-	return std::unique_ptr<To, Deleter>(nullptr);
+	return std::unique_ptr<to_t, deleter_t>(nullptr);
 }
+
+template <typename type_t>
+struct std::formatter<std::vector<type_t>> : std::formatter<std::string> {
+	auto format(const std::vector<type_t>& v, std::format_context& ctx) const
+	{
+		auto out = ctx.out();
+		if (v.size() > 0) {
+			std::format_to(out, "{}", v[0]);
+			for (size_t i = 1; i < v.size(); ++i) {
+				std::format_to(out, ", {}", v[i]);
+			}
+		}
+		return out;
+	}
+};
+
+namespace doctest {
+
+// This operator is needed inside 'namespace doctest' otherwise doctest will
+// complain that 'operator <<' is not defined for std::vector<T>
+template <typename type_t, typename stream_t>
+inline stream_t& operator<< (stream_t& os, const std::vector<type_t>& v)
+{
+	os << std::format("{}", v).c_str();
+	return os;
+}
+
+template <typename type_t>
+struct StringMaker<std::vector<type_t>> {
+	static String convert(const std::vector<type_t>& v)
+	{
+		std::ostringstream oss;
+		oss << '{' << v << '}';
+		return oss.str().c_str();
+	}
+};
+
+} // namespace doctest
