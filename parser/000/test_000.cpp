@@ -30,11 +30,10 @@
  ********************************************************************/
 
 #define DOCTEST_CONFIG_IMPLEMENT
-#include "ale/ast/zero_ary_nodes/LiteralNode.hpp"
-#include "ale/detail/any_type.hpp"
-
 #include <doctest/doctest.h>
 
+#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
+#include <ale/detail/any_type.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
 #include <tests/utils.hpp>
