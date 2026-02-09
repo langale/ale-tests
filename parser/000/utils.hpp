@@ -46,6 +46,7 @@
 	CHECK_VALUE_LITERAL_NODE(literal, type, value);
 
 #define CHECK_CHILDREN(expression, type, values)                               \
+	CHECK_EQ(expression->get_num_children(), values.size());                   \
 	auto& expr_children = expression->get_children();                          \
 	for (size_t i = 0; i < expr_children.size(); ++i) {                        \
 		auto& n = expr_children.at(i);                                         \
