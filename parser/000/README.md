@@ -5,3 +5,4 @@
 - `002`: subtraction of literals
 - `003`: product of literals
 - `004`: division of literals
+- `005`: expentiation of literals
