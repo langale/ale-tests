@@ -98,7 +98,7 @@ TEST_CASE("Decimal literals: 0.1234")
 TEST_CASE("Decimal literals: -0.1234")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("0.1234", ale::lexer::token_type_e::Literal_Number, 1);
+	v.add_token("-0.1234", ale::lexer::token_type_e::Literal_Number, 1);
 
 	TEST_LITERAL(double, -0.1234);
 }
