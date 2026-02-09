@@ -174,6 +174,25 @@ TEST_CASE("Addition of literals (2)")
 	v.add_token("+", token_type_e::Op_Plus, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+
+	SUBCASE("1 + (2 + 3)")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
+
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		CHECK_EQ(m.next_token, 7);
+		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
+
+		auto summation = dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(
+			std::move(m.node)
+		);
+		CHECK_NE(summation, nullptr);
+		CHECK_EQ(summation->get_num_children(), 3);
+		const std::vector values = {1, 2, 3};
+		CHECK_CHILDREN(summation, uint64_t, values);
+	}
+
 	v.add_token("+", token_type_e::Op_Plus, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
 
