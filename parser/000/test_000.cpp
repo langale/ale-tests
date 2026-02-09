@@ -103,4 +103,9 @@ TEST_CASE("Decimal literals: -0.1234")
 	TEST_LITERAL(double, -0.1234);
 }
 
+TEST_CASE("")
+{
+
+}
+
 MAIN_TESTS

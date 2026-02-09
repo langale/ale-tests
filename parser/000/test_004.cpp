@@ -34,6 +34,8 @@
 
 #include <ale/detail/any_type.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
+#include <ale/ast/unary_nodes/NegativeNode.hpp>
+#include <ale/ast/unary_nodes/PositiveNode.hpp>
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/utils/error_enum.hpp>
@@ -409,6 +411,82 @@ TEST_CASE("Multiplication of literals (2)")
 			const std::vector values = {9, 10};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
 		}
+	}
+}
+
+TEST_CASE("Unary +")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token("1", token_type_e::Literal_Number, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+
+	SUBCASE("+(1 / 2)")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
+
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		CHECK_EQ(m.next_token, 6);
+		CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
+
+		auto positive =
+			dynamic_unique_cast<ale::ast::PositiveNode>(std::move(m.node));
+		CHECK_NE(positive, nullptr);
+
+		CHECK_EQ(
+			positive->get_child()->get_node_type(),
+			node_type_e::Arithmetic_Division
+		);
+		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
+			positive->retrieve_child()
+		);
+		CHECK_NE(division, nullptr);
+		CHECK_EQ(division->get_num_children(), 2);
+
+		const std::vector values = {1, 2};
+		CHECK_CHILDREN(division, uint64_t, values);
+	}
+}
+
+TEST_CASE("Unary -")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token("1", token_type_e::Literal_Number, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+
+	SUBCASE("+(1 / 2)")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
+
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		CHECK_EQ(m.next_token, 6);
+		CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
+
+		auto negative =
+			dynamic_unique_cast<ale::ast::NegativeNode>(std::move(m.node));
+		CHECK_NE(negative, nullptr);
+
+		CHECK_EQ(
+			negative->get_child()->get_node_type(),
+			node_type_e::Arithmetic_Division
+		);
+		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
+			negative->retrieve_child()
+		);
+		CHECK_NE(division, nullptr);
+		CHECK_EQ(division->get_num_children(), 2);
+
+		const std::vector values = {1, 2};
+		CHECK_CHILDREN(division, uint64_t, values);
 	}
 }
 
