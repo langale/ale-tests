@@ -30,35 +30,35 @@
  ********************************************************************/
 
 #include <tests/utils.hpp>
+#include <tests/parser/000/utils.hpp>
 
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/detail/any_type.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
+using MatchError = ale::parser::MatchError;
+using MatchedRule = ale::parser::MatchedRule;
+#define error_e ale::parser::error_e
+#define rule_e ale::parser::rule_e
+#define token_type_e ale::lexer::token_type_e
+#define node_type_e ale::ast::node_type_e
+#define vec std::vector
+
 #define TEST_LITERAL(type, actual_value)                                       \
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);                 \
 	CHECK(ale::parser::result_is_matched_rule(res));                           \
                                                                                \
-	auto m = std::move(std::get<ale::parser::MatchedRule>(res));               \
+	auto m = std::move(std::get<MatchedRule>(res));                            \
 	CHECK_NE(m.node, nullptr);                                                 \
 	CHECK_EQ(m.next_token, 1);                                                 \
-	CHECK_EQ(m.node->get_node_type(), ale::ast::node_type_e::Literal);         \
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Literal);                   \
                                                                                \
-	auto node_literal =                                                        \
-		dynamic_unique_cast<ale::ast::LiteralNode>(std::move(m.node));         \
-	CHECK_NE(node_literal, nullptr);                                           \
-                                                                               \
-	const auto value_optional = node_literal->get_value();                     \
-	CHECK(value_optional);                                                     \
-                                                                               \
-	const auto& value_any = *value_optional;                                   \
-	CHECK(ale::detail::is_type<type>(value_any));                              \
-	CHECK_EQ(std::any_cast<type>(value_any), actual_value)
+	CHECK_CHILD(m.node, type, actual_value)
 
 TEST_CASE("Integer literals: 1")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("1", ale::lexer::token_type_e::Literal_Number, 1);
+	v.add_token("1", token_type_e::Literal_Number, 1);
 
 	TEST_LITERAL(uint64_t, 1);
 }
@@ -66,7 +66,7 @@ TEST_CASE("Integer literals: 1")
 TEST_CASE("Integer literals: 1234")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("1234", ale::lexer::token_type_e::Literal_Number, 1);
+	v.add_token("1234", token_type_e::Literal_Number, 1);
 
 	TEST_LITERAL(uint64_t, 1234);
 }
@@ -74,7 +74,7 @@ TEST_CASE("Integer literals: 1234")
 TEST_CASE("Integer literals: -1234")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("-1234", ale::lexer::token_type_e::Literal_Number, 1);
+	v.add_token("-1234", token_type_e::Literal_Number, 1);
 
 	TEST_LITERAL(int64_t, -1234);
 }
@@ -82,7 +82,7 @@ TEST_CASE("Integer literals: -1234")
 TEST_CASE("Decimal literals: 0.1")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("0.1", ale::lexer::token_type_e::Literal_Number, 1);
+	v.add_token("0.1", token_type_e::Literal_Number, 1);
 
 	TEST_LITERAL(double, 0.1);
 }
@@ -90,7 +90,7 @@ TEST_CASE("Decimal literals: 0.1")
 TEST_CASE("Decimal literals: 0.1234")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("0.1234", ale::lexer::token_type_e::Literal_Number, 1);
+	v.add_token("0.1234", token_type_e::Literal_Number, 1);
 
 	TEST_LITERAL(double, 0.1234);
 }
@@ -98,7 +98,7 @@ TEST_CASE("Decimal literals: 0.1234")
 TEST_CASE("Decimal literals: -0.1234")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("-0.1234", ale::lexer::token_type_e::Literal_Number, 1);
+	v.add_token("-0.1234", token_type_e::Literal_Number, 1);
 
 	TEST_LITERAL(double, -0.1234);
 }

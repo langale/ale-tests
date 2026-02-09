@@ -30,6 +30,7 @@
  ********************************************************************/
 
 #include <tests/utils.hpp>
+#include <tests/parser/000/utils.hpp>
 
 #include <ale/detail/any_type.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
@@ -45,27 +46,6 @@ using MatchedRule = ale::parser::MatchedRule;
 #define token_type_e ale::lexer::token_type_e
 #define node_type_e ale::ast::node_type_e
 #define vec std::vector
-
-#define CHECK_VALUE_LITERAL_NODE(N, type, actual_value)                        \
-	const auto value_optional = N->get_value();                                \
-	CHECK(value_optional);                                                     \
-                                                                               \
-	const auto& value_any = *value_optional;                                   \
-	CHECK(ale::detail::is_type<type>(value_any));                              \
-	CHECK_EQ(std::any_cast<type>(value_any), actual_value)
-
-#define CHECK_CHILD(N, type, value)                                            \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal);                        \
-	auto literal = dynamic_unique_cast<ale::ast::LiteralNode>(std::move(N));   \
-	CHECK_VALUE_LITERAL_NODE(literal, type, value);
-
-#define CHECK_CHILDREN(expression, type, values)                               \
-	auto& expr_children = expression->get_children();                          \
-	for (size_t i = 0; i < expr_children.size(); ++i) {                        \
-		auto& n = expr_children.at(i);                                         \
-		CHECK_CHILD(n, type, values.at(i));                                    \
-	}
 
 TEST_CASE("Exponentiation of literals (1)")
 {
