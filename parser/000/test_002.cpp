@@ -55,15 +55,17 @@ using MatchedRule = ale::parser::MatchedRule;
 	CHECK(ale::detail::is_type<type>(value_any));                              \
 	CHECK_EQ(std::any_cast<type>(value_any), actual_value)
 
+#define CHECK_CHILD(N, type, value)                                            \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_node_type(), node_type_e::Literal);                        \
+	auto literal = dynamic_unique_cast<ale::ast::LiteralNode>(std::move(N));   \
+	CHECK_VALUE_LITERAL_NODE(literal, type, value);
+
 #define CHECK_CHILDREN(expression, type, values)                               \
-	auto& children = expression->get_children();                               \
-	for (size_t i = 0; i < children.size(); ++i) {                             \
-		auto& n = children.at(i);                                              \
-		CHECK_NE(n, nullptr);                                                  \
-		CHECK_EQ(n->get_node_type(), node_type_e::Literal);                    \
-		auto literal =                                                         \
-			dynamic_unique_cast<ale::ast::LiteralNode>(std::move(n));          \
-		CHECK_VALUE_LITERAL_NODE(literal, type, values.at(i));                 \
+	auto& expr_children = expression->get_children();                          \
+	for (size_t i = 0; i < expr_children.size(); ++i) {                        \
+		auto& n = expr_children.at(i);                                         \
+		CHECK_CHILD(n, type, values.at(i));                                    \
 	}
 
 TEST_CASE("Subtraction of literals (1)")
@@ -164,6 +166,206 @@ TEST_CASE("Subtraction of literals (1)")
 		CHECK_EQ(subtraction->get_num_children(), 4);
 		const std::vector values = {1, 1, 1, 4};
 		CHECK_CHILDREN(subtraction, uint64_t, values);
+	}
+}
+
+TEST_CASE("Subtraction of literals (2)")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("1", token_type_e::Literal_Number, 1);
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+
+	SUBCASE("1 - (2 - 3)")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
+
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		CHECK_EQ(m.next_token, 7);
+		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+
+		auto subtraction =
+			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
+				std::move(m.node)
+			);
+		CHECK_NE(subtraction, nullptr);
+		CHECK_EQ(subtraction->get_num_children(), 2);
+
+		auto children = subtraction->retrieve_children();
+
+		{
+			auto child = std::move(children.at(0));
+			CHECK_CHILD(child, uint64_t, 1);
+		}
+		{
+			auto child = std::move(children.at(1));
+			auto child_sub =
+				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
+					std::move(child)
+				);
+			CHECK_NE(child_sub, nullptr);
+			CHECK_EQ(child_sub->get_num_children(), 2);
+
+			const std::vector values = {2, 3};
+			CHECK_CHILDREN(child_sub, uint64_t, values);
+		}
+	}
+
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("4", token_type_e::Literal_Number, 1);
+
+	SUBCASE("1 - (2 - 3) - 4")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
+
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		CHECK_EQ(m.next_token, 9);
+		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+
+		auto subtraction =
+			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
+				std::move(m.node)
+			);
+		CHECK_NE(subtraction, nullptr);
+		CHECK_EQ(subtraction->get_num_children(), 3);
+
+		auto children = subtraction->retrieve_children();
+
+		{
+			auto child = std::move(children.at(0));
+			CHECK_CHILD(child, uint64_t, 1);
+		}
+		{
+			auto child = std::move(children.at(1));
+			auto child_sub =
+				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
+					std::move(child)
+				);
+			CHECK_NE(child_sub, nullptr);
+			CHECK_EQ(child_sub->get_num_children(), 2);
+
+			const std::vector values = {2, 3};
+			CHECK_CHILDREN(child_sub, uint64_t, values);
+		}
+		{
+			auto child = std::move(children.at(2));
+			CHECK_CHILD(child, uint64_t, 4);
+		}
+	}
+
+	v.add_token("-", token_type_e::Op_Minus, 1);
+
+	SUBCASE("1 - (2 - 3) - 4 - ")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_match_error(res));
+		const MatchError err = std::get<MatchError>(res);
+		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
+	}
+
+	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+
+	SUBCASE("1 - (2 - 3) - 4 - (")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_match_error(res));
+		const MatchError err = std::get<MatchError>(res);
+		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Boolean);
+	}
+
+	v.add_token("5", token_type_e::Literal_Number, 1);
+
+	SUBCASE("1 - (2 - 3) - 4 - (5")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_match_error(res));
+		const MatchError err = std::get<MatchError>(res);
+		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
+	}
+
+	v.add_token("-", token_type_e::Op_Minus, 1);
+
+	SUBCASE("1 - (2 - 3) - 4 - (5 - ")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_match_error(res));
+		const MatchError err = std::get<MatchError>(res);
+		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
+	}
+
+	v.add_token("6", token_type_e::Literal_Number, 1);
+
+	SUBCASE("1 - (2 - 3) - 4 - (5 - 6")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_match_error(res));
+		const MatchError err = std::get<MatchError>(res);
+		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
+	}
+
+	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+
+	SUBCASE("1 - (2 - 3) - 4 - (5 - 6)")
+	{
+		auto res = ale::parser::parse_arithmetic_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
+
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		CHECK_EQ(m.next_token, 15);
+		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+
+		auto subtraction =
+			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
+				std::move(m.node)
+			);
+		CHECK_NE(subtraction, nullptr);
+		CHECK_EQ(subtraction->get_num_children(), 4);
+
+		auto children = subtraction->retrieve_children();
+
+		{
+			auto child = std::move(children.at(0));
+			CHECK_CHILD(child, uint64_t, 1);
+		}
+		{
+			auto child = std::move(children.at(1));
+			auto child_sub =
+				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
+					std::move(child)
+				);
+			CHECK_NE(child_sub, nullptr);
+			CHECK_EQ(child_sub->get_num_children(), 2);
+
+			const std::vector values = {2, 3};
+			CHECK_CHILDREN(child_sub, uint64_t, values);
+		}
+		{
+			auto child = std::move(children.at(2));
+			CHECK_CHILD(child, uint64_t, 4);
+		}
+		{
+			auto child = std::move(children.at(3));
+			auto child_sub =
+				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
+					std::move(child)
+				);
+			CHECK_NE(child_sub, nullptr);
+			CHECK_EQ(child_sub->get_num_children(), 2);
+
+			const std::vector values = {5, 6};
+			CHECK_CHILDREN(child_sub, uint64_t, values);
+		}
 	}
 }
 
