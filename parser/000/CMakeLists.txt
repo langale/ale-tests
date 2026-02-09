@@ -9,3 +9,4 @@ endfunction(add_new_test)
 
 add_new_test(test_000)
 add_new_test(test_001)
+add_new_test(test_002)
