@@ -33,6 +33,8 @@
 #include <tests/parser/000/utils.hpp>
 
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
+#include <ale/ast/unary_nodes/PositiveNode.hpp>
+#include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/detail/any_type.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
@@ -55,7 +57,21 @@ using MatchedRule = ale::parser::MatchedRule;
                                                                                \
 	CHECK_CHILD(m.node, type, actual_value)
 
-TEST_CASE("Integer literals: 1")
+#define CHECK_UNARY_NODE(node_type, type, actual_value)                        \
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);                 \
+	CHECK(ale::parser::result_is_matched_rule(res));                           \
+                                                                               \
+	auto m = std::move(std::get<MatchedRule>(res));                            \
+	CHECK_NE(m.node, nullptr);                                                 \
+	CHECK_EQ(m.next_token, 2);                                                 \
+                                                                               \
+	auto unary = dynamic_unique_cast<node_type>(std::move(m.node));            \
+	CHECK_NE(unary, nullptr);                                                  \
+                                                                               \
+	auto literal_node = unary->retrieve_child();                               \
+	CHECK_CHILD(literal_node, type, actual_value);
+
+TEST_CASE("Integer: 1")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -63,7 +79,7 @@ TEST_CASE("Integer literals: 1")
 	TEST_LITERAL(uint64_t, 1);
 }
 
-TEST_CASE("Integer literals: 1234")
+TEST_CASE("Integer: 1234")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1234", token_type_e::Literal_Number, 1);
@@ -71,7 +87,7 @@ TEST_CASE("Integer literals: 1234")
 	TEST_LITERAL(uint64_t, 1234);
 }
 
-TEST_CASE("Integer literals: -1234")
+TEST_CASE("Integer: -1234")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("-1234", token_type_e::Literal_Number, 1);
@@ -79,7 +95,7 @@ TEST_CASE("Integer literals: -1234")
 	TEST_LITERAL(int64_t, -1234);
 }
 
-TEST_CASE("Decimal literals: 0.1")
+TEST_CASE("Decimal: 0.1")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("0.1", token_type_e::Literal_Number, 1);
@@ -87,7 +103,7 @@ TEST_CASE("Decimal literals: 0.1")
 	TEST_LITERAL(double, 0.1);
 }
 
-TEST_CASE("Decimal literals: 0.1234")
+TEST_CASE("Decimal: 0.1234")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("0.1234", token_type_e::Literal_Number, 1);
@@ -95,7 +111,7 @@ TEST_CASE("Decimal literals: 0.1234")
 	TEST_LITERAL(double, 0.1234);
 }
 
-TEST_CASE("Decimal literals: -0.1234")
+TEST_CASE("Decimal: -0.1234")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("-0.1234", token_type_e::Literal_Number, 1);
@@ -103,9 +119,40 @@ TEST_CASE("Decimal literals: -0.1234")
 	TEST_LITERAL(double, -0.1234);
 }
 
-TEST_CASE("")
+TEST_CASE("Integer: unary +")
 {
+	ale::lexer::TokenVector v;
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("1234", token_type_e::Literal_Number, 1);
 
+	CHECK_UNARY_NODE(ale::ast::PositiveNode, uint64_t, 1234);
+}
+
+TEST_CASE("Integer: unary -")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("1234", token_type_e::Literal_Number, 1);
+
+	CHECK_UNARY_NODE(ale::ast::NegativeNode, uint64_t, 1234);
+}
+
+TEST_CASE("Decimal: unary +")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("0.1234", token_type_e::Literal_Number, 1);
+
+	CHECK_UNARY_NODE(ale::ast::PositiveNode, double, 0.1234);
+}
+
+TEST_CASE("Decimal: unary -")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("0.1234", token_type_e::Literal_Number, 1);
+
+	CHECK_UNARY_NODE(ale::ast::NegativeNode, double, 0.1234);
 }
 
 MAIN_TESTS
