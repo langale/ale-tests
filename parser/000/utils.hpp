@@ -88,3 +88,21 @@
 	CHECK_NE(division_m, nullptr);                                             \
 	CHECK_EQ(division_m->get_num_children(), values.size());                   \
 	CHECK_CHILDREN(division_m, uint64_t, values);
+
+#define CHECK_EXPONENTIATION(n, values)                                        \
+	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);      \
+	auto exponentiation_m =                                                    \
+		dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(           \
+			std::move(n)                                                       \
+		);                                                                     \
+	CHECK_NE(exponentiation_m, nullptr);                                       \
+	CHECK_EQ(exponentiation_m->get_num_children(), values.size());             \
+	CHECK_CHILDREN(exponentiation_m, uint64_t, values);
+
+#define CHECK_MODULUS(n, values)                                               \
+	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);             \
+	auto modulus_m =                                                           \
+		dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(std::move(n));    \
+	CHECK_NE(modulus_m, nullptr);                                              \
+	CHECK_EQ(modulus_m->get_num_children(), values.size());                    \
+	CHECK_CHILDREN(modulus_m, uint64_t, values);
