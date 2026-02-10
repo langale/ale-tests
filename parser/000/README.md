@@ -1,8 +1,16 @@
 # Arithmetic expressions test
 
+Simple tests
+
 - `000`: single literals
 - `001`: addition of literals
 - `002`: subtraction of literals
 - `003`: product of literals
 - `004`: division of literals
 - `005`: expentiation of literals
+- `006`: modulus of literals
+
+Parenthesized expressions
+
+- `011`: addition of literals
+- `013`: product of literals
