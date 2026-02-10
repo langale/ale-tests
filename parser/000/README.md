@@ -16,3 +16,5 @@ Parenthesized expressions
 - `012`: subtraction of literals
 - `013`: product of literals
 - `014`: division of literals
+- `015`: expentiation of literals
+- `016`: modulus of literals
