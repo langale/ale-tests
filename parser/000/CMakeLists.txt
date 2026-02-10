@@ -21,3 +21,5 @@ add_new_test(test_013)
 add_new_test(test_014)
 add_new_test(test_015)
 add_new_test(test_016)
+
+add_new_test(test_100)

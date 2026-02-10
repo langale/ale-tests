@@ -18,3 +18,7 @@ Parenthesized expressions
 - `014`: division of literals
 - `015`: expentiation of literals
 - `016`: modulus of literals
+
+Combined operators expressions
+
+- `100`: `+` and `-`
