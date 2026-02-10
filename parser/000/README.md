@@ -13,4 +13,6 @@ Simple tests
 Parenthesized expressions
 
 - `011`: addition of literals
+- `012`: subtraction of literals
 - `013`: product of literals
+- `014`: division of literals
