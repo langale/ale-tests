@@ -32,23 +32,41 @@
 #pragma once
 
 #define CHECK_VALUE_LITERAL_NODE(N, type, actual_value)                        \
-	const auto value_optional = N->get_value();                                \
-	CHECK(value_optional);                                                     \
+	const auto value_optional_m = N->get_value();                              \
+	CHECK(value_optional_m);                                                   \
                                                                                \
-	const auto& value_any = *value_optional;                                   \
-	CHECK(ale::detail::is_type<type>(value_any));                              \
-	CHECK_EQ(std::any_cast<type>(value_any), actual_value)
+	const auto& value_any_m = *value_optional_m;                               \
+	CHECK(ale::detail::is_type<type>(value_any_m));                            \
+	CHECK_EQ(std::any_cast<type>(value_any_m), actual_value)
 
 #define CHECK_CHILD(N, type, value)                                            \
 	CHECK_NE(N, nullptr);                                                      \
 	CHECK_EQ(N->get_node_type(), node_type_e::Literal);                        \
-	auto literal = dynamic_unique_cast<ale::ast::LiteralNode>(std::move(N));   \
-	CHECK_VALUE_LITERAL_NODE(literal, type, value);
+	auto literal_m = dynamic_unique_cast<ale::ast::LiteralNode>(std::move(N)); \
+	CHECK_VALUE_LITERAL_NODE(literal_m, type, value);
 
 #define CHECK_CHILDREN(expression, type, values)                               \
 	CHECK_EQ(expression->get_num_children(), values.size());                   \
 	auto& expr_children = expression->get_children();                          \
 	for (size_t i = 0; i < expr_children.size(); ++i) {                        \
-		auto& n = expr_children.at(i);                                         \
-		CHECK_CHILD(n, type, values.at(i));                                    \
+		auto& n_m = expr_children.at(i);                                       \
+		CHECK_CHILD(n_m, type, values.at(i));                                  \
 	}
+
+#define CHECK_ADDITION(n, values)                                              \
+	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);            \
+	auto summation_m =                                                         \
+		dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(std::move(n));   \
+	CHECK_NE(summation_m, nullptr);                                            \
+	CHECK_EQ(summation_m->get_num_children(), values.size());                  \
+	CHECK_CHILDREN(summation_m, uint64_t, values);
+
+#define CHECK_MULTIPLICATION(n, values)                                        \
+	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);      \
+	auto multiplication_m =                                                    \
+		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(           \
+			std::move(n)                                                       \
+		);                                                                     \
+	CHECK_NE(multiplication_m, nullptr);                                       \
+	CHECK_EQ(multiplication_m->get_num_children(), values.size());             \
+	CHECK_CHILDREN(multiplication_m, uint64_t, values);

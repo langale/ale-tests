@@ -74,18 +74,9 @@ TEST_CASE("Multiplication of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 3);
-		CHECK_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
 
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				std::move(m.node)
-			);
-		CHECK_NE(multiplication, nullptr);
-		CHECK_EQ(multiplication->get_num_children(), 2);
-		const std::vector values = {1, 1};
-		CHECK_CHILDREN(multiplication, uint64_t, values);
+		const std::vector values{1, 1};
+		CHECK_MULTIPLICATION(m.node, values);
 	}
 
 	v.add_token("*", token_type_e::Op_Asterisk, 1);
@@ -108,18 +99,9 @@ TEST_CASE("Multiplication of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 5);
-		CHECK_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
 
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				std::move(m.node)
-			);
-		CHECK_NE(multiplication, nullptr);
-		CHECK_EQ(multiplication->get_num_children(), 3);
-		const std::vector values = {1, 1, 1};
-		CHECK_CHILDREN(multiplication, uint64_t, values);
+		const std::vector values{1, 1, 1};
+		CHECK_MULTIPLICATION(m.node, values);
 	}
 
 	v.add_token("*", token_type_e::Op_Asterisk, 1);
@@ -142,18 +124,9 @@ TEST_CASE("Multiplication of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
-		CHECK_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
 
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				std::move(m.node)
-			);
-		CHECK_NE(multiplication, nullptr);
-		CHECK_EQ(multiplication->get_num_children(), 4);
-		const std::vector values = {1, 1, 1, 4};
-		CHECK_CHILDREN(multiplication, uint64_t, values);
+		const std::vector values{1, 1, 1, 4};
+		CHECK_MULTIPLICATION(m.node, values);
 	}
 }
 
@@ -175,18 +148,9 @@ TEST_CASE("Multiplication of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
-		CHECK_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
 
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				std::move(m.node)
-			);
-		CHECK_NE(multiplication, nullptr);
-		CHECK_EQ(multiplication->get_num_children(), 3);
-		const std::vector values = {1, 2, 3};
-		CHECK_CHILDREN(multiplication, uint64_t, values);
+		const std::vector values{1, 2, 3};
+		CHECK_MULTIPLICATION(m.node, values);
 	}
 
 	v.add_token("*", token_type_e::Op_Asterisk, 1);
@@ -199,18 +163,9 @@ TEST_CASE("Multiplication of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 9);
-		CHECK_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
 
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				std::move(m.node)
-			);
-		CHECK_NE(multiplication, nullptr);
-		CHECK_EQ(multiplication->get_num_children(), 4);
-		const std::vector values = {1, 2, 3, 4};
-		CHECK_CHILDREN(multiplication, uint64_t, values);
+		const std::vector values{1, 2, 3, 4};
+		CHECK_MULTIPLICATION(m.node, values);
 	}
 
 	v.add_token("*", token_type_e::Op_Asterisk, 1);
@@ -231,18 +186,9 @@ TEST_CASE("Multiplication of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 19);
-		CHECK_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
 
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				std::move(m.node)
-			);
-		CHECK_NE(multiplication, nullptr);
-		CHECK_EQ(multiplication->get_num_children(), 8);
-		const std::vector values = {1, 2, 3, 4, 5, 6, 7, 8};
-		CHECK_CHILDREN(multiplication, uint64_t, values);
+		const std::vector values{1, 2, 3, 4, 5, 6, 7, 8};
+		CHECK_MULTIPLICATION(m.node, values);
 	}
 
 	v.add_token("*", token_type_e::Op_Asterisk, 1);
@@ -289,18 +235,9 @@ TEST_CASE("Multiplication of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 25);
-		CHECK_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
 
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				std::move(m.node)
-			);
-		CHECK_NE(multiplication, nullptr);
-		CHECK_EQ(multiplication->get_num_children(), 10);
-		const std::vector values = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-		CHECK_CHILDREN(multiplication, uint64_t, values);
+		const std::vector values{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+		CHECK_MULTIPLICATION(m.node, values);
 	}
 }
 
@@ -327,19 +264,9 @@ TEST_CASE("Unary +")
 			dynamic_unique_cast<ale::ast::PositiveNode>(std::move(m.node));
 		CHECK_NE(positive, nullptr);
 
-		CHECK_EQ(
-			positive->get_child()->get_node_type(),
-			node_type_e::Arithmetic_Multiplication
-		);
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				positive->retrieve_child()
-			);
-		CHECK_NE(multiplication, nullptr);
-		CHECK_EQ(multiplication->get_num_children(), 2);
-
+		auto node = positive->retrieve_child();
 		const std::vector values = {1, 2};
-		CHECK_CHILDREN(multiplication, uint64_t, values);
+		CHECK_MULTIPLICATION(node, values);
 	}
 }
 
@@ -366,19 +293,9 @@ TEST_CASE("Unary -")
 			dynamic_unique_cast<ale::ast::NegativeNode>(std::move(m.node));
 		CHECK_NE(negative, nullptr);
 
-		CHECK_EQ(
-			negative->get_child()->get_node_type(),
-			node_type_e::Arithmetic_Multiplication
-		);
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				negative->retrieve_child()
-			);
-		CHECK_NE(multiplication, nullptr);
-		CHECK_EQ(multiplication->get_num_children(), 2);
-
+		auto node = negative->retrieve_child();
 		const std::vector values = {1, 2};
-		CHECK_CHILDREN(multiplication, uint64_t, values);
+		CHECK_MULTIPLICATION(node, values);
 	}
 }
 
