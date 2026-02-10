@@ -43,9 +43,11 @@
 	CHECK_NE(N, nullptr);                                                      \
 	CHECK_EQ(N->get_node_type(), node_type_e::Literal);                        \
 	auto literal_m = dynamic_unique_cast<ale::ast::LiteralNode>(std::move(N)); \
+	CHECK_NE(literal_m, nullptr);                                              \
 	CHECK_VALUE_LITERAL_NODE(literal_m, type, value);
 
 #define CHECK_CHILDREN(expression, type, values)                               \
+	CHECK_NE(expression, nullptr);                                             \
 	CHECK_EQ(expression->get_num_children(), values.size());                   \
 	auto& expr_children = expression->get_children();                          \
 	for (size_t i = 0; i < expr_children.size(); ++i) {                        \
@@ -54,6 +56,7 @@
 	}
 
 #define CHECK_ADDITION(n, values)                                              \
+	CHECK_NE(n, nullptr);                                                      \
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);            \
 	auto summation_m =                                                         \
 		dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(std::move(n));   \
@@ -62,6 +65,7 @@
 	CHECK_CHILDREN(summation_m, uint64_t, values);
 
 #define CHECK_SUBTRACTION(n, values)                                           \
+	CHECK_NE(n, nullptr);                                                      \
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);         \
 	auto subtraction_m =                                                       \
 		dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(              \
@@ -72,6 +76,7 @@
 	CHECK_CHILDREN(subtraction_m, uint64_t, values);
 
 #define CHECK_MULTIPLICATION(n, values)                                        \
+	CHECK_NE(n, nullptr);                                                      \
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);      \
 	auto multiplication_m =                                                    \
 		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(           \
@@ -82,6 +87,7 @@
 	CHECK_CHILDREN(multiplication_m, uint64_t, values);
 
 #define CHECK_DIVISION(n, values)                                              \
+	CHECK_NE(n, nullptr);                                                      \
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);            \
 	auto division_m =                                                          \
 		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));   \
@@ -90,6 +96,7 @@
 	CHECK_CHILDREN(division_m, uint64_t, values);
 
 #define CHECK_EXPONENTIATION(n, values)                                        \
+	CHECK_NE(n, nullptr);                                                      \
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);      \
 	auto exponentiation_m =                                                    \
 		dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(           \
@@ -100,6 +107,7 @@
 	CHECK_CHILDREN(exponentiation_m, uint64_t, values);
 
 #define CHECK_MODULUS(n, values)                                               \
+	CHECK_NE(n, nullptr);                                                      \
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);             \
 	auto modulus_m =                                                           \
 		dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(std::move(n));    \

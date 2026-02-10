@@ -125,13 +125,11 @@ TEST_CASE("(1 % 2) % 3")
 	auto children = n->retrieve_children();
 	{
 		auto first = std::move(children.at(0));
-		CHECK_NE(first, nullptr);
 		const std::vector values{1, 2};
 		CHECK_MODULUS(first, values);
 	}
 	{
 		auto second = std::move(children.at(1));
-		CHECK_NE(second, nullptr);
 		CHECK_CHILD(second, uint64_t, 3);
 	}
 }
@@ -185,12 +183,10 @@ TEST_CASE("1 % (2 % 3)")
 	auto children = n->retrieve_children();
 	{
 		auto first = std::move(children.at(0));
-		CHECK_NE(first, nullptr);
 		CHECK_CHILD(first, uint64_t, 1);
 	}
 	{
 		auto second = std::move(children.at(1));
-		CHECK_NE(second, nullptr);
 		const std::vector values{2, 3};
 		CHECK_MODULUS(second, values);
 	}
@@ -224,13 +220,11 @@ TEST_CASE("(1 % 2) % (3 % 4)")
 	auto children = n->retrieve_children();
 	{
 		auto first = std::move(children.at(0));
-		CHECK_NE(first, nullptr);
 		const std::vector values{1, 2};
 		CHECK_MODULUS(first, values);
 	}
 	{
 		auto second = std::move(children.at(1));
-		CHECK_NE(second, nullptr);
 		const std::vector values{3, 4};
 		CHECK_MODULUS(second, values);
 	}
@@ -266,13 +260,11 @@ TEST_CASE("(1 % 2) % (3 % 4 % 5)")
 	auto children = n->retrieve_children();
 	{
 		auto first = std::move(children.at(0));
-		CHECK_NE(first, nullptr);
 		const std::vector values{1, 2};
 		CHECK_MODULUS(first, values);
 	}
 	{
 		auto second = std::move(children.at(1));
-		CHECK_NE(second, nullptr);
 		const std::vector values{3, 4, 5};
 		CHECK_MODULUS(second, values);
 	}
@@ -310,19 +302,16 @@ TEST_CASE("(1 % 2) % (3 % 4 % 5) % 6")
 	auto children = n->retrieve_children();
 	{
 		auto first = std::move(children.at(0));
-		CHECK_NE(first, nullptr);
 		const std::vector values{1, 2};
 		CHECK_MODULUS(first, values);
 	}
 	{
 		auto second = std::move(children.at(1));
-		CHECK_NE(second, nullptr);
 		const std::vector values{3, 4, 5};
 		CHECK_MODULUS(second, values);
 	}
 	{
 		auto third = std::move(children.at(2));
-		CHECK_NE(third, nullptr);
 		CHECK_CHILD(third, uint64_t, 6);
 	}
 }
@@ -361,24 +350,20 @@ TEST_CASE("(1 % 2) % (3 % 4 % 5) % 6 % 7")
 	auto children = n->retrieve_children();
 	{
 		auto first = std::move(children.at(0));
-		CHECK_NE(first, nullptr);
 		const std::vector values{1, 2};
 		CHECK_MODULUS(first, values);
 	}
 	{
 		auto second = std::move(children.at(1));
-		CHECK_NE(second, nullptr);
 		const std::vector values{3, 4, 5};
 		CHECK_MODULUS(second, values);
 	}
 	{
 		auto third = std::move(children.at(2));
-		CHECK_NE(third, nullptr);
 		CHECK_CHILD(third, uint64_t, 6);
 	}
 	{
 		auto fourth = std::move(children.at(3));
-		CHECK_NE(fourth, nullptr);
 		CHECK_CHILD(fourth, uint64_t, 7);
 	}
 }
@@ -419,19 +404,16 @@ TEST_CASE("(1 % 2) % (3 % 4 % 5) % (6 % 7)")
 	auto children = n->retrieve_children();
 	{
 		auto first = std::move(children.at(0));
-		CHECK_NE(first, nullptr);
 		const std::vector values{1, 2};
 		CHECK_MODULUS(first, values);
 	}
 	{
 		auto second = std::move(children.at(1));
-		CHECK_NE(second, nullptr);
 		const std::vector values{3, 4, 5};
 		CHECK_MODULUS(second, values);
 	}
 	{
 		auto third = std::move(children.at(2));
-		CHECK_NE(third, nullptr);
 		const std::vector values{6, 7};
 		CHECK_MODULUS(third, values);
 	}

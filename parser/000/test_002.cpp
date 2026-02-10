@@ -79,8 +79,7 @@ TEST_CASE("Subtraction of literals (1)")
 			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
 				std::move(m.node)
 			);
-		CHECK_NE(subtraction, nullptr);
-		CHECK_EQ(subtraction->get_num_children(), 2);
+
 		const std::vector values = {1, 1};
 		CHECK_CHILDREN(subtraction, uint64_t, values);
 	}
@@ -111,8 +110,7 @@ TEST_CASE("Subtraction of literals (1)")
 			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
 				std::move(m.node)
 			);
-		CHECK_NE(subtraction, nullptr);
-		CHECK_EQ(subtraction->get_num_children(), 3);
+
 		const std::vector values = {1, 1, 1};
 		CHECK_CHILDREN(subtraction, uint64_t, values);
 	}
@@ -143,8 +141,7 @@ TEST_CASE("Subtraction of literals (1)")
 			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
 				std::move(m.node)
 			);
-		CHECK_NE(subtraction, nullptr);
-		CHECK_EQ(subtraction->get_num_children(), 4);
+
 		const std::vector values = {1, 1, 1, 4};
 		CHECK_CHILDREN(subtraction, uint64_t, values);
 	}
@@ -189,8 +186,6 @@ TEST_CASE("Subtraction of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {2, 3};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -228,8 +223,6 @@ TEST_CASE("Subtraction of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {2, 3};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -325,8 +318,6 @@ TEST_CASE("Subtraction of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {2, 3};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -341,8 +332,6 @@ TEST_CASE("Subtraction of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {5, 6};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -381,8 +370,6 @@ TEST_CASE("Unary +")
 			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
 				positive->retrieve_child()
 			);
-		CHECK_NE(subtraction, nullptr);
-		CHECK_EQ(subtraction->get_num_children(), 2);
 
 		const std::vector values = {1, 2};
 		CHECK_CHILDREN(subtraction, uint64_t, values);
@@ -420,8 +407,6 @@ TEST_CASE("Unary -")
 			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
 				negative->retrieve_child()
 			);
-		CHECK_NE(subtraction, nullptr);
-		CHECK_EQ(subtraction->get_num_children(), 2);
 
 		const std::vector values = {1, 2};
 		CHECK_CHILDREN(subtraction, uint64_t, values);

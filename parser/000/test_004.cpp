@@ -78,8 +78,7 @@ TEST_CASE("Multiplication of literals (1)")
 		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 			std::move(m.node)
 		);
-		CHECK_NE(division, nullptr);
-		CHECK_EQ(division->get_num_children(), 2);
+
 		const std::vector values = {1, 1};
 		CHECK_CHILDREN(division, uint64_t, values);
 	}
@@ -109,8 +108,7 @@ TEST_CASE("Multiplication of literals (1)")
 		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 			std::move(m.node)
 		);
-		CHECK_NE(division, nullptr);
-		CHECK_EQ(division->get_num_children(), 3);
+
 		const std::vector values = {1, 1, 1};
 		CHECK_CHILDREN(division, uint64_t, values);
 	}
@@ -140,8 +138,7 @@ TEST_CASE("Multiplication of literals (1)")
 		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 			std::move(m.node)
 		);
-		CHECK_NE(division, nullptr);
-		CHECK_EQ(division->get_num_children(), 4);
+
 		const std::vector values = {1, 1, 1, 4};
 		CHECK_CHILDREN(division, uint64_t, values);
 	}
@@ -185,8 +182,6 @@ TEST_CASE("Multiplication of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {2, 3};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -223,8 +218,6 @@ TEST_CASE("Multiplication of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {2, 3};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -273,8 +266,6 @@ TEST_CASE("Multiplication of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {2, 3};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -293,8 +284,6 @@ TEST_CASE("Multiplication of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {6, 7};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -369,8 +358,6 @@ TEST_CASE("Multiplication of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {2, 3};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -389,8 +376,6 @@ TEST_CASE("Multiplication of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {6, 7};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -405,8 +390,6 @@ TEST_CASE("Multiplication of literals (2)")
 				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 					std::move(child)
 				);
-			CHECK_NE(child_sub, nullptr);
-			CHECK_EQ(child_sub->get_num_children(), 2);
 
 			const std::vector values = {9, 10};
 			CHECK_CHILDREN(child_sub, uint64_t, values);
@@ -444,8 +427,6 @@ TEST_CASE("Unary +")
 		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 			positive->retrieve_child()
 		);
-		CHECK_NE(division, nullptr);
-		CHECK_EQ(division->get_num_children(), 2);
 
 		const std::vector values = {1, 2};
 		CHECK_CHILDREN(division, uint64_t, values);
@@ -482,8 +463,6 @@ TEST_CASE("Unary -")
 		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
 			negative->retrieve_child()
 		);
-		CHECK_NE(division, nullptr);
-		CHECK_EQ(division->get_num_children(), 2);
 
 		const std::vector values = {1, 2};
 		CHECK_CHILDREN(division, uint64_t, values);
