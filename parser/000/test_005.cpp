@@ -450,7 +450,7 @@ TEST_CASE("Unary -")
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(")", token_type_e::Parenthesis_Right, 1);
 
-	SUBCASE("+(1 / 2)")
+	SUBCASE("+(1 ^ 2)")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
