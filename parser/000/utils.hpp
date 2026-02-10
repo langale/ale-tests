@@ -61,6 +61,16 @@
 	CHECK_EQ(summation_m->get_num_children(), values.size());                  \
 	CHECK_CHILDREN(summation_m, uint64_t, values);
 
+#define CHECK_SUBTRACTION(n, values)                                           \
+	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);         \
+	auto subtraction_m =                                                       \
+		dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(              \
+			std::move(n)                                                       \
+		);                                                                     \
+	CHECK_NE(subtraction_m, nullptr);                                          \
+	CHECK_EQ(subtraction_m->get_num_children(), values.size());                \
+	CHECK_CHILDREN(subtraction_m, uint64_t, values);
+
 #define CHECK_MULTIPLICATION(n, values)                                        \
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);      \
 	auto multiplication_m =                                                    \
@@ -70,3 +80,11 @@
 	CHECK_NE(multiplication_m, nullptr);                                       \
 	CHECK_EQ(multiplication_m->get_num_children(), values.size());             \
 	CHECK_CHILDREN(multiplication_m, uint64_t, values);
+
+#define CHECK_DIVISION(n, values)                                              \
+	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);            \
+	auto division_m =                                                          \
+		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));   \
+	CHECK_NE(division_m, nullptr);                                             \
+	CHECK_EQ(division_m->get_num_children(), values.size());                   \
+	CHECK_CHILDREN(division_m, uint64_t, values);
