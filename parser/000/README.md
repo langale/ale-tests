@@ -22,3 +22,8 @@ Parenthesized expressions
 Combined operators expressions
 
 - `100`: `+` and `-`
+
+Errors
+
+- `900`: Unexpected operator
+- `901`: Unexpected (right) parenthesis
