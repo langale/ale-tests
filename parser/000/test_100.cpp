@@ -36,6 +36,7 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
+#include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
@@ -215,6 +216,46 @@ TEST_CASE("1 + 2 - 3 + 4")
 	{
 		auto second = std::move(addition_1_children.at(1));
 		CHECK_CHILD(second, uint64_t, 4);
+	}
+}
+
+TEST_CASE("2 + - 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+
+	auto n = std::move(m.node);
+	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
+
+	auto addition =
+		dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(std::move(n));
+	CHECK_NE(addition, nullptr);
+	CHECK_EQ(addition->get_num_children(), 2);
+
+	auto addition_children = addition->retrieve_children();
+	{
+		auto first = std::move(addition_children.at(0));
+		CHECK_CHILD(first, uint64_t, 2);
+	}
+	{
+		auto second = std::move(addition_children.at(1));
+		CHECK_EQ(second->get_node_type(), node_type_e::Negative);
+
+		auto negative =
+			dynamic_unique_cast<ale::ast::NegativeNode>(std::move(second));
+		CHECK_NE(negative, nullptr);
+
+		auto node = negative->retrieve_child();
+		CHECK_EQ(node->get_node_type(), node_type_e::Literal);
+		CHECK_CHILD(node, uint64_t, 3);
 	}
 }
 
