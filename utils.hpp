@@ -38,13 +38,33 @@
 #include <memory>
 #include <vector>
 
+#include <ale/Logger.hpp>
+
+#if defined ALE_LOGGING_MESSAGES
+
 #define MAIN_TESTS                                                             \
 	int main(int argc, char **argv)                                            \
 	{                                                                          \
+		auto& l = ale::logger::get_instance();                                 \
+		l.use_terminal_only();                                                 \
 		doctest::Context context;                                              \
 		context.applyCommandLine(argc, argv);                                  \
 		return context.run();                                                  \
 	}
+
+#else
+
+#define MAIN_TESTS                                                             \
+	int main(int argc, char **argv)                                            \
+	{                                                                          \
+		auto& l = ale::logger::get_instance();                                 \
+		l.disable_all();                                                       \
+		doctest::Context context;                                              \
+		context.applyCommandLine(argc, argv);                                  \
+		return context.run();                                                  \
+	}
+
+#endif
 
 template <typename to_t, typename from_t, typename deleter_t>
 [[nodiscard]] std::unique_ptr<to_t, deleter_t>
