@@ -38,9 +38,9 @@
 #include <memory>
 #include <vector>
 
-#include <ale/Logger.hpp>
-
 #if defined ALE_LOGGING_MESSAGES
+
+#include <ale/Logger.hpp>
 
 #define MAIN_TESTS                                                             \
 	int main(int argc, char **argv)                                            \
@@ -57,8 +57,6 @@
 #define MAIN_TESTS                                                             \
 	int main(int argc, char **argv)                                            \
 	{                                                                          \
-		auto& l = ale::logger::get_instance();                                 \
-		l.disable_all();                                                       \
 		doctest::Context context;                                              \
 		context.applyCommandLine(argc, argv);                                  \
 		return context.run();                                                  \
