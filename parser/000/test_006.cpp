@@ -382,30 +382,26 @@ TEST_CASE("Unary +")
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(")", token_type_e::Parenthesis_Right, 1);
 
-	SUBCASE("+(1 % 2)")
-	{
-		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_matched_rule(res));
 
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.next_token, 6);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.next_token, 6);
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
 
-		auto positive =
-			dynamic_unique_cast<ale::ast::PositiveNode>(std::move(m.node));
-		CHECK_NE(positive, nullptr);
+	auto positive =
+		dynamic_unique_cast<ale::ast::PositiveNode>(std::move(m.node));
+	CHECK_NE(positive, nullptr);
 
-		CHECK_EQ(
-			positive->get_child()->get_node_type(),
-			node_type_e::Arithmetic_Modulus
-		);
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-			positive->retrieve_child()
-		);
+	CHECK_EQ(
+		positive->get_child()->get_node_type(), node_type_e::Arithmetic_Modulus
+	);
+	auto division = dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
+		positive->retrieve_child()
+	);
 
-		const std::vector values = {1, 2};
-		CHECK_CHILDREN(division, uint64_t, values);
-	}
+	const std::vector values = {1, 2};
+	CHECK_CHILDREN(division, uint64_t, values);
 }
 
 TEST_CASE("Unary -")
@@ -418,30 +414,26 @@ TEST_CASE("Unary -")
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(")", token_type_e::Parenthesis_Right, 1);
 
-	SUBCASE("+(1 % 2)")
-	{
-		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_matched_rule(res));
 
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.next_token, 6);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.next_token, 6);
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
 
-		auto negative =
-			dynamic_unique_cast<ale::ast::NegativeNode>(std::move(m.node));
-		CHECK_NE(negative, nullptr);
+	auto negative =
+		dynamic_unique_cast<ale::ast::NegativeNode>(std::move(m.node));
+	CHECK_NE(negative, nullptr);
 
-		CHECK_EQ(
-			negative->get_child()->get_node_type(),
-			node_type_e::Arithmetic_Modulus
-		);
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-			negative->retrieve_child()
-		);
+	CHECK_EQ(
+		negative->get_child()->get_node_type(), node_type_e::Arithmetic_Modulus
+	);
+	auto division = dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
+		negative->retrieve_child()
+	);
 
-		const std::vector values = {1, 2};
-		CHECK_CHILDREN(division, uint64_t, values);
-	}
+	const std::vector values = {1, 2};
+	CHECK_CHILDREN(division, uint64_t, values);
 }
 
 MAIN_TESTS
