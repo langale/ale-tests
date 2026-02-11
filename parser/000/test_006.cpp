@@ -124,7 +124,7 @@ TEST_CASE("Modulus of literals (1)")
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_4);
 	}
 }
 
@@ -194,7 +194,7 @@ TEST_CASE("Modulus of literals (3)")
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_4);
 	}
 
 	v.add_token(")", token_type_e::Parenthesis_Right, 1);
@@ -316,7 +316,7 @@ TEST_CASE("Modulus of literals (5)")
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_4);
 	}
 
 	v.add_token("4", token_type_e::Literal_Number, 1);
