@@ -24,6 +24,10 @@ Combined operators expressions
 - `100`: `+` and `-`
 - `101`: `+` and `*`
 
+
+
+- `110`: `-` and `*`
+
 Errors
 
 - `900`: Unexpected operator
