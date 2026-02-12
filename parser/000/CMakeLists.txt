@@ -36,6 +36,7 @@ add_new_test(test_121)
 add_new_test(test_122)
 add_new_test(test_130)
 add_new_test(test_131)
+add_new_test(test_140)
 
 add_new_test(test_900)
 add_new_test(test_901)
