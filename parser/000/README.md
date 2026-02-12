@@ -23,7 +23,7 @@ Combined operators expressions
 
 - `100`: `+` and `-`
 - `101`: `+` and `*`
-
+- `102`: `+` and `/`
 
 
 - `110`: `-` and `*`
