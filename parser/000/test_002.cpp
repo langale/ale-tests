@@ -339,7 +339,7 @@ TEST_CASE("Subtraction of literals (2)")
 	}
 }
 
-TEST_CASE("Unary +")
+TEST_CASE("+(1 - 2)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("+", token_type_e::Op_Plus, 1);
@@ -372,7 +372,7 @@ TEST_CASE("Unary +")
 	CHECK_CHILDREN(subtraction, uint64_t, values);
 }
 
-TEST_CASE("Unary -")
+TEST_CASE("-(1 - 2)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("-", token_type_e::Op_Minus, 1);
@@ -403,6 +403,50 @@ TEST_CASE("Unary -")
 
 	const std::vector values = {1, 2};
 	CHECK_CHILDREN(subtraction, uint64_t, values);
+}
+
+TEST_CASE("1 - - 2")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("1", token_type_e::Literal_Number, 1);
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("2", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.next_token, 4);
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+
+	auto subtraction = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
+		std::move(m.node)
+	);
+	CHECK_NE(subtraction, nullptr);
+	CHECK_EQ(subtraction->get_num_children(), 2);
+
+	auto children = subtraction->retrieve_children();
+	{
+		auto first = std::move(children.at(0));
+		CHECK_CHILD(first, uint64_t, 1);
+	}
+	{
+		auto second = std::move(children.at(1));
+		CHECK_NE(second, nullptr);
+		CHECK_EQ(second->get_node_type(), node_type_e::Negative);
+
+		auto negative =
+			dynamic_unique_cast<ale::ast::NegativeNode>(std::move(second));
+		CHECK_NE(negative, nullptr);
+
+		CHECK_EQ(negative->get_child()->get_node_type(), node_type_e::Literal);
+		auto literal = dynamic_unique_cast<ale::ast::LiteralNode>(
+			negative->retrieve_child()
+		);
+
+		CHECK_CHILD(literal, uint64_t, 2);
+	}
 }
 
 MAIN_TESTS
