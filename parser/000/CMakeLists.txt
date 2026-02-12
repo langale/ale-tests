@@ -26,7 +26,7 @@ add_new_test(test_100)
 add_new_test(test_101)
 add_new_test(test_102)
 add_new_test(test_103)
-
+add_new_test(test_104)
 add_new_test(test_110)
 
 add_new_test(test_900)

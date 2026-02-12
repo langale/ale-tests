@@ -25,7 +25,7 @@ Combined operators expressions
 - `101`: `+` and `*`
 - `102`: `+` and `/`
 - `103`: `+` and `^`
-
+- `104`: `+` and `%`
 - `110`: `-` and `*`
 
 Errors
