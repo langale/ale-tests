@@ -30,6 +30,9 @@ Combined operators expressions
 - `111`: `-` and `/`
 - `112`: `-` and `^`
 - `113`: `-` and `%`
+- `120`: `*` and `/`
+- `121`: `*` and `^`
+- `122`: `*` and `%`
 
 Errors
 
