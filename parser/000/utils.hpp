@@ -34,7 +34,6 @@
 #define CHECK_VALUE_LITERAL_NODE(N, type, actual_value)                        \
 	const auto value_optional_m = N->get_value();                              \
 	CHECK(value_optional_m);                                                   \
-                                                                               \
 	const auto& value_any_m = *value_optional_m;                               \
 	CHECK(ale::detail::is_type<type>(value_any_m));                            \
 	CHECK_EQ(std::any_cast<type>(value_any_m), actual_value)
@@ -58,10 +57,10 @@
 #define CHECK_NARY_NODE(n, node_type_enum_value, node_type_ast, values)        \
 	CHECK_NE(n, nullptr);                                                      \
 	CHECK_EQ(n->get_node_type(), node_type_enum_value);                        \
-	auto summation_m = dynamic_unique_cast<node_type_ast>(std::move(n));       \
-	CHECK_NE(summation_m, nullptr);                                            \
-	CHECK_EQ(summation_m->get_num_children(), values.size());                  \
-	CHECK_CHILDREN(summation_m, uint64_t, values);
+	auto addition_m = dynamic_unique_cast<node_type_ast>(std::move(n));        \
+	CHECK_NE(addition_m, nullptr);                                             \
+	CHECK_EQ(addition_m->get_num_children(), values.size());                   \
+	CHECK_CHILDREN(addition_m, uint64_t, values);
 
 #define CHECK_ADDITION(n, values)                                              \
 	CHECK_NARY_NODE(                                                           \
