@@ -27,6 +27,9 @@ Combined operators expressions
 - `103`: `+` and `^`
 - `104`: `+` and `%`
 - `110`: `-` and `*`
+- `111`: `-` and `/`
+- `112`: `-` and `^`
+- `113`: `-` and `%`
 
 Errors
 
