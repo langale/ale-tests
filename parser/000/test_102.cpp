@@ -47,7 +47,7 @@ using MatchedRule = ale::parser::MatchedRule;
 #define node_type_e ale::ast::node_type_e
 #define vec std::vector
 
-TEST_CASE("1 + 2*3")
+TEST_CASE("1 + 2/3")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -81,7 +81,7 @@ TEST_CASE("1 + 2*3")
 	}
 }
 
-TEST_CASE("1 + 2 + 3*4")
+TEST_CASE("1 + 2 + 3/4")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -121,7 +121,7 @@ TEST_CASE("1 + 2 + 3*4")
 	}
 }
 
-TEST_CASE("1 + 2 + (3*4)")
+TEST_CASE("1 + 2 + (3/4)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -163,7 +163,7 @@ TEST_CASE("1 + 2 + (3*4)")
 	}
 }
 
-TEST_CASE("1 + 2 + (3*4) + 5")
+TEST_CASE("1 + 2 + (3/4) + 5")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -211,7 +211,7 @@ TEST_CASE("1 + 2 + (3*4) + 5")
 	}
 }
 
-TEST_CASE("1 + (3*4) + 5 + 2")
+TEST_CASE("1 + (3/4) + 5 + 2")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -259,7 +259,7 @@ TEST_CASE("1 + (3*4) + 5 + 2")
 	}
 }
 
-TEST_CASE("1 + 3*4 + 5*2")
+TEST_CASE("1 + 3/4 + 5/2")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -302,7 +302,7 @@ TEST_CASE("1 + 3*4 + 5*2")
 	}
 }
 
-TEST_CASE("(1 + 3)/(4 + 5)*2")
+TEST_CASE("(1 + 3)/(4 + 5)/2")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("(", token_type_e::Parenthesis_Left, 1);
