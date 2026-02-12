@@ -33,6 +33,8 @@ Combined operators expressions
 - `120`: `*` and `/`
 - `121`: `*` and `^`
 - `122`: `*` and `%`
+- `130`: `/` and `^`
+- `131`: `/` and `%`
 
 Errors
 
