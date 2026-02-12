@@ -23,6 +23,7 @@ add_new_test(test_015)
 add_new_test(test_016)
 
 add_new_test(test_100)
+add_new_test(test_101)
 
 add_new_test(test_900)
 add_new_test(test_901)

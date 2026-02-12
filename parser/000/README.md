@@ -22,6 +22,7 @@ Parenthesized expressions
 Combined operators expressions
 
 - `100`: `+` and `-`
+- `101`: `+` and `*`
 
 Errors
 
