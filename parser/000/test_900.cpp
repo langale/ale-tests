@@ -108,4 +108,324 @@ TEST_CASE("2 + % 3")
 	CHECK_EQ(err.program_token_numbers.front(), 2);
 }
 
+TEST_CASE("2 - * 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 - / 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 - ^ 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 - % 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 * * 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 * / 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 * ^ 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 * % 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 / * 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 / / 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 / ^ 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 / % 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 ^ * 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 ^ / 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 ^ ^ 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 ^ % 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 % * 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 % / 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 % ^ 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
+TEST_CASE("2 % % 3")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
+
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.program_token_numbers.front(), 2);
+}
+
 MAIN_TESTS
