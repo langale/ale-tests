@@ -2,4 +2,12 @@ cmake_minimum_required(VERSION 3.16)
 
 message(STATUS "Configuring tests for parser")
 
+function(add_new_test test_name)
+    message(STATUS "    Add test '${test_name}'")
+    add_executable(${test_name} ${test_name}.cpp)
+    configure_test_executable(${test_name})
+    add_test(NAME ${test_name} COMMAND ${test_name})
+endfunction(add_new_test)
+
 add_subdirectory(000)
+add_subdirectory(001)
