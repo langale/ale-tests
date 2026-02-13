@@ -49,27 +49,10 @@ using MatchedRule = ale::parser::MatchedRule;
 #define TEST_LITERAL(type, actual_value)                                       \
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);                 \
 	CHECK(ale::parser::result_is_matched_rule(res));                           \
-                                                                               \
-	auto m = std::move(std::get<MatchedRule>(res));                            \
+	MatchedRule m = std::move(std::get<MatchedRule>(res));                            \
 	CHECK_NE(m.node, nullptr);                                                 \
 	CHECK_EQ(m.next_token, 1);                                                 \
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Literal);                   \
-                                                                               \
-	CHECK_CHILD(m.node, type, actual_value)
-
-#define CHECK_UNARY_NODE(node_type, type, actual_value)                        \
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);                 \
-	CHECK(ale::parser::result_is_matched_rule(res));                           \
-                                                                               \
-	auto m = std::move(std::get<MatchedRule>(res));                            \
-	CHECK_NE(m.node, nullptr);                                                 \
-	CHECK_EQ(m.next_token, 2);                                                 \
-                                                                               \
-	auto unary = dynamic_unique_cast<node_type>(std::move(m.node));            \
-	CHECK_NE(unary, nullptr);                                                  \
-                                                                               \
-	auto literal_node = unary->retrieve_child();                               \
-	CHECK_CHILD(literal_node, type, actual_value);
+	CHECK_VALUE_LITERAL_NODE(m.node, type, actual_value)
 
 TEST_CASE("Integer: 1")
 {

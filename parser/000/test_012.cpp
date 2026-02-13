@@ -117,21 +117,19 @@ TEST_CASE("(1 - 2) - 3")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		std::move(m.node)
-	);
-
+	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
+	CHECK_NE(n, nullptr);
 	CHECK_EQ(n->get_num_children(), 2);
 
-	auto children = n->retrieve_children();
+	const auto& children = n->get_children();
 	{
-		auto first = std::move(children.at(0));
+		const auto& first = children.at(0);
 		const std::vector values{1, 2};
 		CHECK_SUBTRACTION(first, values);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 3);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
 	}
 }
 
@@ -151,12 +149,7 @@ TEST_CASE("1 - (2) - 3")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		std::move(m.node)
-	);
-
-	CHECK_EQ(n->get_num_children(), 3);
-
+	const auto& n = m.node;
 	const std::vector values{1, 2, 3};
 	CHECK_SUBTRACTION(n, values);
 }
@@ -177,19 +170,17 @@ TEST_CASE("1 - (2 - 3)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		std::move(m.node)
-	);
-
+	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
+	CHECK_NE(n, nullptr);
 	CHECK_EQ(n->get_num_children(), 2);
 
-	auto children = n->retrieve_children();
+	const auto& children = n->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{2, 3};
 		CHECK_SUBTRACTION(second, values);
 	}
@@ -215,20 +206,18 @@ TEST_CASE("(1 - 2) - (3 - 4)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		std::move(m.node)
-	);
-
+	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
+	CHECK_NE(n, nullptr);
 	CHECK_EQ(n->get_num_children(), 2);
 
-	auto children = n->retrieve_children();
+	const auto& children = n->get_children();
 	{
-		auto first = std::move(children.at(0));
+		const auto& first = children.at(0);
 		const std::vector values{1, 2};
 		CHECK_SUBTRACTION(first, values);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4};
 		CHECK_SUBTRACTION(second, values);
 	}
@@ -256,20 +245,18 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		std::move(m.node)
-	);
-
+	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
+	CHECK_NE(n, nullptr);
 	CHECK_EQ(n->get_num_children(), 2);
 
-	auto children = n->retrieve_children();
+	const auto& children = n->get_children();
 	{
-		auto first = std::move(children.at(0));
+		const auto& first = children.at(0);
 		const std::vector values{1, 2};
 		CHECK_SUBTRACTION(first, values);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4, 5};
 		CHECK_SUBTRACTION(second, values);
 	}
@@ -299,26 +286,24 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - 6")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		std::move(m.node)
-	);
-
+	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
+	CHECK_NE(n, nullptr);
 	CHECK_EQ(n->get_num_children(), 3);
 
-	auto children = n->retrieve_children();
+	const auto& children = n->get_children();
 	{
-		auto first = std::move(children.at(0));
+		const auto& first = children.at(0);
 		const std::vector values{1, 2};
 		CHECK_SUBTRACTION(first, values);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4, 5};
 		CHECK_SUBTRACTION(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
-		CHECK_CHILD(third, uint64_t, 6);
+		const auto& third = children.at(2);
+		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 6);
 	}
 }
 
@@ -348,30 +333,28 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - 6 - 7")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		std::move(m.node)
-	);
-
+	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
+	CHECK_NE(n, nullptr);
 	CHECK_EQ(n->get_num_children(), 4);
 
-	auto children = n->retrieve_children();
+	const auto& children = n->get_children();
 	{
-		auto first = std::move(children.at(0));
+		const auto& first = children.at(0);
 		const std::vector values{1, 2};
 		CHECK_SUBTRACTION(first, values);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4, 5};
 		CHECK_SUBTRACTION(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
-		CHECK_CHILD(third, uint64_t, 6);
+		const auto& third = children.at(2);
+		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 6);
 	}
 	{
-		auto fourth = std::move(children.at(3));
-		CHECK_CHILD(fourth, uint64_t, 7);
+		const auto& fourth = children.at(3);
+		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 7);
 	}
 }
 
@@ -403,25 +386,23 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - (6 - 7)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		std::move(m.node)
-	);
-
+	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
+	CHECK_NE(n, nullptr);
 	CHECK_EQ(n->get_num_children(), 3);
 
-	auto children = n->retrieve_children();
+	const auto& children = n->get_children();
 	{
-		auto first = std::move(children.at(0));
+		const auto& first = children.at(0);
 		const std::vector values{1, 2};
 		CHECK_SUBTRACTION(first, values);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4, 5};
 		CHECK_SUBTRACTION(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{6, 7};
 		CHECK_SUBTRACTION(third, values);
 	}

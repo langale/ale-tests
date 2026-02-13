@@ -64,19 +64,7 @@
 
 #endif
 
-template <typename to_t, typename from_t, typename deleter_t>
-[[nodiscard]] std::unique_ptr<to_t, deleter_t>
-dynamic_unique_cast(std::unique_ptr<from_t, deleter_t>&& p)
-{
-	if (to_t *cast = dynamic_cast<to_t *>(p.get())) {
-		std::unique_ptr<to_t, deleter_t> result(
-			cast, std::move(p.get_deleter())
-		);
-		p.release();
-		return result;
-	}
-	return std::unique_ptr<to_t, deleter_t>(nullptr);
-}
+#define DYNAMIC_CAST(type, N) dynamic_cast<const type * const>(N.get())
 
 template <typename type_t>
 struct std::formatter<std::vector<type_t>> : std::formatter<std::string> {

@@ -61,22 +61,22 @@ TEST_CASE("1 + 2 - 3")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
-	auto subtraction =
-		dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(std::move(n));
+	auto subtraction = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, n);
+	CHECK_NE(subtraction, nullptr);
 	CHECK_EQ(subtraction->get_num_children(), 2);
 
-	auto children = subtraction->retrieve_children();
+	const auto& children = subtraction->get_children();
 	{
-		auto first = std::move(children.at(0));
-		const std::vector values = {1, 2};
+		const auto& first = children.at(0);
+		const std::vector values{1, 2};
 		CHECK_ADDITION(first, values);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 3);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
 	}
 }
 
@@ -94,22 +94,22 @@ TEST_CASE("1 - 2 + 3")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition =
-		dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(std::move(n));
+	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
+	CHECK_NE(addition, nullptr);
 	CHECK_EQ(addition->get_num_children(), 2);
 
-	auto children = addition->retrieve_children();
+	const auto& children = addition->get_children();
 	{
-		auto first = std::move(children.at(0));
-		const std::vector values = {1, 2};
+		const auto& first = children.at(0);
+		const std::vector values{1, 2};
 		CHECK_SUBTRACTION(first, values);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 3);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
 	}
 }
 
@@ -129,39 +129,36 @@ TEST_CASE("1 - 2 + 3 - 4")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
-	auto subtraction_1 =
-		dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(std::move(n));
+	auto subtraction_1 = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_NE(subtraction_1, nullptr);
 	CHECK_EQ(subtraction_1->get_num_children(), 2);
 
-	auto subtraction_1_children = subtraction_1->retrieve_children();
+	const auto& subtraction_1_children = subtraction_1->get_children();
 	{
-		auto first = std::move(subtraction_1_children.at(0));
+		const auto& first = subtraction_1_children.at(0);
 		CHECK_NE(first, nullptr);
 
-		auto addition_2 = dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(
-			std::move(first)
-		);
+		auto addition_2 = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, first);
 		CHECK_NE(addition_2, nullptr);
 		CHECK_EQ(addition_2->get_num_children(), 2);
 
-		auto addition_2_children = addition_2->retrieve_children();
+		const auto& addition_2_children = addition_2->get_children();
 		{
-			auto first_addition = std::move(addition_2_children.at(0));
-			const std::vector values = {1, 2};
+			const auto& first_addition = addition_2_children.at(0);
+			const std::vector values{1, 2};
 			CHECK_SUBTRACTION(first_addition, values);
 		}
 		{
-			auto second = std::move(addition_2_children.at(1));
-			CHECK_CHILD(second, uint64_t, 3);
+			const auto& second = addition_2_children.at(1);
+			CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
 		}
 	}
 	{
-		auto second = std::move(subtraction_1_children.at(1));
-		CHECK_CHILD(second, uint64_t, 4);
+		const auto& second = subtraction_1_children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 4);
 	}
 }
 
@@ -181,40 +178,37 @@ TEST_CASE("1 + 2 - 3 + 4")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition_1 =
-		dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(std::move(n));
+	auto addition_1 = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
 	CHECK_NE(addition_1, nullptr);
 	CHECK_EQ(addition_1->get_num_children(), 2);
 
-	auto addition_1_children = addition_1->retrieve_children();
+	const auto& addition_1_children = addition_1->get_children();
 	{
-		auto first = std::move(addition_1_children.at(0));
+		const auto& first = addition_1_children.at(0);
 		CHECK_NE(first, nullptr);
 
 		auto subtraction_2 =
-			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-				std::move(first)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, first);
 		CHECK_NE(subtraction_2, nullptr);
 		CHECK_EQ(subtraction_2->get_num_children(), 2);
 
-		auto subtraction_2_children = subtraction_2->retrieve_children();
+		const auto& subtraction_2_children = subtraction_2->get_children();
 		{
-			auto first_subtraction = std::move(subtraction_2_children.at(0));
-			const std::vector values = {1, 2};
+			const auto& first_subtraction = subtraction_2_children.at(0);
+			const std::vector values{1, 2};
 			CHECK_ADDITION(first_subtraction, values);
 		}
 		{
-			auto second = std::move(subtraction_2_children.at(1));
-			CHECK_CHILD(second, uint64_t, 3);
+			const auto& second = subtraction_2_children.at(1);
+			CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
 		}
 	}
 	{
-		auto second = std::move(addition_1_children.at(1));
-		CHECK_CHILD(second, uint64_t, 4);
+		const auto& second = addition_1_children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 4);
 	}
 }
 
@@ -231,30 +225,28 @@ TEST_CASE("2 + - 3")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition =
-		dynamic_unique_cast<ale::ast::ArithmeticAdditionNode>(std::move(n));
+	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
 	CHECK_NE(addition, nullptr);
 	CHECK_EQ(addition->get_num_children(), 2);
 
-	auto addition_children = addition->retrieve_children();
+	const auto& addition_children = addition->get_children();
 	{
-		auto first = std::move(addition_children.at(0));
-		CHECK_CHILD(first, uint64_t, 2);
+		const auto& first = addition_children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 2);
 	}
 	{
-		auto second = std::move(addition_children.at(1));
+		const auto& second = addition_children.at(1);
 		CHECK_EQ(second->get_node_type(), node_type_e::Negative);
 
-		auto negative =
-			dynamic_unique_cast<ale::ast::NegativeNode>(std::move(second));
+		auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, second);
 		CHECK_NE(negative, nullptr);
 
-		auto node = negative->retrieve_child();
+		const auto& node = negative->get_child();
 		CHECK_EQ(node->get_node_type(), node_type_e::Literal);
-		CHECK_CHILD(node, uint64_t, 3);
+		CHECK_VALUE_LITERAL_NODE(node, uint64_t, 3);
 	}
 }
 

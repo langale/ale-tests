@@ -75,12 +75,9 @@ TEST_CASE("Multiplication of literals (1)")
 		CHECK_EQ(m.next_token, 3);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-			std::move(m.node)
-		);
-
-		const std::vector values = {1, 1};
-		CHECK_CHILDREN(division, uint64_t, values);
+		const auto& division = m.node;
+		const std::vector values{1, 1};
+		CHECK_DIVISION(division, values);
 	}
 
 	v.add_token("/", token_type_e::Op_Slash, 1);
@@ -105,12 +102,9 @@ TEST_CASE("Multiplication of literals (1)")
 		CHECK_EQ(m.next_token, 5);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-			std::move(m.node)
-		);
-
-		const std::vector values = {1, 1, 1};
-		CHECK_CHILDREN(division, uint64_t, values);
+		const auto& division = m.node;
+		const std::vector values{1, 1, 1};
+		CHECK_DIVISION(division, values);
 	}
 
 	v.add_token("/", token_type_e::Op_Slash, 1);
@@ -135,12 +129,9 @@ TEST_CASE("Multiplication of literals (1)")
 		CHECK_EQ(m.next_token, 7);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-			std::move(m.node)
-		);
-
-		const std::vector values = {1, 1, 1, 4};
-		CHECK_CHILDREN(division, uint64_t, values);
+		const auto& division = m.node;
+		const std::vector values{1, 1, 1, 4};
+		CHECK_DIVISION(division, values);
 	}
 }
 
@@ -164,27 +155,20 @@ TEST_CASE("Multiplication of literals (2)")
 		CHECK_EQ(m.next_token, 7);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-			std::move(m.node)
-		);
+		auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, m.node);
 		CHECK_NE(division, nullptr);
 		CHECK_EQ(division->get_num_children(), 2);
 
-		auto children = division->retrieve_children();
+		const auto& children = division->get_children();
 
 		{
-			auto child = std::move(children.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child = std::move(children.at(1));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {2, 3};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& second = children.at(1);
+			const std::vector values{2, 3};
+			CHECK_DIVISION(second, values);
 		}
 	}
 
@@ -200,31 +184,24 @@ TEST_CASE("Multiplication of literals (2)")
 		CHECK_EQ(m.next_token, 9);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-			std::move(m.node)
-		);
+		auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, m.node);
 		CHECK_NE(division, nullptr);
 		CHECK_EQ(division->get_num_children(), 3);
 
-		auto children = division->retrieve_children();
+		const auto& children = division->get_children();
 
 		{
-			auto child = std::move(children.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child = std::move(children.at(1));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {2, 3};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& second = children.at(1);
+			const std::vector values{2, 3};
+			CHECK_DIVISION(second, values);
 		}
 		{
-			auto child = std::move(children.at(2));
-			CHECK_CHILD(child, uint64_t, 4);
+			const auto& third = children.at(2);
+			CHECK_VALUE_LITERAL_NODE(third, uint64_t, 4);
 		}
 	}
 
@@ -248,49 +225,37 @@ TEST_CASE("Multiplication of literals (2)")
 		CHECK_EQ(m.next_token, 19);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-			std::move(m.node)
-		);
+		auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, m.node);
 		CHECK_NE(division, nullptr);
 		CHECK_EQ(division->get_num_children(), 6);
 
-		auto children = division->retrieve_children();
+		const auto& children = division->get_children();
 
 		{
-			auto child = std::move(children.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child = std::move(children.at(1));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {2, 3};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& second = children.at(1);
+			const std::vector values{2, 3};
+			CHECK_DIVISION(second, values);
 		}
 		{
-			auto child = std::move(children.at(2));
-			CHECK_CHILD(child, uint64_t, 4);
+			const auto& child = children.at(2);
+			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 4);
 		}
 		{
-			auto child = std::move(children.at(3));
-			CHECK_CHILD(child, uint64_t, 5);
+			const auto& child = children.at(3);
+			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 5);
 		}
 		{
-			auto child = std::move(children.at(4));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {6, 7};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& child = children.at(4);
+			const std::vector values{6, 7};
+			CHECK_DIVISION(child, values);
 		}
 		{
-			auto child = std::move(children.at(5));
-			CHECK_CHILD(child, uint64_t, 8);
+			const auto& child = children.at(5);
+			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 8);
 		}
 	}
 
@@ -340,59 +305,42 @@ TEST_CASE("Multiplication of literals (2)")
 		CHECK_EQ(m.next_token, 25);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-			std::move(m.node)
-		);
+		auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, m.node);
 		CHECK_NE(division, nullptr);
 		CHECK_EQ(division->get_num_children(), 7);
 
-		auto children = division->retrieve_children();
+		const auto& children = division->get_children();
 
 		{
-			auto child = std::move(children.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child = std::move(children.at(1));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {2, 3};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& second = children.at(1);
+			const std::vector values{2, 3};
+			CHECK_DIVISION(second, values);
 		}
 		{
-			auto child = std::move(children.at(2));
-			CHECK_CHILD(child, uint64_t, 4);
+			const auto& third = children.at(2);
+			CHECK_VALUE_LITERAL_NODE(third, uint64_t, 4);
 		}
 		{
-			auto child = std::move(children.at(3));
-			CHECK_CHILD(child, uint64_t, 5);
+			const auto& fourth = children.at(3);
+			CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 5);
 		}
 		{
-			auto child = std::move(children.at(4));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {6, 7};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& fifth = children.at(4);
+			const std::vector values{6, 7};
+			CHECK_DIVISION(fifth, values);
 		}
 		{
-			auto child = std::move(children.at(5));
-			CHECK_CHILD(child, uint64_t, 8);
+			const auto& sixth = children.at(5);
+			CHECK_VALUE_LITERAL_NODE(sixth, uint64_t, 8);
 		}
 		{
-			auto child = std::move(children.at(6));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {9, 10};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& seventh = children.at(6);
+			const std::vector values{9, 10};
+			CHECK_DIVISION(seventh, values);
 		}
 	}
 }
@@ -414,19 +362,16 @@ TEST_CASE("Unary +")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
 
-	auto positive =
-		dynamic_unique_cast<ale::ast::PositiveNode>(std::move(m.node));
+	auto positive = DYNAMIC_CAST(ale::ast::PositiveNode, m.node);
 	CHECK_NE(positive, nullptr);
 
 	CHECK_EQ(
 		positive->get_child()->get_node_type(), node_type_e::Arithmetic_Division
 	);
-	auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-		positive->retrieve_child()
-	);
 
-	const std::vector values = {1, 2};
-	CHECK_CHILDREN(division, uint64_t, values);
+	const auto& division = positive->get_child();
+	const std::vector values{1, 2};
+	CHECK_DIVISION(division, values);
 }
 
 TEST_CASE("Unary -")
@@ -446,19 +391,16 @@ TEST_CASE("Unary -")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
 
-	auto negative =
-		dynamic_unique_cast<ale::ast::NegativeNode>(std::move(m.node));
+	auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, m.node);
 	CHECK_NE(negative, nullptr);
 
 	CHECK_EQ(
 		negative->get_child()->get_node_type(), node_type_e::Arithmetic_Division
 	);
-	auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-		negative->retrieve_child()
-	);
 
-	const std::vector values = {1, 2};
-	CHECK_CHILDREN(division, uint64_t, values);
+	const auto& division = negative->get_child();
+	const std::vector values{1, 2};
+	CHECK_DIVISION(division, values);
 }
 
 MAIN_TESTS

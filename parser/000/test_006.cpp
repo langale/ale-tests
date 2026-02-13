@@ -65,13 +65,9 @@ TEST_CASE("Modulus of literals (1)")
 		CHECK_EQ(m.next_token, 3);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-				std::move(m.node)
-			);
-
-		const std::vector values = {1, 2};
-		CHECK_CHILDREN(exponentiation, uint64_t, values);
+		const auto& modulus = m.node;
+		const std::vector values{1, 2};
+		CHECK_MODULUS(modulus, values);
 	}
 
 	v.add_token("%", token_type_e::Op_Percentage, 1);
@@ -86,13 +82,9 @@ TEST_CASE("Modulus of literals (1)")
 		CHECK_EQ(m.next_token, 5);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-				std::move(m.node)
-			);
-
-		const std::vector values = {1, 2, 3};
-		CHECK_CHILDREN(exponentiation, uint64_t, values);
+		const auto& modulus = m.node;
+		const std::vector values{1, 2, 3};
+		CHECK_MODULUS(modulus, values);
 	}
 
 	v.add_token("%", token_type_e::Op_Percentage, 1);
@@ -107,13 +99,9 @@ TEST_CASE("Modulus of literals (1)")
 		CHECK_EQ(m.next_token, 7);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-				std::move(m.node)
-			);
-
-		const std::vector values = {1, 2, 3, 4};
-		CHECK_CHILDREN(exponentiation, uint64_t, values);
+		const auto& modulus = m.node;
+		const std::vector values{1, 2, 3, 4};
+		CHECK_MODULUS(modulus, values);
 	}
 
 	v.add_token("%", token_type_e::Op_Percentage, 1);
@@ -149,27 +137,19 @@ TEST_CASE("Modulus of literals (2)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_NE(exponentiation, nullptr);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
-		auto children = exponentiation->retrieve_children();
-
+		const auto& children = exponentiation->get_children();
 		{
-			auto child = std::move(children.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child = std::move(children.at(1));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {2, 3};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& second = children.at(1);
+			const std::vector values{2, 3};
+			CHECK_MODULUS(second, values);
 		}
 	}
 }
@@ -209,42 +189,32 @@ TEST_CASE("Modulus of literals (3)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_NE(exponentiation, nullptr);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
-		auto children_great = exponentiation->retrieve_children();
+		const auto& children_great = exponentiation->get_children();
 
 		{
-			auto child = std::move(children_great.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children_great.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child_parent_w = std::move(children_great.at(1));
+			const auto& child_parent_w = children_great.at(1);
 			auto child_parent =
-				dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-					std::move(child_parent_w)
-				);
+				DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, child_parent_w);
 			CHECK_NE(child_parent, nullptr);
 			CHECK_EQ(child_parent->get_num_children(), 2);
 
-			auto children_parent = child_parent->retrieve_children();
-
+			const auto& children_parent = child_parent->get_children();
 			{
-				auto child = std::move(children_parent.at(0));
-				CHECK_CHILD(child, uint64_t, 2);
+				const auto& child = children_parent.at(0);
+				CHECK_VALUE_LITERAL_NODE(child, uint64_t, 2);
 			}
 			{
-				auto child_w = std::move(children_parent.at(1));
-				auto child =
-					dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-						std::move(child_w)
-					);
-
-				const std::vector values = {3, 4};
-				CHECK_CHILDREN(child, uint64_t, values);
+				const auto& child = children_parent.at(1);
+				const std::vector values{3, 4};
+				CHECK_MODULUS(child, values);
 			}
 		}
 	}
@@ -271,27 +241,19 @@ TEST_CASE("Modulus of literals (4)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_NE(exponentiation, nullptr);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
-		auto children = exponentiation->retrieve_children();
-
+		const auto& children = exponentiation->get_children();
 		{
-			auto child = std::move(children.at(0));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {1, 2};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& first = children.at(0);
+			const std::vector values{1, 2};
+			CHECK_MODULUS(first, values);
 		}
 		{
-			auto child = std::move(children.at(1));
-			CHECK_CHILD(child, uint64_t, 3);
+			const auto& second = children.at(1);
+			CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
 		}
 	}
 }
@@ -331,43 +293,33 @@ TEST_CASE("Modulus of literals (5)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_NE(exponentiation, nullptr);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
-		auto children_great = exponentiation->retrieve_children();
-
+		const auto& children_great = exponentiation->get_children();
 		{
-			auto child_parent_w = std::move(children_great.at(0));
+			const auto& child_parent_w = children_great.at(0);
 			auto child_parent =
-				dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-					std::move(child_parent_w)
-				);
+				DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, child_parent_w);
 			CHECK_NE(child_parent, nullptr);
 			CHECK_EQ(child_parent->get_num_children(), 2);
 
-			auto children_parent = child_parent->retrieve_children();
+			const auto& children_parent = child_parent->get_children();
 
 			{
-				auto child_w = std::move(children_parent.at(0));
-				auto child =
-					dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-						std::move(child_w)
-					);
-
-				const std::vector values = {1, 2};
-				CHECK_CHILDREN(child, uint64_t, values);
+				const auto& child = children_parent.at(0);
+				const std::vector values{1, 2};
+				CHECK_MODULUS(child, values);
 			}
 			{
-				auto child = std::move(children_parent.at(1));
-				CHECK_CHILD(child, uint64_t, 3);
+				const auto& child = children_parent.at(1);
+				CHECK_VALUE_LITERAL_NODE(child, uint64_t, 3);
 			}
 		}
 		{
-			auto child = std::move(children_great.at(1));
-			CHECK_CHILD(child, uint64_t, 4);
+			const auto& child = children_great.at(1);
+			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 4);
 		}
 	}
 }
@@ -389,19 +341,16 @@ TEST_CASE("Unary +")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
 
-	auto positive =
-		dynamic_unique_cast<ale::ast::PositiveNode>(std::move(m.node));
+	auto positive = DYNAMIC_CAST(ale::ast::PositiveNode, m.node);
 	CHECK_NE(positive, nullptr);
 
 	CHECK_EQ(
 		positive->get_child()->get_node_type(), node_type_e::Arithmetic_Modulus
 	);
-	auto division = dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-		positive->retrieve_child()
-	);
 
-	const std::vector values = {1, 2};
-	CHECK_CHILDREN(division, uint64_t, values);
+	const auto& modulus = positive->get_child();
+	const std::vector values{1, 2};
+	CHECK_MODULUS(modulus, values);
 }
 
 TEST_CASE("Unary -")
@@ -421,19 +370,16 @@ TEST_CASE("Unary -")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
 
-	auto negative =
-		dynamic_unique_cast<ale::ast::NegativeNode>(std::move(m.node));
+	auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, m.node);
 	CHECK_NE(negative, nullptr);
 
 	CHECK_EQ(
 		negative->get_child()->get_node_type(), node_type_e::Arithmetic_Modulus
 	);
-	auto division = dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-		negative->retrieve_child()
-	);
 
-	const std::vector values = {1, 2};
-	CHECK_CHILDREN(division, uint64_t, values);
+	const auto& modulus = negative->get_child();
+	const std::vector values{1, 2};
+	CHECK_MODULUS(modulus, values);
 }
 
 MAIN_TESTS

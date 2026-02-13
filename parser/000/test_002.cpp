@@ -75,13 +75,9 @@ TEST_CASE("Subtraction of literals (1)")
 		CHECK_EQ(m.next_token, 3);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
-		auto subtraction =
-			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-				std::move(m.node)
-			);
-
-		const std::vector values = {1, 1};
-		CHECK_CHILDREN(subtraction, uint64_t, values);
+		const auto& subtraction = m.node;
+		const std::vector values{1, 1};
+		CHECK_SUBTRACTION(subtraction, values);
 	}
 
 	v.add_token("-", token_type_e::Op_Minus, 1);
@@ -106,13 +102,9 @@ TEST_CASE("Subtraction of literals (1)")
 		CHECK_EQ(m.next_token, 5);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
-		auto subtraction =
-			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-				std::move(m.node)
-			);
-
-		const std::vector values = {1, 1, 1};
-		CHECK_CHILDREN(subtraction, uint64_t, values);
+		const auto& subtraction = m.node;
+		const std::vector values{1, 1, 1};
+		CHECK_SUBTRACTION(subtraction, values);
 	}
 
 	v.add_token("-", token_type_e::Op_Minus, 1);
@@ -137,13 +129,9 @@ TEST_CASE("Subtraction of literals (1)")
 		CHECK_EQ(m.next_token, 7);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
-		auto subtraction =
-			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-				std::move(m.node)
-			);
-
-		const std::vector values = {1, 1, 1, 4};
-		CHECK_CHILDREN(subtraction, uint64_t, values);
+		const auto& subtraction = m.node;
+		const std::vector values{1, 1, 1, 4};
+		CHECK_SUBTRACTION(subtraction, values);
 	}
 }
 
@@ -168,27 +156,20 @@ TEST_CASE("Subtraction of literals (2)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 		auto subtraction =
-			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
 		CHECK_NE(subtraction, nullptr);
 		CHECK_EQ(subtraction->get_num_children(), 2);
 
-		auto children = subtraction->retrieve_children();
+		const auto& children = subtraction->get_children();
 
 		{
-			auto child = std::move(children.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child = std::move(children.at(1));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {2, 3};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& second = children.at(1);
+			const std::vector values{2, 3};
+			CHECK_SUBTRACTION(second, values);
 		}
 	}
 
@@ -205,31 +186,24 @@ TEST_CASE("Subtraction of literals (2)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 		auto subtraction =
-			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
 		CHECK_NE(subtraction, nullptr);
 		CHECK_EQ(subtraction->get_num_children(), 3);
 
-		auto children = subtraction->retrieve_children();
+		const auto& children = subtraction->get_children();
 
 		{
-			auto child = std::move(children.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child = std::move(children.at(1));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {2, 3};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& second = children.at(1);
+			const std::vector values{2, 3};
+			CHECK_SUBTRACTION(second, values);
 		}
 		{
-			auto child = std::move(children.at(2));
-			CHECK_CHILD(child, uint64_t, 4);
+			const auto& third = children.at(2);
+			CHECK_VALUE_LITERAL_NODE(third, uint64_t, 4);
 		}
 	}
 
@@ -300,41 +274,29 @@ TEST_CASE("Subtraction of literals (2)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 		auto subtraction =
-			dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
 		CHECK_NE(subtraction, nullptr);
 		CHECK_EQ(subtraction->get_num_children(), 4);
 
-		auto children = subtraction->retrieve_children();
+		const auto& children = subtraction->get_children();
 
 		{
-			auto child = std::move(children.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child = std::move(children.at(1));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {2, 3};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& second = children.at(1);
+			const std::vector values{2, 3};
+			CHECK_SUBTRACTION(second, values);
 		}
 		{
-			auto child = std::move(children.at(2));
-			CHECK_CHILD(child, uint64_t, 4);
+			const auto& child = children.at(2);
+			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 4);
 		}
 		{
-			auto child = std::move(children.at(3));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {5, 6};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& child = children.at(3);
+			const std::vector values{5, 6};
+			CHECK_SUBTRACTION(child, values);
 		}
 	}
 }
@@ -356,20 +318,17 @@ TEST_CASE("+(1 - 2)")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
 
-	auto positive =
-		dynamic_unique_cast<ale::ast::PositiveNode>(std::move(m.node));
+	auto positive = DYNAMIC_CAST(ale::ast::PositiveNode, m.node);
 	CHECK_NE(positive, nullptr);
 
 	CHECK_EQ(
 		positive->get_child()->get_node_type(),
 		node_type_e::Arithmetic_Subtraction
 	);
-	auto subtraction = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		positive->retrieve_child()
-	);
 
-	const std::vector values = {1, 2};
-	CHECK_CHILDREN(subtraction, uint64_t, values);
+	const auto& subtraction = positive->get_child();
+	const std::vector values{1, 2};
+	CHECK_SUBTRACTION(subtraction, values);
 }
 
 TEST_CASE("-(1 - 2)")
@@ -389,20 +348,17 @@ TEST_CASE("-(1 - 2)")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
 
-	auto negative =
-		dynamic_unique_cast<ale::ast::NegativeNode>(std::move(m.node));
+	auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, m.node);
 	CHECK_NE(negative, nullptr);
 
 	CHECK_EQ(
 		negative->get_child()->get_node_type(),
 		node_type_e::Arithmetic_Subtraction
 	);
-	auto subtraction = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		negative->retrieve_child()
-	);
 
-	const std::vector values = {1, 2};
-	CHECK_CHILDREN(subtraction, uint64_t, values);
+	const auto& subtraction = negative->get_child();
+	const std::vector values{1, 2};
+	CHECK_SUBTRACTION(subtraction, values);
 }
 
 TEST_CASE("1 - - 2")
@@ -420,32 +376,26 @@ TEST_CASE("1 - - 2")
 	CHECK_EQ(m.next_token, 4);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
-	auto subtraction = dynamic_unique_cast<ale::ast::ArithmeticSubtractionNode>(
-		std::move(m.node)
-	);
+	auto subtraction =
+		dynamic_cast<const ale::ast::ArithmeticSubtractionNode * const>(
+			m.node.get()
+		);
 	CHECK_NE(subtraction, nullptr);
 	CHECK_EQ(subtraction->get_num_children(), 2);
 
-	auto children = subtraction->retrieve_children();
+	const auto& children = subtraction->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		CHECK_NE(second, nullptr);
 		CHECK_EQ(second->get_node_type(), node_type_e::Negative);
 
-		auto negative =
-			dynamic_unique_cast<ale::ast::NegativeNode>(std::move(second));
+		auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, second);
 		CHECK_NE(negative, nullptr);
-
-		CHECK_EQ(negative->get_child()->get_node_type(), node_type_e::Literal);
-		auto literal = dynamic_unique_cast<ale::ast::LiteralNode>(
-			negative->retrieve_child()
-		);
-
-		CHECK_CHILD(literal, uint64_t, 2);
+		CHECK_CHILD_IS_LITERAL(negative, uint64_t, 2);
 	}
 }
 

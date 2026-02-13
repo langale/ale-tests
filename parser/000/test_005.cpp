@@ -68,11 +68,9 @@ TEST_CASE("Exponentiation of literals (1)")
 		);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
 
-		const std::vector values = {1, 2};
+		const std::vector values{1, 2};
 		CHECK_CHILDREN(exponentiation, uint64_t, values);
 	}
 
@@ -91,11 +89,9 @@ TEST_CASE("Exponentiation of literals (1)")
 		);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
 
-		const std::vector values = {1, 2, 3};
+		const std::vector values{1, 2, 3};
 		CHECK_CHILDREN(exponentiation, uint64_t, values);
 	}
 
@@ -114,11 +110,9 @@ TEST_CASE("Exponentiation of literals (1)")
 		);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
 
-		const std::vector values = {1, 2, 3, 4};
+		const std::vector values{1, 2, 3, 4};
 		CHECK_CHILDREN(exponentiation, uint64_t, values);
 	}
 
@@ -157,27 +151,19 @@ TEST_CASE("Exponentiation of literals (2)")
 		);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
 		CHECK_NE(exponentiation, nullptr);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
-		auto children = exponentiation->retrieve_children();
-
+		const auto& children = exponentiation->get_children();
 		{
-			auto child = std::move(children.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child = std::move(children.at(1));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {2, 3};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& second = children.at(1);
+			const std::vector values{2, 3};
+			CHECK_EXPONENTIATION(second, values);
 		}
 	}
 }
@@ -219,42 +205,32 @@ TEST_CASE("Exponentiation of literals (3)")
 		);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
 		CHECK_NE(exponentiation, nullptr);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
-		auto children_great = exponentiation->retrieve_children();
-
+		const auto& children_great = exponentiation->get_children();
 		{
-			auto child = std::move(children_great.at(0));
-			CHECK_CHILD(child, uint64_t, 1);
+			const auto& first = children_great.at(0);
+			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 		}
 		{
-			auto child_parent_w = std::move(children_great.at(1));
-			auto child_parent =
-				dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-					std::move(child_parent_w)
-				);
+			const auto& child_parent_w = children_great.at(1);
+			auto child_parent = DYNAMIC_CAST(
+				ale::ast::ArithmeticExponentiationNode, child_parent_w
+			);
 			CHECK_NE(child_parent, nullptr);
 			CHECK_EQ(child_parent->get_num_children(), 2);
 
-			auto children_parent = child_parent->retrieve_children();
-
+			const auto& children_parent = child_parent->get_children();
 			{
-				auto child = std::move(children_parent.at(0));
-				CHECK_CHILD(child, uint64_t, 2);
+				const auto& first = children_parent.at(0);
+				CHECK_VALUE_LITERAL_NODE(first, uint64_t, 2);
 			}
 			{
-				auto child_w = std::move(children_parent.at(1));
-				auto child =
-					dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-						std::move(child_w)
-					);
-
-				const std::vector values = {3, 4};
-				CHECK_CHILDREN(child, uint64_t, values);
+				const auto& second = children_parent.at(1);
+				const std::vector values{3, 4};
+				CHECK_EXPONENTIATION(second, values);
 			}
 		}
 	}
@@ -283,27 +259,19 @@ TEST_CASE("Exponentiation of literals (4)")
 		);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
 		CHECK_NE(exponentiation, nullptr);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
-		auto children = exponentiation->retrieve_children();
-
+		const auto& children = exponentiation->get_children();
 		{
-			auto child = std::move(children.at(0));
-			auto child_sub =
-				dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-					std::move(child)
-				);
-
-			const std::vector values = {1, 2};
-			CHECK_CHILDREN(child_sub, uint64_t, values);
+			const auto& first = children.at(0);
+			const std::vector values{1, 2};
+			CHECK_EXPONENTIATION(first, values);
 		}
 		{
-			auto child = std::move(children.at(1));
-			CHECK_CHILD(child, uint64_t, 3);
+			const auto& second = children.at(1);
+			CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
 		}
 	}
 }
@@ -345,43 +313,33 @@ TEST_CASE("Exponentiation of literals (5)")
 		);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-				std::move(m.node)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
 		CHECK_NE(exponentiation, nullptr);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
-		auto children_great = exponentiation->retrieve_children();
-
+		const auto& children_great = exponentiation->get_children();
 		{
-			auto child_parent_w = std::move(children_great.at(0));
-			auto child_parent =
-				dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-					std::move(child_parent_w)
-				);
+			const auto& child_parent_w = children_great.at(0);
+			auto child_parent = DYNAMIC_CAST(
+				ale::ast::ArithmeticExponentiationNode, child_parent_w
+			);
 			CHECK_NE(child_parent, nullptr);
 			CHECK_EQ(child_parent->get_num_children(), 2);
 
-			auto children_parent = child_parent->retrieve_children();
-
+			const auto& children_parent = child_parent->get_children();
 			{
-				auto child_w = std::move(children_parent.at(0));
-				auto child =
-					dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-						std::move(child_w)
-					);
-
-				const std::vector values = {1, 2};
-				CHECK_CHILDREN(child, uint64_t, values);
+				const auto& child = children_parent.at(0);
+				const std::vector values{1, 2};
+				CHECK_EXPONENTIATION(child, values);
 			}
 			{
-				auto child = std::move(children_parent.at(1));
-				CHECK_CHILD(child, uint64_t, 3);
+				const auto& child = children_parent.at(1);
+				CHECK_VALUE_LITERAL_NODE(child, uint64_t, 3);
 			}
 		}
 		{
-			auto child = std::move(children_great.at(1));
-			CHECK_CHILD(child, uint64_t, 4);
+			const auto& child = children_great.at(1);
+			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 4);
 		}
 	}
 }
@@ -403,20 +361,17 @@ TEST_CASE("Unary +")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
 
-	auto positive =
-		dynamic_unique_cast<ale::ast::PositiveNode>(std::move(m.node));
+	auto positive = DYNAMIC_CAST(ale::ast::PositiveNode, m.node);
 	CHECK_NE(positive, nullptr);
 
 	CHECK_EQ(
 		positive->get_child()->get_node_type(),
 		node_type_e::Arithmetic_Exponentiation
 	);
-	auto division = dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-		positive->retrieve_child()
-	);
 
-	const std::vector values = {1, 2};
-	CHECK_CHILDREN(division, uint64_t, values);
+	const auto& exponentiation = positive->get_child();
+	const std::vector values{1, 2};
+	CHECK_EXPONENTIATION(exponentiation, values);
 }
 
 TEST_CASE("Unary -")
@@ -436,20 +391,17 @@ TEST_CASE("Unary -")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
 
-	auto negative =
-		dynamic_unique_cast<ale::ast::NegativeNode>(std::move(m.node));
+	auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, m.node);
 	CHECK_NE(negative, nullptr);
 
 	CHECK_EQ(
 		negative->get_child()->get_node_type(),
 		node_type_e::Arithmetic_Exponentiation
 	);
-	auto division = dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-		negative->retrieve_child()
-	);
 
-	const std::vector values = {1, 2};
-	CHECK_CHILDREN(division, uint64_t, values);
+	const auto& exponentiation = negative->get_child();
+	const std::vector values{1, 2};
+	CHECK_EXPONENTIATION(exponentiation, values);
 }
 
 MAIN_TESTS

@@ -61,23 +61,21 @@ TEST_CASE("1 * 2^3")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	auto multiplication =
-		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-			std::move(n)
-		);
+		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_NE(multiplication, nullptr);
 	CHECK_EQ(multiplication->get_num_children(), 2);
 
-	auto children = multiplication->retrieve_children();
+	const auto& children = multiplication->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{2, 3};
 		CHECK_EXPONENTIATION(second, values);
 	}
@@ -99,27 +97,25 @@ TEST_CASE("1 * 2 * 3^4")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	auto multiplication =
-		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-			std::move(n)
-		);
+		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_NE(multiplication, nullptr);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
-	auto children = multiplication->retrieve_children();
+	const auto& children = multiplication->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 2);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{3, 4};
 		CHECK_EXPONENTIATION(third, values);
 	}
@@ -143,27 +139,25 @@ TEST_CASE("1 * 2 * (3^4)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	auto multiplication =
-		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-			std::move(n)
-		);
+		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_NE(multiplication, nullptr);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
-	auto children = multiplication->retrieve_children();
+	const auto& children = multiplication->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 2);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{3, 4};
 		CHECK_EXPONENTIATION(third, values);
 	}
@@ -189,33 +183,31 @@ TEST_CASE("1 * 2 * (3^4) * 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	auto multiplication =
-		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-			std::move(n)
-		);
+		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_NE(multiplication, nullptr);
 	CHECK_EQ(multiplication->get_num_children(), 4);
 
-	auto children = multiplication->retrieve_children();
+	const auto& children = multiplication->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 2);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{3, 4};
 		CHECK_EXPONENTIATION(third, values);
 	}
 	{
-		auto fourth = std::move(children.at(3));
-		CHECK_CHILD(fourth, uint64_t, 5);
+		const auto& fourth = children.at(3);
+		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 5);
 	}
 }
 
@@ -237,33 +229,31 @@ TEST_CASE("1 * 2 * 3^4 * 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	auto multiplication =
-		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-			std::move(n)
-		);
+		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_NE(multiplication, nullptr);
 	CHECK_EQ(multiplication->get_num_children(), 4);
 
-	auto children = multiplication->retrieve_children();
+	const auto& children = multiplication->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 2);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{3, 4};
 		CHECK_EXPONENTIATION(third, values);
 	}
 	{
-		auto fourth = std::move(children.at(3));
-		CHECK_CHILD(fourth, uint64_t, 5);
+		const auto& fourth = children.at(3);
+		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 5);
 	}
 }
 
@@ -287,33 +277,31 @@ TEST_CASE("1 * (3^4) * 5 * 2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	auto multiplication =
-		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-			std::move(n)
-		);
+		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_NE(multiplication, nullptr);
 	CHECK_EQ(multiplication->get_num_children(), 4);
 
-	auto children = multiplication->retrieve_children();
+	const auto& children = multiplication->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4};
 		CHECK_EXPONENTIATION(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
-		CHECK_CHILD(third, uint64_t, 5);
+		const auto& third = children.at(2);
+		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 5);
 	}
 	{
-		auto fourth = std::move(children.at(3));
-		CHECK_CHILD(fourth, uint64_t, 2);
+		const auto& fourth = children.at(3);
+		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 2);
 	}
 }
 
@@ -335,28 +323,26 @@ TEST_CASE("1 * 3^4 * 5^2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	auto multiplication =
-		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-			std::move(n)
-		);
+		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_NE(multiplication, nullptr);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
-	auto children = multiplication->retrieve_children();
+	const auto& children = multiplication->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4};
 		CHECK_EXPONENTIATION(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{5, 2};
 		CHECK_EXPONENTIATION(third, values);
 	}
@@ -380,28 +366,26 @@ TEST_CASE("1 * (3^4) * (5/2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	auto multiplication =
-		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-			std::move(n)
-		);
+		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_NE(multiplication, nullptr);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
-	auto children = multiplication->retrieve_children();
+	const auto& children = multiplication->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4};
 		CHECK_EXPONENTIATION(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{5, 2};
 		CHECK_EXPONENTIATION(third, values);
 	}
@@ -429,46 +413,28 @@ TEST_CASE("(1*3) ^ (4*5) ^ 2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
 	auto exponentiation =
-		dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-			std::move(n)
-		);
+		DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, n);
 	CHECK_NE(exponentiation, nullptr);
 	CHECK_EQ(exponentiation->get_num_children(), 3);
 
-	auto children = exponentiation->retrieve_children();
+	const auto& children = exponentiation->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_EQ(
-			first->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
-
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				std::move(first)
-			);
+		const auto& first = children.at(0);
 		const std::vector values{1, 3};
-		CHECK_MULTIPLICATION(multiplication, values);
+		CHECK_MULTIPLICATION(first, values);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_EQ(
-			second->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
-
-		auto multiplication =
-			dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-				std::move(second)
-			);
+		const auto& second = children.at(1);
 		const std::vector values{4, 5};
-		CHECK_MULTIPLICATION(multiplication, values);
+		CHECK_MULTIPLICATION(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
-		CHECK_CHILD(third, uint64_t, 2);
+		const auto& third = children.at(2);
+		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 2);
 	}
 }
 
@@ -494,45 +460,41 @@ TEST_CASE("(1*3) ^ (4*5) * 2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	auto multiplication =
-		dynamic_unique_cast<ale::ast::ArithmeticMultiplicationNode>(
-			std::move(n)
-		);
+		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_NE(multiplication, nullptr);
 	CHECK_EQ(multiplication->get_num_children(), 2);
 
-	auto children_1 = multiplication->retrieve_children();
+	const auto& children_1 = multiplication->get_children();
 	{
-		auto first_1 = std::move(children_1.at(0));
+		const auto& first_1 = children_1.at(0);
 		CHECK_EQ(
 			first_1->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 
 		auto exponentiation =
-			dynamic_unique_cast<ale::ast::ArithmeticExponentiationNode>(
-				std::move(first_1)
-			);
+			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, first_1);
 		CHECK_NE(exponentiation, nullptr);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
-		auto children_2 = exponentiation->retrieve_children();
+		const auto& children_2 = exponentiation->get_children();
 		{
-			auto first = std::move(children_2.at(0));
+			const auto& first = children_2.at(0);
 			const std::vector values{1, 3};
 			CHECK_MULTIPLICATION(first, values);
 		}
 		{
-			auto second = std::move(children_2.at(1));
+			const auto& second = children_2.at(1);
 			const std::vector values{4, 5};
 			CHECK_MULTIPLICATION(second, values);
 		}
 	}
 	{
-		auto second = std::move(children_1.at(1));
-		CHECK_CHILD(second, uint64_t, 2);
+		const auto& second = children_1.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
 	}
 }
 

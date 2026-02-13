@@ -32,38 +32,51 @@
 #pragma once
 
 #define CHECK_VALUE_LITERAL_NODE(N, type, actual_value)                        \
-	const auto value_optional_m = N->get_value();                              \
-	CHECK(value_optional_m);                                                   \
-	const auto& value_any_m = *value_optional_m;                               \
-	CHECK(ale::detail::is_type<type>(value_any_m));                            \
-	CHECK_EQ(std::any_cast<type>(value_any_m), actual_value)
-
-#define CHECK_CHILD(N, type, value)                                            \
 	CHECK_NE(N, nullptr);                                                      \
 	CHECK_EQ(N->get_node_type(), node_type_e::Literal);                        \
-	auto literal_m = dynamic_unique_cast<ale::ast::LiteralNode>(std::move(N)); \
+	const auto literal_m =                                                     \
+		dynamic_cast<const ale::ast::LiteralNode * const>(N.get());            \
 	CHECK_NE(literal_m, nullptr);                                              \
-	CHECK_VALUE_LITERAL_NODE(literal_m, type, value);
+	const auto& value_any_m = literal_m->get_value();                          \
+	CHECK(ale::detail::is_type<type>(value_any_m));                            \
+	CHECK_EQ(std::any_cast<type>(value_any_m), actual_value);
+
+#define CHECK_UNARY_NODE(node_type, type, actual_value)                        \
+	auto res = ale::parser::parse_arithmetic_expression(v, 0);                 \
+	CHECK(ale::parser::result_is_matched_rule(res));                           \
+	auto m = std::move(std::get<MatchedRule>(res));                            \
+	CHECK_NE(m.node, nullptr);                                                 \
+	CHECK_EQ(m.next_token, 2);                                                 \
+	const auto& unary = dynamic_cast<node_type *>(m.node.get());               \
+	CHECK_NE(unary, nullptr);                                                  \
+	const auto& literal_node = unary->get_child();                             \
+	CHECK_VALUE_LITERAL_NODE(literal_node, type, actual_value);
+
+#define CHECK_CHILD_IS_LITERAL(N, type, value)                                 \
+	const auto& child_m = N->get_child();                                      \
+	CHECK_VALUE_LITERAL_NODE(child_m, type, value);
 
 #define CHECK_CHILDREN(expression, type, values)                               \
 	CHECK_NE(expression, nullptr);                                             \
 	CHECK_EQ(expression->get_num_children(), values.size());                   \
-	auto& expr_children = expression->get_children();                          \
+	const auto& expr_children = expression->get_children();                    \
 	for (size_t i = 0; i < expr_children.size(); ++i) {                        \
-		auto& n_m = expr_children.at(i);                                       \
-		CHECK_CHILD(n_m, type, values.at(i));                                  \
+		const auto& n_m = expr_children.at(i);                                 \
+		CHECK_VALUE_LITERAL_NODE(n_m, type, values.at(i));                     \
 	}
 
-#define CHECK_NARY_NODE(n, node_type_enum_value, node_type_ast, values)        \
-	CHECK_NE(n, nullptr);                                                      \
-	CHECK_EQ(n->get_node_type(), node_type_enum_value);                        \
-	auto addition_m = dynamic_unique_cast<node_type_ast>(std::move(n));        \
-	CHECK_NE(addition_m, nullptr);                                             \
-	CHECK_EQ(addition_m->get_num_children(), values.size());                   \
-	CHECK_CHILDREN(addition_m, uint64_t, values);
+#define CHECK_CHILDREN_NARY_NODE(                                              \
+	N, node_type_enum_value, node_type_ast, values                             \
+)                                                                              \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_node_type(), node_type_enum_value);                        \
+	auto n_ary_m = dynamic_cast<const node_type_ast * const>(N.get());         \
+	CHECK_NE(n_ary_m, nullptr);                                                \
+	CHECK_EQ(n_ary_m->get_num_children(), values.size());                      \
+	CHECK_CHILDREN(n_ary_m, uint64_t, values);
 
 #define CHECK_ADDITION(n, values)                                              \
-	CHECK_NARY_NODE(                                                           \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
 		n,                                                                     \
 		node_type_e::Arithmetic_Addition,                                      \
 		ale::ast::ArithmeticAdditionNode,                                      \
@@ -71,7 +84,7 @@
 	)
 
 #define CHECK_SUBTRACTION(n, values)                                           \
-	CHECK_NARY_NODE(                                                           \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
 		n,                                                                     \
 		node_type_e::Arithmetic_Subtraction,                                   \
 		ale::ast::ArithmeticSubtractionNode,                                   \
@@ -79,7 +92,7 @@
 	)
 
 #define CHECK_MULTIPLICATION(n, values)                                        \
-	CHECK_NARY_NODE(                                                           \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
 		n,                                                                     \
 		node_type_e::Arithmetic_Multiplication,                                \
 		ale::ast::ArithmeticMultiplicationNode,                                \
@@ -87,7 +100,7 @@
 	)
 
 #define CHECK_DIVISION(n, values)                                              \
-	CHECK_NARY_NODE(                                                           \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
 		n,                                                                     \
 		node_type_e::Arithmetic_Division,                                      \
 		ale::ast::ArithmeticDivisionNode,                                      \
@@ -95,7 +108,7 @@
 	)
 
 #define CHECK_EXPONENTIATION(n, values)                                        \
-	CHECK_NARY_NODE(                                                           \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
 		n,                                                                     \
 		node_type_e::Arithmetic_Exponentiation,                                \
 		ale::ast::ArithmeticExponentiationNode,                                \
@@ -103,7 +116,7 @@
 	)
 
 #define CHECK_MODULUS(n, values)                                               \
-	CHECK_NARY_NODE(                                                           \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
 		n,                                                                     \
 		node_type_e::Arithmetic_Modulus,                                       \
 		ale::ast::ArithmeticModulusNode,                                       \

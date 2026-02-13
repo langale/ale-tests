@@ -56,7 +56,7 @@ TEST_CASE("(1)")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_CHILD(m.node, uint64_t, 1);
+	CHECK_VALUE_LITERAL_NODE(m.node, uint64_t, 1);
 }
 
 TEST_CASE("(1 * 2)")

@@ -61,21 +61,20 @@ TEST_CASE("1 / 2%3")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
-	auto division =
-		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));
+	auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, n);
 	CHECK_NE(division, nullptr);
 	CHECK_EQ(division->get_num_children(), 2);
 
-	auto children = division->retrieve_children();
+	const auto& children = division->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{2, 3};
 		CHECK_MODULUS(second, values);
 	}
@@ -97,25 +96,24 @@ TEST_CASE("1 / 2 / 3%4")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
-	auto division =
-		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));
+	auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, n);
 	CHECK_NE(division, nullptr);
 	CHECK_EQ(division->get_num_children(), 3);
 
-	auto children = division->retrieve_children();
+	const auto& children = division->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 2);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{3, 4};
 		CHECK_MODULUS(third, values);
 	}
@@ -139,25 +137,24 @@ TEST_CASE("1 / 2 / (3%4)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
-	auto division =
-		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));
+	auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, n);
 	CHECK_NE(division, nullptr);
 	CHECK_EQ(division->get_num_children(), 3);
 
-	auto children = division->retrieve_children();
+	const auto& children = division->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 2);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{3, 4};
 		CHECK_MODULUS(third, values);
 	}
@@ -183,31 +180,30 @@ TEST_CASE("1 / 2 / (3%4) / 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
-	auto division =
-		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));
+	auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, n);
 	CHECK_NE(division, nullptr);
 	CHECK_EQ(division->get_num_children(), 4);
 
-	auto children = division->retrieve_children();
+	const auto& children = division->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 2);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{3, 4};
 		CHECK_MODULUS(third, values);
 	}
 	{
-		auto fourth = std::move(children.at(3));
-		CHECK_CHILD(fourth, uint64_t, 5);
+		const auto& fourth = children.at(3);
+		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 5);
 	}
 }
 
@@ -229,31 +225,30 @@ TEST_CASE("1 / 2 / 3%4 / 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
-	auto division =
-		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));
+	auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, n);
 	CHECK_NE(division, nullptr);
 	CHECK_EQ(division->get_num_children(), 4);
 
-	auto children = division->retrieve_children();
+	const auto& children = division->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_CHILD(second, uint64_t, 2);
+		const auto& second = children.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{3, 4};
 		CHECK_MODULUS(third, values);
 	}
 	{
-		auto fourth = std::move(children.at(3));
-		CHECK_CHILD(fourth, uint64_t, 5);
+		const auto& fourth = children.at(3);
+		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 5);
 	}
 }
 
@@ -277,31 +272,30 @@ TEST_CASE("1 / (3%4) / 5 / 2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
-	auto division =
-		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));
+	auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, n);
 	CHECK_NE(division, nullptr);
 	CHECK_EQ(division->get_num_children(), 4);
 
-	auto children = division->retrieve_children();
+	const auto& children = division->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4};
 		CHECK_MODULUS(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
-		CHECK_CHILD(third, uint64_t, 5);
+		const auto& third = children.at(2);
+		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 5);
 	}
 	{
-		auto fourth = std::move(children.at(3));
-		CHECK_CHILD(fourth, uint64_t, 2);
+		const auto& fourth = children.at(3);
+		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 2);
 	}
 }
 
@@ -323,26 +317,25 @@ TEST_CASE("1 / 3%4 / 5%2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
-	auto division =
-		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));
+	auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, n);
 	CHECK_NE(division, nullptr);
 	CHECK_EQ(division->get_num_children(), 3);
 
-	auto children = division->retrieve_children();
+	const auto& children = division->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4};
 		CHECK_MODULUS(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{5, 2};
 		CHECK_MODULUS(third, values);
 	}
@@ -366,26 +359,25 @@ TEST_CASE("1 / (3%4) / (5/2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
-	auto division =
-		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));
+	auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, n);
 	CHECK_NE(division, nullptr);
 	CHECK_EQ(division->get_num_children(), 3);
 
-	auto children = division->retrieve_children();
+	const auto& children = division->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_CHILD(first, uint64_t, 1);
+		const auto& first = children.at(0);
+		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
 	}
 	{
-		auto second = std::move(children.at(1));
+		const auto& second = children.at(1);
 		const std::vector values{3, 4};
 		CHECK_MODULUS(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
+		const auto& third = children.at(2);
 		const std::vector values{5, 2};
 		CHECK_MODULUS(third, values);
 	}
@@ -413,38 +405,27 @@ TEST_CASE("(1/3) % (4/5) % 2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-	auto modulus =
-		dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(std::move(n));
+	auto modulus = DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, n);
 	CHECK_NE(modulus, nullptr);
 	CHECK_EQ(modulus->get_num_children(), 3);
 
-	auto children = modulus->retrieve_children();
+	const auto& children = modulus->get_children();
 	{
-		auto first = std::move(children.at(0));
-		CHECK_EQ(first->get_node_type(), node_type_e::Arithmetic_Division);
-
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-			std::move(first)
-		);
+		const auto& first = children.at(0);
 		const std::vector values{1, 3};
-		CHECK_DIVISION(division, values);
+		CHECK_DIVISION(first, values);
 	}
 	{
-		auto second = std::move(children.at(1));
-		CHECK_EQ(second->get_node_type(), node_type_e::Arithmetic_Division);
-
-		auto division = dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(
-			std::move(second)
-		);
+		const auto& second = children.at(1);
 		const std::vector values{4, 5};
-		CHECK_DIVISION(division, values);
+		CHECK_DIVISION(second, values);
 	}
 	{
-		auto third = std::move(children.at(2));
-		CHECK_CHILD(third, uint64_t, 2);
+		const auto& third = children.at(2);
+		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 2);
 	}
 }
 
@@ -470,40 +451,38 @@ TEST_CASE("(1/3) % (4/5) / 2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto n = std::move(m.node);
+	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
-	auto division =
-		dynamic_unique_cast<ale::ast::ArithmeticDivisionNode>(std::move(n));
+	auto division = DYNAMIC_CAST(ale::ast::ArithmeticDivisionNode, n);
 	CHECK_NE(division, nullptr);
 	CHECK_EQ(division->get_num_children(), 2);
 
-	auto children_1 = division->retrieve_children();
+	const auto& children_1 = division->get_children();
 	{
-		auto first_1 = std::move(children_1.at(0));
+		const auto& first_1 = children_1.at(0);
 		CHECK_EQ(first_1->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		auto modulus = dynamic_unique_cast<ale::ast::ArithmeticModulusNode>(
-			std::move(first_1)
-		);
+		auto modulus =
+			DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, std::move(first_1));
 		CHECK_NE(modulus, nullptr);
 		CHECK_EQ(modulus->get_num_children(), 2);
 
-		auto children_2 = modulus->retrieve_children();
+		const auto& children_2 = modulus->get_children();
 		{
-			auto first = std::move(children_2.at(0));
+			const auto& first = children_2.at(0);
 			const std::vector values{1, 3};
 			CHECK_DIVISION(first, values);
 		}
 		{
-			auto second = std::move(children_2.at(1));
+			const auto& second = children_2.at(1);
 			const std::vector values{4, 5};
 			CHECK_DIVISION(second, values);
 		}
 	}
 	{
-		auto second = std::move(children_1.at(1));
-		CHECK_CHILD(second, uint64_t, 2);
+		const auto& second = children_1.at(1);
+		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
 	}
 }
 

@@ -258,12 +258,11 @@ TEST_CASE("Unary +")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
 
-	auto positive =
-		dynamic_unique_cast<ale::ast::PositiveNode>(std::move(m.node));
+	auto positive = DYNAMIC_CAST(ale::ast::PositiveNode, m.node);
 	CHECK_NE(positive, nullptr);
 
-	auto node = positive->retrieve_child();
-	const std::vector values = {1, 2};
+	const auto& node = positive->get_child();
+	const std::vector values{1, 2};
 	CHECK_MULTIPLICATION(node, values);
 }
 
@@ -284,12 +283,11 @@ TEST_CASE("Unary -")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
 
-	auto negative =
-		dynamic_unique_cast<ale::ast::NegativeNode>(std::move(m.node));
+	auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, m.node);
 	CHECK_NE(negative, nullptr);
 
-	auto node = negative->retrieve_child();
-	const std::vector values = {1, 2};
+	const auto& node = negative->get_child();
+	const std::vector values{1, 2};
 	CHECK_MULTIPLICATION(node, values);
 }
 
