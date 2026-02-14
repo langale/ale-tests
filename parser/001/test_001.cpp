@@ -82,11 +82,11 @@ TEST_CASE("1 or 2")
 TEST_CASE("1 or 2 or 3")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("true", token_type_e::Literal_Number, 1);
+	v.add_token("1", token_type_e::Literal_Number, 1);
 	v.add_token("or", token_type_e::Op_Log_Or, 1);
-	v.add_token("false", token_type_e::Literal_Number, 1);
+	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token("or", token_type_e::Op_Log_Or, 1);
-	v.add_token("true", token_type_e::Literal_Number, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
