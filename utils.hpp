@@ -35,12 +35,11 @@
 #include <doctest/doctest.h>
 
 #include <sstream>
-#include <memory>
 #include <vector>
 
 #if defined ALE_LOGGING_MESSAGES
 
-#include <ale/Logger.hpp>
+#include <ale/logger/Logger.hpp>
 
 #define MAIN_TESTS                                                             \
 	int main(int argc, char **argv)                                            \
@@ -86,7 +85,7 @@ namespace doctest {
 // This operator is needed inside 'namespace doctest' otherwise doctest will
 // complain that 'operator <<' is not defined for std::vector<T>
 template <typename type_t, typename stream_t>
-inline stream_t& operator<< (stream_t& os, const std::vector<type_t>& v)
+stream_t& operator<< (stream_t& os, const std::vector<type_t>& v)
 {
 	os << std::format("{}", v).c_str();
 	return os;
