@@ -53,7 +53,8 @@ TEST_CASE("Comparison < (1)")
 
 	SUBCASE("1 < 2")
 	{
-
+		auto res = ale::parser::parse_boolean_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
 	}
 
 	v.add_token("<", token_type_e::Op_Less_Than, 1);
@@ -61,7 +62,8 @@ TEST_CASE("Comparison < (1)")
 
 	SUBCASE("1 < 2 < 3")
 	{
-
+		auto res = ale::parser::parse_boolean_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
 	}
 
 	v.add_token("<", token_type_e::Op_Less_Than, 1);
@@ -69,7 +71,8 @@ TEST_CASE("Comparison < (1)")
 
 	SUBCASE("1 < 2 < 3 < 4")
 	{
-
+		auto res = ale::parser::parse_boolean_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
 	}
 }
 

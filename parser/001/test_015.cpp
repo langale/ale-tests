@@ -53,7 +53,8 @@ TEST_CASE("Comparison != (1)")
 
 	SUBCASE("3 != 4")
 	{
-
+		auto res = ale::parser::parse_boolean_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
 	}
 
 	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
@@ -61,7 +62,8 @@ TEST_CASE("Comparison != (1)")
 
 	SUBCASE("3 != 4 != 5")
 	{
-
+		auto res = ale::parser::parse_boolean_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
 	}
 
 	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
@@ -69,7 +71,8 @@ TEST_CASE("Comparison != (1)")
 
 	SUBCASE("3 != 4 != 5 != 6")
 	{
-
+		auto res = ale::parser::parse_boolean_expression(v, 0);
+		CHECK(ale::parser::result_is_matched_rule(res));
 	}
 }
 
