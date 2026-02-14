@@ -45,7 +45,6 @@ using MatchedRule = ale::parser::MatchedRule;
 #define rule_e ale::parser::rule_e
 #define token_type_e ale::lexer::token_type_e
 #define node_type_e ale::ast::node_type_e
-#define vec std::vector
 
 TEST_CASE("1 * 2/3")
 {

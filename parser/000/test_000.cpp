@@ -44,12 +44,11 @@ using MatchedRule = ale::parser::MatchedRule;
 #define rule_e ale::parser::rule_e
 #define token_type_e ale::lexer::token_type_e
 #define node_type_e ale::ast::node_type_e
-#define vec std::vector
 
 #define TEST_LITERAL(type, actual_value)                                       \
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);                 \
 	CHECK(ale::parser::result_is_matched_rule(res));                           \
-	MatchedRule m = std::move(std::get<MatchedRule>(res));                            \
+	MatchedRule m = std::move(std::get<MatchedRule>(res));                     \
 	CHECK_NE(m.node, nullptr);                                                 \
 	CHECK_EQ(m.next_token, 1);                                                 \
 	CHECK_VALUE_LITERAL_NODE(m.node, type, actual_value)
