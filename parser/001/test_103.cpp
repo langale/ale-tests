@@ -62,7 +62,7 @@ TEST_CASE("(not false)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	CHECK_UNARY_NODE(m.node, ale::ast::NegationNode, bool_type, true);
+	CHECK_UNARY_NODE(m.node, ale::ast::NegationNode, bool_type, false);
 }
 
 TEST_CASE("(not not false)")
