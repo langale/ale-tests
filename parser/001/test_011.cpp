@@ -30,12 +30,27 @@
  ********************************************************************/
 
 #include <tests/utils.hpp>
-#include <tests/parser/000/utils.hpp>
+#include <tests/parser/001/utils.hpp>
 
+#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
+#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonLessEqualNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
+#include <ale/detail/any_type.hpp>
+
+using MatchError = ale::parser::MatchError;
+using MatchedRule = ale::parser::MatchedRule;
+using StringVec = std::vector<std::string>;
+using BoolVec = std::vector<bool>;
+using IntVec = std::vector<uint64_t>;
+#define error_e ale::parser::error_e
+#define rule_e ale::parser::rule_e
+#define token_type_e ale::lexer::token_type_e
+#define node_type_e ale::ast::node_type_e
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
@@ -55,6 +70,10 @@ TEST_CASE("Comparison <= (1)")
 	{
 		auto res = ale::parser::parse_boolean_expression(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		const StringVec types{int_type, int_type};
+		const IntVec values{1, 2};
+		CHECK_COMPARISON_LE(m.node, types, values);
 	}
 
 	v.add_token("<=", token_type_e::Op_Less_Equal, 1);
@@ -64,6 +83,10 @@ TEST_CASE("Comparison <= (1)")
 	{
 		auto res = ale::parser::parse_boolean_expression(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		const StringVec types{int_type, int_type, int_type};
+		const IntVec values{1, 2, 3};
+		CHECK_COMPARISON_LE(m.node, types, values);
 	}
 	
 	v.add_token("<=", token_type_e::Op_Less_Equal, 1);
@@ -73,6 +96,10 @@ TEST_CASE("Comparison <= (1)")
 	{
 		auto res = ale::parser::parse_boolean_expression(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
+		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		const StringVec types{int_type, int_type, int_type, int_type};
+		const IntVec values{1, 2, 3, 4};
+		CHECK_COMPARISON_LE(m.node, types, values);
 	}
 }
 

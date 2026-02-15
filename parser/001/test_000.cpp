@@ -30,8 +30,10 @@
  ********************************************************************/
 
 #include <tests/utils.hpp>
-#include <tests/parser/000/utils.hpp>
+#include <tests/parser/001/utils.hpp>
 
+#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
+#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
@@ -48,18 +50,30 @@ TEST_CASE("true")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("true", token_type_e::True, 1);
-	
+
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_NE(m.node, nullptr);
+	CHECK_EQ(m.next_token, 1);
+
+	CHECK_TRUE_NODE(m.node);
 }
 
 TEST_CASE("false")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("false", token_type_e::False, 1);
-	
+
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_NE(m.node, nullptr);
+	CHECK_EQ(m.next_token, 1);
+
+	CHECK_FALSE_NODE(m.node);
 }
 
 MAIN_TESTS

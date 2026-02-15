@@ -30,12 +30,17 @@
  ********************************************************************/
 
 #include <tests/utils.hpp>
-#include <tests/parser/000/utils.hpp>
+#include <tests/parser/001/utils.hpp>
 
+#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
+#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
+#include <ale/ast/unary_nodes/NegationNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
+#include <ale/detail/any_type.hpp>
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
@@ -54,6 +59,10 @@ TEST_CASE("(not false)")
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+
+	CHECK_UNARY_NODE(m.node, ale::ast::NegationNode, bool_type, true);
 }
 
 TEST_CASE("(not not false)")
@@ -67,6 +76,53 @@ TEST_CASE("(not not false)")
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Negation);
+	auto neg = DYNAMIC_CAST(ale::ast::NegationNode, m.node);
+	CHECK_NE(neg, nullptr);
+
+	CHECK_UNARY_NODE(
+		neg->get_child(), ale::ast::NegationNode, bool_type, false
+	);
+}
+
+TEST_CASE("(not 1)")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token("not", token_type_e::Op_Log_Not, 1);
+	v.add_token("1", token_type_e::Literal_Number, 1);
+	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+
+	auto res = ale::parser::parse_boolean_expression(v, 0);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+
+	CHECK_UNARY_NODE(m.node, ale::ast::NegationNode, int_type, true);
+}
+
+TEST_CASE("(not not 2)")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token("not", token_type_e::Op_Log_Not, 1);
+	v.add_token("not", token_type_e::Op_Log_Not, 1);
+	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+
+	auto res = ale::parser::parse_boolean_expression(v, 0);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Negation);
+	auto neg = DYNAMIC_CAST(ale::ast::NegationNode, m.node);
+	CHECK_NE(neg, nullptr);
+
+	CHECK_UNARY_NODE(neg->get_child(), ale::ast::NegationNode, int_type, 2);
 }
 
 MAIN_TESTS
