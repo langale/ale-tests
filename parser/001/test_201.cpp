@@ -30,7 +30,7 @@
  ********************************************************************/
 
 #include <tests/utils.hpp>
-#include <tests/parser/000/utils.hpp>
+#include <tests/parser/001/utils.hpp>
 
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/token_type_enum.hpp>
