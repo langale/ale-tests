@@ -135,24 +135,9 @@ TEST_CASE("(true and false) and (true and false)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	auto node_and = DYNAMIC_CAST(ale::ast::LogicalAndNode, m.node);
-	CHECK_NE(node_and, nullptr);
-	CHECK_EQ(node_and->get_num_children(), 2);
-
-	const auto& children = node_and->get_children();
-	{
-		const auto& first = children.at(0);
-		const StringVec types{bool_type, bool_type};
-		const BoolVec values{true, false};
-		CHECK_AND(first, types, values);
-	}
-	{
-		const auto& second = children.at(1);
-		const StringVec types{bool_type, bool_type};
-		const BoolVec values{true, false};
-		CHECK_AND(second, types, values);
-	}
+	const StringVec types{bool_type, bool_type, bool_type, bool_type};
+	const BoolVec values{true, false, true, false};
+	CHECK_AND(m.node, types, values);
 }
 
 MAIN_TESTS

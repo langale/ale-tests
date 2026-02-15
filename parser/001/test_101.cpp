@@ -60,7 +60,7 @@ TEST_CASE("(true or false)")
 	v.add_token("or", token_type_e::Op_Log_Or, 1);
 	v.add_token("false", token_type_e::False, 1);
 	v.add_token(")", token_type_e::Parenthesis_Right, 1);
-	
+
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -81,7 +81,7 @@ TEST_CASE("(true or false or true)")
 	v.add_token("or", token_type_e::Op_Log_Or, 1);
 	v.add_token("true", token_type_e::True, 1);
 	v.add_token(")", token_type_e::Parenthesis_Right, 1);
-	
+
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -104,7 +104,7 @@ TEST_CASE("(true or false or true or false)")
 	v.add_token("or", token_type_e::Op_Log_Or, 1);
 	v.add_token("false", token_type_e::False, 1);
 	v.add_token(")", token_type_e::Parenthesis_Right, 1);
-	
+
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -129,30 +129,14 @@ TEST_CASE("(true or false) or (true or false)")
 	v.add_token("or", token_type_e::Op_Log_Or, 1);
 	v.add_token("false", token_type_e::False, 1);
 	v.add_token(")", token_type_e::Parenthesis_Right, 1);
-	
+
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-	auto node_or = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(node_or, nullptr);
-	CHECK_EQ(node_or->get_num_children(), 2);
-
-	const auto& children = node_or->get_children();
-	{
-		const auto& first = children.at(0);
-		const StringVec types{bool_type, bool_type};
-		const BoolVec values{true, false};
-		CHECK_OR(first, types, values);
-	}
-	{
-		const auto& second = children.at(1);
-		const StringVec types{bool_type, bool_type};
-		const BoolVec values{true, false};
-		CHECK_OR(second, types, values);
-	}
+	const StringVec types{bool_type, bool_type, bool_type, bool_type};
+	const BoolVec values{true, false, true, false};
+	CHECK_OR(m.node, types, values);
 }
 
 MAIN_TESTS
