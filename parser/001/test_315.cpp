@@ -44,7 +44,7 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/lexer/token_type_enum.hpp>
+#include <../../../ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/detail/any_type.hpp>
@@ -63,15 +63,15 @@ TEST_CASE("1 + 2 != 3 or 4 != 5 + 6")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Op_Plus, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token("or", token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Op_Log_Or, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token("+", token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Op_Plus, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -129,15 +129,15 @@ TEST_CASE("1 - 2 != 3 or 4 != 5 - 6")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token(token_type_e::Op_Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token("or", token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Op_Log_Or, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token("-", token_type_e::Op_Minus, 1);
+	v.add_token(token_type_e::Op_Dash, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -195,15 +195,15 @@ TEST_CASE("1 * 2 != 3 or 4 != 5 * 6")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token("or", token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Op_Log_Or, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -261,15 +261,15 @@ TEST_CASE("1 / 2 != 3 or 4 != 5 / 6")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token(token_type_e::Op_Slash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token("or", token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Op_Log_Or, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token("/", token_type_e::Op_Slash, 1);
+	v.add_token(token_type_e::Op_Slash, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -327,15 +327,15 @@ TEST_CASE("1 ^ 2 != 3 or 4 != 5 ^ 6")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token(token_type_e::Op_Circumflex, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token("or", token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Op_Log_Or, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token("^", token_type_e::Op_Circumflex, 1);
+	v.add_token(token_type_e::Op_Circumflex, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -393,15 +393,15 @@ TEST_CASE("1 % 2 != 3 or 4 != 5 % 6")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token(token_type_e::Op_Percentage, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token("or", token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Op_Log_Or, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token("%", token_type_e::Op_Percentage, 1);
+	v.add_token(token_type_e::Op_Percentage, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_boolean_expression(v, 0);

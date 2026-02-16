@@ -53,7 +53,7 @@ TEST_CASE("Multiplication of literals (1)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 
 	SUBCASE("1 *")
 	{
@@ -78,7 +78,7 @@ TEST_CASE("Multiplication of literals (1)")
 		CHECK_MULTIPLICATION(m.node, values);
 	}
 
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 
 	SUBCASE("1 * 1 *")
 	{
@@ -103,7 +103,7 @@ TEST_CASE("Multiplication of literals (1)")
 		CHECK_MULTIPLICATION(m.node, values);
 	}
 
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 
 	SUBCASE("1 * 1 * 1 *")
 	{
@@ -133,12 +133,12 @@ TEST_CASE("Multiplication of literals (2)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
 
 	SUBCASE("1 * (2 * 3)")
 	{
@@ -152,7 +152,7 @@ TEST_CASE("Multiplication of literals (2)")
 		CHECK_MULTIPLICATION(m.node, values);
 	}
 
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
 
 	SUBCASE("1 * (2 * 3) * 4")
@@ -167,15 +167,15 @@ TEST_CASE("Multiplication of literals (2)")
 		CHECK_MULTIPLICATION(m.node, values);
 	}
 
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 	v.add_token("7", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 	v.add_token("8", token_type_e::Literal_Number, 1);
 
 	SUBCASE("1 * (2 * 3) * 4 * 5 * (6 * 7) * 8")
@@ -190,7 +190,7 @@ TEST_CASE("Multiplication of literals (2)")
 		CHECK_MULTIPLICATION(m.node, values);
 	}
 
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 
 	SUBCASE("1 * (2 * 3) * 4 * 5 * (6 * 7) * 8 *")
 	{
@@ -201,7 +201,7 @@ TEST_CASE("Multiplication of literals (2)")
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_3);
 	}
 
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 
 	SUBCASE("1 * (2 * 3) * 4 * 5 * (6 * 7) * 8 * (")
 	{
@@ -223,9 +223,9 @@ TEST_CASE("Multiplication of literals (2)")
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_4);
 	}
 
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 	v.add_token("10", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
 
 	SUBCASE("1 * (2 * 3) * 4 * 5 * (6 * 7) * 8 * (9 * 10)")
 	{
@@ -243,12 +243,12 @@ TEST_CASE("Multiplication of literals (2)")
 TEST_CASE("Unary +")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("+", token_type_e::Op_Plus, 1);
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -268,12 +268,12 @@ TEST_CASE("Unary +")
 TEST_CASE("Unary -")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("-", token_type_e::Op_Minus, 1);
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("*", token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Op_Asterisk, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));

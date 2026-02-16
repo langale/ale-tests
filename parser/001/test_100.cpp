@@ -35,7 +35,7 @@
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/lexer/token_type_enum.hpp>
+#include <../../../ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
@@ -49,9 +49,9 @@ using MatchedRule = ale::parser::MatchedRule;
 TEST_CASE("(true)")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
-	v.add_token("true", token_type_e::True, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::True, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -66,9 +66,9 @@ TEST_CASE("(true)")
 TEST_CASE("(false)")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
-	v.add_token("false", token_type_e::False, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::False, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));

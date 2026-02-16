@@ -37,7 +37,7 @@
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/lexer/token_type_enum.hpp>
+#include <../../../ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/detail/any_type.hpp>
@@ -56,7 +56,7 @@ TEST_CASE("Comparison != (1)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
 
 	SUBCASE("3 != 4")
@@ -69,7 +69,7 @@ TEST_CASE("Comparison != (1)")
 		CHECK_COMPARISON_NE(m.node, types, values);
 	}
 
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
 
 	SUBCASE("3 != 4 != 5")
@@ -82,7 +82,7 @@ TEST_CASE("Comparison != (1)")
 		CHECK_COMPARISON_NE(m.node, types, values);
 	}
 
-	v.add_token("!=", token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Op_Not_Equal, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
 
 	SUBCASE("3 != 4 != 5 != 6")

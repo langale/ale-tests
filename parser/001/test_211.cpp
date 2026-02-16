@@ -38,7 +38,7 @@
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/ast/unary_nodes/NegationNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/lexer/token_type_enum.hpp>
+#include <../../../ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/detail/any_type.hpp>
@@ -56,10 +56,10 @@ using IntVec = std::vector<uint64_t>;
 TEST_CASE("true or not false")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("true", token_type_e::True, 1);
-	v.add_token("or", token_type_e::Op_Log_Or, 1);
-	v.add_token("not", token_type_e::Op_Log_Not, 1);
-	v.add_token("false", token_type_e::False, 1);
+	v.add_token(token_type_e::True, 1);
+	v.add_token(token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Op_Log_Not, 1);
+	v.add_token(token_type_e::False, 1);
 
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -85,12 +85,12 @@ TEST_CASE("true or not false")
 TEST_CASE("true or (not false)")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("true", token_type_e::True, 1);
-	v.add_token("or", token_type_e::Op_Log_Or, 1);
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
-	v.add_token("not", token_type_e::Op_Log_Not, 1);
-	v.add_token("false", token_type_e::False, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::True, 1);
+	v.add_token(token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Op_Log_Not, 1);
+	v.add_token(token_type_e::False, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
 
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));

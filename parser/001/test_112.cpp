@@ -37,7 +37,7 @@
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/lexer/token_type_enum.hpp>
+#include <../../../ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/detail/any_type.hpp>
@@ -55,11 +55,11 @@ using IntVec = std::vector<uint64_t>;
 TEST_CASE("(1 > 2)")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -73,13 +73,13 @@ TEST_CASE("(1 > 2)")
 TEST_CASE("(1 > 2 > 3)")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -93,12 +93,12 @@ TEST_CASE("(1 > 2 > 3)")
 TEST_CASE("(1 > 2) > 3")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -128,14 +128,14 @@ TEST_CASE("(1 > 2) > 3")
 TEST_CASE("(1 > 2) > 3 > 4")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -169,17 +169,17 @@ TEST_CASE("(1 > 2) > 3 > 4")
 TEST_CASE("(1 > 2) > (3 > 4)")
 {
 	ale::lexer::TokenVector v;
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -211,13 +211,13 @@ TEST_CASE("1 > (2 > 3) > 4")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
-	v.add_token("(", token_type_e::Parenthesis_Left, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(")", token_type_e::Parenthesis_Right, 1);
-	v.add_token(">", token_type_e::Op_Greater_Than, 1);
+	v.add_token(token_type_e::Parenthesis_Right, 1);
+	v.add_token(token_type_e::Op_Greater_Than, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
