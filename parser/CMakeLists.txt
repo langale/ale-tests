@@ -11,3 +11,4 @@ endfunction(add_custom_test)
 
 add_subdirectory(000)
 add_subdirectory(001)
+add_subdirectory(002)
