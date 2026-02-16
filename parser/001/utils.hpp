@@ -176,3 +176,57 @@ static constexpr std::string int_type = "uint64";
 		types,                                                                 \
 		values                                                                 \
 	)
+
+#define CHECK_ADDITION(n, types, values)                                       \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
+		n,                                                                     \
+		node_type_e::Arithmetic_Addition,                                      \
+		ale::ast::ArithmeticAdditionNode,                                      \
+		types,                                                                 \
+		values                                                                 \
+	)
+
+#define CHECK_SUBTRACTION(n, types, values)                                    \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
+		n,                                                                     \
+		node_type_e::Arithmetic_Subtraction,                                   \
+		ale::ast::ArithmeticSubtractionNode,                                   \
+		types,                                                                 \
+		values                                                                 \
+	)
+
+#define CHECK_MULTIPLICATION(n, types, values)                                 \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
+		n,                                                                     \
+		node_type_e::Arithmetic_Multiplication,                                \
+		ale::ast::ArithmeticMultiplicationNode,                                \
+		types,                                                                 \
+		values                                                                 \
+	)
+
+#define CHECK_DIVISION(n, types, values)                                       \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
+		n,                                                                     \
+		node_type_e::Arithmetic_Division,                                      \
+		ale::ast::ArithmeticDivisionNode,                                      \
+		types,                                                                 \
+		values                                                                 \
+	)
+
+#define CHECK_EXPONENTIATION(n, types, values)                                 \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
+		n,                                                                     \
+		node_type_e::Arithmetic_Exponentiation,                                \
+		ale::ast::ArithmeticExponentiationNode,                                \
+		types,                                                                 \
+		values                                                                 \
+	)
+
+#define CHECK_MODULUS(n, types, values)                                        \
+	CHECK_CHILDREN_NARY_NODE(                                                  \
+		n,                                                                     \
+		node_type_e::Arithmetic_Modulus,                                       \
+		ale::ast::ArithmeticModulusNode,                                       \
+		types,                                                                 \
+		values                                                                 \
+	)
