@@ -86,10 +86,10 @@ TEST_CASE("a_{1}")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("a", token_type_e::Identifier, 1);
-	v.add_token("_", token_type_e::Underscore, 1);
-	v.add_token("{", token_type_e::Curly_Bracket_Left, 1);
+	v.add_token(token_type_e::Underscore, 1);
+	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("}", token_type_e::Curly_Bracket_Right, 1);
+	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 
 	{
 		auto res = ale::parser::parse_variable(v, 0);
@@ -144,14 +144,14 @@ TEST_CASE("a_{1}_{2}")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("a", token_type_e::Identifier, 1);
-	v.add_token("_", token_type_e::Underscore, 1);
-	v.add_token("{", token_type_e::Curly_Bracket_Left, 1);
+	v.add_token(token_type_e::Underscore, 1);
+	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("}", token_type_e::Curly_Bracket_Right, 1);
-	v.add_token("_", token_type_e::Underscore, 1);
-	v.add_token("{", token_type_e::Curly_Bracket_Left, 1);
+	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+	v.add_token(token_type_e::Underscore, 1);
+	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token("}", token_type_e::Curly_Bracket_Right, 1);
+	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 
 	{
 		auto res = ale::parser::parse_variable(v, 0);
@@ -214,18 +214,18 @@ TEST_CASE("a_{1}_{2}_{3}")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("a", token_type_e::Identifier, 1);
-	v.add_token("_", token_type_e::Underscore, 1);
-	v.add_token("{", token_type_e::Curly_Bracket_Left, 1);
+	v.add_token(token_type_e::Underscore, 1);
+	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token("}", token_type_e::Curly_Bracket_Right, 1);
-	v.add_token("_", token_type_e::Underscore, 1);
-	v.add_token("{", token_type_e::Curly_Bracket_Left, 1);
+	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+	v.add_token(token_type_e::Underscore, 1);
+	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token("}", token_type_e::Curly_Bracket_Right, 1);
-	v.add_token("_", token_type_e::Underscore, 1);
-	v.add_token("{", token_type_e::Curly_Bracket_Left, 1);
+	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+	v.add_token(token_type_e::Underscore, 1);
+	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token("}", token_type_e::Curly_Bracket_Right, 1);
+	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 
 	{
 		auto res = ale::parser::parse_variable(v, 0);
