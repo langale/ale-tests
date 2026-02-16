@@ -37,7 +37,7 @@
 #include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <../../../ale/lexer/utils/token_type_enum.hpp>
+#include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 #include <ale/detail/any_type.hpp>
