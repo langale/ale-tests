@@ -32,13 +32,22 @@
 #include <tests/utils.hpp>
 #include <tests/parser/001/utils.hpp>
 
+#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
+#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
+#include <ale/detail/any_type.hpp>
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
+using StringVec = std::vector<std::string>;
+using BoolVec = std::vector<bool>;
+using IntVec = std::vector<uint64_t>;
 #define error_e ale::parser::error_e
 #define rule_e ale::parser::rule_e
 #define token_type_e ale::lexer::token_type_e
@@ -55,6 +64,25 @@ TEST_CASE("true and false or true")
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
+
+	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
+	CHECK_NE(n, nullptr);
+
+	CHECK_EQ(n->get_num_children(), 2);
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const StringVec types{bool_type, bool_type};
+		const BoolVec values{true, false};
+		CHECK_AND(first, types, values);
+	}
+	{
+		const auto& second = children.at(1);
+		CHECK_CHILD_NODE(second, bool_type, true);
+	}
 }
 
 TEST_CASE("(true and false) or true")
@@ -70,6 +98,25 @@ TEST_CASE("(true and false) or true")
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
+
+	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
+	CHECK_NE(n, nullptr);
+
+	CHECK_EQ(n->get_num_children(), 2);
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const StringVec types{bool_type, bool_type};
+		const BoolVec values{true, false};
+		CHECK_AND(first, types, values);
+	}
+	{
+		const auto& second = children.at(1);
+		CHECK_CHILD_NODE(second, bool_type, true);
+	}
 }
 
 MAIN_TESTS
