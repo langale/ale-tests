@@ -46,3 +46,19 @@ Combined operators
 - `215`: `or` and `>=`
 - `216`: `or` and `==`
 - `217`: `or` and `!=`
+
+Boolean expressions and arithmetic expressions
+
+- `300`: `and` of `<`
+- `301`: `and` of `<=`
+- `302`: `and` of `>`
+- `303`: `and` of `>=`
+- `304`: `and` of `==`
+- `305`: `and` of `!=`
+
+- `310`: `or` of `<`
+- `311`: `or` of `<=`
+- `312`: `or` of `>`
+- `313`: `or` of `>=`
+- `314`: `or` of `==`
+- `315`: `or` of `!=`
