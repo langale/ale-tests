@@ -30,6 +30,7 @@
  ********************************************************************/
 
 #include <tests/utils.hpp>
+#include <tests/parser/003/utils.hpp>
 
 #include <ale/ast/utils/range_correctness_enum.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
@@ -49,18 +50,12 @@ TEST_CASE("a_{1} >= ... >= a_{10}")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("a", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Underscore, 1);
-	v.add_token(token_type_e::Curly_Bracket_Left, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+	add_subscript(v, "1", token_type_e::Literal_Number);
 	v.add_token(token_type_e::Greater_Equal, 1);
 	v.add_token(token_type_e::Dotdotdot, 1);
 	v.add_token(token_type_e::Greater_Equal, 1);
 	v.add_token("a", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Underscore, 1);
-	v.add_token(token_type_e::Curly_Bracket_Left, 1);
-	v.add_token("10", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+	add_subscript(v, "10", token_type_e::Literal_Number);
 
 	auto res =
 		ale::parser::parse_variable_sequence(v, 0, token_type_e::Greater_Equal);
@@ -89,18 +84,12 @@ TEST_CASE("a_{1} >= ... >= b_{10}")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("a", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Underscore, 1);
-	v.add_token(token_type_e::Curly_Bracket_Left, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+	add_subscript(v, "1", token_type_e::Literal_Number);
 	v.add_token(token_type_e::Greater_Equal, 1);
 	v.add_token(token_type_e::Dotdotdot, 1);
 	v.add_token(token_type_e::Greater_Equal, 1);
 	v.add_token("b", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Underscore, 1);
-	v.add_token(token_type_e::Curly_Bracket_Left, 1);
-	v.add_token("10", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+	add_subscript(v, "10", token_type_e::Literal_Number);
 
 	auto res =
 		ale::parser::parse_variable_sequence(v, 0, token_type_e::Greater_Equal);
