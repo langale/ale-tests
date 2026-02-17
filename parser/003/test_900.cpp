@@ -56,7 +56,7 @@ TEST_CASE("a_{1}, ... + b_{10}")
 	v.add_token("b", token_type_e::Identifier, 1);
 	add_subscript(v, "10", token_type_e::Literal_Number);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0, token_type_e::Comma);
+	auto res = ale::parser::parse_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);

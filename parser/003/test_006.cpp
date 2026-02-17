@@ -57,8 +57,7 @@ TEST_CASE("a_{1} % ... % a_{10}")
 	v.add_token("a", token_type_e::Identifier, 1);
 	add_subscript(v, "10", token_type_e::Literal_Number);
 
-	auto res =
-		ale::parser::parse_variable_sequence(v, 0, token_type_e::Percentage);
+	auto res = ale::parser::parse_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -90,8 +89,7 @@ TEST_CASE("a_{1} % ... % b_{10}")
 	v.add_token("b", token_type_e::Identifier, 1);
 	add_subscript(v, "10", token_type_e::Literal_Number);
 
-	auto res =
-		ale::parser::parse_variable_sequence(v, 0, token_type_e::Percentage);
+	auto res = ale::parser::parse_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
@@ -101,7 +99,7 @@ TEST_CASE("a_{1} % ... % b_{10}")
 		err.messages.front(),
 		std::format(
 			"Error: '{}'.",
-			ale::ast::variable_sequence_node::range_correctness_e::
+			ale::ast::variable_sequence_node::correctness_check_result_e::
 				Different_Variable_Names
 		)
 	);
