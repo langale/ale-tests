@@ -14,3 +14,5 @@ message(STATUS "Tests for single variables")
 
 add_sub_test(000)
 add_sub_test(001)
+
+add_sub_test(900)
