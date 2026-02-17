@@ -30,17 +30,13 @@
  ********************************************************************/
 
 #include <tests/utils.hpp>
-#include <tests/parser/002/utils.hpp>
+#include <tests/parser/003/utils.hpp>
 
-#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
-#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
-#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/variables.hpp>
 #include <ale/detail/any_type.hpp>
+#include <ale/parser/variable_sequence.hpp>
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
@@ -49,23 +45,23 @@ using MatchedRule = ale::parser::MatchedRule;
 #define token_type_e ale::lexer::token_type_e
 #define node_type_e ale::ast::node_type_e
 
-TEST_CASE("a_{1}, ..., b_{10}")
+TEST_CASE("a_{1}, ... + b_{10}")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("a", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Underscore, 1);
-	v.add_token(token_type_e::Curly_Bracket_Left, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+	add_subscript(v, "1", token_type_e::Literal_Number);
 	v.add_token(token_type_e::Comma, 1);
 	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(token_type_e::Comma, 1);
+	v.add_token(token_type_e::Plus, 1);
 	v.add_token("b", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Underscore, 1);
-	v.add_token(token_type_e::Curly_Bracket_Left, 1);
-	v.add_token("10", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+	add_subscript(v, "10", token_type_e::Literal_Number);
 
+	auto res = ale::parser::parse_variable_sequence(v, 0, token_type_e::Comma);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Sequence);
 }
 
 MAIN_TESTS
