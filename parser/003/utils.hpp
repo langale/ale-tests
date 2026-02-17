@@ -42,3 +42,38 @@ inline void add_subscript(
 	v.add_token(std::move(s), tt, 1);
 	v.add_token(ale::lexer::token_type_e::Curly_Bracket_Right, 1);
 }
+
+inline ale::lexer::TokenVector make_composite_expression(
+	const ale::lexer::token_type_e primary,
+	const ale::lexer::token_type_e secondary_1,
+	const ale::lexer::token_type_e secondary_2
+)
+{
+	ale::lexer::TokenVector v;
+	v.add_token(ale::lexer::token_type_e::Parenthesis_Left, 1);
+	v.add_token("a", ale::lexer::token_type_e::Identifier, 1);
+	add_subscript(v, "1", ale::lexer::token_type_e::Literal_Number);
+	add_subscript(v, "1", ale::lexer::token_type_e::Literal_Number);
+	v.add_token(secondary_1, 1);
+	v.add_token(ale::lexer::token_type_e::Dotdotdot, 1);
+	v.add_token(secondary_1, 1);
+	v.add_token("a", ale::lexer::token_type_e::Identifier, 1);
+	add_subscript(v, "1", ale::lexer::token_type_e::Literal_Number);
+	add_subscript(v, "10", ale::lexer::token_type_e::Literal_Number);
+	v.add_token(ale::lexer::token_type_e::Parenthesis_Right, 1);
+	v.add_token(primary, 1);
+	v.add_token(ale::lexer::token_type_e::Dotdotdot, 1);
+	v.add_token(primary, 1);
+	v.add_token(ale::lexer::token_type_e::Parenthesis_Left, 1);
+	v.add_token("a", ale::lexer::token_type_e::Identifier, 1);
+	add_subscript(v, "10", ale::lexer::token_type_e::Literal_Number);
+	add_subscript(v, "1", ale::lexer::token_type_e::Literal_Number);
+	v.add_token(secondary_2, 1);
+	v.add_token(ale::lexer::token_type_e::Dotdotdot, 1);
+	v.add_token(secondary_2, 1);
+	v.add_token("a", ale::lexer::token_type_e::Identifier, 1);
+	add_subscript(v, "10", ale::lexer::token_type_e::Literal_Number);
+	add_subscript(v, "10", ale::lexer::token_type_e::Literal_Number);
+	v.add_token(ale::lexer::token_type_e::Parenthesis_Right, 1);
+	return v;
+}
