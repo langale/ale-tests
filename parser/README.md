@@ -5,3 +5,4 @@ The tests are split into several directories. Each directory contains a family o
 - `000`: tests for arithmetic expressions
 - `001`: tests for boolean expressions
 - `002`: single variables
+- `003`: variable sequences
