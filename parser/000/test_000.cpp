@@ -104,7 +104,7 @@ TEST_CASE("Decimal: -0.1234")
 TEST_CASE("Integer: unary +")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Plus, 1);
 	v.add_token("1234", token_type_e::Literal_Number, 1);
 
 	CHECK_UNARY_NODE(ale::ast::PositiveNode, uint64_t, 1234);
@@ -113,7 +113,7 @@ TEST_CASE("Integer: unary +")
 TEST_CASE("Integer: unary -")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("1234", token_type_e::Literal_Number, 1);
 
 	CHECK_UNARY_NODE(ale::ast::NegativeNode, uint64_t, 1234);
@@ -122,7 +122,7 @@ TEST_CASE("Integer: unary -")
 TEST_CASE("Decimal: unary +")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Plus, 1);
 	v.add_token("0.1234", token_type_e::Literal_Number, 1);
 
 	CHECK_UNARY_NODE(ale::ast::PositiveNode, double, 0.1234);
@@ -131,7 +131,7 @@ TEST_CASE("Decimal: unary +")
 TEST_CASE("Decimal: unary -")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("0.1234", token_type_e::Literal_Number, 1);
 
 	CHECK_UNARY_NODE(ale::ast::NegativeNode, double, 0.1234);

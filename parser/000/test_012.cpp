@@ -49,7 +49,7 @@ TEST_CASE("1 - 2")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
@@ -67,7 +67,7 @@ TEST_CASE("(1 - 2)")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
@@ -85,9 +85,9 @@ TEST_CASE("(1 - 2 - 3)")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
@@ -105,10 +105,10 @@ TEST_CASE("(1 - 2) - 3")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);
@@ -136,11 +136,11 @@ TEST_CASE("1 - (2) - 3")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);
@@ -157,10 +157,10 @@ TEST_CASE("1 - (2 - 3)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
@@ -190,13 +190,13 @@ TEST_CASE("(1 - 2) - (3 - 4)")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
@@ -227,15 +227,15 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5)")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
@@ -266,18 +266,18 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - 6")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);
@@ -311,20 +311,20 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - 6 - 7")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("7", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);
@@ -362,21 +362,21 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - (6 - 7)")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("7", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 

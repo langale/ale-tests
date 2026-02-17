@@ -55,9 +55,9 @@ using IntVec = std::vector<uint64_t>;
 TEST_CASE("true and true")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::True, 1);
-	v.add_token(token_type_e::Op_Log_And, 1);
-	v.add_token(token_type_e::True, 1);
+	v.add_token(token_type_e::Literal_True, 1);
+	v.add_token(token_type_e::Logical_And, 1);
+	v.add_token(token_type_e::Literal_True, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -72,11 +72,11 @@ TEST_CASE("true and true")
 TEST_CASE("true and false and true")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::True, 1);
-	v.add_token(token_type_e::Op_Log_And, 1);
-	v.add_token(token_type_e::False, 1);
-	v.add_token(token_type_e::Op_Log_And, 1);
-	v.add_token(token_type_e::True, 1);
+	v.add_token(token_type_e::Literal_True, 1);
+	v.add_token(token_type_e::Logical_And, 1);
+	v.add_token(token_type_e::Literal_False, 1);
+	v.add_token(token_type_e::Logical_And, 1);
+	v.add_token(token_type_e::Literal_True, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -92,7 +92,7 @@ TEST_CASE("1 and 2")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Log_And, 1);
+	v.add_token(token_type_e::Logical_And, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -109,9 +109,9 @@ TEST_CASE("1 and 2 and 3")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Log_And, 1);
+	v.add_token(token_type_e::Logical_And, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Log_And, 1);
+	v.add_token(token_type_e::Logical_And, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);

@@ -53,8 +53,8 @@ TEST_CASE("(not false)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::Op_Log_Not, 1);
-	v.add_token(token_type_e::False, 1);
+	v.add_token(token_type_e::Not, 1);
+	v.add_token(token_type_e::Literal_False, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -69,9 +69,9 @@ TEST_CASE("(not not false)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::Op_Log_Not, 1);
-	v.add_token(token_type_e::Op_Log_Not, 1);
-	v.add_token(token_type_e::False, 1);
+	v.add_token(token_type_e::Not, 1);
+	v.add_token(token_type_e::Not, 1);
+	v.add_token(token_type_e::Literal_False, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -92,7 +92,7 @@ TEST_CASE("(not 1)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::Op_Log_Not, 1);
+	v.add_token(token_type_e::Not, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
@@ -108,8 +108,8 @@ TEST_CASE("(not not 2)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::Op_Log_Not, 1);
-	v.add_token(token_type_e::Op_Log_Not, 1);
+	v.add_token(token_type_e::Not, 1);
+	v.add_token(token_type_e::Not, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 

@@ -88,7 +88,7 @@ TEST_CASE("a_{1 + 2}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Plus, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -187,7 +187,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Plus, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -228,7 +228,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Asterisk, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -333,7 +333,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Plus, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -374,7 +374,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Asterisk, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -415,7 +415,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Slash, 1);
+	v.add_token(token_type_e::Slash, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -532,7 +532,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Plus, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -573,7 +573,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Asterisk, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -614,7 +614,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Slash, 1);
+	v.add_token(token_type_e::Slash, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -655,7 +655,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -790,7 +790,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Plus, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -831,7 +831,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Asterisk, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -872,7 +872,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Slash, 1);
+	v.add_token(token_type_e::Slash, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -913,7 +913,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -954,7 +954,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Circumflex, 1);
+	v.add_token(token_type_e::Caret, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -1107,7 +1107,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Plus, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -1148,7 +1148,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Asterisk, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -1189,7 +1189,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Slash, 1);
+	v.add_token(token_type_e::Slash, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -1230,7 +1230,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -1271,7 +1271,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Circumflex, 1);
+	v.add_token(token_type_e::Caret, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -1312,7 +1312,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
-	v.add_token(token_type_e::Op_Percentage, 1);
+	v.add_token(token_type_e::Percentage, 1);
 	{
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));

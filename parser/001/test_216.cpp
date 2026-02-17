@@ -57,11 +57,11 @@ TEST_CASE("9 == 4 or 3 == 7")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("9", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Equal, 1);
+	v.add_token(token_type_e::Equal, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Logical_Or, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Equal, 1);
+	v.add_token(token_type_e::Equal, 1);
 	v.add_token("7", token_type_e::Literal_Number, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -94,12 +94,12 @@ TEST_CASE("(9 == 4) or 3 == 7")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("9", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Equal, 1);
+	v.add_token(token_type_e::Equal, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Logical_Or, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Equal, 1);
+	v.add_token(token_type_e::Equal, 1);
 	v.add_token("7", token_type_e::Literal_Number, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -131,12 +131,12 @@ TEST_CASE("9 == 4 or (3 == 7)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("9", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Equal, 1);
+	v.add_token(token_type_e::Equal, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Logical_Or, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Equal, 1);
+	v.add_token(token_type_e::Equal, 1);
 	v.add_token("7", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	
@@ -170,13 +170,13 @@ TEST_CASE("(9 == 4) or (3 == 7)")
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("9", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Equal, 1);
+	v.add_token(token_type_e::Equal, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Op_Log_Or, 1);
+	v.add_token(token_type_e::Logical_Or, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Equal, 1);
+	v.add_token(token_type_e::Equal, 1);
 	v.add_token("7", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	

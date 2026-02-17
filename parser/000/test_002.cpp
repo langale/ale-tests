@@ -52,7 +52,7 @@ TEST_CASE("Subtraction of literals (1)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 
 	SUBCASE("1-")
 	{
@@ -79,7 +79,7 @@ TEST_CASE("Subtraction of literals (1)")
 		CHECK_SUBTRACTION(subtraction, values);
 	}
 
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 
 	SUBCASE("1-1-")
 	{
@@ -106,7 +106,7 @@ TEST_CASE("Subtraction of literals (1)")
 		CHECK_SUBTRACTION(subtraction, values);
 	}
 
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 
 	SUBCASE("1-1-1-")
 	{
@@ -138,10 +138,10 @@ TEST_CASE("Subtraction of literals (2)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
@@ -172,7 +172,7 @@ TEST_CASE("Subtraction of literals (2)")
 		}
 	}
 
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
 
 	SUBCASE("1 - (2 - 3) - 4")
@@ -206,7 +206,7 @@ TEST_CASE("Subtraction of literals (2)")
 		}
 	}
 
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 
 	SUBCASE("1 - (2 - 3) - 4 - ")
 	{
@@ -239,7 +239,7 @@ TEST_CASE("Subtraction of literals (2)")
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_4);
 	}
 
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 
 	SUBCASE("1 - (2 - 3) - 4 - (5 - ")
 	{
@@ -303,10 +303,10 @@ TEST_CASE("Subtraction of literals (2)")
 TEST_CASE("+(1 - 2)")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Plus, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
@@ -333,10 +333,10 @@ TEST_CASE("+(1 - 2)")
 TEST_CASE("-(1 - 2)")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Left, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
@@ -364,8 +364,8 @@ TEST_CASE("1 - - 2")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);

@@ -50,7 +50,7 @@ TEST_CASE("(true)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::True, 1);
+	v.add_token(token_type_e::Literal_True, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);
@@ -67,7 +67,7 @@ TEST_CASE("(false)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::False, 1);
+	v.add_token(token_type_e::Literal_False, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	
 	auto res = ale::parser::parse_boolean_expression(v, 0);

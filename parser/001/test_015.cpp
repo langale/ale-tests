@@ -56,7 +56,7 @@ TEST_CASE("Comparison != (1)")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Not_Equal, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
 
 	SUBCASE("3 != 4")
@@ -69,7 +69,7 @@ TEST_CASE("Comparison != (1)")
 		CHECK_COMPARISON_NE(m.node, types, values);
 	}
 
-	v.add_token(token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Not_Equal, 1);
 	v.add_token("5", token_type_e::Literal_Number, 1);
 
 	SUBCASE("3 != 4 != 5")
@@ -82,7 +82,7 @@ TEST_CASE("Comparison != (1)")
 		CHECK_COMPARISON_NE(m.node, types, values);
 	}
 
-	v.add_token(token_type_e::Op_Not_Equal, 1);
+	v.add_token(token_type_e::Not_Equal, 1);
 	v.add_token("6", token_type_e::Literal_Number, 1);
 
 	SUBCASE("3 != 4 != 5 != 6")

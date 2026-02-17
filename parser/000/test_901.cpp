@@ -47,7 +47,7 @@ TEST_CASE("2 + ) 3")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Plus, 1);
+	v.add_token(token_type_e::Plus, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 
@@ -63,7 +63,7 @@ TEST_CASE("2 - ) 3")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Dash, 1);
+	v.add_token(token_type_e::Dash, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 
@@ -79,7 +79,7 @@ TEST_CASE("2 * ) 3")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Asterisk, 1);
+	v.add_token(token_type_e::Asterisk, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 
@@ -95,7 +95,7 @@ TEST_CASE("2 / ) 3")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Slash, 1);
+	v.add_token(token_type_e::Slash, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 
@@ -111,7 +111,7 @@ TEST_CASE("2 ^ ) 3")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Circumflex, 1);
+	v.add_token(token_type_e::Caret, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 
@@ -127,7 +127,7 @@ TEST_CASE("2 % ) 3")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Op_Percentage, 1);
+	v.add_token(token_type_e::Percentage, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
 
