@@ -18,7 +18,7 @@ Simple tests
 - `013`: greater than `>`
 - `014`: greater equal `>=`
 
-Composite tests
+Composite tests (2)
 
 - `101`: main is plus `+`
 - `102`: main is dash `-`

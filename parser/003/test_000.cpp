@@ -32,9 +32,9 @@
 #include <tests/utils.hpp>
 #include <tests/parser/003/utils.hpp>
 
-#include <ale/ast/utils/range_correctness_enum.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variable_sequence.hpp>
@@ -70,9 +70,16 @@ TEST_CASE("a_{1}, ..., a_{10}")
 	CHECK_EQ(
 		n->get_left_child()->get_node_type(), node_type_e::Subscripted_Variable
 	);
+	auto left =
+		DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, n->get_left_child());
+	CHECK_EQ(left->get_variable_name(), "a");
+
 	CHECK_EQ(
 		n->get_right_child()->get_node_type(), node_type_e::Subscripted_Variable
 	);
+	auto right =
+		DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, n->get_right_child());
+	CHECK_EQ(right->get_variable_name(), "a");
 }
 
 TEST_CASE("a_{1}, ..., b_{10}")
@@ -87,19 +94,28 @@ TEST_CASE("a_{1}, ..., b_{10}")
 	add_subscript(v, "10", token_type_e::Literal_Number);
 
 	auto res = ale::parser::parse_variable_sequence(v, 0);
-	CHECK(ale::parser::result_is_match_error(res));
+	CHECK(ale::parser::result_is_matched_rule(res));
 
-	const MatchError err = std::get<MatchError>(res);
-	CHECK_EQ(err.errors.front(), error_e::Construction_Node_Variable_Sequence);
-	CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Sequence);
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto n = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(n, nullptr);
+
+	CHECK_EQ(n->get_operator(), nullptr);
 	CHECK_EQ(
-		err.messages.front(),
-		std::format(
-			"Error: '{}'.",
-			ale::ast::variable_sequence_node::correctness_check_result_e::
-				Different_Variable_Names
-		)
+		n->get_left_child()->get_node_type(), node_type_e::Subscripted_Variable
 	);
+	auto left =
+		DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, n->get_left_child());
+	CHECK_EQ(left->get_variable_name(), "a");
+
+	CHECK_EQ(
+		n->get_right_child()->get_node_type(), node_type_e::Subscripted_Variable
+	);
+	auto right =
+		DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, n->get_right_child());
+	CHECK_EQ(right->get_variable_name(), "b");
 }
 
 MAIN_TESTS
