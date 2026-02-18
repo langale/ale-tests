@@ -45,7 +45,7 @@ using MatchedRule = ale::parser::MatchedRule;
 #define node_type_e ale::ast::node_type_e
 
 TEST_CASE(
-	"(a_{1}_{1} + ... + a_{1}_{10}) - ... - (a_{10}_{1} + ... + a_{10}_{10})"
+	"(a_{1}_{2} + ... + a_{3}_{4}) - ... - (a_{5}_{6} + ... + a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -57,7 +57,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} - ... - a_{1}_{10}) - ... - (a_{10}_{1} - ... - a_{10}_{10})"
+	"(a_{1}_{2} - ... - a_{3}_{4}) - ... - (a_{5}_{6} - ... - a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -69,7 +69,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} * ... * a_{1}_{10}) - ... - (a_{10}_{1} * ... * a_{10}_{10})"
+	"(a_{1}_{2} * ... * a_{3}_{4}) - ... - (a_{5}_{6} * ... * a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -81,7 +81,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} / ... / a_{1}_{10}) - ... - (a_{10}_{1} / ... / a_{10}_{10})"
+	"(a_{1}_{2} / ... / a_{3}_{4}) - ... - (a_{5}_{6} / ... / a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -93,7 +93,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} ^ ... ^ a_{1}_{10}) - ... - (a_{10}_{1} ^ ... ^ a_{10}_{10})"
+	"(a_{1}_{2} ^ ... ^ a_{3}_{4}) - ... - (a_{5}_{6} ^ ... ^ a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -105,7 +105,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} % ... % a_{1}_{10}) - ... - (a_{10}_{1} % ... % a_{10}_{10})"
+	"(a_{1}_{2} % ... % a_{3}_{4}) - ... - (a_{5}_{6} % ... % a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -117,8 +117,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} and ... and a_{1}_{10}) - ... - (a_{10}_{1} and ... and "
-	"a_{10}_{10})"
+	"(a_{1}_{2} and ... and a_{3}_{4}) - ... - (a_{5}_{6} and ... and "
+	"a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -130,8 +130,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} or ... or a_{1}_{10}) - ... - (a_{10}_{1} or ... or "
-	"a_{10}_{10})"
+	"(a_{1}_{2} or ... or a_{3}_{4}) - ... - (a_{5}_{6} or ... or "
+	"a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -143,8 +143,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} == ... == a_{1}_{10}) - ... - (a_{10}_{1} == ... == "
-	"a_{10}_{10})"
+	"(a_{1}_{2} == ... == a_{3}_{4}) - ... - (a_{5}_{6} == ... == "
+	"a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -156,8 +156,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} != ... != a_{1}_{10}) - ... - (a_{10}_{1} != ... != "
-	"a_{10}_{10})"
+	"(a_{1}_{2} != ... != a_{3}_{4}) - ... - (a_{5}_{6} != ... != "
+	"a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -169,7 +169,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} < ... < a_{1}_{10}) - ... - (a_{10}_{1} < ... < a_{10}_{10})"
+	"(a_{1}_{2} < ... < a_{3}_{4}) - ... - (a_{5}_{6} < ... < a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -181,8 +181,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} <= ... <= a_{1}_{10}) - ... - (a_{10}_{1} <= ... <= "
-	"a_{10}_{10})"
+	"(a_{1}_{2} <= ... <= a_{3}_{4}) - ... - (a_{5}_{6} <= ... <= "
+	"a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -194,7 +194,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} > ... > a_{1}_{10}) - ... - (a_{10}_{1} > ... > a_{10}_{10})"
+	"(a_{1}_{2} > ... > a_{3}_{4}) - ... - (a_{5}_{6} > ... > a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
@@ -208,8 +208,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{1} >= ... >= a_{1}_{10}) - ... - (a_{10}_{1} >= ... >= "
-	"a_{10}_{10})"
+	"(a_{1}_{2} >= ... >= a_{3}_{4}) - ... - (a_{5}_{6} >= ... >= "
+	"a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
