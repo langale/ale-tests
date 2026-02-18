@@ -55,7 +55,7 @@ TEST_CASE("2 + ) 3")
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
-	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
 	CHECK_EQ(err.program_token_numbers.front(), 2);
 }
 
@@ -71,7 +71,7 @@ TEST_CASE("2 - ) 3")
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
-	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
 	CHECK_EQ(err.program_token_numbers.front(), 2);
 }
 
@@ -87,7 +87,7 @@ TEST_CASE("2 * ) 3")
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
-	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
 	CHECK_EQ(err.program_token_numbers.front(), 2);
 }
 
@@ -103,7 +103,7 @@ TEST_CASE("2 / ) 3")
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
-	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
 	CHECK_EQ(err.program_token_numbers.front(), 2);
 }
 
@@ -119,7 +119,7 @@ TEST_CASE("2 ^ ) 3")
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
-	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
 	CHECK_EQ(err.program_token_numbers.front(), 2);
 }
 
@@ -135,7 +135,7 @@ TEST_CASE("2 % ) 3")
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
-	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
 	CHECK_EQ(err.program_token_numbers.front(), 2);
 }
 
