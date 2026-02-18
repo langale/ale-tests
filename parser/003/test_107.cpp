@@ -53,7 +53,12 @@ TEST_CASE(
 		token_type_e::Logical_And, token_type_e::Plus, token_type_e::Plus
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -66,7 +71,12 @@ TEST_CASE(
 		token_type_e::Logical_And, token_type_e::Dash, token_type_e::Dash
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -81,7 +91,12 @@ TEST_CASE(
 		token_type_e::Asterisk
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -94,7 +109,12 @@ TEST_CASE(
 		token_type_e::Logical_And, token_type_e::Slash, token_type_e::Slash
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -107,7 +127,12 @@ TEST_CASE(
 		token_type_e::Logical_And, token_type_e::Caret, token_type_e::Caret
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -122,7 +147,12 @@ TEST_CASE(
 		token_type_e::Percentage
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -137,7 +167,12 @@ TEST_CASE(
 		token_type_e::Logical_And
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -152,7 +187,12 @@ TEST_CASE(
 		token_type_e::Logical_Or
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -165,7 +205,12 @@ TEST_CASE(
 		token_type_e::Logical_And, token_type_e::Equal, token_type_e::Equal
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -180,7 +225,12 @@ TEST_CASE(
 		token_type_e::Not_Equal
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -194,7 +244,12 @@ TEST_CASE(
 		token_type_e::Less_Than
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -209,7 +264,12 @@ TEST_CASE(
 		token_type_e::Less_Equal
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -223,7 +283,12 @@ TEST_CASE(
 		token_type_e::Greater_Than
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 
@@ -238,7 +303,12 @@ TEST_CASE(
 		token_type_e::Greater_Equal
 	);
 
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 }
 

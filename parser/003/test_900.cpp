@@ -60,7 +60,7 @@ TEST_CASE("a_{1}, ... + b_{10}")
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
-	CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Plus);
 	CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Sequence);
 }
 
