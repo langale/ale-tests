@@ -62,3 +62,9 @@ Boolean expressions and arithmetic expressions
 - `313`: `or` of `>=`
 - `314`: `or` of `==`
 - `315`: `or` of `!=`
+
+Errors
+
+- `900`: Unexpected operator, starting at `and`
+- `901`: Unexpected operator, starting at `or`
+- `902`: Unexpected operator, starting at `not`

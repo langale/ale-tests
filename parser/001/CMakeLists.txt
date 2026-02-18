@@ -63,3 +63,7 @@ add_sub_test(312)
 add_sub_test(313)
 add_sub_test(314)
 add_sub_test(315)
+
+add_sub_test(900)
+add_sub_test(901)
+add_sub_test(902)
