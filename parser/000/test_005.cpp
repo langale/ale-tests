@@ -36,7 +36,6 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/utils/error_enum.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
@@ -69,8 +68,8 @@ TEST_CASE("Exponentiation of literals (1)")
 		auto exponentiation =
 			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
 
-		const std::vector values{1, 2};
-		CHECK_CHILDREN(exponentiation, uint64_t, values);
+		const IntVec values{1, 2};
+		CHECK_CHILDREN(exponentiation, types_uint_2, values);
 	}
 
 	v.add_token(token_type_e::Caret, 1);
@@ -90,8 +89,8 @@ TEST_CASE("Exponentiation of literals (1)")
 		auto exponentiation =
 			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
 
-		const std::vector values{1, 2, 3};
-		CHECK_CHILDREN(exponentiation, uint64_t, values);
+		const IntVec values{1, 2, 3};
+		CHECK_CHILDREN(exponentiation, types_uint_3, values);
 	}
 
 	v.add_token(token_type_e::Caret, 1);
@@ -111,8 +110,8 @@ TEST_CASE("Exponentiation of literals (1)")
 		auto exponentiation =
 			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
 
-		const std::vector values{1, 2, 3, 4};
-		CHECK_CHILDREN(exponentiation, uint64_t, values);
+		const IntVec values{1, 2, 3, 4};
+		CHECK_CHILDREN(exponentiation, types_uint_4, values);
 	}
 
 	v.add_token(token_type_e::Caret, 1);
@@ -157,12 +156,12 @@ TEST_CASE("Exponentiation of literals (2)")
 		const auto& children = exponentiation->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			const std::vector values{2, 3};
-			CHECK_EXPONENTIATION(second, values);
+			const IntVec values{2, 3};
+			CHECK_EXPONENTIATION(second, types_uint_2, values);
 		}
 	}
 }
@@ -211,7 +210,7 @@ TEST_CASE("Exponentiation of literals (3)")
 		const auto& children_great = exponentiation->get_children();
 		{
 			const auto& first = children_great.at(0);
-			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 		}
 		{
 			const auto& child_parent_w = children_great.at(1);
@@ -224,12 +223,12 @@ TEST_CASE("Exponentiation of literals (3)")
 			const auto& children_parent = child_parent->get_children();
 			{
 				const auto& first = children_parent.at(0);
-				CHECK_VALUE_LITERAL_NODE(first, uint64_t, 2);
+				CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 2);
 			}
 			{
 				const auto& second = children_parent.at(1);
-				const std::vector values{3, 4};
-				CHECK_EXPONENTIATION(second, values);
+				const IntVec values{3, 4};
+				CHECK_EXPONENTIATION(second, types_uint_2, values);
 			}
 		}
 	}
@@ -265,12 +264,12 @@ TEST_CASE("Exponentiation of literals (4)")
 		const auto& children = exponentiation->get_children();
 		{
 			const auto& first = children.at(0);
-			const std::vector values{1, 2};
-			CHECK_EXPONENTIATION(first, values);
+			const IntVec values{1, 2};
+			CHECK_EXPONENTIATION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 3);
 		}
 	}
 }
@@ -328,17 +327,17 @@ TEST_CASE("Exponentiation of literals (5)")
 			const auto& children_parent = child_parent->get_children();
 			{
 				const auto& child = children_parent.at(0);
-				const std::vector values{1, 2};
-				CHECK_EXPONENTIATION(child, values);
+				const IntVec values{1, 2};
+				CHECK_EXPONENTIATION(child, types_uint_2, values);
 			}
 			{
 				const auto& child = children_parent.at(1);
-				CHECK_VALUE_LITERAL_NODE(child, uint64_t, 3);
+				CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(child, 3);
 			}
 		}
 		{
 			const auto& child = children_great.at(1);
-			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 4);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(child, 4);
 		}
 	}
 }
@@ -369,8 +368,8 @@ TEST_CASE("Unary +")
 	);
 
 	const auto& exponentiation = positive->get_child();
-	const std::vector values{1, 2};
-	CHECK_EXPONENTIATION(exponentiation, values);
+	const IntVec values{1, 2};
+	CHECK_EXPONENTIATION(exponentiation, types_uint_2, values);
 }
 
 TEST_CASE("Unary -")
@@ -399,8 +398,8 @@ TEST_CASE("Unary -")
 	);
 
 	const auto& exponentiation = negative->get_child();
-	const std::vector values{1, 2};
-	CHECK_EXPONENTIATION(exponentiation, values);
+	const IntVec values{1, 2};
+	CHECK_EXPONENTIATION(exponentiation, types_uint_2, values);
 }
 
 MAIN_TESTS

@@ -36,6 +36,113 @@
 
 #include <sstream>
 #include <vector>
+#include <string>
+#include <array>
+
+static constexpr std::string double_type = "double";
+static constexpr std::string bool_type = "bool";
+static constexpr std::string int_type = "int64";
+static constexpr std::string uint_type = "uint64";
+
+static constexpr std::array types_uint_2{uint_type, uint_type};
+static constexpr std::array types_uint_3{uint_type, uint_type, uint_type};
+static constexpr std::array types_uint_4{
+	uint_type, uint_type, uint_type, uint_type
+};
+static constexpr std::array types_uint_5{
+	uint_type, uint_type, uint_type, uint_type, uint_type
+};
+static constexpr std::array types_uint_6{
+	uint_type, uint_type, uint_type, uint_type, uint_type, uint_type
+};
+static constexpr std::array types_uint_7{
+	uint_type, uint_type, uint_type, uint_type, uint_type, uint_type, uint_type
+};
+static constexpr std::array types_uint_8{
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type
+};
+static constexpr std::array types_uint_9{
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type
+};
+static constexpr std::array types_uint_10{
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type,
+	uint_type
+};
+
+static constexpr std::array types_bool_2{bool_type, bool_type};
+static constexpr std::array types_bool_3{bool_type, bool_type, bool_type};
+static constexpr std::array types_bool_4{
+	bool_type, bool_type, bool_type, bool_type
+};
+static constexpr std::array types_bool_5{
+	bool_type, bool_type, bool_type, bool_type, bool_type
+};
+static constexpr std::array types_bool_6{
+	bool_type, bool_type, bool_type, bool_type, bool_type, bool_type
+};
+static constexpr std::array types_bool_7{
+	bool_type, bool_type, bool_type, bool_type, bool_type, bool_type, bool_type
+};
+static constexpr std::array types_bool_8{
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type
+};
+static constexpr std::array types_bool_9{
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type
+};
+static constexpr std::array types_bool_10{
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type,
+	bool_type
+};
+
+using StringVec = std::vector<std::string>;
+using BoolVec = std::vector<bool>;
+using IntVec = std::vector<int64_t>;
 
 #if defined ALE_LOGGING_MESSAGES
 

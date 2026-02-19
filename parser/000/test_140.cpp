@@ -36,7 +36,6 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
 using MatchError = ale::parser::MatchError;
@@ -70,12 +69,12 @@ TEST_CASE("1 ^ 2%3")
 	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 2};
-		CHECK_EXPONENTIATION(first, values);
+		const IntVec values{1, 2};
+		CHECK_EXPONENTIATION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 3);
 	}
 }
 
@@ -105,12 +104,12 @@ TEST_CASE("1 * 2 * 3/4")
 	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 2, 3};
-		CHECK_EXPONENTIATION(first, values);
+		const IntVec values{1, 2, 3};
+		CHECK_EXPONENTIATION(first, types_uint_3, values);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 4);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 4);
 	}
 }
 
@@ -143,16 +142,16 @@ TEST_CASE("1 * 2 * (3/4)")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 	{
 		const auto& third = children.at(2);
-		const std::vector values{3, 4};
-		CHECK_MODULUS(third, values);
+		const IntVec values{3, 4};
+		CHECK_MODULUS(third, types_uint_2, values);
 	}
 }
 
@@ -187,20 +186,20 @@ TEST_CASE("1 * 2 * (3/4) * 5")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 	{
 		const auto& third = children.at(2);
-		const std::vector values{3, 4};
-		CHECK_MODULUS(third, values);
+		const IntVec values{3, 4};
+		CHECK_MODULUS(third, types_uint_2, values);
 	}
 	{
 		const auto& fourth = children.at(3);
-		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth, 5);
 	}
 }
 
@@ -235,20 +234,20 @@ TEST_CASE("1 * (3/4) * 5 * 2")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{3, 4};
-		CHECK_MODULUS(second, values);
+		const IntVec values{3, 4};
+		CHECK_MODULUS(second, types_uint_2, values);
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 	{
 		const auto& fourth = children.at(3);
-		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth, 2);
 	}
 }
 
@@ -303,22 +302,22 @@ TEST_CASE("1 * 3/4 * 5/2")
 			const auto& children_3 = division_3->get_children();
 			{
 				const auto& first_3 = children_3.at(0);
-				const std::vector values{1, 3};
-				CHECK_EXPONENTIATION(first_3, values);
+				const IntVec values{1, 3};
+				CHECK_EXPONENTIATION(first_3, types_uint_2, values);
 			}
 			{
 				const auto& second_3 = children_3.at(1);
-				CHECK_VALUE_LITERAL_NODE(second_3, uint64_t, 4);
+				CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second_3, 4);
 			}
 		}
 		{
 			const auto& second_2 = children_2.at(1);
-			CHECK_VALUE_LITERAL_NODE(second_2, uint64_t, 5);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second_2, 5);
 		}
 	}
 	{
 		const auto& second_1 = children_1.at(1);
-		CHECK_VALUE_LITERAL_NODE(second_1, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second_1, 2);
 	}
 }
 
@@ -355,17 +354,17 @@ TEST_CASE("1 * (3/4) * (5/2)")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{3, 4};
-		CHECK_MODULUS(second, values);
+		const IntVec values{3, 4};
+		CHECK_MODULUS(second, types_uint_2, values);
 	}
 	{
 		const auto& third = children.at(2);
-		const std::vector values{5, 2};
-		CHECK_MODULUS(third, values);
+		const IntVec values{5, 2};
+		CHECK_MODULUS(third, types_uint_2, values);
 	}
 }
 
@@ -401,17 +400,17 @@ TEST_CASE("(1^3) % (4^5) % 2")
 	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 3};
-		CHECK_EXPONENTIATION(first, values);
+		const IntVec values{1, 3};
+		CHECK_EXPONENTIATION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{4, 5};
-		CHECK_EXPONENTIATION(second, values);
+		const IntVec values{4, 5};
+		CHECK_EXPONENTIATION(second, types_uint_2, values);
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 2);
 	}
 }
 
@@ -458,18 +457,18 @@ TEST_CASE("(1^3) % (4^5) * 2")
 		const auto& children_2 = division->get_children();
 		{
 			const auto& first = children_2.at(0);
-			const std::vector values{1, 3};
-			CHECK_EXPONENTIATION(first, values);
+			const IntVec values{1, 3};
+			CHECK_EXPONENTIATION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children_2.at(1);
-			const std::vector values{4, 5};
-			CHECK_EXPONENTIATION(second, values);
+			const IntVec values{4, 5};
+			CHECK_EXPONENTIATION(second, types_uint_2, values);
 		}
 	}
 	{
 		const auto& second = children_1.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 }
 

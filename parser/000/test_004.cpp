@@ -36,7 +36,6 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/utils/error_enum.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
@@ -75,8 +74,8 @@ TEST_CASE("Multiplication of literals (1)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
 		const auto& division = m.node;
-		const std::vector values{1, 1};
-		CHECK_DIVISION(division, values);
+		const IntVec values{1, 1};
+		CHECK_DIVISION(division, types_uint_2, values);
 	}
 
 	v.add_token(token_type_e::Slash, 1);
@@ -102,8 +101,8 @@ TEST_CASE("Multiplication of literals (1)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
 		const auto& division = m.node;
-		const std::vector values{1, 1, 1};
-		CHECK_DIVISION(division, values);
+		const IntVec values{1, 1, 1};
+		CHECK_DIVISION(division, types_uint_3, values);
 	}
 
 	v.add_token(token_type_e::Slash, 1);
@@ -129,8 +128,8 @@ TEST_CASE("Multiplication of literals (1)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
 		const auto& division = m.node;
-		const std::vector values{1, 1, 1, 4};
-		CHECK_DIVISION(division, values);
+		const IntVec values{1, 1, 1, 4};
+		CHECK_DIVISION(division, types_uint_4, values);
 	}
 }
 
@@ -162,12 +161,12 @@ TEST_CASE("Multiplication of literals (2)")
 
 		{
 			const auto& first = children.at(0);
-			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			const std::vector values{2, 3};
-			CHECK_DIVISION(second, values);
+			const IntVec values{2, 3};
+			CHECK_DIVISION(second, types_uint_2, values);
 		}
 	}
 
@@ -191,16 +190,16 @@ TEST_CASE("Multiplication of literals (2)")
 
 		{
 			const auto& first = children.at(0);
-			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			const std::vector values{2, 3};
-			CHECK_DIVISION(second, values);
+			const IntVec values{2, 3};
+			CHECK_DIVISION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_VALUE_LITERAL_NODE(third, uint64_t, 4);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 4);
 		}
 	}
 
@@ -232,29 +231,29 @@ TEST_CASE("Multiplication of literals (2)")
 
 		{
 			const auto& first = children.at(0);
-			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			const std::vector values{2, 3};
-			CHECK_DIVISION(second, values);
+			const IntVec values{2, 3};
+			CHECK_DIVISION(second, types_uint_2, values);
 		}
 		{
 			const auto& child = children.at(2);
-			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 4);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(child, 4);
 		}
 		{
 			const auto& child = children.at(3);
-			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 5);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(child, 5);
 		}
 		{
 			const auto& child = children.at(4);
-			const std::vector values{6, 7};
-			CHECK_DIVISION(child, values);
+			const IntVec values{6, 7};
+			CHECK_DIVISION(child, types_uint_2, values);
 		}
 		{
 			const auto& child = children.at(5);
-			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 8);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(child, 8);
 		}
 	}
 
@@ -312,34 +311,34 @@ TEST_CASE("Multiplication of literals (2)")
 
 		{
 			const auto& first = children.at(0);
-			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			const std::vector values{2, 3};
-			CHECK_DIVISION(second, values);
+			const IntVec values{2, 3};
+			CHECK_DIVISION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_VALUE_LITERAL_NODE(third, uint64_t, 4);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 4);
 		}
 		{
 			const auto& fourth = children.at(3);
-			CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 5);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth, 5);
 		}
 		{
 			const auto& fifth = children.at(4);
-			const std::vector values{6, 7};
-			CHECK_DIVISION(fifth, values);
+			const IntVec values{6, 7};
+			CHECK_DIVISION(fifth, types_uint_2, values);
 		}
 		{
 			const auto& sixth = children.at(5);
-			CHECK_VALUE_LITERAL_NODE(sixth, uint64_t, 8);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(sixth, 8);
 		}
 		{
 			const auto& seventh = children.at(6);
-			const std::vector values{9, 10};
-			CHECK_DIVISION(seventh, values);
+			const IntVec values{9, 10};
+			CHECK_DIVISION(seventh, types_uint_2, values);
 		}
 	}
 }
@@ -369,8 +368,8 @@ TEST_CASE("Unary +")
 	);
 
 	const auto& division = positive->get_child();
-	const std::vector values{1, 2};
-	CHECK_DIVISION(division, values);
+	const IntVec values{1, 2};
+	CHECK_DIVISION(division, types_uint_2, values);
 }
 
 TEST_CASE("Unary -")
@@ -398,8 +397,8 @@ TEST_CASE("Unary -")
 	);
 
 	const auto& division = negative->get_child();
-	const std::vector values{1, 2};
-	CHECK_DIVISION(division, values);
+	const IntVec values{1, 2};
+	CHECK_DIVISION(division, types_uint_2, values);
 }
 
 MAIN_TESTS

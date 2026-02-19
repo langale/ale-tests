@@ -32,9 +32,6 @@
 #include <tests/utils.hpp>
 #include <tests/parser/001/utils.hpp>
 
-#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
-#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
@@ -47,13 +44,9 @@
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
-#include <ale/detail/any_type.hpp>
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
-using StringVec = std::vector<std::string>;
-using BoolVec = std::vector<bool>;
-using IntVec = std::vector<uint64_t>;
 #define error_e ale::parser::error_e
 #define rule_e ale::parser::rule_e
 #define token_type_e ale::lexer::token_type_e
@@ -94,13 +87,12 @@ TEST_CASE("1 + 2 == 3 or 4 == 5 + 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(comp_first, types, values);
+			CHECK_ADDITION(comp_first, types_uint_2, values);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			CHECK_CHILD_NODE(comp_second, int_type, 3);
+			CHECK_CHILD_NODE(comp_second, uint_type, 3);
 		}
 	}
 	{
@@ -112,13 +104,12 @@ TEST_CASE("1 + 2 == 3 or 4 == 5 + 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			CHECK_CHILD_NODE(comp_first, int_type, 4);
+			CHECK_CHILD_NODE(comp_first, uint_type, 4);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_ADDITION(comp_second, types, values);
+			CHECK_ADDITION(comp_second, types_uint_2, values);
 		}
 	}
 }
@@ -158,13 +149,12 @@ TEST_CASE("1 - 2 == 3 or 4 == 5 - 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_SUBTRACTION(comp_first, types, values);
+			CHECK_SUBTRACTION(comp_first, types_uint_2, values);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			CHECK_CHILD_NODE(comp_second, int_type, 3);
+			CHECK_CHILD_NODE(comp_second, uint_type, 3);
 		}
 	}
 	{
@@ -176,13 +166,12 @@ TEST_CASE("1 - 2 == 3 or 4 == 5 - 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			CHECK_CHILD_NODE(comp_first, int_type, 4);
+			CHECK_CHILD_NODE(comp_first, uint_type, 4);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_SUBTRACTION(comp_second, types, values);
+			CHECK_SUBTRACTION(comp_second, types_uint_2, values);
 		}
 	}
 }
@@ -222,13 +211,12 @@ TEST_CASE("1 * 2 == 3 or 4 == 5 * 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_MULTIPLICATION(comp_first, types, values);
+			CHECK_MULTIPLICATION(comp_first, types_uint_2, values);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			CHECK_CHILD_NODE(comp_second, int_type, 3);
+			CHECK_CHILD_NODE(comp_second, uint_type, 3);
 		}
 	}
 	{
@@ -240,13 +228,12 @@ TEST_CASE("1 * 2 == 3 or 4 == 5 * 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			CHECK_CHILD_NODE(comp_first, int_type, 4);
+			CHECK_CHILD_NODE(comp_first, uint_type, 4);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_MULTIPLICATION(comp_second, types, values);
+			CHECK_MULTIPLICATION(comp_second, types_uint_2, values);
 		}
 	}
 }
@@ -286,13 +273,12 @@ TEST_CASE("1 / 2 == 3 or 4 == 5 / 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_DIVISION(comp_first, types, values);
+			CHECK_DIVISION(comp_first, types_uint_2, values);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			CHECK_CHILD_NODE(comp_second, int_type, 3);
+			CHECK_CHILD_NODE(comp_second, uint_type, 3);
 		}
 	}
 	{
@@ -304,13 +290,12 @@ TEST_CASE("1 / 2 == 3 or 4 == 5 / 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			CHECK_CHILD_NODE(comp_first, int_type, 4);
+			CHECK_CHILD_NODE(comp_first, uint_type, 4);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_DIVISION(comp_second, types, values);
+			CHECK_DIVISION(comp_second, types_uint_2, values);
 		}
 	}
 }
@@ -350,13 +335,12 @@ TEST_CASE("1 ^ 2 == 3 or 4 == 5 ^ 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_EXPONENTIATION(comp_first, types, values);
+			CHECK_EXPONENTIATION(comp_first, types_uint_2, values);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			CHECK_CHILD_NODE(comp_second, int_type, 3);
+			CHECK_CHILD_NODE(comp_second, uint_type, 3);
 		}
 	}
 	{
@@ -368,13 +352,12 @@ TEST_CASE("1 ^ 2 == 3 or 4 == 5 ^ 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			CHECK_CHILD_NODE(comp_first, int_type, 4);
+			CHECK_CHILD_NODE(comp_first, uint_type, 4);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_EXPONENTIATION(comp_second, types, values);
+			CHECK_EXPONENTIATION(comp_second, types_uint_2, values);
 		}
 	}
 }
@@ -414,13 +397,12 @@ TEST_CASE("1 % 2 == 3 or 4 == 5 % 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_MODULUS(comp_first, types, values);
+			CHECK_MODULUS(comp_first, types_uint_2, values);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			CHECK_CHILD_NODE(comp_second, int_type, 3);
+			CHECK_CHILD_NODE(comp_second, uint_type, 3);
 		}
 	}
 	{
@@ -432,13 +414,12 @@ TEST_CASE("1 % 2 == 3 or 4 == 5 % 6")
 		const auto& comp_children_lt = comp->get_children();
 		{
 			const auto& comp_first = comp_children_lt.at(0);
-			CHECK_CHILD_NODE(comp_first, int_type, 4);
+			CHECK_CHILD_NODE(comp_first, uint_type, 4);
 		}
 		{
 			const auto& comp_second = comp_children_lt.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_MODULUS(comp_second, types, values);
+			CHECK_MODULUS(comp_second, types_uint_2, values);
 		}
 	}
 }

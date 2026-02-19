@@ -31,7 +31,6 @@
 
 #include <tests/utils.hpp>
 
-#include <ale/detail/any_type.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
 using MatchError = ale::parser::MatchError;

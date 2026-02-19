@@ -36,7 +36,6 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
 using MatchError = ale::parser::MatchError;
@@ -70,12 +69,12 @@ TEST_CASE("1 + 2 - 3")
 	const auto& children = subtraction->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 2};
-		CHECK_ADDITION(first, values);
+		const IntVec values{1, 2};
+		CHECK_ADDITION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 3);
 	}
 }
 
@@ -103,12 +102,12 @@ TEST_CASE("1 - 2 + 3")
 	const auto& children = addition->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 2};
-		CHECK_SUBTRACTION(first, values);
+		const IntVec values{1, 2};
+		CHECK_SUBTRACTION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 3);
 	}
 }
 
@@ -147,17 +146,17 @@ TEST_CASE("1 - 2 + 3 - 4")
 		const auto& addition_2_children = addition_2->get_children();
 		{
 			const auto& first_addition = addition_2_children.at(0);
-			const std::vector values{1, 2};
-			CHECK_SUBTRACTION(first_addition, values);
+			const IntVec values{1, 2};
+			CHECK_SUBTRACTION(first_addition, types_uint_2, values);
 		}
 		{
 			const auto& second = addition_2_children.at(1);
-			CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 3);
 		}
 	}
 	{
 		const auto& second = subtraction_1_children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 4);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 4);
 	}
 }
 
@@ -197,17 +196,17 @@ TEST_CASE("1 + 2 - 3 + 4")
 		const auto& subtraction_2_children = subtraction_2->get_children();
 		{
 			const auto& first_subtraction = subtraction_2_children.at(0);
-			const std::vector values{1, 2};
-			CHECK_ADDITION(first_subtraction, values);
+			const IntVec values{1, 2};
+			CHECK_ADDITION(first_subtraction, types_uint_2, values);
 		}
 		{
 			const auto& second = subtraction_2_children.at(1);
-			CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 3);
 		}
 	}
 	{
 		const auto& second = addition_1_children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 4);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 4);
 	}
 }
 
@@ -234,7 +233,7 @@ TEST_CASE("2 + - 3")
 	const auto& addition_children = addition->get_children();
 	{
 		const auto& first = addition_children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 2);
 	}
 	{
 		const auto& second = addition_children.at(1);
@@ -244,8 +243,8 @@ TEST_CASE("2 + - 3")
 		CHECK_NE(negative, nullptr);
 
 		const auto& node = negative->get_child();
-		CHECK_EQ(node->get_node_type(), node_type_e::Literal);
-		CHECK_VALUE_LITERAL_NODE(node, uint64_t, 3);
+		CHECK_EQ(node->get_node_type(), node_type_e::Literal_Unsigned_Integer);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(node, 3);
 	}
 }
 

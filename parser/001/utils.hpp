@@ -31,8 +31,11 @@
 
 #pragma once
 
-static constexpr std::string bool_type = "bool";
-static constexpr std::string int_type = "uint64";
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
+#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
+#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
 
 #define CHECK_TRUE_NODE(N)                                                     \
 	CHECK_NE(N, nullptr);                                                      \
@@ -46,14 +49,33 @@ static constexpr std::string int_type = "uint64";
 	const auto false_m = DYNAMIC_CAST(ale::ast::FalseNode, N);                 \
 	CHECK_NE(false_m, nullptr);
 
-#define CHECK_VALUE_LITERAL_NODE(N, type, actual_value)                        \
+#define CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value)             \
 	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal);                        \
-	const auto literal_m = DYNAMIC_CAST(ale::ast::LiteralNode, N);             \
+	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);       \
+	const auto literal_m =                                                     \
+		dynamic_cast<const ale::ast::LiteralUnsignedIntegerNode * const>(      \
+			N.get()                                                            \
+		);                                                                     \
 	CHECK_NE(literal_m, nullptr);                                              \
-	const auto& value_any_m = literal_m->get_value();                          \
-	CHECK(ale::detail::is_type<type>(value_any_m));                            \
-	CHECK_EQ(std::any_cast<type>(value_any_m), actual_value);
+	CHECK_EQ(literal_m->get_value(), actual_value);
+
+#define CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value)               \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);         \
+	const auto literal_m =                                                     \
+		dynamic_cast<const ale::ast::LiteralSignedIntegerNode * const>(        \
+			N.get()                                                            \
+		);                                                                     \
+	CHECK_NE(literal_m, nullptr);                                              \
+	CHECK_EQ(literal_m->get_value(), actual_value);
+
+#define CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value)                      \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Decimal);                \
+	const auto literal_m =                                                     \
+		dynamic_cast<const ale::ast::LiteralDecimalNode * const>(N.get());     \
+	CHECK_NE(literal_m, nullptr);                                              \
+	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_BOOLEAN_LITERAL_NODE(N, actual_value)                            \
 	CHECK_NE(N, nullptr);                                                      \
@@ -65,21 +87,29 @@ static constexpr std::string int_type = "uint64";
 	}                                                                          \
 	else {                                                                     \
 		if (actual_value) {                                                    \
+			CHECK_EQ(N->get_node_type(), node_type_e::Literal_True);           \
 			const auto true_m = DYNAMIC_CAST(ale::ast::TrueNode, N);           \
 			CHECK_NE(true_m, nullptr);                                         \
 		}                                                                      \
 		else {                                                                 \
+			CHECK_EQ(N->get_node_type(), node_type_e::Literal_False);          \
 			const auto false_m = DYNAMIC_CAST(ale::ast::FalseNode, N);         \
 			CHECK_NE(false_m, nullptr);                                        \
 		}                                                                      \
 	}
 
-#define CHECK_CHILD_NODE(N, type, value)                                       \
+#define CHECK_CHILD_NODE(N, type, actual_value)                                \
 	if (type == bool_type) {                                                   \
-		CHECK_BOOLEAN_LITERAL_NODE(N, value);                                  \
+		CHECK_BOOLEAN_LITERAL_NODE(N, actual_value);                           \
+	}                                                                          \
+	else if (type == double_type) {                                            \
+		CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value);                     \
 	}                                                                          \
 	else if (type == int_type) {                                               \
-		CHECK_VALUE_LITERAL_NODE(N, uint64_t, value);                          \
+		CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value);              \
+	}                                                                          \
+	else if (type == uint_type) {                                              \
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value);            \
 	}                                                                          \
 	else {                                                                     \
 		CHECK(false);                                                          \
@@ -92,6 +122,7 @@ static constexpr std::string int_type = "uint64";
 	CHECK_CHILD_NODE(literal_node_m, type, actual_value);
 
 #define CHECK_CHILDREN(expression, types, values)                              \
+	CHECK_EQ(types.size(), values.size());                                     \
 	CHECK_NE(expression, nullptr);                                             \
 	CHECK_EQ(expression->get_num_children(), values.size());                   \
 	CHECK_EQ(expression->get_num_children(), types.size());                    \

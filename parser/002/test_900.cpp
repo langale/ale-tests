@@ -31,7 +31,6 @@
 
 #include <tests/utils.hpp>
 
-#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variables.hpp>

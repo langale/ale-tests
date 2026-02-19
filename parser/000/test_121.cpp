@@ -36,7 +36,6 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
 using MatchError = ale::parser::MatchError;
@@ -71,12 +70,12 @@ TEST_CASE("1 * 2^3")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{2, 3};
-		CHECK_EXPONENTIATION(second, values);
+		const IntVec values{2, 3};
+		CHECK_EXPONENTIATION(second, types_uint_2, values);
 	}
 }
 
@@ -107,16 +106,16 @@ TEST_CASE("1 * 2 * 3^4")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 	{
 		const auto& third = children.at(2);
-		const std::vector values{3, 4};
-		CHECK_EXPONENTIATION(third, values);
+		const IntVec values{3, 4};
+		CHECK_EXPONENTIATION(third, types_uint_2, values);
 	}
 }
 
@@ -149,16 +148,16 @@ TEST_CASE("1 * 2 * (3^4)")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 	{
 		const auto& third = children.at(2);
-		const std::vector values{3, 4};
-		CHECK_EXPONENTIATION(third, values);
+		const IntVec values{3, 4};
+		CHECK_EXPONENTIATION(third, types_uint_2, values);
 	}
 }
 
@@ -193,20 +192,20 @@ TEST_CASE("1 * 2 * (3^4) * 5")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 	{
 		const auto& third = children.at(2);
-		const std::vector values{3, 4};
-		CHECK_EXPONENTIATION(third, values);
+		const IntVec values{3, 4};
+		CHECK_EXPONENTIATION(third, types_uint_2, values);
 	}
 	{
 		const auto& fourth = children.at(3);
-		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth, 5);
 	}
 }
 
@@ -239,20 +238,20 @@ TEST_CASE("1 * 2 * 3^4 * 5")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 	{
 		const auto& third = children.at(2);
-		const std::vector values{3, 4};
-		CHECK_EXPONENTIATION(third, values);
+		const IntVec values{3, 4};
+		CHECK_EXPONENTIATION(third, types_uint_2, values);
 	}
 	{
 		const auto& fourth = children.at(3);
-		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth, 5);
 	}
 }
 
@@ -287,20 +286,20 @@ TEST_CASE("1 * (3^4) * 5 * 2")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{3, 4};
-		CHECK_EXPONENTIATION(second, values);
+		const IntVec values{3, 4};
+		CHECK_EXPONENTIATION(second, types_uint_2, values);
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 	{
 		const auto& fourth = children.at(3);
-		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth, 2);
 	}
 }
 
@@ -333,17 +332,17 @@ TEST_CASE("1 * 3^4 * 5^2")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{3, 4};
-		CHECK_EXPONENTIATION(second, values);
+		const IntVec values{3, 4};
+		CHECK_EXPONENTIATION(second, types_uint_2, values);
 	}
 	{
 		const auto& third = children.at(2);
-		const std::vector values{5, 2};
-		CHECK_EXPONENTIATION(third, values);
+		const IntVec values{5, 2};
+		CHECK_EXPONENTIATION(third, types_uint_2, values);
 	}
 }
 
@@ -376,17 +375,17 @@ TEST_CASE("1 * (3^4) * (5/2)")
 	const auto& children = multiplication->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{3, 4};
-		CHECK_EXPONENTIATION(second, values);
+		const IntVec values{3, 4};
+		CHECK_EXPONENTIATION(second, types_uint_2, values);
 	}
 	{
 		const auto& third = children.at(2);
-		const std::vector values{5, 2};
-		CHECK_EXPONENTIATION(third, values);
+		const IntVec values{5, 2};
+		CHECK_EXPONENTIATION(third, types_uint_2, values);
 	}
 }
 
@@ -423,17 +422,17 @@ TEST_CASE("(1*3) ^ (4*5) ^ 2")
 	const auto& children = exponentiation->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 3};
-		CHECK_MULTIPLICATION(first, values);
+		const IntVec values{1, 3};
+		CHECK_MULTIPLICATION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{4, 5};
-		CHECK_MULTIPLICATION(second, values);
+		const IntVec values{4, 5};
+		CHECK_MULTIPLICATION(second, types_uint_2, values);
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 2);
 	}
 }
 
@@ -482,18 +481,18 @@ TEST_CASE("(1*3) ^ (4*5) * 2")
 		const auto& children_2 = exponentiation->get_children();
 		{
 			const auto& first = children_2.at(0);
-			const std::vector values{1, 3};
-			CHECK_MULTIPLICATION(first, values);
+			const IntVec values{1, 3};
+			CHECK_MULTIPLICATION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children_2.at(1);
-			const std::vector values{4, 5};
-			CHECK_MULTIPLICATION(second, values);
+			const IntVec values{4, 5};
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 	}
 	{
 		const auto& second = children_1.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 }
 

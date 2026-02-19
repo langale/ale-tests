@@ -32,7 +32,6 @@
 #include <tests/utils.hpp>
 #include <tests/parser/000/utils.hpp>
 
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
 #include <ale/detail/any_type.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
@@ -58,8 +57,8 @@ TEST_CASE("1 / 2")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2};
-	CHECK_DIVISION(m.node, values);
+	const IntVec values{1, 2};
+	CHECK_DIVISION(m.node, types_uint_2, values);
 }
 
 TEST_CASE("(1 / 2)")
@@ -76,8 +75,8 @@ TEST_CASE("(1 / 2)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2};
-	CHECK_DIVISION(m.node, values);
+	const IntVec values{1, 2};
+	CHECK_DIVISION(m.node, types_uint_2, values);
 }
 
 TEST_CASE("(1 / 2 / 3)")
@@ -96,8 +95,8 @@ TEST_CASE("(1 / 2 / 3)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3};
-	CHECK_DIVISION(m.node, values);
+	const IntVec values{1, 2, 3};
+	CHECK_DIVISION(m.node, types_uint_3, values);
 }
 
 TEST_CASE("(1 / 2) / 3")
@@ -123,12 +122,12 @@ TEST_CASE("(1 / 2) / 3")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 2};
-		CHECK_DIVISION(first, values);
+		const IntVec values{1, 2};
+		CHECK_DIVISION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_LITERAL_NODE(second, uint64_t, 3);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 3);
 	}
 }
 
@@ -149,8 +148,8 @@ TEST_CASE("1 / (2) / 3")
 	auto m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	const std::vector values{1, 2, 3};
-	CHECK_DIVISION(n, values);
+	const IntVec values{1, 2, 3};
+	CHECK_DIVISION(n, types_uint_3, values);
 }
 
 TEST_CASE("1 / (2 / 3)")
@@ -176,12 +175,12 @@ TEST_CASE("1 / (2 / 3)")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{2, 3};
-		CHECK_DIVISION(second, values);
+		const IntVec values{2, 3};
+		CHECK_DIVISION(second, types_uint_2, values);
 	}
 }
 
@@ -212,13 +211,13 @@ TEST_CASE("(1 / 2) / (3 / 4)")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 2};
-		CHECK_DIVISION(first, values);
+		const IntVec values{1, 2};
+		CHECK_DIVISION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{3, 4};
-		CHECK_DIVISION(second, values);
+		const IntVec values{3, 4};
+		CHECK_DIVISION(second, types_uint_2, values);
 	}
 }
 
@@ -251,13 +250,13 @@ TEST_CASE("(1 / 2) / (3 / 4 / 5)")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 2};
-		CHECK_DIVISION(first, values);
+		const IntVec values{1, 2};
+		CHECK_DIVISION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{3, 4, 5};
-		CHECK_DIVISION(second, values);
+		const IntVec values{3, 4, 5};
+		CHECK_DIVISION(second, types_uint_3, values);
 	}
 }
 
@@ -292,17 +291,17 @@ TEST_CASE("(1 / 2) / (3 / 4 / 5) / 6")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 2};
-		CHECK_DIVISION(first, values);
+		const IntVec values{1, 2};
+		CHECK_DIVISION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{3, 4, 5};
-		CHECK_DIVISION(second, values);
+		const IntVec values{3, 4, 5};
+		CHECK_DIVISION(second, types_uint_3, values);
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 6);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 6);
 	}
 }
 
@@ -339,21 +338,21 @@ TEST_CASE("(1 / 2) / (3 / 4 / 5) / 6 / 7")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 2};
-		CHECK_DIVISION(first, values);
+		const IntVec values{1, 2};
+		CHECK_DIVISION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{3, 4, 5};
-		CHECK_DIVISION(second, values);
+		const IntVec values{3, 4, 5};
+		CHECK_DIVISION(second, types_uint_3, values);
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_LITERAL_NODE(third, uint64_t, 6);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 6);
 	}
 	{
 		const auto& fourth = children.at(3);
-		CHECK_VALUE_LITERAL_NODE(fourth, uint64_t, 7);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth, 7);
 	}
 }
 
@@ -392,18 +391,18 @@ TEST_CASE("(1 / 2) / (3 / 4 / 5) / (6 / 7)")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		const std::vector values{1, 2};
-		CHECK_DIVISION(first, values);
+		const IntVec values{1, 2};
+		CHECK_DIVISION(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const std::vector values{3, 4, 5};
-		CHECK_DIVISION(second, values);
+		const IntVec values{3, 4, 5};
+		CHECK_DIVISION(second, types_uint_3, values);
 	}
 	{
 		const auto& third = children.at(2);
-		const std::vector values{6, 7};
-		CHECK_DIVISION(third, values);
+		const IntVec values{6, 7};
+		CHECK_DIVISION(third, types_uint_2, values);
 	}
 }
 

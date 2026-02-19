@@ -32,21 +32,14 @@
 #include <tests/utils.hpp>
 #include <tests/parser/001/utils.hpp>
 
-#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
-#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
-#include <ale/detail/any_type.hpp>
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
-using StringVec = std::vector<std::string>;
-using BoolVec = std::vector<bool>;
-using IntVec = std::vector<uint64_t>;
 #define error_e ale::parser::error_e
 #define rule_e ale::parser::rule_e
 #define token_type_e ale::lexer::token_type_e
@@ -64,9 +57,8 @@ TEST_CASE("true or false")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	const StringVec types{bool_type, bool_type};
 	const BoolVec values{true, false};
-	CHECK_OR(m.node, types, values);
+	CHECK_OR(m.node, types_bool_2, values);
 }
 
 TEST_CASE("true or false or true")
@@ -83,9 +75,8 @@ TEST_CASE("true or false or true")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	const StringVec types{bool_type, bool_type, bool_type};
 	const BoolVec values{true, false, true};
-	CHECK_OR(m.node, types, values);
+	CHECK_OR(m.node, types_bool_3, values);
 }
 
 TEST_CASE("1 or 2")
@@ -100,9 +91,8 @@ TEST_CASE("1 or 2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	const StringVec types{int_type, int_type};
 	const IntVec values{1, 2};
-	CHECK_OR(m.node, types, values);
+	CHECK_OR(m.node, types_uint_2, values);
 }
 
 TEST_CASE("1 or 2 or 3")
@@ -119,9 +109,8 @@ TEST_CASE("1 or 2 or 3")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	const StringVec types{int_type, int_type, int_type};
 	const IntVec values{1, 2, 3};
-	CHECK_OR(m.node, types, values);
+	CHECK_OR(m.node, types_uint_3, values);
 }
 
 MAIN_TESTS

@@ -32,7 +32,6 @@
 #include <tests/utils.hpp>
 #include <tests/parser/000/utils.hpp>
 
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
 #include <ale/detail/any_type.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
@@ -55,7 +54,7 @@ TEST_CASE("(1)")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_VALUE_LITERAL_NODE(m.node, uint64_t, 1);
+	CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(m.node,1);
 }
 
 TEST_CASE("(1 + 2)")
@@ -72,8 +71,8 @@ TEST_CASE("(1 + 2)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2};
+	CHECK_ADDITION(m.node, types_uint_2, values);
 }
 
 TEST_CASE("(1 + (2 + 3))")
@@ -94,8 +93,8 @@ TEST_CASE("(1 + (2 + 3))")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3};
+	CHECK_ADDITION(m.node, types_uint_3, values);
 }
 
 TEST_CASE("1 + (2 + 3)")
@@ -114,8 +113,8 @@ TEST_CASE("1 + (2 + 3)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3};
+	CHECK_ADDITION(m.node, types_uint_3, values);
 }
 
 TEST_CASE("(1 + 2) + 3")
@@ -134,8 +133,8 @@ TEST_CASE("(1 + 2) + 3")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3};
+	CHECK_ADDITION(m.node, types_uint_3, values);
 }
 
 TEST_CASE("(1 + 2) + 3 + 4")
@@ -156,8 +155,8 @@ TEST_CASE("(1 + 2) + 3 + 4")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4};
+	CHECK_ADDITION(m.node, types_uint_4, values);
 }
 
 TEST_CASE("(1 + 2) + (3 + 4)")
@@ -180,8 +179,8 @@ TEST_CASE("(1 + 2) + (3 + 4)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4};
+	CHECK_ADDITION(m.node, types_uint_4, values);
 }
 
 TEST_CASE("1 + 2 + 3 + 4")
@@ -200,8 +199,8 @@ TEST_CASE("1 + 2 + 3 + 4")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4};
+	CHECK_ADDITION(m.node, types_uint_4, values);
 }
 
 TEST_CASE("1 + (2 + 3) + 4")
@@ -222,8 +221,8 @@ TEST_CASE("1 + (2 + 3) + 4")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4};
+	CHECK_ADDITION(m.node, types_uint_4, values);
 }
 
 TEST_CASE("(1 + (2 + 3) + 4)")
@@ -246,8 +245,8 @@ TEST_CASE("(1 + (2 + 3) + 4)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4};
+	CHECK_ADDITION(m.node, types_uint_4, values);
 }
 
 TEST_CASE("1 + (2 + 3) + 4 + (5 + 6 + 7 + 8)")
@@ -278,8 +277,8 @@ TEST_CASE("1 + (2 + 3) + 4 + (5 + 6 + 7 + 8)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4, 5, 6, 7, 8};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
+	CHECK_ADDITION(m.node, types_uint_8, values);
 }
 
 TEST_CASE("1 + (2 + 3) + 4 + (5 + 6) + (7 + 8)")
@@ -312,8 +311,8 @@ TEST_CASE("1 + (2 + 3) + 4 + (5 + 6) + (7 + 8)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4, 5, 6, 7, 8};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
+	CHECK_ADDITION(m.node, types_uint_8, values);
 }
 
 TEST_CASE("1 + (2 + 3) + 4 + ((5 + 6) + (7 + 8))")
@@ -348,8 +347,8 @@ TEST_CASE("1 + (2 + 3) + 4 + ((5 + 6) + (7 + 8))")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4, 5, 6, 7, 8};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
+	CHECK_ADDITION(m.node, types_uint_8, values);
 }
 
 TEST_CASE("1 + ((2 + 3) + 4) + ((5 + 6) + (7 + 8))")
@@ -386,8 +385,8 @@ TEST_CASE("1 + ((2 + 3) + 4) + ((5 + 6) + (7 + 8))")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4, 5, 6, 7, 8};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
+	CHECK_ADDITION(m.node, types_uint_8, values);
 }
 
 TEST_CASE("(1 + (2 + 3) + 4) + ((5 + 6) + (7 + 8))")
@@ -424,8 +423,8 @@ TEST_CASE("(1 + (2 + 3) + 4) + ((5 + 6) + (7 + 8))")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4, 5, 6, 7, 8};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
+	CHECK_ADDITION(m.node, types_uint_8, values);
 }
 
 TEST_CASE("((1 + (2 + 3) + 4) + ((5 + 6) + (7 + 8)))")
@@ -464,8 +463,8 @@ TEST_CASE("((1 + (2 + 3) + 4) + ((5 + 6) + (7 + 8)))")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4, 5, 6, 7, 8};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
+	CHECK_ADDITION(m.node, types_uint_8, values);
 }
 
 TEST_CASE("(1 + 2) + (3 + 4 + 5) + (6 + 7)")
@@ -496,8 +495,8 @@ TEST_CASE("(1 + 2) + (3 + 4 + 5) + (6 + 7)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const std::vector values{1, 2, 3, 4, 5, 6, 7};
-	CHECK_ADDITION(m.node, values);
+	const IntVec values{1, 2, 3, 4, 5, 6, 7};
+	CHECK_ADDITION(m.node, types_uint_7, values);
 }
 
 MAIN_TESTS

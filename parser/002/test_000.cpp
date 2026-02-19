@@ -34,13 +34,11 @@
 
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variables.hpp>
-#include <ale/detail/any_type.hpp>
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
@@ -138,7 +136,7 @@ TEST_CASE("a_{1}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_CHILD_NODE(first, int_type, 1);
+			CHECK_CHILD_NODE(first, uint_type, 1);
 		}
 	}
 	{
@@ -156,7 +154,7 @@ TEST_CASE("a_{1}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_CHILD_NODE(first, int_type, 1);
+			CHECK_CHILD_NODE(first, uint_type, 1);
 		}
 	}
 }
@@ -242,11 +240,11 @@ TEST_CASE("a_{1}_{2}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_CHILD_NODE(first, int_type, 1);
+			CHECK_CHILD_NODE(first, uint_type, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			CHECK_CHILD_NODE(second, int_type, 2);
+			CHECK_CHILD_NODE(second, uint_type, 2);
 		}
 	}
 	{
@@ -264,11 +262,11 @@ TEST_CASE("a_{1}_{2}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_CHILD_NODE(first, int_type, 1);
+			CHECK_CHILD_NODE(first, uint_type, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			CHECK_CHILD_NODE(second, int_type, 2);
+			CHECK_CHILD_NODE(second, uint_type, 2);
 		}
 	}
 }
@@ -379,15 +377,15 @@ TEST_CASE("a_{1}_{2}_{3}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_CHILD_NODE(first, int_type, 1);
+			CHECK_CHILD_NODE(first, uint_type, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			CHECK_CHILD_NODE(second, int_type, 2);
+			CHECK_CHILD_NODE(second, uint_type, 2);
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_CHILD_NODE(third, int_type, 3);
+			CHECK_CHILD_NODE(third, uint_type, 3);
 		}
 	}
 	{
@@ -405,15 +403,15 @@ TEST_CASE("a_{1}_{2}_{3}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_CHILD_NODE(first, int_type, 1);
+			CHECK_CHILD_NODE(first, uint_type, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			CHECK_CHILD_NODE(second, int_type, 2);
+			CHECK_CHILD_NODE(second, uint_type, 2);
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_CHILD_NODE(third, int_type, 3);
+			CHECK_CHILD_NODE(third, uint_type, 3);
 		}
 	}
 }

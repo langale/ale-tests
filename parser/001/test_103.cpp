@@ -32,15 +32,11 @@
 #include <tests/utils.hpp>
 #include <tests/parser/001/utils.hpp>
 
-#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
-#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/unary_nodes/NegationNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
-#include <ale/detail/any_type.hpp>
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
@@ -101,7 +97,7 @@ TEST_CASE("(not 1)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	CHECK_UNARY_NODE(m.node, ale::ast::NegationNode, int_type, true);
+	CHECK_UNARY_NODE(m.node, ale::ast::NegationNode, uint_type, true);
 }
 
 TEST_CASE("(not not 2)")
@@ -122,7 +118,7 @@ TEST_CASE("(not not 2)")
 	auto neg = DYNAMIC_CAST(ale::ast::NegationNode, m.node);
 	CHECK_NE(neg, nullptr);
 
-	CHECK_UNARY_NODE(neg->get_child(), ale::ast::NegationNode, int_type, 2);
+	CHECK_UNARY_NODE(neg->get_child(), ale::ast::NegationNode, uint_type, 2);
 }
 
 MAIN_TESTS

@@ -37,7 +37,6 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/utils/error_enum.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
@@ -74,8 +73,8 @@ TEST_CASE("Addition of literals (1)")
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 3);
 
-		const std::vector values{1, 1};
-		CHECK_ADDITION(m.node, values);
+		const IntVec values{1, 1};
+		CHECK_ADDITION(m.node, types_uint_2, values);
 	}
 
 	v.add_token(token_type_e::Plus, 1);
@@ -99,8 +98,8 @@ TEST_CASE("Addition of literals (1)")
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 5);
 
-		const std::vector values{1, 1, 1};
-		CHECK_ADDITION(m.node, values);
+		const IntVec values{1, 1, 1};
+		CHECK_ADDITION(m.node, types_uint_3, values);
 	}
 
 	v.add_token(token_type_e::Plus, 1);
@@ -124,8 +123,8 @@ TEST_CASE("Addition of literals (1)")
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
 
-		const std::vector values{1, 1, 1, 4};
-		CHECK_ADDITION(m.node, values);
+		const IntVec values{1, 1, 1, 4};
+		CHECK_ADDITION(m.node, types_uint_4, values);
 	}
 }
 
@@ -148,8 +147,8 @@ TEST_CASE("Addition of literals (2)")
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
 
-		const std::vector values{1, 2, 3};
-		CHECK_ADDITION(m.node, values);
+		const IntVec values{1, 2, 3};
+		CHECK_ADDITION(m.node, types_uint_3, values);
 	}
 
 	v.add_token(token_type_e::Plus, 1);
@@ -163,8 +162,8 @@ TEST_CASE("Addition of literals (2)")
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 9);
 
-		const std::vector values{1, 2, 3, 4};
-		CHECK_ADDITION(m.node, values);
+		const IntVec values{1, 2, 3, 4};
+		CHECK_ADDITION(m.node, types_uint_4, values);
 	}
 
 	v.add_token(token_type_e::Plus, 1);
@@ -186,8 +185,8 @@ TEST_CASE("Addition of literals (2)")
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 19);
 
-		const std::vector values{1, 2, 3, 4, 5, 6, 7, 8};
-		CHECK_ADDITION(m.node, values);
+		const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
+		CHECK_ADDITION(m.node, types_uint_8, values);
 	}
 
 	v.add_token(token_type_e::Plus, 1);
@@ -234,9 +233,8 @@ TEST_CASE("Addition of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 25);
-
-		const std::vector values{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-		CHECK_ADDITION(m.node, values);
+		const IntVec values{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+		CHECK_ADDITION(m.node, types_uint_10, values);
 	}
 }
 
@@ -261,8 +259,9 @@ TEST_CASE("Unary +")
 	CHECK_NE(positive, nullptr);
 
 	const auto& node = positive->get_child();
-	const std::vector values{1, 2};
-	CHECK_ADDITION(node, values);
+
+	const IntVec values{1, 2};
+	CHECK_ADDITION(node, types_uint_2, values);
 }
 
 TEST_CASE("Unary -")
@@ -286,8 +285,9 @@ TEST_CASE("Unary -")
 	CHECK_NE(negative, nullptr);
 
 	const auto& node = negative->get_child();
-	const std::vector values{1, 2};
-	CHECK_ADDITION(node, values);
+
+	const IntVec values{1, 2};
+	CHECK_ADDITION(node, types_uint_2, values);
 }
 
 MAIN_TESTS

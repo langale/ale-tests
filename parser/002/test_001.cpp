@@ -34,7 +34,6 @@
 
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
@@ -51,9 +50,6 @@
 using UnmatchedRule = ale::parser::UnmatchedRule;
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
-using StringVec = std::vector<std::string>;
-using BoolVec = std::vector<bool>;
-using IntVec = std::vector<uint64_t>;
 #define error_e ale::parser::error_e
 #define rule_e ale::parser::rule_e
 #define token_type_e ale::lexer::token_type_e
@@ -132,9 +128,8 @@ TEST_CASE("a_{1 + 2}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 	}
 	{
@@ -152,9 +147,8 @@ TEST_CASE("a_{1 + 2}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 	}
 }
@@ -272,15 +266,13 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{3, 4};
-			CHECK_MULTIPLICATION(second, types, values);
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 	}
 	{
@@ -298,15 +290,13 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{3, 4};
-			CHECK_MULTIPLICATION(second, types, values);
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 	}
 }
@@ -459,21 +449,18 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{3, 4};
-			CHECK_MULTIPLICATION(second, types, values);
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_DIVISION(third, types, values);
+			CHECK_DIVISION(third, types_uint_2, values);
 		}
 	}
 	{
@@ -491,21 +478,18 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{3, 4};
-			CHECK_MULTIPLICATION(second, types, values);
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_DIVISION(third, types, values);
+			CHECK_DIVISION(third, types_uint_2, values);
 		}
 	}
 }
@@ -699,27 +683,23 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{3, 4};
-			CHECK_MULTIPLICATION(second, types, values);
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_DIVISION(third, types, values);
+			CHECK_DIVISION(third, types_uint_2, values);
 		}
 		{
 			const auto& fourth = children.at(3);
-			const StringVec types{int_type, int_type};
 			const IntVec values{7, 8};
-			CHECK_SUBTRACTION(fourth, types, values);
+			CHECK_SUBTRACTION(fourth, types_uint_2, values);
 		}
 	}
 	{
@@ -737,27 +717,23 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{3, 4};
-			CHECK_MULTIPLICATION(second, types, values);
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_DIVISION(third, types, values);
+			CHECK_DIVISION(third, types_uint_2, values);
 		}
 		{
 			const auto& fourth = children.at(3);
-			const StringVec types{int_type, int_type};
 			const IntVec values{7, 8};
-			CHECK_SUBTRACTION(fourth, types, values);
+			CHECK_SUBTRACTION(fourth, types_uint_2, values);
 		}
 	}
 }
@@ -998,33 +974,28 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{3, 4};
-			CHECK_MULTIPLICATION(second, types, values);
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_DIVISION(third, types, values);
+			CHECK_DIVISION(third, types_uint_2, values);
 		}
 		{
 			const auto& fourth = children.at(3);
-			const StringVec types{int_type, int_type};
 			const IntVec values{7, 8};
-			CHECK_SUBTRACTION(fourth, types, values);
+			CHECK_SUBTRACTION(fourth, types_uint_2, values);
 		}
 		{
 			const auto& fifth = children.at(4);
-			const StringVec types{int_type, int_type};
 			const IntVec values{9, 10};
-			CHECK_EXPONENTIATION(fifth, types, values);
+			CHECK_EXPONENTIATION(fifth, types_uint_2, values);
 		}
 	}
 	{
@@ -1042,33 +1013,28 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{3, 4};
-			CHECK_MULTIPLICATION(second, types, values);
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_DIVISION(third, types, values);
+			CHECK_DIVISION(third, types_uint_2, values);
 		}
 		{
 			const auto& fourth = children.at(3);
-			const StringVec types{int_type, int_type};
 			const IntVec values{7, 8};
-			CHECK_SUBTRACTION(fourth, types, values);
+			CHECK_SUBTRACTION(fourth, types_uint_2, values);
 		}
 		{
 			const auto& fifth = children.at(4);
-			const StringVec types{int_type, int_type};
 			const IntVec values{9, 10};
-			CHECK_EXPONENTIATION(fifth, types, values);
+			CHECK_EXPONENTIATION(fifth, types_uint_2, values);
 		}
 	}
 }
@@ -1356,39 +1322,33 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{3, 4};
-			CHECK_MULTIPLICATION(second, types, values);
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_DIVISION(third, types, values);
+			CHECK_DIVISION(third, types_uint_2, values);
 		}
 		{
 			const auto& fourth = children.at(3);
-			const StringVec types{int_type, int_type};
 			const IntVec values{7, 8};
-			CHECK_SUBTRACTION(fourth, types, values);
+			CHECK_SUBTRACTION(fourth, types_uint_2, values);
 		}
 		{
 			const auto& fifth = children.at(4);
-			const StringVec types{int_type, int_type};
 			const IntVec values{9, 10};
-			CHECK_EXPONENTIATION(fifth, types, values);
+			CHECK_EXPONENTIATION(fifth, types_uint_2, values);
 		}
 		{
 			const auto& sixth = children.at(5);
-			const StringVec types{int_type, int_type};
 			const IntVec values{11, 12};
-			CHECK_MODULUS(sixth, types, values);
+			CHECK_MODULUS(sixth, types_uint_2, values);
 		}
 	}
 	{
@@ -1406,39 +1366,33 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		const auto& children = n->get_children();
 		{
 			const auto& first = children.at(0);
-			const StringVec types{int_type, int_type};
 			const IntVec values{1, 2};
-			CHECK_ADDITION(first, types, values);
+			CHECK_ADDITION(first, types_uint_2, values);
 		}
 		{
 			const auto& second = children.at(1);
-			const StringVec types{int_type, int_type};
 			const IntVec values{3, 4};
-			CHECK_MULTIPLICATION(second, types, values);
+			CHECK_MULTIPLICATION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			const StringVec types{int_type, int_type};
 			const IntVec values{5, 6};
-			CHECK_DIVISION(third, types, values);
+			CHECK_DIVISION(third, types_uint_2, values);
 		}
 		{
 			const auto& fourth = children.at(3);
-			const StringVec types{int_type, int_type};
 			const IntVec values{7, 8};
-			CHECK_SUBTRACTION(fourth, types, values);
+			CHECK_SUBTRACTION(fourth, types_uint_2, values);
 		}
 		{
 			const auto& fifth = children.at(4);
-			const StringVec types{int_type, int_type};
 			const IntVec values{9, 10};
-			CHECK_EXPONENTIATION(fifth, types, values);
+			CHECK_EXPONENTIATION(fifth, types_uint_2, values);
 		}
 		{
 			const auto& sixth = children.at(5);
-			const StringVec types{int_type, int_type};
 			const IntVec values{11, 12};
-			CHECK_MODULUS(sixth, types, values);
+			CHECK_MODULUS(sixth, types_uint_2, values);
 		}
 	}
 }

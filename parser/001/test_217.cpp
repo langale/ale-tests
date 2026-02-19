@@ -32,22 +32,15 @@
 #include <tests/utils.hpp>
 #include <tests/parser/001/utils.hpp>
 
-#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
-#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
-#include <ale/detail/any_type.hpp>
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
-using StringVec = std::vector<std::string>;
-using BoolVec = std::vector<bool>;
-using IntVec = std::vector<uint64_t>;
 #define error_e ale::parser::error_e
 #define rule_e ale::parser::rule_e
 #define token_type_e ale::lexer::token_type_e
@@ -77,15 +70,13 @@ TEST_CASE("9 != 4 or 3 != 7")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		const StringVec types{int_type, int_type};
 		const IntVec values{9, 4};
-		CHECK_COMPARISON_NE(first, types, values);
+		CHECK_COMPARISON_NE(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const StringVec types{int_type, int_type};
 		const IntVec values{3, 7};
-		CHECK_COMPARISON_NE(second, types, values);
+		CHECK_COMPARISON_NE(second, types_uint_2, values);
 	}
 }
 
@@ -115,15 +106,13 @@ TEST_CASE("(9 != 4) or 3 != 7")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		const StringVec types{int_type, int_type};
 		const IntVec values{9, 4};
-		CHECK_COMPARISON_NE(first, types, values);
+		CHECK_COMPARISON_NE(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const StringVec types{int_type, int_type};
 		const IntVec values{3, 7};
-		CHECK_COMPARISON_NE(second, types, values);
+		CHECK_COMPARISON_NE(second, types_uint_2, values);
 	}
 }
 
@@ -153,15 +142,13 @@ TEST_CASE("9 != 4 or (3 != 7)")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		const StringVec types{int_type, int_type};
 		const IntVec values{9, 4};
-		CHECK_COMPARISON_NE(first, types, values);
+		CHECK_COMPARISON_NE(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const StringVec types{int_type, int_type};
 		const IntVec values{3, 7};
-		CHECK_COMPARISON_NE(second, types, values);
+		CHECK_COMPARISON_NE(second, types_uint_2, values);
 	}
 }
 
@@ -193,15 +180,13 @@ TEST_CASE("(9 != 4) or (3 != 7)")
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		const StringVec types{int_type, int_type};
 		const IntVec values{9, 4};
-		CHECK_COMPARISON_NE(first, types, values);
+		CHECK_COMPARISON_NE(first, types_uint_2, values);
 	}
 	{
 		const auto& second = children.at(1);
-		const StringVec types{int_type, int_type};
 		const IntVec values{3, 7};
-		CHECK_COMPARISON_NE(second, types, values);
+		CHECK_COMPARISON_NE(second, types_uint_2, values);
 	}
 }
 

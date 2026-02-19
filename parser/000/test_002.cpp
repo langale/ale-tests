@@ -34,7 +34,6 @@
 
 #include <ale/detail/any_type.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
-#include <ale/ast/zero_ary_nodes/LiteralNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
@@ -75,8 +74,8 @@ TEST_CASE("Subtraction of literals (1)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 		const auto& subtraction = m.node;
-		const std::vector values{1, 1};
-		CHECK_SUBTRACTION(subtraction, values);
+		const IntVec values{1, 1};
+		CHECK_SUBTRACTION(subtraction, types_uint_2, values);
 	}
 
 	v.add_token(token_type_e::Dash, 1);
@@ -102,8 +101,8 @@ TEST_CASE("Subtraction of literals (1)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 		const auto& subtraction = m.node;
-		const std::vector values{1, 1, 1};
-		CHECK_SUBTRACTION(subtraction, values);
+		const IntVec values{1, 1, 1};
+		CHECK_SUBTRACTION(subtraction, types_uint_3, values);
 	}
 
 	v.add_token(token_type_e::Dash, 1);
@@ -129,8 +128,8 @@ TEST_CASE("Subtraction of literals (1)")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 		const auto& subtraction = m.node;
-		const std::vector values{1, 1, 1, 4};
-		CHECK_SUBTRACTION(subtraction, values);
+		const IntVec values{1, 1, 1, 4};
+		CHECK_SUBTRACTION(subtraction, types_uint_4, values);
 	}
 }
 
@@ -163,12 +162,12 @@ TEST_CASE("Subtraction of literals (2)")
 
 		{
 			const auto& first = children.at(0);
-			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			const std::vector values{2, 3};
-			CHECK_SUBTRACTION(second, values);
+			const IntVec values{2, 3};
+			CHECK_SUBTRACTION(second, types_uint_2, values);
 		}
 	}
 
@@ -193,16 +192,16 @@ TEST_CASE("Subtraction of literals (2)")
 
 		{
 			const auto& first = children.at(0);
-			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			const std::vector values{2, 3};
-			CHECK_SUBTRACTION(second, values);
+			const IntVec values{2, 3};
+			CHECK_SUBTRACTION(second, types_uint_2, values);
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_VALUE_LITERAL_NODE(third, uint64_t, 4);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 4);
 		}
 	}
 
@@ -281,21 +280,21 @@ TEST_CASE("Subtraction of literals (2)")
 
 		{
 			const auto& first = children.at(0);
-			CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 		}
 		{
 			const auto& second = children.at(1);
-			const std::vector values{2, 3};
-			CHECK_SUBTRACTION(second, values);
+			const IntVec values{2, 3};
+			CHECK_SUBTRACTION(second, types_uint_2, values);
 		}
 		{
 			const auto& child = children.at(2);
-			CHECK_VALUE_LITERAL_NODE(child, uint64_t, 4);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(child, 4);
 		}
 		{
 			const auto& child = children.at(3);
-			const std::vector values{5, 6};
-			CHECK_SUBTRACTION(child, values);
+			const IntVec values{5, 6};
+			CHECK_SUBTRACTION(child, types_uint_2, values);
 		}
 	}
 }
@@ -326,8 +325,8 @@ TEST_CASE("+(1 - 2)")
 	);
 
 	const auto& subtraction = positive->get_child();
-	const std::vector values{1, 2};
-	CHECK_SUBTRACTION(subtraction, values);
+	const IntVec values{1, 2};
+	CHECK_SUBTRACTION(subtraction, types_uint_2, values);
 }
 
 TEST_CASE("-(1 - 2)")
@@ -356,8 +355,8 @@ TEST_CASE("-(1 - 2)")
 	);
 
 	const auto& subtraction = negative->get_child();
-	const std::vector values{1, 2};
-	CHECK_SUBTRACTION(subtraction, values);
+	const IntVec values{1, 2};
+	CHECK_SUBTRACTION(subtraction, types_uint_2, values);
 }
 
 TEST_CASE("1 - - 2")
@@ -385,7 +384,7 @@ TEST_CASE("1 - - 2")
 	const auto& children = subtraction->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_LITERAL_NODE(first, uint64_t, 1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -394,7 +393,7 @@ TEST_CASE("1 - - 2")
 
 		auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, second);
 		CHECK_NE(negative, nullptr);
-		CHECK_CHILD_IS_LITERAL(negative, uint64_t, 2);
+		CHECK_CHILD_IS_LITERAL(negative, uint_type, 2);
 	}
 }
 
