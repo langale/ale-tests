@@ -44,9 +44,12 @@ inline void add_subscript(
 }
 
 inline ale::lexer::TokenVector make_composite_expression(
-	const ale::lexer::token_type_e primary,
-	const ale::lexer::token_type_e secondary_1,
-	const ale::lexer::token_type_e secondary_2
+	const ale::lexer::token_type_e primary_1,
+	const ale::lexer::token_type_e primary_2,
+	const ale::lexer::token_type_e secondary_1_1,
+	const ale::lexer::token_type_e secondary_1_2,
+	const ale::lexer::token_type_e secondary_2_1,
+	const ale::lexer::token_type_e secondary_2_2
 )
 {
 	ale::lexer::TokenVector v;
@@ -54,28 +57,39 @@ inline ale::lexer::TokenVector make_composite_expression(
 	v.add_token("a", ale::lexer::token_type_e::Identifier, 1);
 	add_subscript(v, "1", ale::lexer::token_type_e::Literal_Number);
 	add_subscript(v, "2", ale::lexer::token_type_e::Literal_Number);
-	v.add_token(secondary_1, 1);
+	v.add_token(secondary_1_1, 1);
 	v.add_token(ale::lexer::token_type_e::Dotdotdot, 1);
-	v.add_token(secondary_1, 1);
+	v.add_token(secondary_1_2, 1);
 	v.add_token("a", ale::lexer::token_type_e::Identifier, 1);
 	add_subscript(v, "3", ale::lexer::token_type_e::Literal_Number);
 	add_subscript(v, "4", ale::lexer::token_type_e::Literal_Number);
 	v.add_token(ale::lexer::token_type_e::Parenthesis_Right, 1);
-	v.add_token(primary, 1);
+	v.add_token(primary_1, 1);
 	v.add_token(ale::lexer::token_type_e::Dotdotdot, 1);
-	v.add_token(primary, 1);
+	v.add_token(primary_2, 1);
 	v.add_token(ale::lexer::token_type_e::Parenthesis_Left, 1);
 	v.add_token("a", ale::lexer::token_type_e::Identifier, 1);
 	add_subscript(v, "5", ale::lexer::token_type_e::Literal_Number);
 	add_subscript(v, "6", ale::lexer::token_type_e::Literal_Number);
-	v.add_token(secondary_2, 1);
+	v.add_token(secondary_2_1, 1);
 	v.add_token(ale::lexer::token_type_e::Dotdotdot, 1);
-	v.add_token(secondary_2, 1);
+	v.add_token(secondary_2_2, 1);
 	v.add_token("a", ale::lexer::token_type_e::Identifier, 1);
 	add_subscript(v, "7", ale::lexer::token_type_e::Literal_Number);
 	add_subscript(v, "8", ale::lexer::token_type_e::Literal_Number);
 	v.add_token(ale::lexer::token_type_e::Parenthesis_Right, 1);
 	return v;
+}
+
+inline ale::lexer::TokenVector make_composite_expression(
+	const ale::lexer::token_type_e primary,
+	const ale::lexer::token_type_e secondary_1,
+	const ale::lexer::token_type_e secondary_2
+)
+{
+	return make_composite_expression(
+		primary, primary, secondary_1, secondary_1, secondary_2, secondary_2
+	);
 }
 
 #define CHECK_SIMPLE_VARIABLE_SEQUENCE(                                        \

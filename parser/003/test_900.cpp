@@ -45,7 +45,7 @@ using MatchedRule = ale::parser::MatchedRule;
 #define token_type_e ale::lexer::token_type_e
 #define node_type_e ale::ast::node_type_e
 
-TEST_CASE("a_{1}, ... + b_{10}")
+TEST_CASE("a_{1}, ... + a_{10}")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("a", token_type_e::Identifier, 1);
@@ -53,15 +53,101 @@ TEST_CASE("a_{1}, ... + b_{10}")
 	v.add_token(token_type_e::Comma, 1);
 	v.add_token(token_type_e::Dotdotdot, 1);
 	v.add_token(token_type_e::Plus, 1);
-	v.add_token("b", token_type_e::Identifier, 1);
+	v.add_token("a", token_type_e::Identifier, 1);
 	add_subscript(v, "10", token_type_e::Literal_Number);
 
 	auto res = ale::parser::parse_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
-	CHECK_EQ(err.errors.front(), error_e::Unexpected_Plus);
-	CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.errors.at(0), error_e::Unexpected_Plus);
+	CHECK_EQ(err.errors.at(1), error_e::Expected_Comma);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+}
+
+TEST_CASE("a_{1} - ... + a_{10}")
+{
+	ale::lexer::TokenVector v;
+	v.add_token("a", token_type_e::Identifier, 1);
+	add_subscript(v, "1", token_type_e::Literal_Number);
+	v.add_token(token_type_e::Dash, 1);
+	v.add_token(token_type_e::Dotdotdot, 1);
+	v.add_token(token_type_e::Plus, 1);
+	v.add_token("a", token_type_e::Identifier, 1);
+	add_subscript(v, "10", token_type_e::Literal_Number);
+
+	auto res = ale::parser::parse_variable_sequence(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.at(0), error_e::Unexpected_Plus);
+	CHECK_EQ(err.errors.at(1), error_e::Expected_Dash);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+}
+
+TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... * (a_{5}_{6} + ... - a_{7}_{8})")
+{
+	ale::lexer::TokenVector v = make_composite_expression(
+		token_type_e::Plus,
+		token_type_e::Plus,
+		token_type_e::Asterisk,
+		token_type_e::Asterisk,
+		token_type_e::Plus,
+		token_type_e::Dash
+	);
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.at(0), error_e::Unexpected_Dash);
+	CHECK_EQ(err.errors.at(1), error_e::Expected_Plus);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+}
+
+TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... - a_{7}_{8})")
+{
+	ale::lexer::TokenVector v = make_composite_expression(
+		token_type_e::Plus,
+		token_type_e::Plus,
+		token_type_e::Asterisk,
+		token_type_e::Percentage,
+		token_type_e::Plus,
+		token_type_e::Dash
+	);
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.at(0), error_e::Unexpected_Percentage);
+	CHECK_EQ(err.errors.at(1), error_e::Expected_Asterisk);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+}
+
+TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... + a_{7}_{8})")
+{
+	ale::lexer::TokenVector v = make_composite_expression(
+		token_type_e::Plus,
+		token_type_e::Plus,
+		token_type_e::Asterisk,
+		token_type_e::Percentage,
+		token_type_e::Plus,
+		token_type_e::Plus
+	);
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.at(0), error_e::Unexpected_Percentage);
+	CHECK_EQ(err.errors.at(1), error_e::Expected_Asterisk);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
 }
 
 MAIN_TESTS
