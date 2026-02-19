@@ -44,12 +44,14 @@ using MatchedRule = ale::parser::MatchedRule;
 #define token_type_e ale::lexer::token_type_e
 #define node_type_e ale::ast::node_type_e
 
+static constexpr auto MAIN_TOKEN_TYPE = token_type_e::Less_Equal;
+
 TEST_CASE(
 	"(a_{1}_{2} + ... + a_{3}_{4}) <= ... <= (a_{5}_{6} + ... + a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal, token_type_e::Plus, token_type_e::Plus
+		MAIN_TOKEN_TYPE, token_type_e::Plus, token_type_e::Plus
 	);
 
 	{
@@ -66,7 +68,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal, token_type_e::Dash, token_type_e::Dash
+		MAIN_TOKEN_TYPE, token_type_e::Dash, token_type_e::Dash
 	);
 
 	{
@@ -83,7 +85,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal, token_type_e::Asterisk, token_type_e::Asterisk
+		MAIN_TOKEN_TYPE, token_type_e::Asterisk, token_type_e::Asterisk
 	);
 
 	{
@@ -100,7 +102,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal, token_type_e::Slash, token_type_e::Slash
+		MAIN_TOKEN_TYPE, token_type_e::Slash, token_type_e::Slash
 	);
 
 	{
@@ -117,7 +119,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal, token_type_e::Caret, token_type_e::Caret
+		MAIN_TOKEN_TYPE, token_type_e::Caret, token_type_e::Caret
 	);
 
 	{
@@ -134,7 +136,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal,
+		MAIN_TOKEN_TYPE, 
 		token_type_e::Percentage,
 		token_type_e::Percentage
 	);
@@ -154,7 +156,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal,
+		MAIN_TOKEN_TYPE, 
 		token_type_e::Logical_And,
 		token_type_e::Logical_And
 	);
@@ -174,7 +176,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal,
+		MAIN_TOKEN_TYPE, 
 		token_type_e::Logical_Or,
 		token_type_e::Logical_Or
 	);
@@ -194,7 +196,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal, token_type_e::Equal, token_type_e::Equal
+		MAIN_TOKEN_TYPE, token_type_e::Equal, token_type_e::Equal
 	);
 
 	{
@@ -212,7 +214,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal,
+		MAIN_TOKEN_TYPE, 
 		token_type_e::Not_Equal,
 		token_type_e::Not_Equal
 	);
@@ -231,7 +233,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal,
+		MAIN_TOKEN_TYPE, 
 		token_type_e::Less_Than,
 		token_type_e::Less_Than
 	);
@@ -251,7 +253,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal,
+		MAIN_TOKEN_TYPE, 
 		token_type_e::Less_Equal,
 		token_type_e::Less_Equal
 	);
@@ -270,7 +272,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal,
+		MAIN_TOKEN_TYPE, 
 		token_type_e::Greater_Than,
 		token_type_e::Greater_Than
 	);
@@ -290,7 +292,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Less_Equal,
+		MAIN_TOKEN_TYPE, 
 		token_type_e::Greater_Equal,
 		token_type_e::Greater_Equal
 	);

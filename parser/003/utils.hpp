@@ -77,3 +77,12 @@ inline ale::lexer::TokenVector make_composite_expression(
 	v.add_token(ale::lexer::token_type_e::Parenthesis_Right, 1);
 	return v;
 }
+
+#define CHECK_SIMPLE_VARIABLE_SEQUENCE(                                        \
+	N, left_type, operator_type, right_type                                    \
+)                                                                              \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_left_child()->get_node_type(), left_type);                 \
+	CHECK_NE(N->get_operator(), nullptr);                                      \
+	CHECK_EQ(N->get_operator()->get_node_type(), operator_type);               \
+	CHECK_EQ(N->get_right_child()->get_node_type(), right_type);

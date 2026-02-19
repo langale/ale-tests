@@ -32,8 +32,9 @@
 #include <tests/utils.hpp>
 #include <tests/parser/003/utils.hpp>
 
-#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
+#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variable_sequence.hpp>
 
@@ -44,10 +45,13 @@ using MatchedRule = ale::parser::MatchedRule;
 #define token_type_e ale::lexer::token_type_e
 #define node_type_e ale::ast::node_type_e
 
+static constexpr auto MAIN_TOKEN_TYPE = token_type_e::Greater_Than;
+static constexpr auto MAIN_NODE_TYPE = node_type_e::Comparison_Greater_Than;
+
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) > ... > (a_{5}_{6} + ... + a_{7}_{8})")
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than, token_type_e::Plus, token_type_e::Plus
+		MAIN_TOKEN_TYPE, token_type_e::Plus, token_type_e::Plus
 	);
 
 	{
@@ -57,12 +61,41 @@ TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) > ... > (a_{5}_{6} + ... + a_{7}_{8})")
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Addition,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Addition,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE("(a_{1}_{2} - ... - a_{3}_{4}) > ... > (a_{5}_{6} - ... - a_{7}_{8})")
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than, token_type_e::Dash, token_type_e::Dash
+		MAIN_TOKEN_TYPE, token_type_e::Dash, token_type_e::Dash
 	);
 
 	{
@@ -72,14 +105,41 @@ TEST_CASE("(a_{1}_{2} - ... - a_{3}_{4}) > ... > (a_{5}_{6} - ... - a_{7}_{8})")
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Subtraction,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Subtraction,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE("(a_{1}_{2} * ... * a_{3}_{4}) > ... > (a_{5}_{6} * ... * a_{7}_{8})")
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than,
-		token_type_e::Asterisk,
-		token_type_e::Asterisk
+		MAIN_TOKEN_TYPE, token_type_e::Asterisk, token_type_e::Asterisk
 	);
 
 	{
@@ -89,12 +149,41 @@ TEST_CASE("(a_{1}_{2} * ... * a_{3}_{4}) > ... > (a_{5}_{6} * ... * a_{7}_{8})")
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Multiplication,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Multiplication,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE("(a_{1}_{2} / ... / a_{3}_{4}) > ... > (a_{5}_{6} / ... / a_{7}_{8})")
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than, token_type_e::Slash, token_type_e::Slash
+		MAIN_TOKEN_TYPE, token_type_e::Slash, token_type_e::Slash
 	);
 
 	{
@@ -104,12 +193,41 @@ TEST_CASE("(a_{1}_{2} / ... / a_{3}_{4}) > ... > (a_{5}_{6} / ... / a_{7}_{8})")
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Division,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Division,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE("(a_{1}_{2} ^ ... ^ a_{3}_{4}) > ... > (a_{5}_{6} ^ ... ^ a_{7}_{8})")
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than, token_type_e::Caret, token_type_e::Caret
+		MAIN_TOKEN_TYPE, token_type_e::Caret, token_type_e::Caret
 	);
 
 	{
@@ -119,14 +237,41 @@ TEST_CASE("(a_{1}_{2} ^ ... ^ a_{3}_{4}) > ... > (a_{5}_{6} ^ ... ^ a_{7}_{8})")
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Exponentiation,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Exponentiation,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE("(a_{1}_{2} % ... % a_{3}_{4}) > ... > (a_{5}_{6} % ... % a_{7}_{8})")
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than,
-		token_type_e::Percentage,
-		token_type_e::Percentage
+		MAIN_TOKEN_TYPE, token_type_e::Percentage, token_type_e::Percentage
 	);
 
 	{
@@ -136,6 +281,35 @@ TEST_CASE("(a_{1}_{2} % ... % a_{3}_{4}) > ... > (a_{5}_{6} % ... % a_{7}_{8})")
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Modulus,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Arithmetic_Modulus,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE(
@@ -144,9 +318,7 @@ TEST_CASE(
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than,
-		token_type_e::Logical_And,
-		token_type_e::Logical_And
+		MAIN_TOKEN_TYPE, token_type_e::Logical_And, token_type_e::Logical_And
 	);
 
 	{
@@ -156,17 +328,43 @@ TEST_CASE(
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Logical_And,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Logical_And,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE(
-	"(a_{1}_{2} or ... or a_{3}_{4}) > ... > (a_{5}_{6} or ... or "
-	"a_{7}_{8})"
+	"(a_{1}_{2} or ... or a_{3}_{4}) > ... > (a_{5}_{6} or ... or a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than,
-		token_type_e::Logical_Or,
-		token_type_e::Logical_Or
+		MAIN_TOKEN_TYPE, token_type_e::Logical_Or, token_type_e::Logical_Or
 	);
 
 	{
@@ -176,15 +374,43 @@ TEST_CASE(
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Logical_Or,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Logical_Or,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE(
-	"(a_{1}_{2} == ... == a_{3}_{4}) > ... > (a_{5}_{6} == ... == "
-	"a_{7}_{8})"
+	"(a_{1}_{2} == ... == a_{3}_{4}) > ... > (a_{5}_{6} == ... == a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than, token_type_e::Equal, token_type_e::Equal
+		MAIN_TOKEN_TYPE, token_type_e::Equal, token_type_e::Equal
 	);
 
 	{
@@ -194,17 +420,43 @@ TEST_CASE(
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Equal,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Equal,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE(
-	"(a_{1}_{2} != ... != a_{3}_{4}) > ... > (a_{5}_{6} != ... != "
-	"a_{7}_{8})"
+	"(a_{1}_{2} != ... != a_{3}_{4}) > ... > (a_{5}_{6} != ... != a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than,
-		token_type_e::Not_Equal,
-		token_type_e::Not_Equal
+		MAIN_TOKEN_TYPE, token_type_e::Not_Equal, token_type_e::Not_Equal
 	);
 
 	{
@@ -214,14 +466,41 @@ TEST_CASE(
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Not_Equal,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Not_Equal,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE("(a_{1}_{2} < ... < a_{3}_{4}) > ... > (a_{5}_{6} < ... < a_{7}_{8})")
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than,
-		token_type_e::Less_Than,
-		token_type_e::Less_Than
+		MAIN_TOKEN_TYPE, token_type_e::Less_Than, token_type_e::Less_Than
 	);
 
 	{
@@ -231,34 +510,41 @@ TEST_CASE("(a_{1}_{2} < ... < a_{3}_{4}) > ... > (a_{5}_{6} < ... < a_{7}_{8})")
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
-}
 
-TEST_CASE(
-	"(a_{1}_{2} <= ... <= a_{3}_{4}) > ... > (a_{5}_{6} <= ... <= "
-	"a_{7}_{8})"
-)
-{
-	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than,
-		token_type_e::Less_Equal,
-		token_type_e::Less_Equal
-	);
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto res = ale::parser::parse_variable_sequence(v, 0);
-		CHECK(ale::parser::result_is_unmatched_rule(res));
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Less_Than,
+			node_type_e::Subscripted_Variable
+		);
 	}
-
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Less_Than,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE("(a_{1}_{2} > ... > a_{3}_{4}) > ... > (a_{5}_{6} > ... > a_{7}_{8})")
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than,
-		token_type_e::Greater_Than,
-		token_type_e::Greater_Than
+		MAIN_TOKEN_TYPE, token_type_e::Less_Equal, token_type_e::Less_Equal
 	);
 
 	{
@@ -268,15 +554,87 @@ TEST_CASE("(a_{1}_{2} > ... > a_{3}_{4}) > ... > (a_{5}_{6} > ... > a_{7}_{8})")
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Less_Equal,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Less_Equal,
+			node_type_e::Subscripted_Variable
+		);
+	}
+}
+
+TEST_CASE("(a_{1}_{2} > ... > a_{3}_{4}) > ... > (a_{5}_{6} > ... > a_{7}_{8})")
+{
+	ale::lexer::TokenVector v = make_composite_expression(
+		MAIN_TOKEN_TYPE, token_type_e::Greater_Than, token_type_e::Greater_Than
+	);
+
+	{
+		auto res = ale::parser::parse_variable_sequence(v, 0);
+		CHECK(ale::parser::result_is_unmatched_rule(res));
+	}
+
+	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Greater_Than,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Greater_Than,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 TEST_CASE(
-	"(a_{1}_{2} >= ... >= a_{3}_{4}) > ... > (a_{5}_{6} >= ... >= "
-	"a_{7}_{8})"
+	"(a_{1}_{2} >= ... >= a_{3}_{4}) > ... > (a_{5}_{6} >= ... >= a_{7}_{8})"
 )
 {
 	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Greater_Than,
+		MAIN_TOKEN_TYPE,
 		token_type_e::Greater_Equal,
 		token_type_e::Greater_Equal
 	);
@@ -288,6 +646,35 @@ TEST_CASE(
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+
+	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
+	CHECK_NE(first_level->get_operator(), nullptr);
+	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
+	{
+		auto left = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_left_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			left,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Greater_Equal,
+			node_type_e::Subscripted_Variable
+		);
+	}
+	{
+		auto right = DYNAMIC_CAST(
+			ale::ast::VariableSequenceNode, first_level->get_right_child()
+		);
+		CHECK_SIMPLE_VARIABLE_SEQUENCE(
+			right,
+			node_type_e::Subscripted_Variable,
+			node_type_e::Comparison_Greater_Equal,
+			node_type_e::Subscripted_Variable
+		);
+	}
 }
 
 MAIN_TESTS
