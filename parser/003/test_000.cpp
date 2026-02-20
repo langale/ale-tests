@@ -59,8 +59,10 @@ TEST_CASE("a_{1}, ..., a_{10}")
 
 	DYNAMIC_CAST(n, ale::ast::VariableSequenceNode, m.node);
 
-	CHECK_EQ(n->get_operator(), nullptr);
-	
+	CHECK_NE(n->get_operator(), nullptr);
+	DYNAMIC_CAST(op, ale::ast::CommaSeparatedGroupNode, n->get_operator());
+	CHECK_EQ(op->get_node_type(), node_type_e::Comma_Separated_Group);
+
 	CHECK_EQ(
 		n->get_left_child()->get_node_type(), node_type_e::Subscripted_Variable
 	);
