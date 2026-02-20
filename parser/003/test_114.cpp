@@ -38,13 +38,6 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variable_sequence.hpp>
 
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
-
 static constexpr auto MAIN_TOKEN_TYPE = token_type_e::Greater_Equal;
 static constexpr auto MAIN_NODE_TYPE = node_type_e::Comparison_Greater_Equal;
 
