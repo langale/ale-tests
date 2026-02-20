@@ -38,3 +38,4 @@ Composite tests (2)
 Errors
 
 - `900`: unexpected token 
+- `901`: wrong tokens as operators
