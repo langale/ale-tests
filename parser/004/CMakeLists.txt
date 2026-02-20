@@ -13,3 +13,5 @@ endfunction(add_sub_test)
 message(STATUS "Tests for declaration and assignation of variables")
 
 add_sub_test(000)
+add_sub_test(001)
+add_sub_test(002)
