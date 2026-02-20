@@ -58,13 +58,10 @@ TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) ^ ... ^ (a_{5}_{6} + ... + a_{7}_{8})")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -73,9 +70,7 @@ TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) ^ ... ^ (a_{5}_{6} + ... + a_{7}_{8})")
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -104,13 +99,10 @@ TEST_CASE(
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -119,9 +111,7 @@ TEST_CASE(
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -148,13 +138,10 @@ TEST_CASE("(a_{1}_{2} - ... - a_{3}_{4}) ^ ... ^ (a_{5}_{6} - ... - a_{7}_{8})")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -163,9 +150,7 @@ TEST_CASE("(a_{1}_{2} - ... - a_{3}_{4}) ^ ... ^ (a_{5}_{6} - ... - a_{7}_{8})")
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -192,13 +177,10 @@ TEST_CASE("(a_{1}_{2} * ... * a_{3}_{4}) ^ ... ^ (a_{5}_{6} * ... * a_{7}_{8})")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -207,9 +189,7 @@ TEST_CASE("(a_{1}_{2} * ... * a_{3}_{4}) ^ ... ^ (a_{5}_{6} * ... * a_{7}_{8})")
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -236,13 +216,10 @@ TEST_CASE("(a_{1}_{2} / ... / a_{3}_{4}) ^ ... ^ (a_{5}_{6} / ... / a_{7}_{8})")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -251,9 +228,7 @@ TEST_CASE("(a_{1}_{2} / ... / a_{3}_{4}) ^ ... ^ (a_{5}_{6} / ... / a_{7}_{8})")
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -280,13 +255,10 @@ TEST_CASE("(a_{1}_{2} ^ ... ^ a_{3}_{4}) ^ ... ^ (a_{5}_{6} ^ ... ^ a_{7}_{8})")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -295,9 +267,7 @@ TEST_CASE("(a_{1}_{2} ^ ... ^ a_{3}_{4}) ^ ... ^ (a_{5}_{6} ^ ... ^ a_{7}_{8})")
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -324,13 +294,10 @@ TEST_CASE("(a_{1}_{2} % ... % a_{3}_{4}) ^ ... ^ (a_{5}_{6} % ... % a_{7}_{8})")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -339,9 +306,7 @@ TEST_CASE("(a_{1}_{2} % ... % a_{3}_{4}) ^ ... ^ (a_{5}_{6} % ... % a_{7}_{8})")
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -371,13 +336,10 @@ TEST_CASE(
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -386,9 +348,7 @@ TEST_CASE(
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -417,13 +377,10 @@ TEST_CASE(
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -432,9 +389,7 @@ TEST_CASE(
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -463,13 +418,10 @@ TEST_CASE(
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -478,9 +430,7 @@ TEST_CASE(
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -509,13 +459,10 @@ TEST_CASE(
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -524,9 +471,7 @@ TEST_CASE(
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -553,13 +498,10 @@ TEST_CASE("(a_{1}_{2} < ... < a_{3}_{4}) ^ ... ^ (a_{5}_{6} < ... < a_{7}_{8})")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -568,9 +510,7 @@ TEST_CASE("(a_{1}_{2} < ... < a_{3}_{4}) ^ ... ^ (a_{5}_{6} < ... < a_{7}_{8})")
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -599,13 +539,10 @@ TEST_CASE(
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -614,9 +551,7 @@ TEST_CASE(
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -643,13 +578,10 @@ TEST_CASE("(a_{1}_{2} > ... > a_{3}_{4}) ^ ... ^ (a_{5}_{6} > ... > a_{7}_{8})")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -658,9 +590,7 @@ TEST_CASE("(a_{1}_{2} > ... > a_{3}_{4}) ^ ... ^ (a_{5}_{6} > ... > a_{7}_{8})")
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,
@@ -691,13 +621,10 @@ TEST_CASE(
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto first_level = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(first_level->get_operator(), nullptr);
+	DYNAMIC_CAST(first_level, ale::ast::VariableSequenceNode, m.node);
 	CHECK_EQ(first_level->get_operator()->get_node_type(), MAIN_NODE_TYPE);
 	{
-		auto left = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_left_child()
-		);
+		DYNAMIC_CAST(left, ale::ast::VariableSequenceNode, first_level->get_left_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			left,
 			node_type_e::Subscripted_Variable,
@@ -706,9 +633,7 @@ TEST_CASE(
 		);
 	}
 	{
-		auto right = DYNAMIC_CAST(
-			ale::ast::VariableSequenceNode, first_level->get_right_child()
-		);
+		DYNAMIC_CAST(right, ale::ast::VariableSequenceNode, first_level->get_right_child());
 		CHECK_SIMPLE_VARIABLE_SEQUENCE(
 			right,
 			node_type_e::Subscripted_Variable,

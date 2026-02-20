@@ -33,15 +33,7 @@
 #include <tests/parser/000/utils.hpp>
 
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
-#include <ale/detail/any_type.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
-
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
 
 TEST_CASE("1 - 2")
 {
@@ -115,8 +107,7 @@ TEST_CASE("(1 - 2) - 3")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 2);
 
 	const auto& children = n->get_children();
@@ -127,7 +118,7 @@ TEST_CASE("(1 - 2) - 3")
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second,3);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 3);
 	}
 }
 
@@ -168,14 +159,13 @@ TEST_CASE("1 - (2 - 3)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 2);
 
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first,1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -204,8 +194,7 @@ TEST_CASE("(1 - 2) - (3 - 4)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 2);
 
 	const auto& children = n->get_children();
@@ -243,8 +232,7 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 2);
 
 	const auto& children = n->get_children();
@@ -284,8 +272,7 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - 6")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 3);
 
 	const auto& children = n->get_children();
@@ -301,7 +288,7 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - 6")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third,6);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 6);
 	}
 }
 
@@ -331,8 +318,7 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - 6 - 7")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 4);
 
 	const auto& children = n->get_children();
@@ -348,11 +334,11 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - 6 - 7")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third,6);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 6);
 	}
 	{
 		const auto& fourth = children.at(3);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth,7);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth, 7);
 	}
 }
 
@@ -384,8 +370,7 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - (6 - 7)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	auto n = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 3);
 
 	const auto& children = n->get_children();

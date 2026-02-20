@@ -32,7 +32,6 @@
 #include <tests/utils.hpp>
 #include <tests/parser/000/utils.hpp>
 
-#include <ale/detail/any_type.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
@@ -40,13 +39,6 @@
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/utils/error_enum.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
-
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
 
 TEST_CASE("Multiplication of literals (1)")
 {
@@ -256,8 +248,7 @@ TEST_CASE("Unary +")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
 
-	auto positive = DYNAMIC_CAST(ale::ast::PositiveNode, m.node);
-	CHECK_NE(positive, nullptr);
+	DYNAMIC_CAST(positive, ale::ast::PositiveNode, m.node);
 
 	const auto& node = positive->get_child();
 	const IntVec values{1, 2};
@@ -281,8 +272,7 @@ TEST_CASE("Unary -")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
 
-	auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, m.node);
-	CHECK_NE(negative, nullptr);
+	DYNAMIC_CAST(negative, ale::ast::NegativeNode, m.node);
 
 	const auto& node = negative->get_child();
 	const IntVec values{1, 2};

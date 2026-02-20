@@ -32,18 +32,10 @@
 #include <tests/utils.hpp>
 #include <tests/parser/000/utils.hpp>
 
-#include <ale/detail/any_type.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
-
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
 
 TEST_CASE("1 + 2%3")
 {
@@ -62,14 +54,13 @@ TEST_CASE("1 + 2%3")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
-	CHECK_NE(addition, nullptr);
+	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
 
 	const auto& children = addition->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first,1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -97,18 +88,17 @@ TEST_CASE("1 + 2 + 3%4")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
-	CHECK_NE(addition, nullptr);
+	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 3);
 
 	const auto& children = addition->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first,1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second,2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 	{
 		const auto& third = children.at(2);
@@ -138,18 +128,17 @@ TEST_CASE("1 + 2 + (3%4)")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
-	CHECK_NE(addition, nullptr);
+	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 3);
 
 	const auto& children = addition->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first,1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second,2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 	{
 		const auto& third = children.at(2);
@@ -181,18 +170,17 @@ TEST_CASE("1 + 2 + (3%4) + 5")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
-	CHECK_NE(addition, nullptr);
+	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 4);
 
 	const auto& children = addition->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first,1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second,2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 	{
 		const auto& third = children.at(2);
@@ -201,7 +189,7 @@ TEST_CASE("1 + 2 + (3%4) + 5")
 	}
 	{
 		const auto& fourth = children.at(3);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth,5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth, 5);
 	}
 }
 
@@ -228,14 +216,13 @@ TEST_CASE("1 + (3%4) + 5 + 2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
-	CHECK_NE(addition, nullptr);
+	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 4);
 
 	const auto& children = addition->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first,1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -244,11 +231,11 @@ TEST_CASE("1 + (3%4) + 5 + 2")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third,5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 	{
 		const auto& fourth = children.at(3);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth,2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(fourth, 2);
 	}
 }
 
@@ -273,14 +260,13 @@ TEST_CASE("1 + 3%4 + 5*2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
-	CHECK_NE(addition, nullptr);
+	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 3);
 
 	const auto& children = addition->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first,1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -319,8 +305,7 @@ TEST_CASE("(1 + 3)%(4 + 5)%2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-	auto modulus = DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, n);
-	CHECK_NE(modulus, nullptr);
+	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, n);
 	CHECK_EQ(modulus->get_num_children(), 3);
 
 	const auto& children = modulus->get_children();
@@ -336,7 +321,7 @@ TEST_CASE("(1 + 3)%(4 + 5)%2")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third,2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 2);
 	}
 }
 
@@ -365,8 +350,7 @@ TEST_CASE("(1 + 3)%(4 + 5) + 2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
-	CHECK_NE(addition, nullptr);
+	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
 
 	const auto& children = addition->get_children();
@@ -374,8 +358,7 @@ TEST_CASE("(1 + 3)%(4 + 5) + 2")
 		const auto& parent = children.at(0);
 		CHECK_EQ(parent->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		auto modulus = DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, parent);
-		CHECK_NE(modulus, nullptr);
+		DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, parent);
 		CHECK_EQ(modulus->get_num_children(), 2);
 
 		const auto& grand_children = modulus->get_children();
@@ -392,7 +375,7 @@ TEST_CASE("(1 + 3)%(4 + 5) + 2")
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second,2);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 2);
 	}
 }
 

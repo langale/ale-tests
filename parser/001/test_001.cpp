@@ -38,13 +38,6 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
-
 TEST_CASE("true or false")
 {
 	ale::lexer::TokenVector v;

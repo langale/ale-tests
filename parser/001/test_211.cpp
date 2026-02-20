@@ -39,13 +39,6 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
-
 TEST_CASE("true or not false")
 {
 	ale::lexer::TokenVector v;
@@ -60,8 +53,7 @@ TEST_CASE("true or not false")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
-	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& children = n->get_children();
@@ -91,8 +83,7 @@ TEST_CASE("true or (not false)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
-	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& children = n->get_children();

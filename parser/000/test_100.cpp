@@ -32,18 +32,10 @@
 #include <tests/utils.hpp>
 #include <tests/parser/000/utils.hpp>
 
-#include <ale/detail/any_type.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
-
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
 
 TEST_CASE("1 + 2 - 3")
 {
@@ -62,8 +54,7 @@ TEST_CASE("1 + 2 - 3")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
-	auto subtraction = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, n);
-	CHECK_NE(subtraction, nullptr);
+	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 2);
 
 	const auto& children = subtraction->get_children();
@@ -95,8 +86,7 @@ TEST_CASE("1 - 2 + 3")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
-	CHECK_NE(addition, nullptr);
+	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
 
 	const auto& children = addition->get_children();
@@ -130,8 +120,7 @@ TEST_CASE("1 - 2 + 3 - 4")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
-	auto subtraction_1 = DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, n);
-	CHECK_NE(subtraction_1, nullptr);
+	DYNAMIC_CAST(subtraction_1, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction_1->get_num_children(), 2);
 
 	const auto& subtraction_1_children = subtraction_1->get_children();
@@ -139,8 +128,7 @@ TEST_CASE("1 - 2 + 3 - 4")
 		const auto& first = subtraction_1_children.at(0);
 		CHECK_NE(first, nullptr);
 
-		auto addition_2 = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, first);
-		CHECK_NE(addition_2, nullptr);
+		DYNAMIC_CAST(addition_2, ale::ast::ArithmeticAdditionNode, first);
 		CHECK_EQ(addition_2->get_num_children(), 2);
 
 		const auto& addition_2_children = addition_2->get_children();
@@ -179,8 +167,7 @@ TEST_CASE("1 + 2 - 3 + 4")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition_1 = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
-	CHECK_NE(addition_1, nullptr);
+	DYNAMIC_CAST(addition_1, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition_1->get_num_children(), 2);
 
 	const auto& addition_1_children = addition_1->get_children();
@@ -188,9 +175,7 @@ TEST_CASE("1 + 2 - 3 + 4")
 		const auto& first = addition_1_children.at(0);
 		CHECK_NE(first, nullptr);
 
-		auto subtraction_2 =
-			DYNAMIC_CAST(ale::ast::ArithmeticSubtractionNode, first);
-		CHECK_NE(subtraction_2, nullptr);
+		DYNAMIC_CAST(subtraction_2, ale::ast::ArithmeticSubtractionNode, first);
 		CHECK_EQ(subtraction_2->get_num_children(), 2);
 
 		const auto& subtraction_2_children = subtraction_2->get_children();
@@ -226,8 +211,7 @@ TEST_CASE("2 + - 3")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
-	auto addition = DYNAMIC_CAST(ale::ast::ArithmeticAdditionNode, n);
-	CHECK_NE(addition, nullptr);
+	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
 
 	const auto& addition_children = addition->get_children();
@@ -239,8 +223,7 @@ TEST_CASE("2 + - 3")
 		const auto& second = addition_children.at(1);
 		CHECK_EQ(second->get_node_type(), node_type_e::Negative);
 
-		auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, second);
-		CHECK_NE(negative, nullptr);
+		DYNAMIC_CAST(negative, ale::ast::NegativeNode, second);
 
 		const auto& node = negative->get_child();
 		CHECK_EQ(node->get_node_type(), node_type_e::Literal_Unsigned_Integer);

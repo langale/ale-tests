@@ -32,20 +32,12 @@
 #include <tests/utils.hpp>
 #include <tests/parser/000/utils.hpp>
 
-#include <ale/detail/any_type.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/utils/error_enum.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
-
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
 
 TEST_CASE("Modulus of literals (1)")
 {
@@ -134,9 +126,7 @@ TEST_CASE("Modulus of literals (2)")
 		CHECK_EQ(m.next_token, 7);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, m.node);
-		CHECK_NE(exponentiation, nullptr);
+		DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
 		const auto& children = exponentiation->get_children();
@@ -186,9 +176,7 @@ TEST_CASE("Modulus of literals (3)")
 		CHECK_EQ(m.next_token, 11);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, m.node);
-		CHECK_NE(exponentiation, nullptr);
+		DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
 		const auto& children_great = exponentiation->get_children();
@@ -199,9 +187,9 @@ TEST_CASE("Modulus of literals (3)")
 		}
 		{
 			const auto& child_parent_w = children_great.at(1);
-			auto child_parent =
-				DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, child_parent_w);
-			CHECK_NE(child_parent, nullptr);
+			DYNAMIC_CAST(
+				child_parent, ale::ast::ArithmeticModulusNode, child_parent_w
+			);
 			CHECK_EQ(child_parent->get_num_children(), 2);
 
 			const auto& children_parent = child_parent->get_children();
@@ -238,9 +226,7 @@ TEST_CASE("Modulus of literals (4)")
 		CHECK_EQ(m.next_token, 7);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, m.node);
-		CHECK_NE(exponentiation, nullptr);
+		DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
 		const auto& children = exponentiation->get_children();
@@ -290,17 +276,15 @@ TEST_CASE("Modulus of literals (5)")
 		CHECK_EQ(m.next_token, 11);
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, m.node);
-		CHECK_NE(exponentiation, nullptr);
+		DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
 		const auto& children_great = exponentiation->get_children();
 		{
 			const auto& child_parent_w = children_great.at(0);
-			auto child_parent =
-				DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, child_parent_w);
-			CHECK_NE(child_parent, nullptr);
+			DYNAMIC_CAST(
+				child_parent, ale::ast::ArithmeticModulusNode, child_parent_w
+			);
 			CHECK_EQ(child_parent->get_num_children(), 2);
 
 			const auto& children_parent = child_parent->get_children();
@@ -339,8 +323,7 @@ TEST_CASE("Unary +")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
 
-	auto positive = DYNAMIC_CAST(ale::ast::PositiveNode, m.node);
-	CHECK_NE(positive, nullptr);
+	DYNAMIC_CAST(positive, ale::ast::PositiveNode, m.node);
 
 	CHECK_EQ(
 		positive->get_child()->get_node_type(), node_type_e::Arithmetic_Modulus
@@ -368,8 +351,7 @@ TEST_CASE("Unary -")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
 
-	auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, m.node);
-	CHECK_NE(negative, nullptr);
+	DYNAMIC_CAST(negative, ale::ast::NegativeNode, m.node);
 
 	CHECK_EQ(
 		negative->get_child()->get_node_type(), node_type_e::Arithmetic_Modulus

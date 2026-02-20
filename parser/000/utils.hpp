@@ -38,28 +38,21 @@
 #define CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value)             \
 	CHECK_NE(N, nullptr);                                                      \
 	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);       \
-	const auto literal_m =                                                     \
-		dynamic_cast<const ale::ast::LiteralUnsignedIntegerNode * const>(      \
-			N.get()                                                            \
-		);                                                                     \
+	DYNAMIC_CAST(literal_m, ale::ast::LiteralUnsignedIntegerNode, N);          \
 	CHECK_NE(literal_m, nullptr);                                              \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value)               \
 	CHECK_NE(N, nullptr);                                                      \
 	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);         \
-	const auto literal_m =                                                     \
-		dynamic_cast<const ale::ast::LiteralSignedIntegerNode * const>(        \
-			N.get()                                                            \
-		);                                                                     \
+	DYNAMIC_CAST(literal_m, ale::ast::LiteralSignedIntegerNode, N);            \
 	CHECK_NE(literal_m, nullptr);                                              \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value)                      \
 	CHECK_NE(N, nullptr);                                                      \
 	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Decimal);                \
-	const auto literal_m =                                                     \
-		dynamic_cast<const ale::ast::LiteralDecimalNode * const>(N.get());     \
+	DYNAMIC_CAST(literal_m, ale::ast::LiteralDecimalNode, N);                  \
 	CHECK_NE(literal_m, nullptr);                                              \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
@@ -69,7 +62,7 @@
 	auto match_m = std::move(std::get<MatchedRule>(res_m));                    \
 	CHECK_NE(match_m.node, nullptr);                                           \
 	CHECK_EQ(match_m.next_token, 2);                                           \
-	const auto& unary = dynamic_cast<node_type *>(match_m.node.get());         \
+	DYNAMIC_CAST(unary, node_type, match_m.node);                              \
 	CHECK_NE(unary, nullptr);                                                  \
 	const auto& literal_node = unary->get_child();                             \
 	if (type == double_type) {                                                 \
@@ -119,7 +112,7 @@
 )                                                                              \
 	CHECK_NE(N, nullptr);                                                      \
 	CHECK_EQ(N->get_node_type(), node_type_enum_value);                        \
-	auto n_ary_m = dynamic_cast<const node_type_ast * const>(N.get());         \
+	DYNAMIC_CAST(n_ary_m, node_type_ast, N);                                   \
 	CHECK_NE(n_ary_m, nullptr);                                                \
 	CHECK_EQ(n_ary_m->get_num_children(), values.size());                      \
 	CHECK_CHILDREN(n_ary_m, types, values);

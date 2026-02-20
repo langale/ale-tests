@@ -56,8 +56,7 @@ TEST_CASE("a_{1} <= ... <= a_{10}")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto n = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::VariableSequenceNode, m.node);
 
 	CHECK_NE(n->get_operator(), nullptr);
 	CHECK_EQ(
@@ -67,15 +66,13 @@ TEST_CASE("a_{1} <= ... <= a_{10}")
 	CHECK_EQ(
 		n->get_left_child()->get_node_type(), node_type_e::Subscripted_Variable
 	);
-	auto left =
-		DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, n->get_left_child());
+	DYNAMIC_CAST(left, ale::ast::SubscriptedVariableNode, n->get_left_child());
 	CHECK_EQ(left->get_variable_name(), "a");
 
 	CHECK_EQ(
 		n->get_right_child()->get_node_type(), node_type_e::Subscripted_Variable
 	);
-	auto right =
-		DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, n->get_right_child());
+	DYNAMIC_CAST(right, ale::ast::SubscriptedVariableNode, n->get_right_child());
 	CHECK_EQ(right->get_variable_name(), "a");
 }
 
@@ -96,8 +93,7 @@ TEST_CASE("a_{1} <= ... <= b_{10}")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
 
-	auto n = DYNAMIC_CAST(ale::ast::VariableSequenceNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::VariableSequenceNode, m.node);
 
 	CHECK_NE(n->get_operator(), nullptr);
 	CHECK_EQ(
@@ -107,15 +103,13 @@ TEST_CASE("a_{1} <= ... <= b_{10}")
 	CHECK_EQ(
 		n->get_left_child()->get_node_type(), node_type_e::Subscripted_Variable
 	);
-	auto left =
-		DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, n->get_left_child());
+	DYNAMIC_CAST(left, ale::ast::SubscriptedVariableNode, n->get_left_child());
 	CHECK_EQ(left->get_variable_name(), "a");
 
 	CHECK_EQ(
 		n->get_right_child()->get_node_type(), node_type_e::Subscripted_Variable
 	);
-	auto right =
-		DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, n->get_right_child());
+	DYNAMIC_CAST(right, ale::ast::SubscriptedVariableNode, n->get_right_child());
 	CHECK_EQ(right->get_variable_name(), "b");
 }
 

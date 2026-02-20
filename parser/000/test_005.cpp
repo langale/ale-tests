@@ -32,20 +32,12 @@
 #include <tests/utils.hpp>
 #include <tests/parser/000/utils.hpp>
 
-#include <ale/detail/any_type.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/utils/error_enum.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
-
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
 
 TEST_CASE("Exponentiation of literals (1)")
 {
@@ -65,8 +57,9 @@ TEST_CASE("Exponentiation of literals (1)")
 			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
+		DYNAMIC_CAST(
+			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
+		);
 
 		const IntVec values{1, 2};
 		CHECK_CHILDREN(exponentiation, types_uint_2, values);
@@ -86,8 +79,9 @@ TEST_CASE("Exponentiation of literals (1)")
 			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
+		DYNAMIC_CAST(
+			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
+		);
 
 		const IntVec values{1, 2, 3};
 		CHECK_CHILDREN(exponentiation, types_uint_3, values);
@@ -107,8 +101,9 @@ TEST_CASE("Exponentiation of literals (1)")
 			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
+		DYNAMIC_CAST(
+			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
+		);
 
 		const IntVec values{1, 2, 3, 4};
 		CHECK_CHILDREN(exponentiation, types_uint_4, values);
@@ -148,9 +143,9 @@ TEST_CASE("Exponentiation of literals (2)")
 			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
-		CHECK_NE(exponentiation, nullptr);
+		DYNAMIC_CAST(
+			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
+		);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
 		const auto& children = exponentiation->get_children();
@@ -202,9 +197,9 @@ TEST_CASE("Exponentiation of literals (3)")
 			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
-		CHECK_NE(exponentiation, nullptr);
+		DYNAMIC_CAST(
+			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
+		);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
 		const auto& children_great = exponentiation->get_children();
@@ -214,10 +209,11 @@ TEST_CASE("Exponentiation of literals (3)")
 		}
 		{
 			const auto& child_parent_w = children_great.at(1);
-			auto child_parent = DYNAMIC_CAST(
-				ale::ast::ArithmeticExponentiationNode, child_parent_w
+			DYNAMIC_CAST(
+				child_parent,
+				ale::ast::ArithmeticExponentiationNode,
+				child_parent_w
 			);
-			CHECK_NE(child_parent, nullptr);
 			CHECK_EQ(child_parent->get_num_children(), 2);
 
 			const auto& children_parent = child_parent->get_children();
@@ -256,9 +252,9 @@ TEST_CASE("Exponentiation of literals (4)")
 			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
-		CHECK_NE(exponentiation, nullptr);
+		DYNAMIC_CAST(
+			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
+		);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
 		const auto& children = exponentiation->get_children();
@@ -310,18 +306,19 @@ TEST_CASE("Exponentiation of literals (5)")
 			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 
-		auto exponentiation =
-			DYNAMIC_CAST(ale::ast::ArithmeticExponentiationNode, m.node);
-		CHECK_NE(exponentiation, nullptr);
+		DYNAMIC_CAST(
+			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
+		);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
 		const auto& children_great = exponentiation->get_children();
 		{
 			const auto& child_parent_w = children_great.at(0);
-			auto child_parent = DYNAMIC_CAST(
-				ale::ast::ArithmeticExponentiationNode, child_parent_w
+			DYNAMIC_CAST(
+				child_parent,
+				ale::ast::ArithmeticExponentiationNode,
+				child_parent_w
 			);
-			CHECK_NE(child_parent, nullptr);
 			CHECK_EQ(child_parent->get_num_children(), 2);
 
 			const auto& children_parent = child_parent->get_children();
@@ -359,8 +356,7 @@ TEST_CASE("Unary +")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
 
-	auto positive = DYNAMIC_CAST(ale::ast::PositiveNode, m.node);
-	CHECK_NE(positive, nullptr);
+	DYNAMIC_CAST(positive, ale::ast::PositiveNode, m.node);
 
 	CHECK_EQ(
 		positive->get_child()->get_node_type(),
@@ -389,8 +385,7 @@ TEST_CASE("Unary -")
 	CHECK_EQ(m.next_token, 6);
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
 
-	auto negative = DYNAMIC_CAST(ale::ast::NegativeNode, m.node);
-	CHECK_NE(negative, nullptr);
+	DYNAMIC_CAST(negative, ale::ast::NegativeNode, m.node);
 
 	CHECK_EQ(
 		negative->get_child()->get_node_type(),

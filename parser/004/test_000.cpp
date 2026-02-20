@@ -53,8 +53,7 @@ TEST_CASE("let a = 1")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
 
-	auto n = DYNAMIC_CAST(ale::ast::DeclarationLetNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
 
@@ -63,8 +62,7 @@ TEST_CASE("let a = 1")
 		CHECK_NE(left, nullptr);
 		CHECK_EQ(left->get_node_type(), node_type_e::Variable);
 
-		auto variable = DYNAMIC_CAST(ale::ast::VariableNode, left);
-		CHECK_NE(variable, nullptr);
+		DYNAMIC_CAST(variable, ale::ast::VariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
 	}
 	{
@@ -72,8 +70,7 @@ TEST_CASE("let a = 1")
 		CHECK_NE(right, nullptr);
 		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
 
-		auto number = DYNAMIC_CAST(ale::ast::LiteralUnsignedIntegerNode, right);
-		CHECK_NE(number, nullptr);
+		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 1);
 	}
 }
@@ -92,8 +89,7 @@ TEST_CASE("let a_{1} = 2")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
 
-	auto n = DYNAMIC_CAST(ale::ast::DeclarationLetNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
 
@@ -102,8 +98,7 @@ TEST_CASE("let a_{1} = 2")
 		CHECK_NE(left, nullptr);
 		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
 
-		auto variable = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, left);
-		CHECK_NE(variable, nullptr);
+		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
 		CHECK_EQ(variable->get_num_children(), 1);
 	}
@@ -112,8 +107,7 @@ TEST_CASE("let a_{1} = 2")
 		CHECK_NE(right, nullptr);
 		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
 
-		auto number = DYNAMIC_CAST(ale::ast::LiteralUnsignedIntegerNode, right);
-		CHECK_NE(number, nullptr);
+		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 2);
 	}
 }
@@ -132,8 +126,7 @@ TEST_CASE("let a_{1}_{2} = 3")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
 
-	auto n = DYNAMIC_CAST(ale::ast::DeclarationLetNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
 
@@ -142,8 +135,7 @@ TEST_CASE("let a_{1}_{2} = 3")
 		CHECK_NE(left, nullptr);
 		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
 
-		auto variable = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, left);
-		CHECK_NE(variable, nullptr);
+		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
 		CHECK_EQ(variable->get_num_children(), 2);
 	}
@@ -152,8 +144,7 @@ TEST_CASE("let a_{1}_{2} = 3")
 		CHECK_NE(right, nullptr);
 		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
 
-		auto number = DYNAMIC_CAST(ale::ast::LiteralUnsignedIntegerNode, right);
-		CHECK_NE(number, nullptr);
+		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 3);
 	}
 }
@@ -172,8 +163,7 @@ TEST_CASE("let a_{1}_{2}_{3} = 4")
 	auto m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
 
-	auto n = DYNAMIC_CAST(ale::ast::DeclarationLetNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
 
@@ -182,8 +172,7 @@ TEST_CASE("let a_{1}_{2}_{3} = 4")
 		CHECK_NE(left, nullptr);
 		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
 
-		auto variable = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, left);
-		CHECK_NE(variable, nullptr);
+		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
 		CHECK_EQ(variable->get_num_children(), 3);
 	}
@@ -192,8 +181,7 @@ TEST_CASE("let a_{1}_{2}_{3} = 4")
 		CHECK_NE(right, nullptr);
 		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
 
-		auto number = DYNAMIC_CAST(ale::ast::LiteralUnsignedIntegerNode, right);
-		CHECK_NE(number, nullptr);
+		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 4);
 	}
 }

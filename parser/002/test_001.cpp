@@ -110,7 +110,7 @@ TEST_CASE("a_{1 + 2}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
 		CHECK_EQ(m.next_token, 1);
 
-		auto n = DYNAMIC_CAST(ale::ast::VariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
@@ -121,7 +121,7 @@ TEST_CASE("a_{1 + 2}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 7);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 1);
 
@@ -140,7 +140,7 @@ TEST_CASE("a_{1 + 2}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 7);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 1);
 
@@ -248,7 +248,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
 		CHECK_EQ(m.next_token, 1);
 
-		auto n = DYNAMIC_CAST(ale::ast::VariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
@@ -259,7 +259,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 13);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 2);
 
@@ -283,7 +283,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 13);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 2);
 
@@ -431,7 +431,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
 		CHECK_EQ(m.next_token, 1);
 
-		auto n = DYNAMIC_CAST(ale::ast::VariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
@@ -442,7 +442,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 19);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 3);
 
@@ -471,7 +471,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 19);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 3);
 
@@ -665,7 +665,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
 		CHECK_EQ(m.next_token, 1);
 
-		auto n = DYNAMIC_CAST(ale::ast::VariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
@@ -676,7 +676,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 25);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 4);
 
@@ -710,7 +710,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 25);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 4);
 
@@ -956,7 +956,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
 		CHECK_EQ(m.next_token, 1);
 
-		auto n = DYNAMIC_CAST(ale::ast::VariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
@@ -967,7 +967,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 31);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 5);
 
@@ -1006,7 +1006,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 31);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 5);
 
@@ -1304,7 +1304,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
 		CHECK_EQ(m.next_token, 1);
 
-		auto n = DYNAMIC_CAST(ale::ast::VariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
@@ -1315,7 +1315,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 37);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 6);
 
@@ -1359,7 +1359,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 37);
 
-		auto n = DYNAMIC_CAST(ale::ast::SubscriptedVariableNode, m.node);
+		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 6);
 

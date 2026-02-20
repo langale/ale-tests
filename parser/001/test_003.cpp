@@ -38,13 +38,6 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
-
 TEST_CASE("not true")
 {
 	ale::lexer::TokenVector v;
@@ -71,9 +64,7 @@ TEST_CASE("not not false")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto neg = DYNAMIC_CAST(ale::ast::NegationNode, m.node);
-	CHECK_NE(neg, nullptr);
-
+	DYNAMIC_CAST(neg, ale::ast::NegationNode, m.node);
 	CHECK_UNARY_NODE(
 		neg->get_child(), ale::ast::NegationNode, bool_type, false
 	);
@@ -105,9 +96,7 @@ TEST_CASE("not not 2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	auto neg = DYNAMIC_CAST(ale::ast::NegationNode, m.node);
-	CHECK_NE(neg, nullptr);
-
+	DYNAMIC_CAST(neg, ale::ast::NegationNode, m.node);
 	CHECK_UNARY_NODE(neg->get_child(), ale::ast::NegationNode, uint_type, 2);
 }
 

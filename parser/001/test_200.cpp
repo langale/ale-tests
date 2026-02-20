@@ -39,13 +39,6 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
-
 TEST_CASE("true and false or true")
 {
 	ale::lexer::TokenVector v;
@@ -54,15 +47,14 @@ TEST_CASE("true and false or true")
 	v.add_token(token_type_e::Literal_False, 1);
 	v.add_token(token_type_e::Logical_Or, 1);
 	v.add_token(token_type_e::Literal_True, 1);
-	
+
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
-	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& children = n->get_children();
@@ -87,15 +79,14 @@ TEST_CASE("(true and false) or true")
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 	v.add_token(token_type_e::Logical_Or, 1);
 	v.add_token(token_type_e::Literal_True, 1);
-	
+
 	auto res = ale::parser::parse_boolean_expression(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
-	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& children = n->get_children();

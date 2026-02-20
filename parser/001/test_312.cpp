@@ -45,13 +45,6 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
-
 TEST_CASE("1 + 2 > 3 or 4 > 5 + 6")
 {
 	ale::lexer::TokenVector v;
@@ -73,8 +66,7 @@ TEST_CASE("1 + 2 > 3 or 4 > 5 + 6")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
-	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
@@ -83,9 +75,7 @@ TEST_CASE("1 + 2 > 3 or 4 > 5 + 6")
 		CHECK_EQ(
 			or_first->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_first);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -103,9 +93,7 @@ TEST_CASE("1 + 2 > 3 or 4 > 5 + 6")
 		CHECK_EQ(
 			or_second->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_second);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -141,8 +129,7 @@ TEST_CASE("1 - 2 > 3 or 4 > 5 - 6")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
-	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
@@ -151,9 +138,7 @@ TEST_CASE("1 - 2 > 3 or 4 > 5 - 6")
 		CHECK_EQ(
 			or_first->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_first);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -171,9 +156,7 @@ TEST_CASE("1 - 2 > 3 or 4 > 5 - 6")
 		CHECK_EQ(
 			or_second->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_second);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -209,8 +192,7 @@ TEST_CASE("1 * 2 > 3 or 4 > 5 * 6")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
-	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
@@ -219,9 +201,7 @@ TEST_CASE("1 * 2 > 3 or 4 > 5 * 6")
 		CHECK_EQ(
 			or_first->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_first);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -239,9 +219,7 @@ TEST_CASE("1 * 2 > 3 or 4 > 5 * 6")
 		CHECK_EQ(
 			or_second->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_second);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -277,8 +255,7 @@ TEST_CASE("1 / 2 > 3 or 4 > 5 / 6")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
-	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
@@ -287,9 +264,7 @@ TEST_CASE("1 / 2 > 3 or 4 > 5 / 6")
 		CHECK_EQ(
 			or_first->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_first);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -307,9 +282,7 @@ TEST_CASE("1 / 2 > 3 or 4 > 5 / 6")
 		CHECK_EQ(
 			or_second->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_second);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -345,8 +318,7 @@ TEST_CASE("1 ^ 2 > 3 or 4 > 5 ^ 6")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
-	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
@@ -355,9 +327,7 @@ TEST_CASE("1 ^ 2 > 3 or 4 > 5 ^ 6")
 		CHECK_EQ(
 			or_first->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_first);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -375,9 +345,7 @@ TEST_CASE("1 ^ 2 > 3 or 4 > 5 ^ 6")
 		CHECK_EQ(
 			or_second->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_second);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -413,8 +381,7 @@ TEST_CASE("1 % 2 > 3 or 4 > 5 % 6")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
-	auto n = DYNAMIC_CAST(ale::ast::LogicalOrNode, m.node);
-	CHECK_NE(n, nullptr);
+	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
@@ -423,9 +390,7 @@ TEST_CASE("1 % 2 > 3 or 4 > 5 % 6")
 		CHECK_EQ(
 			or_first->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_first);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{
@@ -443,9 +408,7 @@ TEST_CASE("1 % 2 > 3 or 4 > 5 % 6")
 		CHECK_EQ(
 			or_second->get_node_type(), node_type_e::Comparison_Greater_Than
 		);
-		auto comp =
-			DYNAMIC_CAST(ale::ast::ComparisonGreaterThanNode, or_second);
-		CHECK_NE(comp, nullptr);
+		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
 		{

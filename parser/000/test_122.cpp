@@ -32,18 +32,10 @@
 #include <tests/utils.hpp>
 #include <tests/parser/000/utils.hpp>
 
-#include <ale/detail/any_type.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
-
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
 
 TEST_CASE("1 * 2%3")
 {
@@ -62,9 +54,7 @@ TEST_CASE("1 * 2%3")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
-	auto multiplication =
-		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
-	CHECK_NE(multiplication, nullptr);
+	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 2);
 
 	const auto& children = multiplication->get_children();
@@ -98,9 +88,7 @@ TEST_CASE("1 * 2 * 3%4")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
-	auto multiplication =
-		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
-	CHECK_NE(multiplication, nullptr);
+	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
 	const auto& children = multiplication->get_children();
@@ -140,9 +128,7 @@ TEST_CASE("1 * 2 * (3%4)")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
-	auto multiplication =
-		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
-	CHECK_NE(multiplication, nullptr);
+	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
 	const auto& children = multiplication->get_children();
@@ -184,9 +170,7 @@ TEST_CASE("1 * 2 * (3%4) * 5")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
-	auto multiplication =
-		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
-	CHECK_NE(multiplication, nullptr);
+	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 4);
 
 	const auto& children = multiplication->get_children();
@@ -230,9 +214,7 @@ TEST_CASE("1 * 2 * 3%4 * 5")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
-	auto multiplication =
-		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
-	CHECK_NE(multiplication, nullptr);
+	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 4);
 
 	const auto& children = multiplication->get_children();
@@ -278,9 +260,7 @@ TEST_CASE("1 * (3%4) * 5 * 2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
-	auto multiplication =
-		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
-	CHECK_NE(multiplication, nullptr);
+	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 4);
 
 	const auto& children = multiplication->get_children();
@@ -324,9 +304,7 @@ TEST_CASE("1 * 3%4 * 5%2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
-	auto multiplication =
-		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
-	CHECK_NE(multiplication, nullptr);
+	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
 	const auto& children = multiplication->get_children();
@@ -367,9 +345,7 @@ TEST_CASE("1 * (3%4) * (5/2)")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
-	auto multiplication =
-		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
-	CHECK_NE(multiplication, nullptr);
+	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
 	const auto& children = multiplication->get_children();
@@ -414,8 +390,7 @@ TEST_CASE("(1*3) % (4*5) % 2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-	auto modulus = DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, n);
-	CHECK_NE(modulus, nullptr);
+	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, n);
 	CHECK_EQ(modulus->get_num_children(), 3);
 
 	const auto& children = modulus->get_children();
@@ -460,9 +435,7 @@ TEST_CASE("(1*3) % (4*5) * 2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
-	auto multiplication =
-		DYNAMIC_CAST(ale::ast::ArithmeticMultiplicationNode, n);
-	CHECK_NE(multiplication, nullptr);
+	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 2);
 
 	const auto& children_1 = multiplication->get_children();
@@ -470,9 +443,7 @@ TEST_CASE("(1*3) % (4*5) * 2")
 		const auto& first_1 = children_1.at(0);
 		CHECK_EQ(first_1->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		auto modulus =
-			DYNAMIC_CAST(ale::ast::ArithmeticModulusNode, std::move(first_1));
-		CHECK_NE(modulus, nullptr);
+		DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, first_1);
 		CHECK_EQ(modulus->get_num_children(), 2);
 
 		const auto& children_2 = modulus->get_children();

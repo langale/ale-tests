@@ -34,15 +34,7 @@
 
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
-#include <ale/detail/any_type.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
-
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
 
 #define TEST_LITERAL(type, actual_value)                                       \
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);                 \
