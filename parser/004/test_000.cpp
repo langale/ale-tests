@@ -39,13 +39,16 @@
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/assignation_declaration.hpp>
 
-TEST_CASE("let a = 1")
+TEST_CASE("let a: u64 = 1;")
 {
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Keyword_Let, 1);
 	v.add_token("a", token_type_e::Identifier, 1);
+	v.add_token(token_type_e::Colon, 1);
+	v.add_token("u64", token_type_e::Identifier, 1);
 	v.add_token(token_type_e::Assignation, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
+	v.add_token(token_type_e::Semicolon, 1);
 
 	auto res = ale::parser::parse_declaration(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -75,13 +78,16 @@ TEST_CASE("let a = 1")
 	}
 }
 
-TEST_CASE("let a_{1} = 2")
+TEST_CASE("let a_{1}: u32 = 2;")
 {
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Keyword_Let, 1);
 	add_subscripted_variable(v, "a", {1});
+	v.add_token(token_type_e::Colon, 1);
+	v.add_token("u32", token_type_e::Identifier, 1);
 	v.add_token(token_type_e::Assignation, 1);
 	v.add_token("2", token_type_e::Literal_Number, 1);
+	v.add_token(token_type_e::Semicolon, 1);
 
 	auto res = ale::parser::parse_declaration(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -112,13 +118,16 @@ TEST_CASE("let a_{1} = 2")
 	}
 }
 
-TEST_CASE("let a_{1}_{2} = 3")
+TEST_CASE("let a_{1}_{2}: u16 = 3;")
 {
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Keyword_Let, 1);
 	add_subscripted_variable(v, "a", {1, 2});
+	v.add_token(token_type_e::Colon, 1);
+	v.add_token("u16", token_type_e::Identifier, 1);
 	v.add_token(token_type_e::Assignation, 1);
 	v.add_token("3", token_type_e::Literal_Number, 1);
+	v.add_token(token_type_e::Semicolon, 1);
 
 	auto res = ale::parser::parse_declaration(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -149,13 +158,16 @@ TEST_CASE("let a_{1}_{2} = 3")
 	}
 }
 
-TEST_CASE("let a_{1}_{2}_{3} = 4")
+TEST_CASE("let a_{1}_{2}_{3}: u8 = 4;")
 {
 	ale::lexer::TokenVector v;
 	v.add_token(token_type_e::Keyword_Let, 1);
 	add_subscripted_variable(v, "a", {1, 2, 3});
+	v.add_token(token_type_e::Colon, 1);
+	v.add_token("u8", token_type_e::Identifier, 1);
 	v.add_token(token_type_e::Assignation, 1);
 	v.add_token("4", token_type_e::Literal_Number, 1);
+	v.add_token(token_type_e::Semicolon, 1);
 
 	auto res = ale::parser::parse_declaration(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
