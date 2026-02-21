@@ -42,7 +42,6 @@
 TEST_CASE("a = 1;")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Keyword_Declare, 1);
 	v.add_token("a", token_type_e::Identifier, 1);
 	v.add_token(token_type_e::Assignation, 1);
 	v.add_token("1", token_type_e::Literal_Number, 1);
@@ -76,10 +75,9 @@ TEST_CASE("a = 1;")
 TEST_CASE("a_{1} = 2;")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Keyword_Declare, 1);
 	add_subscripted_variable(v, "a", {1});
 	v.add_token(token_type_e::Assignation, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
+	v.add_token("2", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Semicolon, 1);
 
 	auto res = ale::parser::parse_assignation(v, 0);
@@ -111,10 +109,9 @@ TEST_CASE("a_{1} = 2;")
 TEST_CASE("a_{1}_{2} = 3;")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Keyword_Declare, 1);
 	add_subscripted_variable(v, "a", {1, 2});
 	v.add_token(token_type_e::Assignation, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
+	v.add_token("3", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Semicolon, 1);
 
 	auto res = ale::parser::parse_assignation(v, 0);
@@ -143,13 +140,12 @@ TEST_CASE("a_{1}_{2} = 3;")
 	}
 }
 
-TEST_CASE("a_{1}_{2}_{4} = 4;")
+TEST_CASE("a_{1}_{2}_{3} = 4;")
 {
 	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Keyword_Declare, 1);
-	add_subscripted_variable(v, "a", {1, 2});
+	add_subscripted_variable(v, "a", {1, 2, 3});
 	v.add_token(token_type_e::Assignation, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
+	v.add_token("4", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Semicolon, 1);
 
 	auto res = ale::parser::parse_assignation(v, 0);
