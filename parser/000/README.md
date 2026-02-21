@@ -41,3 +41,5 @@ Errors
 
 - `900`: Unexpected operator
 - `901`: Unexpected (right) parenthesis
+
+- `910`: Unexpected operator in parenthesized expressions
