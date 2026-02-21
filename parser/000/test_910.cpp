@@ -48,8 +48,8 @@ TEST_CASE("2 + ( * 3 )")
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
-	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Left);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.errors.front(), error_e::Unexpected_Asterisk);
+	CHECK_EQ(err.program_token_numbers.front(), 3);
 }
 
 MAIN_TESTS
