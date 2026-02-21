@@ -33,6 +33,8 @@
 
 #include <ale/lexer/lexer.hpp>
 
+#include <tests/utils.hpp>
+
 static void add_subscripted_variable(
 	ale::lexer::TokenVector& v,
 	std::string&& var_id,

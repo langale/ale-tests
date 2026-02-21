@@ -1,14 +1,28 @@
 # Variable declaration parsing tests
 
-Declaration tests
+Single variable tests
  
 - `000`: let
 - `001`: const
 - `002`: declare
 
-Assignation tests
+Comma-separated list of variable tests
 
-- `100`: 
+- `100`: let
+- `101`: const
+- `102`: declare
+
+Variable sequence tests
+
+- `200`: let
+- `201`: const
+- `202`: declare
+
+Variable sequence plus comma-separated lists tests
+
+- `300`: let
+- `301`: const
+- `302`: declare
 
 Errors
 
