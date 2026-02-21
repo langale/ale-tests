@@ -35,13 +35,6 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variables.hpp>
 
-using MatchError = ale::parser::MatchError;
-using MatchedRule = ale::parser::MatchedRule;
-#define error_e ale::parser::error_e
-#define rule_e ale::parser::rule_e
-#define token_type_e ale::lexer::token_type_e
-#define node_type_e ale::ast::node_type_e
-
 TEST_CASE("a_{1)")
 {
 	ale::lexer::TokenVector v;
@@ -51,13 +44,11 @@ TEST_CASE("a_{1)")
 	v.add_token("1", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Parenthesis_Right, 1);
 
-	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
-		const MatchError err = std::get<MatchError>(res);
-		CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
-	}
+	auto res = ale::parser::parse_subscripted_variable(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
+	CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 }
 
 TEST_CASE("a_{1}_{2)")
@@ -77,7 +68,7 @@ TEST_CASE("a_{1}_{2)")
 		auto res = ale::parser::parse_subscripted_variable(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
-		CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
+		CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 	}
 }
@@ -91,13 +82,11 @@ TEST_CASE("a_{1_")
 	v.add_token("1", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Underscore, 1);
 
-	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
-		const MatchError err = std::get<MatchError>(res);
-		CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
-	}
+	auto res = ale::parser::parse_subscripted_variable(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
+	CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 }
 
 TEST_CASE("a_{1}_{2_")
@@ -113,13 +102,11 @@ TEST_CASE("a_{1}_{2_")
 	v.add_token("1", token_type_e::Literal_Number, 1);
 	v.add_token(token_type_e::Underscore, 1);
 
-	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
-		const MatchError err = std::get<MatchError>(res);
-		CHECK_EQ(err.errors.front(), error_e::Unexpected_Token);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
-	}
+	auto res = ale::parser::parse_subscripted_variable(v, 0);
+	CHECK(ale::parser::result_is_match_error(res));
+	const MatchError err = std::get<MatchError>(res);
+	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
+	CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
 }
 
 MAIN_TESTS
