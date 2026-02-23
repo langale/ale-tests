@@ -212,10 +212,12 @@ struct StringMaker<std::vector<type_t>> {
 
 } // namespace doctest
 
+#include <ale/lexer/utils/token_type_enum.hpp>
+#include <ale/lexer/lexer.hpp>
+
 #include <ale/parser/utils/error_enum.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/lexer/utils/token_type_enum.hpp>
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;
@@ -224,3 +226,13 @@ using UnmatchedRule = ale::parser::UnmatchedRule;
 #define rule_e ale::parser::rule_e
 #define token_type_e ale::lexer::token_type_e
 #define node_type_e ale::ast::node_type_e
+
+#define TOKENIZE_TEST_CASE                                                     \
+	auto read_res =                                                            \
+		ale::lexer::read_chars(doctest::detail::g_cs->currentTest->m_name);    \
+	CHECK(std::holds_alternative<ale::lexer::SuccessfulRead>(read_res));       \
+	const auto chars =                                                         \
+		std::move(std::get<ale::lexer::SuccessfulRead>(read_res));             \
+	auto tokenize_res = ale::lexer::tokenize(chars);                           \
+	CHECK(tokenize_res.has_value());                                           \
+	auto v = std::move(*tokenize_res);
