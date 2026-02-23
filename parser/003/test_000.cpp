@@ -42,16 +42,7 @@
 
 TEST_CASE("a_{1}, ..., a_{10}")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "1", token_type_e::Literal_Number);
-	v.add_token(token_type_e::Comma, 1);
-	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(token_type_e::Comma, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "10", token_type_e::Literal_Number);
-
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -80,16 +71,7 @@ TEST_CASE("a_{1}, ..., a_{10}")
 
 TEST_CASE("a_{1}, ..., b_{10}")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "1", token_type_e::Literal_Number);
-	v.add_token(token_type_e::Comma, 1);
-	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(token_type_e::Comma, 1);
-	v.add_token("b", token_type_e::Identifier, 1);
-	add_subscript(v, "10", token_type_e::Literal_Number);
-
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));

@@ -33,64 +33,6 @@
 
 #include <ale/lexer/TokenVector.hpp>
 
-inline void
-add_subscript(ale::lexer::TokenVector& v, std::string s, const token_type_e tt)
-{
-	v.add_token(token_type_e::Underscore, 1);
-	v.add_token(token_type_e::Curly_Bracket_Left, 1);
-	v.add_token(std::move(s), tt, 1);
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
-}
-
-inline ale::lexer::TokenVector make_composite_expression(
-	const token_type_e primary_1,
-	const token_type_e primary_2,
-	const token_type_e secondary_1_1,
-	const token_type_e secondary_1_2,
-	const token_type_e secondary_2_1,
-	const token_type_e secondary_2_2
-)
-{
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "1", token_type_e::Literal_Number);
-	add_subscript(v, "2", token_type_e::Literal_Number);
-	v.add_token(secondary_1_1, 1);
-	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(secondary_1_2, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "3", token_type_e::Literal_Number);
-	add_subscript(v, "4", token_type_e::Literal_Number);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(primary_1, 1);
-	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(primary_2, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "5", token_type_e::Literal_Number);
-	add_subscript(v, "6", token_type_e::Literal_Number);
-	v.add_token(secondary_2_1, 1);
-	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(secondary_2_2, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "7", token_type_e::Literal_Number);
-	add_subscript(v, "8", token_type_e::Literal_Number);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	return v;
-}
-
-inline ale::lexer::TokenVector make_composite_expression(
-	const token_type_e primary,
-	const token_type_e secondary_1,
-	const token_type_e secondary_2
-)
-{
-	return make_composite_expression(
-		primary, primary, secondary_1, secondary_1, secondary_2, secondary_2
-	);
-}
-
 #define CHECK_SIMPLE_VARIABLE_SEQUENCE(                                        \
 	N, left_type, operator_type, right_type                                    \
 )                                                                              \

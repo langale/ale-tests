@@ -37,7 +37,6 @@
 #include <ale/parser/arithmetic_expression.hpp>
 
 #define TEST_LITERAL(type, actual_value)                                       \
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);                 \
 	CHECK(ale::parser::result_is_matched_rule(res));                           \
 	MatchedRule m = std::move(std::get<MatchedRule>(res));                     \
 	CHECK_NE(m.node, nullptr);                                                 \
@@ -54,7 +53,7 @@
 
 TEST_CASE("1")
 {
-	TOKENIZE_TEST_CASE;
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	TEST_LITERAL(uint_type, 1);
 }
 
@@ -62,7 +61,7 @@ TEST_CASE("1")
 
 TEST_CASE("1234")
 {
-	TOKENIZE_TEST_CASE;
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	TEST_LITERAL(uint_type, 1234);
 }
 
@@ -70,7 +69,7 @@ TEST_CASE("1234")
 
 TEST_CASE("+1234")
 {
-	TOKENIZE_TEST_CASE;
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK_UNARY_NODE(ale::ast::PositiveNode, uint_type, 1234);
 }
 
@@ -86,7 +85,7 @@ TEST_CASE("+1235")
 
 TEST_CASE("-1234")
 {
-	TOKENIZE_TEST_CASE;
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK_UNARY_NODE(ale::ast::NegativeNode, uint_type, 1234);
 }
 
@@ -102,7 +101,7 @@ TEST_CASE("-1235")
 
 TEST_CASE("0.1")
 {
-	TOKENIZE_TEST_CASE;
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	TEST_LITERAL(double_type, 0.1);
 }
 
@@ -110,7 +109,7 @@ TEST_CASE("0.1")
 
 TEST_CASE("0.1234")
 {
-	TOKENIZE_TEST_CASE;
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	TEST_LITERAL(double_type, 0.1234);
 }
 
@@ -118,7 +117,7 @@ TEST_CASE("0.1234")
 
 TEST_CASE("+0.1234")
 {
-	TOKENIZE_TEST_CASE;
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK_UNARY_NODE(ale::ast::PositiveNode, double_type, 0.1234);
 }
 
@@ -134,7 +133,7 @@ TEST_CASE("+0.1235")
 
 TEST_CASE("-0.1234")
 {
-	TOKENIZE_TEST_CASE;
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK_UNARY_NODE(ale::ast::NegativeNode, double_type, 0.1234);
 }
 

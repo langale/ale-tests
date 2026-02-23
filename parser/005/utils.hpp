@@ -34,18 +34,3 @@
 #include <ale/lexer/lexer.hpp>
 
 #include <tests/utils.hpp>
-
-static void add_subscripted_variable(
-	ale::lexer::TokenVector& v,
-	std::string&& var_id,
-	const std::vector<size_t>& indices
-)
-{
-	v.add_token(std::move(var_id), token_type_e::Identifier, 1);
-	for (const size_t i : indices) {
-		v.add_token(token_type_e::Underscore, 1);
-		v.add_token(token_type_e::Curly_Bracket_Left, 1);
-		v.add_token(std::to_string(i), token_type_e::Literal_Number, 1);
-		v.add_token(token_type_e::Curly_Bracket_Right, 1);
-	}
-}

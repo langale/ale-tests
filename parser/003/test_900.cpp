@@ -40,16 +40,7 @@
 
 TEST_CASE("a_{1}, ... + a_{10}")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "1", token_type_e::Literal_Number);
-	v.add_token(token_type_e::Comma, 1);
-	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "10", token_type_e::Literal_Number);
-
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
@@ -61,16 +52,7 @@ TEST_CASE("a_{1}, ... + a_{10}")
 
 TEST_CASE("a_{1} - ... + a_{10}")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "1", token_type_e::Literal_Number);
-	v.add_token(token_type_e::Dash, 1);
-	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "10", token_type_e::Literal_Number);
-
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
@@ -82,14 +64,7 @@ TEST_CASE("a_{1} - ... + a_{10}")
 
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... * (a_{5}_{6} + ... - a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Plus,
-		token_type_e::Plus,
-		token_type_e::Asterisk,
-		token_type_e::Asterisk,
-		token_type_e::Plus,
-		token_type_e::Dash
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
@@ -103,14 +78,7 @@ TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... * (a_{5}_{6} + ... - a_{7}_{8})")
 
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... - a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Plus,
-		token_type_e::Plus,
-		token_type_e::Asterisk,
-		token_type_e::Percentage,
-		token_type_e::Plus,
-		token_type_e::Dash
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
@@ -124,14 +92,7 @@ TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... - a_{7}_{8})")
 
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... + a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		token_type_e::Plus,
-		token_type_e::Plus,
-		token_type_e::Asterisk,
-		token_type_e::Percentage,
-		token_type_e::Plus,
-		token_type_e::Plus
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));

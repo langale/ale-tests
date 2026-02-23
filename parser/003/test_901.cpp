@@ -40,16 +40,7 @@
 
 TEST_CASE("a_{1} = ... = a_{10}")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "1", token_type_e::Literal_Number);
-	v.add_token(token_type_e::Assignation, 1);
-	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(token_type_e::Assignation, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "10", token_type_e::Literal_Number);
-
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
@@ -63,16 +54,7 @@ TEST_CASE("a_{1} = ... = a_{10}")
 
 TEST_CASE("a_{1} let ... let a_{10}")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "1", token_type_e::Literal_Number);
-	v.add_token(token_type_e::Keyword_Let, 1);
-	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(token_type_e::Keyword_Let, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "10", token_type_e::Literal_Number);
-
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
@@ -86,16 +68,7 @@ TEST_CASE("a_{1} let ... let a_{10}")
 
 TEST_CASE("a_{1} if ... if a_{10}")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "1", token_type_e::Literal_Number);
-	v.add_token(token_type_e::Keyword_If, 1);
-	v.add_token(token_type_e::Dotdotdot, 1);
-	v.add_token(token_type_e::Keyword_If, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	add_subscript(v, "10", token_type_e::Literal_Number);
-
-	auto res = ale::parser::parse_variable_sequence(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);

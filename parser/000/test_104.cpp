@@ -39,14 +39,7 @@
 
 TEST_CASE("1 + 2%3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -71,16 +64,7 @@ TEST_CASE("1 + 2%3")
 
 TEST_CASE("1 + 2 + 3%4")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -109,18 +93,7 @@ TEST_CASE("1 + 2 + 3%4")
 
 TEST_CASE("1 + 2 + (3%4)")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -149,20 +122,7 @@ TEST_CASE("1 + 2 + (3%4)")
 
 TEST_CASE("1 + 2 + (3%4) + 5")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -195,20 +155,7 @@ TEST_CASE("1 + 2 + (3%4) + 5")
 
 TEST_CASE("1 + (3%4) + 5 + 2")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -239,20 +186,9 @@ TEST_CASE("1 + (3%4) + 5 + 2")
 	}
 }
 
-TEST_CASE("1 + 3%4 + 5*2")
+TEST_CASE("1 + 3%4 + 5%2")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -282,22 +218,7 @@ TEST_CASE("1 + 3%4 + 5*2")
 
 TEST_CASE("(1 + 3)%(4 + 5)%2")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -327,22 +248,7 @@ TEST_CASE("(1 + 3)%(4 + 5)%2")
 
 TEST_CASE("(1 + 3)%(4 + 5) + 2")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));

@@ -39,14 +39,7 @@
 
 TEST_CASE("1 ^ 2%3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -69,18 +62,9 @@ TEST_CASE("1 ^ 2%3")
 	}
 }
 
-TEST_CASE("1 * 2 * 3/4")
+TEST_CASE("1 ^ 2 ^ 3%4")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -103,20 +87,9 @@ TEST_CASE("1 * 2 * 3/4")
 	}
 }
 
-TEST_CASE("1 * 2 * (3/4)")
+TEST_CASE("1 ^ 2 ^ (3%4)")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -124,10 +97,10 @@ TEST_CASE("1 * 2 * (3/4)")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
-	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticExponentiationNode, n);
-	CHECK_EQ(multiplication->get_num_children(), 3);
+	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
+	CHECK_EQ(exponentiation->get_num_children(), 3);
 
-	const auto& children = multiplication->get_children();
+	const auto& children = exponentiation->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -143,22 +116,9 @@ TEST_CASE("1 * 2 * (3/4)")
 	}
 }
 
-TEST_CASE("1 * 2 * (3/4) * 5")
+TEST_CASE("1 ^ 2 ^ (3%4) ^ 5")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -166,10 +126,10 @@ TEST_CASE("1 * 2 * (3/4) * 5")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
-	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticExponentiationNode, n);
-	CHECK_EQ(multiplication->get_num_children(), 4);
+	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
+	CHECK_EQ(exponentiation->get_num_children(), 4);
 
-	const auto& children = multiplication->get_children();
+	const auto& children = exponentiation->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -189,22 +149,9 @@ TEST_CASE("1 * 2 * (3/4) * 5")
 	}
 }
 
-TEST_CASE("1 * (3/4) * 5 * 2")
+TEST_CASE("1 ^ (3%4) ^ 5 ^ 2")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -212,10 +159,10 @@ TEST_CASE("1 * (3/4) * 5 * 2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
-	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticExponentiationNode, n);
-	CHECK_EQ(multiplication->get_num_children(), 4);
+	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
+	CHECK_EQ(exponentiation->get_num_children(), 4);
 
-	const auto& children = multiplication->get_children();
+	const auto& children = exponentiation->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -235,20 +182,9 @@ TEST_CASE("1 * (3/4) * 5 * 2")
 	}
 }
 
-TEST_CASE("1 * 3/4 * 5/2")
+TEST_CASE("1 ^ 3%4 ^ 5%2")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -266,10 +202,12 @@ TEST_CASE("1 * 3/4 * 5/2")
 			first_1->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 
-		DYNAMIC_CAST(multiplication_2, ale::ast::ArithmeticExponentiationNode, first_1);
-		CHECK_EQ(multiplication_2->get_num_children(), 2);
+		DYNAMIC_CAST(
+			exponentiation_2, ale::ast::ArithmeticExponentiationNode, first_1
+		);
+		CHECK_EQ(exponentiation_2->get_num_children(), 2);
 
-		const auto& children_2 = multiplication_2->get_children();
+		const auto& children_2 = exponentiation_2->get_children();
 		{
 			const auto& first_2 = children_2.at(0);
 			CHECK_EQ(first_2->get_node_type(), node_type_e::Arithmetic_Modulus);
@@ -299,24 +237,9 @@ TEST_CASE("1 * 3/4 * 5/2")
 	}
 }
 
-TEST_CASE("1 * (3/4) * (5/2)")
+TEST_CASE("1 ^ (3%4) ^ (5%2)")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -324,10 +247,10 @@ TEST_CASE("1 * (3/4) * (5/2)")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
-	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticExponentiationNode, n);
-	CHECK_EQ(multiplication->get_num_children(), 3);
+	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
+	CHECK_EQ(exponentiation->get_num_children(), 3);
 
-	const auto& children = multiplication->get_children();
+	const auto& children = exponentiation->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -346,22 +269,7 @@ TEST_CASE("1 * (3/4) * (5/2)")
 
 TEST_CASE("(1^3) % (4^5) % 2")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -369,10 +277,10 @@ TEST_CASE("(1^3) % (4^5) % 2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-	DYNAMIC_CAST(division, ale::ast::ArithmeticModulusNode, n);
-	CHECK_EQ(division->get_num_children(), 3);
+	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, n);
+	CHECK_EQ(modulus->get_num_children(), 3);
 
-	const auto& children = division->get_children();
+	const auto& children = modulus->get_children();
 	{
 		const auto& first = children.at(0);
 		const IntVec values{1, 3};
@@ -389,24 +297,9 @@ TEST_CASE("(1^3) % (4^5) % 2")
 	}
 }
 
-TEST_CASE("(1^3) % (4^5) * 2")
+TEST_CASE("(1^3) % (4^5) ^ 2")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_arithmetic_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -414,18 +307,18 @@ TEST_CASE("(1^3) % (4^5) * 2")
 	const auto& n = m.node;
 	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
-	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticExponentiationNode, n);
-	CHECK_EQ(multiplication->get_num_children(), 2);
+	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
+	CHECK_EQ(exponentiation->get_num_children(), 2);
 
-	const auto& children_1 = multiplication->get_children();
+	const auto& children_1 = exponentiation->get_children();
 	{
 		const auto& first_1 = children_1.at(0);
 		CHECK_EQ(first_1->get_node_type(), node_type_e::Arithmetic_Modulus);
 
-		DYNAMIC_CAST(division, ale::ast::ArithmeticModulusNode, first_1);
-		CHECK_EQ(division->get_num_children(), 2);
+		DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, first_1);
+		CHECK_EQ(modulus->get_num_children(), 2);
 
-		const auto& children_2 = division->get_children();
+		const auto& children_2 = modulus->get_children();
 		{
 			const auto& first = children_2.at(0);
 			const IntVec values{1, 3};

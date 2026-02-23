@@ -43,9 +43,7 @@ static constexpr auto MAIN_NODE_TYPE = node_type_e::Arithmetic_Division;
 
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) / ... / (a_{5}_{6} + ... + a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Plus, token_type_e::Plus
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -84,9 +82,7 @@ TEST_CASE(
 	"(a_{1}_{2} + ... + a_{3}_{4}) / ... / (a_{5}_{6} == ... == a_{7}_{8})"
 )
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Plus, token_type_e::Equal
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -123,9 +119,7 @@ TEST_CASE(
 
 TEST_CASE("(a_{1}_{2} - ... - a_{3}_{4}) / ... / (a_{5}_{6} - ... - a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Dash, token_type_e::Dash
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -162,9 +156,7 @@ TEST_CASE("(a_{1}_{2} - ... - a_{3}_{4}) / ... / (a_{5}_{6} - ... - a_{7}_{8})")
 
 TEST_CASE("(a_{1}_{2} * ... * a_{3}_{4}) / ... / (a_{5}_{6} * ... * a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Asterisk, token_type_e::Asterisk
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -201,9 +193,7 @@ TEST_CASE("(a_{1}_{2} * ... * a_{3}_{4}) / ... / (a_{5}_{6} * ... * a_{7}_{8})")
 
 TEST_CASE("(a_{1}_{2} / ... / a_{3}_{4}) / ... / (a_{5}_{6} / ... / a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Slash, token_type_e::Slash
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -240,9 +230,7 @@ TEST_CASE("(a_{1}_{2} / ... / a_{3}_{4}) / ... / (a_{5}_{6} / ... / a_{7}_{8})")
 
 TEST_CASE("(a_{1}_{2} ^ ... ^ a_{3}_{4}) / ... / (a_{5}_{6} ^ ... ^ a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Caret, token_type_e::Caret
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -279,9 +267,7 @@ TEST_CASE("(a_{1}_{2} ^ ... ^ a_{3}_{4}) / ... / (a_{5}_{6} ^ ... ^ a_{7}_{8})")
 
 TEST_CASE("(a_{1}_{2} % ... % a_{3}_{4}) / ... / (a_{5}_{6} % ... % a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Percentage, token_type_e::Percentage
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -321,9 +307,7 @@ TEST_CASE(
 	"a_{7}_{8})"
 )
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Logical_And, token_type_e::Logical_And
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -362,9 +346,7 @@ TEST_CASE(
 	"(a_{1}_{2} or ... or a_{3}_{4}) / ... / (a_{5}_{6} or ... or a_{7}_{8})"
 )
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Logical_Or, token_type_e::Logical_Or
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -403,9 +385,7 @@ TEST_CASE(
 	"(a_{1}_{2} == ... == a_{3}_{4}) / ... / (a_{5}_{6} == ... == a_{7}_{8})"
 )
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Equal, token_type_e::Equal
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -444,9 +424,7 @@ TEST_CASE(
 	"(a_{1}_{2} != ... != a_{3}_{4}) / ... / (a_{5}_{6} != ... != a_{7}_{8})"
 )
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Not_Equal, token_type_e::Not_Equal
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -483,9 +461,7 @@ TEST_CASE(
 
 TEST_CASE("(a_{1}_{2} < ... < a_{3}_{4}) / ... / (a_{5}_{6} < ... < a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Less_Than, token_type_e::Less_Than
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -524,9 +500,7 @@ TEST_CASE(
 	"(a_{1}_{2} <= ... <= a_{3}_{4}) / ... / (a_{5}_{6} <= ... <= a_{7}_{8})"
 )
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Less_Equal, token_type_e::Less_Equal
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -563,9 +537,7 @@ TEST_CASE(
 
 TEST_CASE("(a_{1}_{2} > ... > a_{3}_{4}) / ... / (a_{5}_{6} > ... > a_{7}_{8})")
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE, token_type_e::Greater_Than, token_type_e::Greater_Than
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -604,11 +576,7 @@ TEST_CASE(
 	"(a_{1}_{2} >= ... >= a_{3}_{4}) / ... / (a_{5}_{6} >= ... >= a_{7}_{8})"
 )
 {
-	ale::lexer::TokenVector v = make_composite_expression(
-		MAIN_TOKEN_TYPE,
-		token_type_e::Greater_Equal,
-		token_type_e::Greater_Equal
-	);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);

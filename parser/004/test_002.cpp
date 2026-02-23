@@ -40,14 +40,7 @@
 
 TEST_CASE("declare a: u64;")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Keyword_Declare, 1);
-	v.add_token("a", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Colon, 1);
-	v.add_token("u64", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Semicolon, 1);
-
-	auto res = ale::parser::parse_declaration(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -73,14 +66,7 @@ TEST_CASE("declare a: u64;")
 
 TEST_CASE("declare a_{1}: u32;")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Keyword_Declare, 1);
-	add_subscripted_variable(v, "a", {1});
-	v.add_token(token_type_e::Colon, 1);
-	v.add_token("u32", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Semicolon, 1);
-
-	auto res = ale::parser::parse_declaration(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -107,14 +93,7 @@ TEST_CASE("declare a_{1}: u32;")
 
 TEST_CASE("declare a_{1}_{2}: u16;")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Keyword_Declare, 1);
-	add_subscripted_variable(v, "a", {1, 2});
-	v.add_token(token_type_e::Colon, 1);
-	v.add_token("u16", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Semicolon, 1);
-
-	auto res = ale::parser::parse_declaration(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -141,12 +120,7 @@ TEST_CASE("declare a_{1}_{2}: u16;")
 
 TEST_CASE("declare a_{1}_{2}_{3}: u8;")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Keyword_Declare, 1);
-	add_subscripted_variable(v, "a", {1, 2, 3});
-	v.add_token(token_type_e::Colon, 1);
-	v.add_token("u8", token_type_e::Identifier, 1);
-	v.add_token(token_type_e::Semicolon, 1);
+	ALE_TOKENIZE_TEST_CASE(v);
 	
 	auto res = ale::parser::parse_declaration(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));

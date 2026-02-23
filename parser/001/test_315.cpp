@@ -47,20 +47,7 @@
 
 TEST_CASE("1 + 2 != 3 or 4 != 5 + 6")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Plus, 1);
-	v.add_token("6", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -108,20 +95,7 @@ TEST_CASE("1 + 2 != 3 or 4 != 5 + 6")
 
 TEST_CASE("1 - 2 != 3 or 4 != 5 - 6")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Dash, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Dash, 1);
-	v.add_token("6", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -169,20 +143,7 @@ TEST_CASE("1 - 2 != 3 or 4 != 5 - 6")
 
 TEST_CASE("1 * 2 != 3 or 4 != 5 * 6")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Asterisk, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Asterisk, 1);
-	v.add_token("6", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -230,20 +191,7 @@ TEST_CASE("1 * 2 != 3 or 4 != 5 * 6")
 
 TEST_CASE("1 / 2 != 3 or 4 != 5 / 6")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Slash, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Slash, 1);
-	v.add_token("6", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -291,20 +239,7 @@ TEST_CASE("1 / 2 != 3 or 4 != 5 / 6")
 
 TEST_CASE("1 ^ 2 != 3 or 4 != 5 ^ 6")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("6", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -352,20 +287,7 @@ TEST_CASE("1 ^ 2 != 3 or 4 != 5 ^ 6")
 
 TEST_CASE("1 % 2 != 3 or 4 != 5 % 6")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("1", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token("4", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("5", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("6", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));

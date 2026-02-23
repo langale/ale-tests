@@ -42,8 +42,7 @@
 
 TEST_CASE("a")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("a", token_type_e::Identifier, 1);
+	ALE_TOKENIZE_TEST_CASE(v);
 
 	{
 		auto res = ale::parser::parse_variable(v, 0);

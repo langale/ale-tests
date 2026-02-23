@@ -40,11 +40,7 @@
 
 TEST_CASE("not true")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Not, 1);
-	v.add_token(token_type_e::Literal_True, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -54,12 +50,7 @@ TEST_CASE("not true")
 
 TEST_CASE("not not false")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Not, 1);
-	v.add_token(token_type_e::Not, 1);
-	v.add_token(token_type_e::Literal_False, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -72,11 +63,7 @@ TEST_CASE("not not false")
 
 TEST_CASE("not 1")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Not, 1);
-	v.add_token("1", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -86,12 +73,7 @@ TEST_CASE("not 1")
 
 TEST_CASE("not not 2")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Not, 1);
-	v.add_token(token_type_e::Not, 1);
-	v.add_token("2", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));

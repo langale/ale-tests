@@ -40,14 +40,7 @@
 
 TEST_CASE("(true and false)")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::Literal_True, 1);
-	v.add_token(token_type_e::Logical_And, 1);
-	v.add_token(token_type_e::Literal_False, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -58,16 +51,7 @@ TEST_CASE("(true and false)")
 
 TEST_CASE("(true and false and true)")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::Literal_True, 1);
-	v.add_token(token_type_e::Logical_And, 1);
-	v.add_token(token_type_e::Literal_False, 1);
-	v.add_token(token_type_e::Logical_And, 1);
-	v.add_token(token_type_e::Literal_True, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -78,18 +62,7 @@ TEST_CASE("(true and false and true)")
 
 TEST_CASE("(true and false and true and false)")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::Literal_True, 1);
-	v.add_token(token_type_e::Logical_And, 1);
-	v.add_token(token_type_e::Literal_False, 1);
-	v.add_token(token_type_e::Logical_And, 1);
-	v.add_token(token_type_e::Literal_True, 1);
-	v.add_token(token_type_e::Logical_And, 1);
-	v.add_token(token_type_e::Literal_False, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -100,20 +73,7 @@ TEST_CASE("(true and false and true and false)")
 
 TEST_CASE("(true and false) and (true and false)")
 {
-	ale::lexer::TokenVector v;
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::Literal_True, 1);
-	v.add_token(token_type_e::Logical_And, 1);
-	v.add_token(token_type_e::Literal_False, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-	v.add_token(token_type_e::Logical_And, 1);
-	v.add_token(token_type_e::Parenthesis_Left, 1);
-	v.add_token(token_type_e::Literal_True, 1);
-	v.add_token(token_type_e::Logical_And, 1);
-	v.add_token(token_type_e::Literal_False, 1);
-	v.add_token(token_type_e::Parenthesis_Right, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));

@@ -33,164 +33,104 @@
 
 #include <ale/parser/boolean_expression.hpp>
 
-TEST_CASE("2 not * 3")
+TEST_CASE("not * 3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token(token_type_e::Asterisk, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Asterisk);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.program_token_numbers.front(), 1);
 }
 
-TEST_CASE("2 not / 3")
+TEST_CASE("not / 3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token(token_type_e::Slash, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Slash);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.program_token_numbers.front(), 1);
 }
 
-TEST_CASE("2 not ^ 3")
+TEST_CASE("not ^ 3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token(token_type_e::Caret, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Caret);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.program_token_numbers.front(), 1);
 }
 
-TEST_CASE("2 not % 3")
+TEST_CASE("not % 3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token(token_type_e::Percentage, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Percentage);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.program_token_numbers.front(), 1);
 }
 
-TEST_CASE("2 not == 3")
+TEST_CASE("not == 3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token(token_type_e::Equal, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Equal);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.program_token_numbers.front(), 1);
 }
 
-TEST_CASE("2 not != 3")
+TEST_CASE("not != 3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token(token_type_e::Not_Equal, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Not_Equal);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.program_token_numbers.front(), 1);
 }
 
-TEST_CASE("2 not < 3")
+TEST_CASE("not < 3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token(token_type_e::Less_Than, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Less_Than);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.program_token_numbers.front(), 1);
 }
 
-TEST_CASE("2 not <= 3")
+TEST_CASE("not <= 3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token(token_type_e::Less_Equal, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Less_Equal);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.program_token_numbers.front(), 1);
 }
 
-TEST_CASE("2 not > 3")
+TEST_CASE("not > 3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token(token_type_e::Greater_Than, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Greater_Than);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.program_token_numbers.front(), 1);
 }
 
-TEST_CASE("2 not >= 3")
+TEST_CASE("not >= 3")
 {
-	ale::lexer::TokenVector v;
-	v.add_token("2", token_type_e::Literal_Number, 1);
-	v.add_token(token_type_e::Logical_Or, 1);
-	v.add_token(token_type_e::Greater_Equal, 1);
-	v.add_token("3", token_type_e::Literal_Number, 1);
-
-	auto res = ale::parser::parse_boolean_expression(v, 0);
+	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Greater_Equal);
-	CHECK_EQ(err.program_token_numbers.front(), 2);
+	CHECK_EQ(err.program_token_numbers.front(), 1);
 }
 
 MAIN_TESTS

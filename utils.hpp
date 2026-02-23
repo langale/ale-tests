@@ -227,7 +227,7 @@ using UnmatchedRule = ale::parser::UnmatchedRule;
 #define token_type_e ale::lexer::token_type_e
 #define node_type_e ale::ast::node_type_e
 
-#define TOKENIZE_TEST_CASE                                                     \
+#define ALE_TOKENIZE_TEST_CASE(v)                                              \
 	auto read_res =                                                            \
 		ale::lexer::read_chars(doctest::detail::g_cs->currentTest->m_name);    \
 	CHECK(std::holds_alternative<ale::lexer::SuccessfulRead>(read_res));       \
@@ -236,3 +236,7 @@ using UnmatchedRule = ale::parser::UnmatchedRule;
 	auto tokenize_res = ale::lexer::tokenize(chars);                           \
 	CHECK(tokenize_res.has_value());                                           \
 	auto v = std::move(*tokenize_res);
+
+#define ALE_BUILD_AST_TEST_CASE(v, func)                                       \
+	ALE_TOKENIZE_TEST_CASE(v);                                                 \
+	auto res = func(v, 0);
