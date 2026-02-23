@@ -10,6 +10,7 @@ Comma-separated list of variable tests
 
 - `100`: let
 - `101`: const
+- `101`: const
 - `102`: declare
 
 Variable sequence tests
