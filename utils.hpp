@@ -43,6 +43,8 @@ static constexpr std::string double_type = "double";
 static constexpr std::string bool_type = "bool";
 static constexpr std::string int_type = "int64";
 static constexpr std::string uint_type = "uint64";
+static constexpr std::string var_type = "var";
+static constexpr std::string subvar_type = "sub_var";
 
 static constexpr std::array types_uint_2{uint_type, uint_type};
 static constexpr std::array types_uint_3{uint_type, uint_type, uint_type};
@@ -138,6 +140,24 @@ static constexpr std::array types_bool_10{
 	bool_type,
 	bool_type,
 	bool_type
+};
+
+static constexpr std::array types_var_2{var_type, var_type};
+static constexpr std::array types_var_3{var_type, var_type, var_type};
+static constexpr std::array types_var_4{var_type, var_type, var_type, var_type};
+static constexpr std::array types_var_5{
+	var_type, var_type, var_type, var_type, var_type
+};
+
+static constexpr std::array types_subvar_2{subvar_type, subvar_type};
+static constexpr std::array types_subvar_3{
+	subvar_type, subvar_type, subvar_type
+};
+static constexpr std::array types_subvar_4{
+	subvar_type, subvar_type, subvar_type, subvar_type
+};
+static constexpr std::array types_subvar_5{
+	subvar_type, subvar_type, subvar_type, subvar_type, subvar_type
 };
 
 using StringVec = std::vector<std::string>;
