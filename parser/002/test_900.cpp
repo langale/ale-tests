@@ -37,7 +37,7 @@
 
 TEST_CASE("a_{1)")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_subscripted_variable);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_subscripted_variable);
 	CHECK(ale::parser::result_is_match_error(res));
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
@@ -46,7 +46,7 @@ TEST_CASE("a_{1)")
 
 TEST_CASE("a_{1}_{2)")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_subscripted_variable);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_subscripted_variable);
 	CHECK(ale::parser::result_is_match_error(res));
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
@@ -55,7 +55,7 @@ TEST_CASE("a_{1}_{2)")
 
 TEST_CASE("a_{1_")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_subscripted_variable);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_subscripted_variable);
 	CHECK(ale::parser::result_is_match_error(res));
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
@@ -64,7 +64,7 @@ TEST_CASE("a_{1_")
 
 TEST_CASE("a_{1}_{2_")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_subscripted_variable);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_subscripted_variable);
 	CHECK(ale::parser::result_is_match_error(res));
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
@@ -73,7 +73,7 @@ TEST_CASE("a_{1}_{2_")
 
 TEST_CASE("a_{1}_{2}_")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_subscripted_variable);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_subscripted_variable);
 	CHECK(ale::parser::result_is_match_error(res));
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.at(0), error_e::Unexpected_End_Of_Program);

@@ -39,7 +39,7 @@
 
 TEST_CASE("not true")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -49,7 +49,7 @@ TEST_CASE("not true")
 
 TEST_CASE("not not false")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -62,7 +62,7 @@ TEST_CASE("not not false")
 
 TEST_CASE("not 1")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -72,7 +72,7 @@ TEST_CASE("not 1")
 
 TEST_CASE("not not 2")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));

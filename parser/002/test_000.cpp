@@ -41,7 +41,7 @@
 
 TEST_CASE("a")
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable(v, 0);

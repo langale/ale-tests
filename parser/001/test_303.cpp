@@ -46,7 +46,7 @@
 
 TEST_CASE("1 + 2 >= 3 and 4 >= 5 + 6")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -96,7 +96,7 @@ TEST_CASE("1 + 2 >= 3 and 4 >= 5 + 6")
 
 TEST_CASE("1 - 2 >= 3 and 4 >= 5 - 6")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -146,7 +146,7 @@ TEST_CASE("1 - 2 >= 3 and 4 >= 5 - 6")
 
 TEST_CASE("1 * 2 >= 3 and 4 >= 5 * 6")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -196,7 +196,7 @@ TEST_CASE("1 * 2 >= 3 and 4 >= 5 * 6")
 
 TEST_CASE("1 / 2 >= 3 and 4 >= 5 / 6")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -246,7 +246,7 @@ TEST_CASE("1 / 2 >= 3 and 4 >= 5 / 6")
 
 TEST_CASE("1 ^ 2 >= 3 and 4 >= 5 ^ 6")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -296,7 +296,7 @@ TEST_CASE("1 ^ 2 >= 3 and 4 >= 5 ^ 6")
 
 TEST_CASE("1 % 2 >= 3 and 4 >= 5 % 6")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_boolean_expression);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));

@@ -44,7 +44,7 @@ TEST_CASE(
 	"(a_{1}_{2} + ... + a_{3}_{4}) <= ... <= (a_{5}_{6} + ... + a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -83,7 +83,7 @@ TEST_CASE(
 	"(a_{1}_{2} <= ... <= a_{3}_{4}) <= ... <= (a_{5}_{6} + ... + a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -122,7 +122,7 @@ TEST_CASE(
 	"(a_{1}_{2} - ... - a_{3}_{4}) <= ... <= (a_{5}_{6} - ... - a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -161,7 +161,7 @@ TEST_CASE(
 	"(a_{1}_{2} * ... * a_{3}_{4}) <= ... <= (a_{5}_{6} * ... * a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -200,7 +200,7 @@ TEST_CASE(
 	"(a_{1}_{2} / ... / a_{3}_{4}) <= ... <= (a_{5}_{6} / ... / a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -239,7 +239,7 @@ TEST_CASE(
 	"(a_{1}_{2} ^ ... ^ a_{3}_{4}) <= ... <= (a_{5}_{6} ^ ... ^ a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -278,7 +278,7 @@ TEST_CASE(
 	"(a_{1}_{2} % ... % a_{3}_{4}) <= ... <= (a_{5}_{6} % ... % a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -318,7 +318,7 @@ TEST_CASE(
 	"a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -357,7 +357,7 @@ TEST_CASE(
 	"(a_{1}_{2} or ... or a_{3}_{4}) <= ... <= (a_{5}_{6} or ... or a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -396,7 +396,7 @@ TEST_CASE(
 	"(a_{1}_{2} == ... == a_{3}_{4}) <= ... <= (a_{5}_{6} == ... == a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -435,7 +435,7 @@ TEST_CASE(
 	"(a_{1}_{2} != ... != a_{3}_{4}) <= ... <= (a_{5}_{6} != ... != a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -474,7 +474,7 @@ TEST_CASE(
 	"(a_{1}_{2} < ... < a_{3}_{4}) <= ... <= (a_{5}_{6} < ... < a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -513,7 +513,7 @@ TEST_CASE(
 	"(a_{1}_{2} <= ... <= a_{3}_{4}) <= ... <= (a_{5}_{6} <= ... <= a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -552,7 +552,7 @@ TEST_CASE(
 	"(a_{1}_{2} > ... > a_{3}_{4}) <= ... <= (a_{5}_{6} > ... > a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);
@@ -591,7 +591,7 @@ TEST_CASE(
 	"(a_{1}_{2} >= ... >= a_{3}_{4}) <= ... <= (a_{5}_{6} >= ... >= a_{7}_{8})"
 )
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	{
 		auto res = ale::parser::parse_variable_sequence(v, 0);

@@ -39,7 +39,7 @@
 
 TEST_CASE("declare a: u64;")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_declaration);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -65,7 +65,7 @@ TEST_CASE("declare a: u64;")
 
 TEST_CASE("declare a_{1}: u32;")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_declaration);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -92,7 +92,7 @@ TEST_CASE("declare a_{1}: u32;")
 
 TEST_CASE("declare a_{1}_{2}: u16;")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_declaration);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -119,7 +119,7 @@ TEST_CASE("declare a_{1}_{2}: u16;")
 
 TEST_CASE("declare a_{1}_{2}_{3}: u8;")
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 	
 	auto res = ale::parser::parse_declaration(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));

@@ -41,7 +41,7 @@
 
 TEST_CASE("a_{1}, ..., a_{10}")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -70,7 +70,7 @@ TEST_CASE("a_{1}, ..., a_{10}")
 
 TEST_CASE("a_{1}, ..., b_{10}")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));

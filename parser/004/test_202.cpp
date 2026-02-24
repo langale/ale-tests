@@ -41,7 +41,7 @@
 
 TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_declaration);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));

@@ -39,7 +39,7 @@
 
 TEST_CASE("a_{1}, ... + a_{10}")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
@@ -51,7 +51,7 @@ TEST_CASE("a_{1}, ... + a_{10}")
 
 TEST_CASE("a_{1} - ... + a_{10}")
 {
-	ALE_BUILD_AST_TEST_CASE(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
@@ -63,7 +63,7 @@ TEST_CASE("a_{1} - ... + a_{10}")
 
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... * (a_{5}_{6} + ... - a_{7}_{8})")
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
@@ -77,7 +77,7 @@ TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... * (a_{5}_{6} + ... - a_{7}_{8})")
 
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... - a_{7}_{8})")
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
@@ -91,7 +91,7 @@ TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... - a_{7}_{8})")
 
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... + a_{7}_{8})")
 {
-	ALE_TOKENIZE_TEST_CASE(v);
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
