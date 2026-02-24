@@ -36,7 +36,7 @@
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/assignation_declaration.hpp>
+#include <ale/parser/declaration.hpp>
 
 TEST_CASE("declare a, b, c: u64;")
 {
@@ -64,11 +64,7 @@ TEST_CASE("declare a, b, c: u64;")
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
-		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
-		CHECK_EQ(number->get_value(), 1);
+		CHECK_EQ(right, nullptr);
 	}
 }
 
@@ -98,11 +94,7 @@ TEST_CASE("declare a_{1}, b_{2}, c_{3}: u32;")
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
-		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
-		CHECK_EQ(number->get_value(), 4);
+		CHECK_EQ(right, nullptr);
 	}
 }
 
@@ -132,11 +124,7 @@ TEST_CASE("declare a_{1}_{2}, b_{3}_{4}, c_{5}_{6}: u16;")
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
-		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
-		CHECK_EQ(number->get_value(), 7);
+		CHECK_EQ(right, nullptr);
 	}
 }
 
@@ -166,11 +154,7 @@ TEST_CASE("declare a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9}: u8;")
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
-		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
-		CHECK_EQ(number->get_value(), 10);
+		CHECK_EQ(right, nullptr);
 	}
 }
 

@@ -37,7 +37,7 @@
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/assignation_declaration.hpp>
+#include <ale/parser/declaration.hpp>
 
 TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 {
@@ -49,7 +49,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
-	CHECK_FALSE(n->is_constant());
+	CHECK(not n->is_constant());
 
 	{
 		const auto& left = n->get_left_child();
@@ -67,11 +67,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
-		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
-		CHECK_EQ(number->get_value(), 1);
+		CHECK_EQ(right, nullptr);
 	}
 }
 

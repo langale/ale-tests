@@ -37,7 +37,7 @@
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/assignation_declaration.hpp>
+#include <ale/parser/declaration.hpp>
 
 TEST_CASE("let a_{1}, ..., a_{10}, b, c: u64 = 1;")
 {
@@ -49,7 +49,7 @@ TEST_CASE("let a_{1}, ..., a_{10}, b, c: u64 = 1;")
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
-	CHECK_FALSE(n->is_constant());
+	CHECK(not n->is_constant());
 
 	{
 		const auto& left = n->get_left_child();
@@ -101,7 +101,7 @@ TEST_CASE("let b, a_{1}, ..., a_{10}, c: u64 = 1;")
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
-	CHECK_FALSE(n->is_constant());
+	CHECK(not n->is_constant());
 
 	{
 		const auto& left = n->get_left_child();
@@ -153,7 +153,7 @@ TEST_CASE("let c, b, a_{1}, ..., a_{10}: u64 = 1;")
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
-	CHECK_FALSE(n->is_constant());
+	CHECK(not n->is_constant());
 
 	{
 		const auto& left = n->get_left_child();
@@ -205,7 +205,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}: u64 = 1;")
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
-	CHECK_FALSE(n->is_constant());
+	CHECK(not n->is_constant());
 
 	{
 		const auto& left = n->get_left_child();
@@ -221,7 +221,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}: u64 = 1;")
 			CHECK_EQ(first->get_node_type(), node_type_e::Subscripted_Variable);
 			DYNAMIC_CAST(var, ale::ast::SubscriptedVariableNode, first);
 			CHECK_EQ(var->get_variable_name(), "c");
-			CHECK_NE(var->get_num_children(), 1);
+			CHECK_EQ(var->get_num_children(), 1);
 		}
 		{
 			const auto& second = children.at(1);
@@ -258,7 +258,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64 = 444;")
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
-	CHECK_FALSE(n->is_constant());
+	CHECK(not n->is_constant());
 
 	{
 		const auto& left = n->get_left_child();
@@ -266,7 +266,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64 = 444;")
 		CHECK_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
 
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
-		CHECK_EQ(variables->get_num_children(), 3);
+		CHECK_EQ(variables->get_num_children(), 4);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
@@ -274,7 +274,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64 = 444;")
 			CHECK_EQ(first->get_node_type(), node_type_e::Subscripted_Variable);
 			DYNAMIC_CAST(var, ale::ast::SubscriptedVariableNode, first);
 			CHECK_EQ(var->get_variable_name(), "c");
-			CHECK_NE(var->get_num_children(), 1);
+			CHECK_EQ(var->get_num_children(), 1);
 		}
 		{
 			const auto& second = children.at(1);
@@ -298,7 +298,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64 = 444;")
 			);
 			DYNAMIC_CAST(var, ale::ast::SubscriptedVariableNode, fourth);
 			CHECK_EQ(var->get_variable_name(), "d");
-			CHECK_NE(var->get_num_children(), 2);
+			CHECK_EQ(var->get_num_children(), 2);
 		}
 	}
 	{
@@ -307,7 +307,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64 = 444;")
 		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
 
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
-		CHECK_EQ(number->get_value(), 1);
+		CHECK_EQ(number->get_value(), 444);
 	}
 }
 

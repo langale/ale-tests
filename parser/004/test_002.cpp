@@ -35,7 +35,7 @@
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/binary_nodes/declaration_nodes/DeclarationDeclareNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/assignation_declaration.hpp>
+#include <ale/parser/declaration.hpp>
 
 TEST_CASE("declare a: u64;")
 {

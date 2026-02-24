@@ -36,7 +36,7 @@
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
-#include <ale/parser/assignation_declaration.hpp>
+#include <ale/parser/declaration.hpp>
 
 TEST_CASE("let a, b, c: u64 = 1;")
 {
@@ -48,7 +48,7 @@ TEST_CASE("let a, b, c: u64 = 1;")
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
-	CHECK_FALSE(n->is_constant());
+	CHECK(not n->is_constant());
 
 	{
 		const auto& left = n->get_left_child();
@@ -82,7 +82,7 @@ TEST_CASE("let a_{1}, b_{2}, c_{3}: u32 = 4;")
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
-	CHECK_FALSE(n->is_constant());
+	CHECK(not n->is_constant());
 
 	{
 		const auto& left = n->get_left_child();
@@ -116,7 +116,7 @@ TEST_CASE("let a_{1}_{2}, b_{3}_{4}, c_{5}_{6}: u16 = 7;")
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
-	CHECK_FALSE(n->is_constant());
+	CHECK(not n->is_constant());
 
 	{
 		const auto& left = n->get_left_child();
@@ -150,7 +150,7 @@ TEST_CASE("let a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9}: u8 = 10;")
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
-	CHECK_FALSE(n->is_constant());
+	CHECK(not n->is_constant());
 
 	{
 		const auto& left = n->get_left_child();
