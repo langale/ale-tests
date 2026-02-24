@@ -29,7 +29,7 @@
  *
  ********************************************************************/
 
-#include <tests/utils.hpp>
+#include <tests/parser/002/utils.hpp>
 
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>

@@ -29,7 +29,6 @@
  *
  ********************************************************************/
 
-#include <tests/utils.hpp>
 #include <tests/parser/000/utils.hpp>
 
 #include <ale/parser/arithmetic_expression.hpp>

@@ -29,7 +29,6 @@
  *
  ********************************************************************/
 
-#include <tests/utils.hpp>
 #include <tests/parser/000/utils.hpp>
 
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>

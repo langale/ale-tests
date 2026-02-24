@@ -37,132 +37,6 @@
 #include <sstream>
 #include <vector>
 #include <string>
-#include <array>
-
-static constexpr std::string double_type = "double";
-static constexpr std::string bool_type = "bool";
-static constexpr std::string int_type = "int64";
-static constexpr std::string uint_type = "uint64";
-static constexpr std::string var_type = "var";
-static constexpr std::string subvar_type = "sub_var";
-
-static constexpr std::array types_uint_2{uint_type, uint_type};
-static constexpr std::array types_uint_3{uint_type, uint_type, uint_type};
-static constexpr std::array types_uint_4{
-	uint_type, uint_type, uint_type, uint_type
-};
-static constexpr std::array types_uint_5{
-	uint_type, uint_type, uint_type, uint_type, uint_type
-};
-static constexpr std::array types_uint_6{
-	uint_type, uint_type, uint_type, uint_type, uint_type, uint_type
-};
-static constexpr std::array types_uint_7{
-	uint_type, uint_type, uint_type, uint_type, uint_type, uint_type, uint_type
-};
-static constexpr std::array types_uint_8{
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type
-};
-static constexpr std::array types_uint_9{
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type
-};
-static constexpr std::array types_uint_10{
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type,
-	uint_type
-};
-
-static constexpr std::array types_bool_2{bool_type, bool_type};
-static constexpr std::array types_bool_3{bool_type, bool_type, bool_type};
-static constexpr std::array types_bool_4{
-	bool_type, bool_type, bool_type, bool_type
-};
-static constexpr std::array types_bool_5{
-	bool_type, bool_type, bool_type, bool_type, bool_type
-};
-static constexpr std::array types_bool_6{
-	bool_type, bool_type, bool_type, bool_type, bool_type, bool_type
-};
-static constexpr std::array types_bool_7{
-	bool_type, bool_type, bool_type, bool_type, bool_type, bool_type, bool_type
-};
-static constexpr std::array types_bool_8{
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type
-};
-static constexpr std::array types_bool_9{
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type
-};
-static constexpr std::array types_bool_10{
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type,
-	bool_type
-};
-
-static constexpr std::array types_var_2{var_type, var_type};
-static constexpr std::array types_var_3{var_type, var_type, var_type};
-static constexpr std::array types_var_4{var_type, var_type, var_type, var_type};
-static constexpr std::array types_var_5{
-	var_type, var_type, var_type, var_type, var_type
-};
-
-static constexpr std::array types_subvar_2{subvar_type, subvar_type};
-static constexpr std::array types_subvar_3{
-	subvar_type, subvar_type, subvar_type
-};
-static constexpr std::array types_subvar_4{
-	subvar_type, subvar_type, subvar_type, subvar_type
-};
-static constexpr std::array types_subvar_5{
-	subvar_type, subvar_type, subvar_type, subvar_type, subvar_type
-};
-
-using StringVec = std::vector<std::string>;
-using BoolVec = std::vector<bool>;
-using IntVec = std::vector<int64_t>;
 
 #if defined ALE_LOGGING_MESSAGES
 
@@ -253,10 +127,10 @@ using UnmatchedRule = ale::parser::UnmatchedRule;
 	CHECK(std::holds_alternative<ale::lexer::SuccessfulRead>(read_res));       \
 	const auto chars =                                                         \
 		std::move(std::get<ale::lexer::SuccessfulRead>(read_res));             \
-	auto tokenize_res = ale::lexer::tokenize(chars);                           \
-	CHECK(tokenize_res.has_value());                                           \
-	auto v = std::move(*tokenize_res);
+	auto tokenize_res = ale::lexer::tokenize(chars);
 
 #define ALE_BUILD_AST_TEST_CASE(v, func)                                       \
+	CHECK(tokenize_res.has_value());                                           \
+	auto v = std::move(*tokenize_res);                                         \
 	ALE_TOKENIZE_TEST_CASE(v);                                                 \
 	auto res = func(v, 0);

@@ -31,6 +31,9 @@
 
 #pragma once
 
+#include <tests/utils.hpp>
+#include <tests/parser/utils.hpp>
+
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 

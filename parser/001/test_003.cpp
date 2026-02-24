@@ -29,7 +29,6 @@
  *
  ********************************************************************/
 
-#include <tests/utils.hpp>
 #include <tests/parser/001/utils.hpp>
 
 #include <ale/ast/unary_nodes/NegationNode.hpp>

@@ -29,7 +29,6 @@
  *
  ********************************************************************/
 
-#include <tests/utils.hpp>
 #include <tests/parser/003/utils.hpp>
 
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>

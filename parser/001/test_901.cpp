@@ -29,7 +29,7 @@
  *
  ********************************************************************/
 
-#include <tests/utils.hpp>
+#include <tests/parser/001/utils.hpp>
 
 #include <ale/parser/boolean_expression.hpp>
 

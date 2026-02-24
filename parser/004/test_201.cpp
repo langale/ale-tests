@@ -29,7 +29,6 @@
  *
  ********************************************************************/
 
-#include <tests/utils.hpp>
 #include <tests/parser/004/utils.hpp>
 
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>

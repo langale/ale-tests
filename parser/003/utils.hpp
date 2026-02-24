@@ -31,7 +31,8 @@
 
 #pragma once
 
-#include <ale/lexer/TokenVector.hpp>
+#include <tests/utils.hpp>
+#include <tests/parser/utils.hpp>
 
 #define CHECK_SIMPLE_VARIABLE_SEQUENCE(                                        \
 	N, left_type, operator_type, right_type                                    \

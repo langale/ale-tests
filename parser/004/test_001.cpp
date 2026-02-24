@@ -29,7 +29,6 @@
  *
  ********************************************************************/
 
-#include <tests/utils.hpp>
 #include <tests/parser/004/utils.hpp>
 
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>

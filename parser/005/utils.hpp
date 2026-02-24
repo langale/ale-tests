@@ -31,6 +31,5 @@
 
 #pragma once
 
-#include <ale/lexer/lexer.hpp>
-
 #include <tests/utils.hpp>
+#include <tests/parser/utils.hpp>
