@@ -33,3 +33,72 @@
 
 #include <tests/utils.hpp>
 #include <tests/parser/utils.hpp>
+
+#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
+
+#define CHECK_VARIABLE_NODE(N, var_name)                                       \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_node_type(), node_type_e::Variable);                       \
+	DYNAMIC_CAST(variable_m, ale::ast::VariableNode, N);                       \
+	CHECK_NE(variable_m, nullptr);                                             \
+	CHECK_EQ(variable_m->get_variable_name(), var_name);
+
+#define CHECK_SUBSCRIPTED_VARIABLE_NODE(N, var_name, num_children)             \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_node_type(), node_type_e::Subscripted_Variable);           \
+	DYNAMIC_CAST(variable_m, ale::ast::SubscriptedVariableNode, N);            \
+	CHECK_NE(variable_m, nullptr);                                             \
+	CHECK_EQ(variable_m->get_variable_name(), var_name);                       \
+	CHECK_EQ(variable_m->get_num_children(), num_children);
+
+#define CHECK_CHILD_NODE(N, type, actual_value, num_children)                  \
+	if (type == var_type) {                                                    \
+		CHECK_VARIABLE_NODE(N, actual_value);                                  \
+	}                                                                          \
+	else if (type == subvar_type) {                                            \
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(N, actual_value, num_children);        \
+	}                                                                          \
+	else {                                                                     \
+		CHECK(false);                                                          \
+	}
+
+#define CHECK_CHILDREN(expression, types, values, children)                    \
+	CHECK_EQ(types.size(), values.size());                                     \
+	CHECK_NE(expression, nullptr);                                             \
+	CHECK_EQ(expression->get_num_children(), values.size());                   \
+	CHECK_EQ(expression->get_num_children(), types.size());                    \
+	const auto& expr_children = expression->get_children();                    \
+	for (size_t i = 0; i < expr_children.size(); ++i) {                        \
+		const auto& n_m = expr_children.at(i);                                 \
+		const auto& t_m = types.at(i);                                         \
+		const auto& v_m = values.at(i);                                        \
+		const auto& c_m = children.at(i);                                      \
+		CHECK_CHILD_NODE(n_m, t_m, v_m, c_m);                                  \
+	}
+
+#define CHECK_VARIABLE_SEQUENCE_NODE(N, lvar_name, rvar_name)                  \
+	{                                                                          \
+		CHECK_NE(N->get_left_child(), nullptr);                                \
+		CHECK_EQ(                                                              \
+			N->get_left_child()->get_node_type(),                              \
+			node_type_e::Subscripted_Variable                                  \
+		);                                                                     \
+		DYNAMIC_CAST(                                                          \
+			varleft_m, ale::ast::SubscriptedVariableNode, N->get_left_child()  \
+		);                                                                     \
+		CHECK_EQ(varleft_m->get_variable_name(), lvar_name);                   \
+	}                                                                          \
+	{                                                                          \
+		CHECK_NE(N->get_right_child(), nullptr);                               \
+		CHECK_EQ(                                                              \
+			N->get_right_child()->get_node_type(),                             \
+			node_type_e::Subscripted_Variable                                  \
+		);                                                                     \
+		DYNAMIC_CAST(                                                          \
+			varright_m,                                                        \
+			ale::ast::SubscriptedVariableNode,                                 \
+			N->get_right_child()                                               \
+		);                                                                     \
+		CHECK_EQ(varright_m->get_variable_name(), rvar_name);                  \
+	}
