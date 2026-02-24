@@ -54,6 +54,15 @@ TEST_CASE("let a, : u64 = 1;")
 	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
 }
 
+TEST_CASE("let a, b_{1}, ..., b_{10}, : u64 = 1;")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	auto err = std::move(std::get<MatchError>(res));
+	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
+}
+
 TEST_CASE("let a_{1}, : u64 = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
@@ -90,6 +99,15 @@ TEST_CASE("const a_{1}, : u64 = 1;")
 	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
 }
 
+TEST_CASE("const a, b_{1}, ..., b_{10}, : u64 = 1;")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	auto err = std::move(std::get<MatchError>(res));
+	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
+}
+
 TEST_CASE("declare : u64;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
@@ -109,6 +127,15 @@ TEST_CASE("declare a, : u64;")
 }
 
 TEST_CASE("declare a_{1}, : u64;")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
+	CHECK(ale::parser::result_is_match_error(res));
+
+	auto err = std::move(std::get<MatchError>(res));
+	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
+}
+
+TEST_CASE("declare a, b_{1}, ..., b_{10}, : u64;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_match_error(res));
