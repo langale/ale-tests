@@ -27,3 +27,7 @@ Variable sequence plus comma-separated lists tests
 
 Errors
 
+- `900`: Missing variables
+- `901`: Missing type
+- `902`: Missing value
+- `903`: Missing semicolon
