@@ -1,4 +1,4 @@
-# Variable declaration parsing tests
+# Variable assignation parsing tests
 
 - `000`: Single variable tests 
 - `100`: Comma-separated list of variable tests
