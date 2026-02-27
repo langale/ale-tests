@@ -9,3 +9,4 @@ The tests are split into several directories. Each directory contains a family o
 - `004`: declaration of variables
 - `005`: assignation of variables
 - `006`: arithmetic expressions with variable identifiers
+- `007`: boolean expressions with variable identifiers
