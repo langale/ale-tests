@@ -35,10 +35,7 @@
 #include <variant>
 #include <cstdint>
 #include <vector>
-
-typedef std::vector<
-	std::variant<std::string_view, double, int64_t, uint64_t, bool>>
-	ValVec;
+#include <string>
 
 #include <tests/utils.hpp>
 #include <tests/parser/utils.hpp>
@@ -49,7 +46,30 @@ typedef std::vector<
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
+
+struct VarSeq {
+	std::string_view left_var;
+	std::vector<int64_t> left_idxs;
+	std::string_view right_var;
+	std::vector<int64_t> right_idxs;
+	node_type_e operator_type;
+	bool is_op_null;
+};
+
+#define NEW_VARSEQ(                                                            \
+	left_var_, left_idxs_, right_var_, right_idxs_, op_type, is_op_null_       \
+)                                                                              \
+	VarSeq                                                                     \
+	{                                                                          \
+		.left_var = left_var_, .left_idxs = left_idxs_,                        \
+		.right_var = right_var_, .right_idxs = right_idxs_,                    \
+		.operator_type = op_type, .is_op_null = is_op_null_                    \
+	}
+
+using ValVec = std::vector<
+	std::variant<std::string_view, double, int64_t, uint64_t, bool, VarSeq>>;
 
 #define CHECK_VARIABLE_NODE(N, var_name)                                       \
 	CHECK_NE(N, nullptr);                                                      \
@@ -63,6 +83,37 @@ typedef std::vector<
 	DYNAMIC_CAST(variable_m, ale::ast::SubscriptedVariableNode, N);            \
 	CHECK_EQ(variable_m->get_variable_name(), var_name);                       \
 	CHECK_EQ(variable_m->get_num_children(), num_children);
+
+#define CHECK_VARIABLE_SEQUENCE(N, value_varseq)                               \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_node_type(), node_type_e::Variable_Sequence);              \
+	DYNAMIC_CAST(varseq_m, ale::ast::VariableSequenceNode, N);                 \
+	{                                                                          \
+		const auto& left = varseq_m->get_left_child();                         \
+		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);    \
+		DYNAMIC_CAST(left_var, ale::ast::SubscriptedVariableNode, left);       \
+		CHECK_EQ(left_var->get_variable_name(), value_varseq.left_var);        \
+		CHECK_EQ(left_var->get_num_children(), value_varseq.left_idxs.size()); \
+	}                                                                          \
+	{                                                                          \
+		const auto& op = varseq_m->get_operator();                             \
+		if (value_varseq.is_op_null) {                                         \
+			CHECK_EQ(op, nullptr);                                             \
+		}                                                                      \
+		else {                                                                 \
+			CHECK_NE(op, nullptr);                                             \
+			CHECK_EQ(op->get_node_type(), value_varseq.operator_type);         \
+		}                                                                      \
+	}                                                                          \
+	{                                                                          \
+		const auto& right = varseq_m->get_right_child();                       \
+		CHECK_EQ(right->get_node_type(), node_type_e::Subscripted_Variable);   \
+		DYNAMIC_CAST(right_var, ale::ast::SubscriptedVariableNode, right);     \
+		CHECK_EQ(right_var->get_variable_name(), value_varseq.right_var);      \
+		CHECK_EQ(                                                              \
+			right_var->get_num_children(), value_varseq.right_idxs.size()      \
+		);                                                                     \
+	}
 
 #define CHECK_TRUE_NODE(N)                                                     \
 	CHECK_NE(N, nullptr);                                                      \
@@ -102,20 +153,15 @@ typedef std::vector<
 	const bool check_m = (N->get_node_type() == node_type_e::Literal_True) or  \
 						 (N->get_node_type() == node_type_e::Literal_False);   \
 	CHECK(check_m);                                                            \
-	if (not check_m) {                                                         \
-		CHECK(false);                                                          \
+	if (actual_value) {                                                        \
+		CHECK_EQ(N->get_node_type(), node_type_e::Literal_True);               \
+		DYNAMIC_CAST(true_m, ale::ast::TrueNode, N);                           \
+		CHECK_NE(true_m, nullptr);                                             \
 	}                                                                          \
 	else {                                                                     \
-		if (actual_value) {                                                    \
-			CHECK_EQ(N->get_node_type(), node_type_e::Literal_True);           \
-			DYNAMIC_CAST(true_m, ale::ast::TrueNode, N);                       \
-			CHECK_NE(true_m, nullptr);                                         \
-		}                                                                      \
-		else {                                                                 \
-			CHECK_EQ(N->get_node_type(), node_type_e::Literal_False);          \
-			DYNAMIC_CAST(false_m, ale::ast::FalseNode, N);                     \
-			CHECK_NE(false_m, nullptr);                                        \
-		}                                                                      \
+		CHECK_EQ(N->get_node_type(), node_type_e::Literal_False);              \
+		DYNAMIC_CAST(false_m, ale::ast::FalseNode, N);                         \
+		CHECK_NE(false_m, nullptr);                                            \
 	}
 
 #define CHECK_CHILD_NODE(N, type, variant_value, num_children)                 \
@@ -148,6 +194,11 @@ typedef std::vector<
 		CHECK(std::holds_alternative<std::string_view>(variant_value));        \
 		const auto actual_value = std::get<std::string_view>(variant_value);   \
 		CHECK_SUBSCRIPTED_VARIABLE_NODE(N, actual_value, num_children);        \
+	}                                                                          \
+	else if (type == varseq_type) {                                            \
+		CHECK(std::holds_alternative<VarSeq>(variant_value));                  \
+		const auto actual_value = std::get<VarSeq>(variant_value);             \
+		CHECK_VARIABLE_SEQUENCE(N, actual_value);                              \
 	}                                                                          \
 	else {                                                                     \
 		CHECK(false);                                                          \

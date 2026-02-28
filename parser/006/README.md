@@ -1,11 +1,25 @@
 # Tests for arithmetic expressions with variable identifiers
 
+| variables | subscripted | sequences | test |
+|-----------|-------------|-----------|------|
+| x         |             |           | 00x  |
+|           | x           |           | 10x  |
+|           |             | x         | 30x  |
+| x         | x           |           | 20x  |
+| x         |             | x         | 40x  |
+|           | x           | x         | 50x  |
+| x         | x           | x         | 60x  |
+
+Only variables
+
 - `000`: addition of variables and literals
 - `001`: subtraction of variables and literals
 - `002`: multiplication of variables and literals
 - `003`: division of variables and literals
 - `004`: exponentiation of variables and literals
 - `005`: modulus of variables and literals
+
+Only subscripted variables
 
 - `100`: addition of subscripted variables and literals
 - `101`: subtraction of subscripted variables and literals
@@ -14,9 +28,47 @@
 - `104`: exponentiation of subscripted variables and literals
 - `105`: modulus of subscripted variables and literals
 
+Only variable sequences
+
+- `300`: addition of variable sequences and literals
+- `301`: subtraction of variable sequences and literals
+- `302`: multiplication of variable sequences and literals
+- `303`: division of variable sequences and literals
+- `304`: exponentiation of variable sequences and literals
+- `305`: modulus of variable sequences and literals
+
+Subscripted variables and variables
+
 - `200`: addition of subscripted variables, variables and literals
 - `201`: subtraction of subscripted variables, variables and literals
 - `202`: multiplication of subscripted variables, variables and literals
 - `203`: division of subscripted variables, variables and literals
 - `204`: exponentiation of subscripted variables, variables and literals
 - `205`: modulus of subscripted variables, variables and literals
+
+Variable sequences and variables
+
+- `400`: addition of variable sequences, variables and literals
+- `401`: subtraction of variable sequences, variables and literals
+- `402`: multiplication of variable sequences, variables and literals
+- `403`: division of variable sequences, variables and literals
+- `404`: exponentiation of variable sequences, variables and literals
+- `405`: modulus of variable sequences, variables and literals
+
+Variable sequences and subscripted variables
+
+- `500`: addition of variable sequences, subscripted variables and literals
+- `501`: subtraction of variable sequences, subscripted variables and literals
+- `502`: multiplication of variable sequences, subscripted variables and literals
+- `503`: division of variable sequences, subscripted variables and literals
+- `504`: exponentiation of variable sequences, subscripted variables and literals
+- `505`: modulus of variable sequences, subscripted variables and literals
+
+Variable sequences, subscripted variables and subscripted variables
+
+- `600`: addition of variable sequences, subscripted variables, variables and literals
+- `601`: subtraction of variable sequences, subscripted variables, variables and literals
+- `602`: multiplication of variable sequences, subscripted variables, variables and literals
+- `603`: division of variable sequences, subscripted variables, variables and literals
+- `604`: exponentiation of variable sequences, subscripted variables, variables and literals
+- `605`: modulus of variable sequences, subscripted variables, variables and literals
