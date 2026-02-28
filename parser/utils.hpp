@@ -40,7 +40,8 @@ static constexpr std::string bool_type = "bool";
 static constexpr std::string int_type = "int64";
 static constexpr std::string uint_type = "uint64";
 static constexpr std::string var_type = "var";
-static constexpr std::string subvar_type = "sub_var";
+static constexpr std::string subvar_type = "subvar";
+static constexpr std::string varseq_type = "varseq";
 
 static constexpr std::array types_uint_2{uint_type, uint_type};
 static constexpr std::array types_uint_3{uint_type, uint_type, uint_type};
