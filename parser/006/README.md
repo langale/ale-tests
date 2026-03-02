@@ -51,6 +51,13 @@ Only variable sequences
 - `304`: exponentiation of variable sequences and literals
 - `305`: modulus of variable sequences and literals
 
+- `310`: parenthesized expressions of addition of variable sequences and literals
+- `311`: parenthesized expressions of subtraction of variable sequences and literals
+- `312`: parenthesized expressions of multiplication of variable sequences and literals
+- `313`: parenthesized expressions of division of variable sequences and literals
+- `314`: parenthesized expressions of exponentiation of variable sequences and literals
+- `315`: parenthesized expressions of modulus of variable sequences and literals
+
 Subscripted variables and variables
 
 - `200`: addition of subscripted variables, variables and literals
