@@ -43,18 +43,10 @@ TEST_CASE("(a_{2}) - 1")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
-
-	const auto& children = subtraction->get_children();
-	{
-		const auto& first = children.at(0);
-		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "a", 1);
-	}
-	{
-		const auto& second = children.at(1);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 1);
-	}
+	const ValVec vals{"a"sv, 1ull};
+	const StringVec types{subvar_type, uint_type};
+	const IntVec num_children{1, 0};
+	CHECK_SUBTRACTION(m.node, types, vals, num_children);
 }
 
 TEST_CASE("1 - (a_{2})")
@@ -64,18 +56,10 @@ TEST_CASE("1 - (a_{2})")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
-
-	const auto& children = subtraction->get_children();
-	{
-		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
-	}
-	{
-		const auto& second = children.at(1);
-		CHECK_SUBSCRIPTED_VARIABLE_NODE(second, "a", 1);
-	}
+	const ValVec vals{1ull, "a"sv};
+	const StringVec types{uint_type, subvar_type};
+	const IntVec num_children{0, 1};
+	CHECK_SUBTRACTION(m.node, types, vals, num_children);
 }
 
 // ---------------------------------------------------------------------
