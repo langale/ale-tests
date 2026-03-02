@@ -32,6 +32,7 @@
 #include <tests/parser/006/utils.hpp>
 
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
+#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
 using namespace std::literals::string_view_literals;
@@ -52,6 +53,61 @@ TEST_CASE("1 / (a_{2} / ... / b_{3}) / c")
 	CHECK_DIVISION(m.node, types, vals, num_children);
 }
 
+TEST_CASE("1 / (a_{2} / ... / b_{3} / c)")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
+
+	const auto& children = division->get_children();
+	{
+		const auto& first = children.at(0);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
+	}
+	{
+		const auto varseq = NEW_VARSEQ(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false
+		);
+
+		const auto& second = children.at(1);
+		const ValVec vals{varseq, "c"sv};
+		const StringVec types{varseq_type, var_type};
+		const IntVec num_children{0, 0};
+		CHECK_DIVISION(second, types, vals, num_children);
+	}
+}
+
+TEST_CASE("(1 / a_{2} / ... / b_{3}) / c")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
+
+	const auto& children = division->get_children();
+	{
+		const auto varseq = NEW_VARSEQ(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false
+		);
+		const auto& first = children.at(0);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{0, 0};
+		CHECK_DIVISION(first, types, vals, num_children);
+	}
+	{
+		const auto& second = children.at(1);
+		CHECK_VARIABLE_NODE(second, "c");
+	}
+}
+
 TEST_CASE("(a_{2} / ... / b_{3}) / c / 1")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
@@ -66,6 +122,60 @@ TEST_CASE("(a_{2} / ... / b_{3}) / c / 1")
 	const StringVec types{varseq_type, var_type, uint_type};
 	const IntVec num_children{0, 0, 0};
 	CHECK_DIVISION(m.node, types, vals, num_children);
+}
+
+TEST_CASE("(a_{2} / ... / b_{3} / c) / 1")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
+
+	const auto& children = division->get_children();
+	{
+		const auto varseq = NEW_VARSEQ(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false
+		);
+		const auto& first = children.at(0);
+		const ValVec vals{varseq, "c"sv};
+		const StringVec types{varseq_type, var_type};
+		const IntVec num_children{0, 0};
+		CHECK_DIVISION(first, types, vals, num_children);
+	}
+	{
+		const auto& second = children.at(1);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 1);
+	}
+}
+
+TEST_CASE("a_{2} / ... / b_{3} / (c / 1)")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
+
+	const auto& children = division->get_children();
+	{
+		const auto varseq = NEW_VARSEQ(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false
+		);
+		const auto& first = children.at(0);
+		CHECK_VARIABLE_SEQUENCE_NODE(first, varseq);
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{"c"sv, 1ull};
+		const StringVec types{var_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_DIVISION(second, types, vals, num_children);
+	}
 }
 
 MAIN_TESTS
