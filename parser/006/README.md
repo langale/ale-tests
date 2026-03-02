@@ -2,13 +2,13 @@
 
 | variables | subscripted | sequences | test |
 |-----------|-------------|-----------|------|
-| x         |             |           | 00x  |
-|           | x           |           | 10x  |
-|           |             | x         | 30x  |
-| x         | x           |           | 20x  |
-| x         |             | x         | 40x  |
-|           | x           | x         | 50x  |
-| x         | x           | x         | 60x  |
+| x         |             |           | 0xy  |
+|           | x           |           | 1xy  |
+|           |             | x         | 3xy  |
+| x         | x           |           | 2xy  |
+| x         |             | x         | 4xy  |
+|           | x           | x         | 5xy  |
+| x         | x           | x         | 6xy  |
 
 Only variables
 
@@ -66,6 +66,13 @@ Subscripted variables and variables
 - `203`: division of subscripted variables, variables and literals
 - `204`: exponentiation of subscripted variables, variables and literals
 - `205`: modulus of subscripted variables, variables and literals
+
+- `210`: parenthesized expressions of addition of subscripted variables, variables and literals
+- `211`: parenthesized expressions of subtraction of subscripted variables, variables and literals
+- `212`: parenthesized expressions of multiplication of subscripted variables, variables and literals
+- `213`: parenthesized expressions of division of subscripted variables, variables and literals
+- `214`: parenthesized expressions of exponentiation of subscripted variables, variables and literals
+- `215`: parenthesized expressions of modulus of subscripted variables, variables and literals
 
 Variable sequences and variables
 
