@@ -62,6 +62,19 @@ TEST_CASE("1 + a")
 	CHECK_ADDITION(m.node, types, vals, num_children);
 }
 
+TEST_CASE("1 + (a)")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const ValVec vals{1ull, "a"sv};
+	const StringVec types{uint_type, var_type};
+	const IntVec num_children{0, 0};
+	CHECK_ADDITION(m.node, types, vals, num_children);
+}
+
 // ---------------------------------------------------------------------
 
 TEST_CASE("a + 1 + 2")
@@ -78,6 +91,32 @@ TEST_CASE("a + 1 + 2")
 }
 
 TEST_CASE("1 + a + 2")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const ValVec vals{1ull, "a"sv, 2ull};
+	const StringVec types{uint_type, var_type, uint_type};
+	const IntVec num_children{0, 0, 0};
+	CHECK_ADDITION(m.node, types, vals, num_children);
+}
+
+TEST_CASE("(1 + a) + 2")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const ValVec vals{1ull, "a"sv, 2ull};
+	const StringVec types{uint_type, var_type, uint_type};
+	const IntVec num_children{0, 0, 0};
+	CHECK_ADDITION(m.node, types, vals, num_children);
+}
+
+TEST_CASE("1 + (a + 2)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -118,7 +157,33 @@ TEST_CASE("a + 1 + 2 + 3")
 	CHECK_ADDITION(m.node, types, vals, num_children);
 }
 
+TEST_CASE("(a + 1) + 2 + 3")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const ValVec vals{"a"sv, 1ull, 2ull, 3ull};
+	const StringVec types{var_type, uint_type, uint_type, uint_type};
+	const IntVec num_children{0, 0, 0, 0};
+	CHECK_ADDITION(m.node, types, vals, num_children);
+}
+
 TEST_CASE("1 + a + 2 + 3")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const ValVec vals{1ull, "a"sv, 2ull, 3ull};
+	const StringVec types{uint_type, var_type, uint_type, uint_type};
+	const IntVec num_children{0, 0, 0, 0};
+	CHECK_ADDITION(m.node, types, vals, num_children);
+}
+
+TEST_CASE("1 + (a + 2) + 3")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -172,7 +237,33 @@ TEST_CASE("a + 1 + b + 3")
 	CHECK_ADDITION(m.node, types, vals, num_children);
 }
 
+TEST_CASE("(a + 1 + b) + 3")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const ValVec vals{"a"sv, 1ull, "b"sv, 3ull};
+	const StringVec types{var_type, uint_type, var_type, uint_type};
+	const IntVec num_children{0, 0, 0, 0};
+	CHECK_ADDITION(m.node, types, vals, num_children);
+}
+
 TEST_CASE("1 + a + b + 3")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const ValVec vals{1ull, "a"sv, "b"sv, 3ull};
+	const StringVec types{uint_type, var_type, var_type, uint_type};
+	const IntVec num_children{0, 0, 0, 0};
+	CHECK_ADDITION(m.node, types, vals, num_children);
+}
+
+TEST_CASE("1 + (a + b) + 3")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
 	CHECK(ale::parser::result_is_matched_rule(res));
