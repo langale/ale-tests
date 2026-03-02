@@ -83,6 +83,13 @@ Variable sequences and variables
 - `404`: exponentiation of variable sequences, variables and literals
 - `405`: modulus of variable sequences, variables and literals
 
+- `410`: parenthesized expressions of addition of variable sequences, variables and literals
+- `411`: parenthesized expressions of subtraction of variable sequences, variables and literals
+- `412`: parenthesized expressions of multiplication of variable sequences, variables and literals
+- `413`: parenthesized expressions of division of variable sequences, variables and literals
+- `414`: parenthesized expressions of exponentiation of variable sequences, variables and literals
+- `415`: parenthesized expressions of modulus of variable sequences, variables and literals
+
 Variable sequences and subscripted variables
 
 - `500`: addition of variable sequences, subscripted variables and literals

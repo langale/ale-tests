@@ -70,38 +70,4 @@ TEST_CASE("a_{2} * ... * b_{3} * c * 1")
 	CHECK_MULTIPLICATION(m.node, types, vals, num_children);
 }
 
-TEST_CASE("1 * (a_{2} * ... * b_{3}) * c")
-{
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
-
-	auto m = std::move(std::get<MatchedRule>(res));
-
-	const auto varseq = NEW_VARSEQ(
-		"a", {2}, "b", {3}, node_type_e::Arithmetic_Multiplication, false
-	);
-
-	const ValVec vals{1ull, varseq, "c"sv};
-	const StringVec types{uint_type, varseq_type, var_type};
-	const IntVec num_children{0, 0, 0};
-	CHECK_MULTIPLICATION(m.node, types, vals, num_children);
-}
-
-TEST_CASE("(a_{2} * ... * b_{3}) * c * 1")
-{
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
-
-	auto m = std::move(std::get<MatchedRule>(res));
-
-	const auto varseq = NEW_VARSEQ(
-		"a", {2}, "b", {3}, node_type_e::Arithmetic_Multiplication, false
-	);
-
-	const ValVec vals{varseq, "c"sv, 1ull};
-	const StringVec types{varseq_type, var_type, uint_type};
-	const IntVec num_children{0, 0, 0};
-	CHECK_MULTIPLICATION(m.node, types, vals, num_children);
-}
-
 MAIN_TESTS
