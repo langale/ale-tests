@@ -35,6 +35,13 @@ Only subscripted variables
 - `104`: exponentiation of subscripted variables and literals
 - `105`: modulus of subscripted variables and literals
 
+- `110`: parenthesized expressions of addition of subscripted variables and literals
+- `111`: parenthesized expressions of subtraction of subscripted variables and literals
+- `112`: parenthesized expressions of multiplication of subscripted variables and literals
+- `113`: parenthesized expressions of division of subscripted variables and literals
+- `114`: parenthesized expressions of exponentiation of subscripted variables and literals
+- `115`: parenthesized expressions of modulus of subscripted variables and literals
+
 Only variable sequences
 
 - `300`: addition of variable sequences and literals
