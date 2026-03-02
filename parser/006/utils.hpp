@@ -84,7 +84,7 @@ using ValVec = std::vector<
 	CHECK_EQ(variable_m->get_variable_name(), var_name);                       \
 	CHECK_EQ(variable_m->get_num_children(), num_children);
 
-#define CHECK_VARIABLE_SEQUENCE(N, value_varseq)                               \
+#define CHECK_VARIABLE_SEQUENCE_NODE(N, value_varseq)                          \
 	CHECK_NE(N, nullptr);                                                      \
 	CHECK_EQ(N->get_node_type(), node_type_e::Variable_Sequence);              \
 	DYNAMIC_CAST(varseq_m, ale::ast::VariableSequenceNode, N);                 \
@@ -198,7 +198,7 @@ using ValVec = std::vector<
 	else if (type == varseq_type) {                                            \
 		CHECK(std::holds_alternative<VarSeq>(variant_value));                  \
 		const auto actual_value = std::get<VarSeq>(variant_value);             \
-		CHECK_VARIABLE_SEQUENCE(N, actual_value);                              \
+		CHECK_VARIABLE_SEQUENCE_NODE(N, actual_value);                         \
 	}                                                                          \
 	else {                                                                     \
 		CHECK(false);                                                          \

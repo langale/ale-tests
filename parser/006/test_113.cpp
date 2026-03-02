@@ -43,10 +43,10 @@ TEST_CASE("(a_{2}) / 1")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "a", 1);
@@ -64,10 +64,10 @@ TEST_CASE("1 / (a_{2})")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -87,10 +87,10 @@ TEST_CASE("(a_{3} / 1) / 2")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		const ValVec vals{"a"sv, 1ull};
@@ -111,10 +111,10 @@ TEST_CASE("(1 / a_{3}) / 2")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		const ValVec vals{1ull, "a"sv};
@@ -135,10 +135,10 @@ TEST_CASE("1 / (2 / a_{3})")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -161,10 +161,10 @@ TEST_CASE("(a_{4} / 1) / 2 / 3")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 3);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 3);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		const ValVec vals{"a"sv, 1ull};
@@ -189,10 +189,10 @@ TEST_CASE("1 / (a_{4} / 2) / 3")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 3);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 3);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -217,10 +217,10 @@ TEST_CASE("1 / 2 / (a_{4} / 3)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 3);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 3);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -245,10 +245,10 @@ TEST_CASE("(1 / 2 / 3) / a_{4}")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		const ValVec vals{1ull, 2ull, 3ull};
@@ -271,10 +271,10 @@ TEST_CASE("(a_{2} / 1) / b_{4} / 3")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 3);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 3);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		const ValVec vals{"a"sv, 1ull};
@@ -299,10 +299,10 @@ TEST_CASE("1 / (a_{2} / b_{4}) / 3")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 3);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 3);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -327,10 +327,10 @@ TEST_CASE("1 / b_{4} / (a_{2} / 3)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 3);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 3);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -355,10 +355,10 @@ TEST_CASE("1 / (b_{4} / 3) / a_{2}")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 3);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 3);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -385,10 +385,10 @@ TEST_CASE("(a_{1}_{2} / 3) / 4")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		const ValVec vals{"a"sv, 3ull};
@@ -409,10 +409,10 @@ TEST_CASE("1 / (a_{2}_{3} / 4)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -433,10 +433,10 @@ TEST_CASE("(1 / 2) / a_{3}_{4}")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		const ValVec vals{1ull, 2ull};
@@ -459,10 +459,10 @@ TEST_CASE("(a_{8}_{9} / 1 / b_{2}) / 3")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		const ValVec vals{"a"sv, 1ull, "b"sv};
@@ -483,10 +483,10 @@ TEST_CASE("1 / (a_{8}_{9} / b_{2}) / 3")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 3);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 3);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
@@ -511,10 +511,10 @@ TEST_CASE("1 / b_{2} / (a_{8}_{9} / 3)")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticDivisionNode, m.node);
-	CHECK_EQ(subtraction->get_num_children(), 3);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
+	CHECK_EQ(division->get_num_children(), 3);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = division->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
