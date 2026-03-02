@@ -19,6 +19,13 @@ Only variables
 - `004`: exponentiation of variables and literals
 - `005`: modulus of variables and literals
 
+- `010`: parenthesized expressions of addition of variables and literals
+- `011`: parenthesized expressions of subtraction of variables and literals
+- `012`: parenthesized expressions of multiplication of variables and literals
+- `013`: parenthesized expressions of division of variables and literals
+- `014`: parenthesized expressions of exponentiation of variables and literals
+- `015`: parenthesized expressions of modulus of variables and literals
+
 Only subscripted variables
 
 - `100`: addition of subscripted variables and literals
