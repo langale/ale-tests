@@ -99,6 +99,13 @@ Variable sequences and subscripted variables
 - `504`: exponentiation of variable sequences, subscripted variables and literals
 - `505`: modulus of variable sequences, subscripted variables and literals
 
+- `510`: parenthesized expressions of addition of variable sequences, subscripted variables and literals
+- `511`: parenthesized expressions of subtraction of variable sequences, subscripted variables and literals
+- `512`: parenthesized expressions of multiplication of variable sequences, subscripted variables and literals
+- `513`: parenthesized expressions of division of variable sequences, subscripted variables and literals
+- `514`: parenthesized expressions of exponentiation of variable sequences, subscripted variables and literals
+- `515`: parenthesized expressions of modulus of variable sequences, subscripted variables and literals
+
 Variable sequences, subscripted variables and subscripted variables
 
 - `600`: addition of variable sequences, subscripted variables, variables and literals

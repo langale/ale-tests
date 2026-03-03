@@ -1,0 +1,167 @@
+/*********************************************************************
+ *
+ * Tests for the ALE language
+ * Copyright (C) 2024 ^ 2026 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *     https://github.com/langale/ale
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig
+ *
+ ********************************************************************/
+
+#include <tests/parser/006/utils.hpp>
+
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
+#include <ale/parser/arithmetic_expression.hpp>
+
+using namespace std::literals::string_view_literals;
+
+TEST_CASE("1 ^ (a_{2} ^ ... ^ b_{3}) ^ c_{4} ^ d_{5}")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const auto varseq = NEW_VARSEQ(
+		"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
+	);
+
+	const ValVec vals{1ull, varseq, "c"sv, "d"sv};
+	const StringVec types{uint_type, varseq_type, subvar_type, subvar_type};
+	const IntVec num_children{0, 0, 1, 1};
+	CHECK_EXPONENTIATION(m.node, types, vals, num_children);
+}
+
+TEST_CASE("1 ^ (a_{2} ^ ... ^ b_{3} ^ c_{4}) ^ d_{5}")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	DYNAMIC_CAST(
+		exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
+	);
+	CHECK_EQ(exponentiation->get_num_children(), 3);
+
+	const auto& children = exponentiation->get_children();
+	{
+		const auto& first = children.at(0);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
+	}
+	{
+		const auto varseq = NEW_VARSEQ(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
+		);
+		const auto& second = children.at(1);
+		const ValVec vals{varseq, "c"};
+		const StringVec types{varseq_type, subvar_type};
+		const IntVec num_children{0, 1};
+		CHECK_EXPONENTIATION(second, types, vals, num_children);
+	}
+	{
+		const auto& third = children.at(2);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(third, "d", 1);
+	}
+}
+
+TEST_CASE("1 ^ (a_{2} ^ ... ^ b_{3} ^ c_{4} ^ d_{5})")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	DYNAMIC_CAST(
+		exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
+	);
+	CHECK_EQ(exponentiation->get_num_children(), 2);
+
+	const auto& children = exponentiation->get_children();
+	{
+		const auto& first = children.at(0);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
+	}
+	{
+		const auto varseq = NEW_VARSEQ(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
+		);
+		const auto& second = children.at(1);
+		const ValVec vals{varseq, "c", "d"};
+		const StringVec types{varseq_type, subvar_type, subvar_type};
+		const IntVec num_children{0, 1, 1};
+		CHECK_EXPONENTIATION(second, types, vals, num_children);
+	}
+}
+
+TEST_CASE("(a_{2} ^ ... ^ b_{3}) ^ c_{4} ^ 1 ^ d_{5}_{6}")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const auto varseq = NEW_VARSEQ(
+		"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
+	);
+
+	const ValVec vals{varseq, "c", 1ull, "d"};
+	const StringVec types{varseq_type, subvar_type, uint_type, subvar_type};
+	const IntVec num_children{0, 1, 0, 2};
+	CHECK_EXPONENTIATION(m.node, types, vals, num_children);
+}
+
+TEST_CASE("(a_{2} ^ ... ^ b_{3} ^ c_{4}) ^ (1 ^ d_{5}_{6})")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	DYNAMIC_CAST(
+		exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
+	);
+	CHECK_EQ(exponentiation->get_num_children(), 2);
+
+	const auto& children = exponentiation->get_children();
+	{
+		const auto varseq = NEW_VARSEQ(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
+		);
+		const auto& first = children.at(0);
+		const ValVec vals{varseq, "c"};
+		const StringVec types{varseq_type, subvar_type};
+		const IntVec num_children{0, 1};
+		CHECK_EXPONENTIATION(first, types, vals, num_children);
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{1ull, "d"};
+		const StringVec types{uint_type, subvar_type};
+		const IntVec num_children{0, 2};
+		CHECK_EXPONENTIATION(second, types, vals, num_children);
+	}
+}
+
+MAIN_TESTS
