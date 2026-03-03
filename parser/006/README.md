@@ -114,3 +114,10 @@ Variable sequences, subscripted variables and subscripted variables
 - `603`: division of variable sequences, subscripted variables, variables and literals
 - `604`: exponentiation of variable sequences, subscripted variables, variables and literals
 - `605`: modulus of variable sequences, subscripted variables, variables and literals
+
+- `610`: addition of variable sequences, subscripted variables, variables and literals
+- `611`: subtraction of variable sequences, subscripted variables, variables and literals
+- `612`: multiplication of variable sequences, subscripted variables, variables and literals
+- `613`: division of variable sequences, subscripted variables, variables and literals
+- `614`: exponentiation of variable sequences, subscripted variables, variables and literals
+- `615`: modulus of variable sequences, subscripted variables, variables and literals
