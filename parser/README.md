@@ -1,6 +1,6 @@
 # Tests for ALE's parser
 
-The tests are split into several directories. Each directory contains a family of tests. Names of directories have 3 symbols.
+Arithmetic, Boolean expressions, and declarations and assignments of variables. 
 
 - `000`: arithmetic expressions
 - `001`: boolean expressions
@@ -10,3 +10,18 @@ The tests are split into several directories. Each directory contains a family o
 - `005`: assignation of variables
 - `006`: arithmetic expressions with variable identifiers
 - `007`: boolean expressions with variable identifiers
+
+Blocks of codes:
+
+- `100`: instruction block
+- `101`: scope modifiers
+
+Control flow statements
+
+- `200`: if statements
+- `201`: while loops
+
+Code organization
+
+- `300`: function definitions
+- `301`: function calls
