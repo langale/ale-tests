@@ -115,9 +115,9 @@ Variable sequences, subscripted variables and subscripted variables
 - `604`: exponentiation of variable sequences, subscripted variables, variables and literals
 - `605`: modulus of variable sequences, subscripted variables, variables and literals
 
-- `610`: addition of variable sequences, subscripted variables, variables and literals
-- `611`: subtraction of variable sequences, subscripted variables, variables and literals
-- `612`: multiplication of variable sequences, subscripted variables, variables and literals
-- `613`: division of variable sequences, subscripted variables, variables and literals
-- `614`: exponentiation of variable sequences, subscripted variables, variables and literals
-- `615`: modulus of variable sequences, subscripted variables, variables and literals
+- `610`: parenthesized expressions of addition of variable sequences, subscripted variables, variables and literals
+- `611`: parenthesized expressions of subtraction of variable sequences, subscripted variables, variables and literals
+- `612`: parenthesized expressions of multiplication of variable sequences, subscripted variables, variables and literals
+- `613`: parenthesized expressions of division of variable sequences, subscripted variables, variables and literals
+- `614`: parenthesized expressions of exponentiation of variable sequences, subscripted variables, variables and literals
+- `615`: parenthesized expressions of modulus of variable sequences, subscripted variables, variables and literals
