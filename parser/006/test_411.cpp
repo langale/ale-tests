@@ -174,7 +174,7 @@ TEST_CASE("a_{2} - ... - b_{3} - (c - 1)")
 	{
 		const auto& second = children.at(1);
 		const ValVec vals{"c"sv, 1ull};
-		const StringVec types{varseq_type, uint_type};
+		const StringVec types{var_type, uint_type};
 		const IntVec num_children{0, 0};
 		CHECK_SUBTRACTION(second, types, vals, num_children);
 	}
