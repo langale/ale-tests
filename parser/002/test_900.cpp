@@ -37,47 +37,47 @@
 
 TEST_CASE("a_{1)")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_subscripted_variable);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_literal_subscripted);
 	CHECK(ale::parser::result_is_match_error(res));
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
-	CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+	CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 }
 
 TEST_CASE("a_{1}_{2)")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_subscripted_variable);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_literal_subscripted);
 	CHECK(ale::parser::result_is_match_error(res));
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
-	CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+	CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 }
 
 TEST_CASE("a_{1_")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_subscripted_variable);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_literal_subscripted);
 	CHECK(ale::parser::result_is_match_error(res));
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
-	CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+	CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 }
 
 TEST_CASE("a_{1}_{2_")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_subscripted_variable);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_literal_subscripted);
 	CHECK(ale::parser::result_is_match_error(res));
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Expected_Curly_Bracket_Right);
-	CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+	CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 }
 
 TEST_CASE("a_{1}_{2}_")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_subscripted_variable);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_literal_subscripted);
 	CHECK(ale::parser::result_is_match_error(res));
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.at(0), error_e::Unexpected_End_Of_Program);
-	CHECK_EQ(err.rules.at(0), rule_e::Parse_Subscripted_Variable);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Literal_Subscripted);
 
 }
 

@@ -44,6 +44,7 @@
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variables.hpp>
+#include <ale/parser/compounds.hpp>
 #include <ale/detail/any_type.hpp>
 
 TEST_CASE("a_{1 + 2}")
@@ -53,31 +54,31 @@ TEST_CASE("a_{1 + 2}")
 	v.add_token(token_type_e::Underscore, 1);
 
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("1", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Plus, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -85,16 +86,16 @@ TEST_CASE("a_{1 + 2}")
 	}
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 
 	{
-		auto res = ale::parser::parse_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -105,7 +106,7 @@ TEST_CASE("a_{1 + 2}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -124,7 +125,7 @@ TEST_CASE("a_{1 + 2}")
 		}
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable_or_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -150,31 +151,31 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 	v.add_token("a", token_type_e::Identifier, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("1", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Plus, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -182,40 +183,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 	}
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Asterisk, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -223,16 +224,16 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 	}
 	v.add_token("4", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 
 	{
-		auto res = ale::parser::parse_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -243,7 +244,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -267,7 +268,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		}
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable_or_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -300,23 +301,23 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("1", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Plus, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -324,40 +325,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 	}
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Asterisk, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -365,40 +366,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 	}
 	v.add_token("4", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("5", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Slash, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -406,16 +407,16 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 	}
 	v.add_token("6", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 
 	{
-		auto res = ale::parser::parse_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -426,7 +427,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -455,7 +456,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		}
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable_or_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -493,23 +494,23 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("1", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Plus, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -517,40 +518,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 	}
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Asterisk, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -558,40 +559,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 	}
 	v.add_token("4", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("5", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Slash, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -599,40 +600,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 	}
 	v.add_token("6", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("7", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Dash, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -640,16 +641,16 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 	}
 	v.add_token("8", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 
 	{
-		auto res = ale::parser::parse_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -660,7 +661,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -694,7 +695,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		}
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable_or_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -735,31 +736,31 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 	v.add_token("a", token_type_e::Identifier, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("1", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Plus, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -767,40 +768,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 	}
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Asterisk, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -808,40 +809,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 	}
 	v.add_token("4", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("5", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Slash, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -849,40 +850,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 	}
 	v.add_token("6", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("7", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Dash, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -890,40 +891,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 	}
 	v.add_token("8", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("9", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Caret, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -931,16 +932,16 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 	}
 	v.add_token("10", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 
 	{
-		auto res = ale::parser::parse_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -951,7 +952,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -990,7 +991,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		}
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable_or_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -1035,38 +1036,38 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 	ale::lexer::TokenVector v;
 	v.add_token("a", token_type_e::Identifier, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 		const UnmatchedRule unmatched = std::get<UnmatchedRule>(res);
-		CHECK_EQ(unmatched.rule, rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(unmatched.rule, rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("1", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Plus, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -1074,40 +1075,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 	}
 	v.add_token("2", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("3", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Asterisk, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -1115,40 +1116,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 	}
 	v.add_token("4", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("5", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Slash, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -1156,40 +1157,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 	}
 	v.add_token("6", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("7", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Dash, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -1197,40 +1198,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 	}
 	v.add_token("8", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("9", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Caret, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -1238,40 +1239,40 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 	}
 	v.add_token("10", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token("11", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Percentage, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -1279,16 +1280,16 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 	}
 	v.add_token("12", token_type_e::Literal_Number, 1);
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
-		CHECK_EQ(err.rules.front(), rule_e::Parse_Subscripted_Variable);
+		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
 
 	{
-		auto res = ale::parser::parse_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -1299,7 +1300,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -1343,7 +1344,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		}
 	}
 	{
-		auto res = ale::parser::parse_subscripted_variable_or_variable(v, 0);
+		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));

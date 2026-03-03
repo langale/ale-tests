@@ -51,7 +51,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -90,7 +90,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -129,7 +129,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -168,7 +168,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -207,7 +207,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -246,7 +246,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -285,7 +285,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -325,7 +325,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -365,7 +365,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -405,7 +405,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -445,7 +445,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -484,7 +484,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -524,7 +524,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -563,7 +563,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
@@ -603,7 +603,7 @@ TEST_CASE(
 		CHECK(ale::parser::result_is_unmatched_rule(res));
 	}
 
-	auto res = ale::parser::parse_nested_variable_sequence(v, 0);
+	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
