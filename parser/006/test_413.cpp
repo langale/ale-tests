@@ -167,7 +167,7 @@ TEST_CASE("a_{2} / ... / b_{3} / (c / 1)")
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false
 		);
 		const auto& first = children.at(0);
-		CHECK_VARIABLE_SEQUENCE_NODE(first, varseq);
+		CHECK_VARIABLE_SEQUENCE_NODE_1(first, varseq);
 	}
 	{
 		const auto& second = children.at(1);
