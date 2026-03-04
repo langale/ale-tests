@@ -32,16 +32,15 @@
 #pragma once
 
 #include <vector>
-#include <string>
 #include <array>
 
-static constexpr std::string double_type = "double";
-static constexpr std::string bool_type = "bool";
-static constexpr std::string int_type = "int64";
-static constexpr std::string uint_type = "uint64";
-static constexpr std::string var_type = "var";
-static constexpr std::string subvar_type = "subvar";
-static constexpr std::string varseq_type = "varseq";
+static constexpr std::string_view double_type = "double";
+static constexpr std::string_view bool_type = "bool";
+static constexpr std::string_view int_type = "int64";
+static constexpr std::string_view uint_type = "uint64";
+static constexpr std::string_view var_type = "var";
+static constexpr std::string_view subvar_type = "subvar";
+static constexpr std::string_view varseq_type = "varseq";
 
 static constexpr std::array types_uint_2{uint_type, uint_type};
 static constexpr std::array types_uint_3{uint_type, uint_type, uint_type};
@@ -157,6 +156,6 @@ static constexpr std::array types_subvar_5{
 	subvar_type, subvar_type, subvar_type, subvar_type, subvar_type
 };
 
-using StringVec = std::vector<std::string>;
+using StringVec = std::vector<std::string_view>;
 using BoolVec = std::vector<bool>;
 using IntVec = std::vector<int64_t>;
