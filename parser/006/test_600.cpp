@@ -43,8 +43,9 @@ TEST_CASE("1 + k + a_{2} + ... + b_{3} + c_{4}_{5}")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const auto varseq =
-		make_varseq("a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false);
+	const auto varseq = make_varseq(
+		"a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false
+	);
 
 	const ValVec vals{1ull, "k"sv, varseq, "c"sv};
 	const StringVec types{uint_type, var_type, varseq_type, subvar_type};
@@ -59,13 +60,73 @@ TEST_CASE("a_{2} + ... + b_{3} + c_{4}_{5}_{6} + 1 + k")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const auto varseq =
-		make_varseq("a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false);
+	const auto varseq = make_varseq(
+		"a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false
+	);
 
 	const ValVec vals{varseq, "c"sv, 1ull, "k"sv};
 	const StringVec types{varseq_type, subvar_type, uint_type, var_type};
 	const IntVec num_children{0, 3, 0, 0};
 	CHECK_ADDITION(m.node, types, vals, num_children);
+}
+
+TEST_CASE("1 + a_{2} + ... + b_{3} + c_{4}_{5}_{6} + k")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const auto varseq = make_varseq(
+		"a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false
+	);
+
+	const ValVec vals{1ull, varseq, "c"sv, "k"sv};
+	const StringVec types{uint_type, varseq_type, subvar_type, var_type};
+	const IntVec num_children{0, 0, 3, 0};
+	CHECK_ADDITION(m.node, types, vals, num_children);
+}
+
+TEST_CASE(
+	"12 + d_{11} + [a_{1}_{2} + ... + b_{3}_{4}] + ... + [a_{5}_{6} + ... + b_{7}_{8}] + c_{9}_{10}"
+)
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, m.node);
+	CHECK_EQ(addition->get_num_children(), 4);
+
+	const auto& children = addition->get_children();
+	{
+		const auto& first = children.at(0);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 12);
+	}
+	{
+		const auto& second = children.at(1);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(second, "d", 1);
+	}
+	{
+		const auto& third = children.at(2);
+
+		const auto vs_parent = make_varseq(
+			"", {}, "", {}, node_type_e::Arithmetic_Addition, false
+		);
+		const auto vs_left = make_varseq(
+			"a", {1, 2}, "b", {3, 4}, node_type_e::Arithmetic_Addition, false
+		);
+		const auto vs_right = make_varseq(
+			"a", {5, 6}, "b", {7, 8}, node_type_e::Arithmetic_Addition, false
+		);
+
+		CHECK_VARIABLE_SEQUENCE_NODE_2(third, vs_left, vs_parent, vs_right);
+	}
+	{
+		const auto& fourth = children.at(3);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(fourth, "c", 2);
+	}
 }
 
 MAIN_TESTS

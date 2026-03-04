@@ -42,21 +42,21 @@ Only subscripted variables
 - `114`: parenthesized expressions of exponentiation of subscripted variables and literals
 - `115`: parenthesized expressions of modulus of subscripted variables and literals
 
-Only variable sequences
+Only sequences
 
-- `300`: addition of variable sequences and literals
-- `301`: subtraction of variable sequences and literals
-- `302`: multiplication of variable sequences and literals
-- `303`: division of variable sequences and literals
-- `304`: exponentiation of variable sequences and literals
-- `305`: modulus of variable sequences and literals
+- `300`: addition of sequences and literals
+- `301`: subtraction of sequences and literals
+- `302`: multiplication of sequences and literals
+- `303`: division of sequences and literals
+- `304`: exponentiation of sequences and literals
+- `305`: modulus of sequences and literals
 
-- `310`: parenthesized expressions of addition of variable sequences and literals
-- `311`: parenthesized expressions of subtraction of variable sequences and literals
-- `312`: parenthesized expressions of multiplication of variable sequences and literals
-- `313`: parenthesized expressions of division of variable sequences and literals
-- `314`: parenthesized expressions of exponentiation of variable sequences and literals
-- `315`: parenthesized expressions of modulus of variable sequences and literals
+- `310`: parenthesized expressions of addition of sequences and literals
+- `311`: parenthesized expressions of subtraction of sequences and literals
+- `312`: parenthesized expressions of multiplication of sequences and literals
+- `313`: parenthesized expressions of division of sequences and literals
+- `314`: parenthesized expressions of exponentiation of sequences and literals
+- `315`: parenthesized expressions of modulus of sequences and literals
 
 Subscripted variables and variables
 
@@ -74,50 +74,50 @@ Subscripted variables and variables
 - `214`: parenthesized expressions of exponentiation of subscripted variables, variables and literals
 - `215`: parenthesized expressions of modulus of subscripted variables, variables and literals
 
-Variable sequences and variables
+Sequences and variables
 
-- `400`: addition of variable sequences, variables and literals
-- `401`: subtraction of variable sequences, variables and literals
-- `402`: multiplication of variable sequences, variables and literals
-- `403`: division of variable sequences, variables and literals
-- `404`: exponentiation of variable sequences, variables and literals
-- `405`: modulus of variable sequences, variables and literals
+- `400`: addition of sequences, variables and literals
+- `401`: subtraction of sequences, variables and literals
+- `402`: multiplication of sequences, variables and literals
+- `403`: division of sequences, variables and literals
+- `404`: exponentiation of sequences, variables and literals
+- `405`: modulus of sequences, variables and literals
 
-- `410`: parenthesized expressions of addition of variable sequences, variables and literals
-- `411`: parenthesized expressions of subtraction of variable sequences, variables and literals
-- `412`: parenthesized expressions of multiplication of variable sequences, variables and literals
-- `413`: parenthesized expressions of division of variable sequences, variables and literals
-- `414`: parenthesized expressions of exponentiation of variable sequences, variables and literals
-- `415`: parenthesized expressions of modulus of variable sequences, variables and literals
+- `410`: parenthesized expressions of addition of sequences, variables and literals
+- `411`: parenthesized expressions of subtraction of sequences, variables and literals
+- `412`: parenthesized expressions of multiplication of sequences, variables and literals
+- `413`: parenthesized expressions of division of sequences, variables and literals
+- `414`: parenthesized expressions of exponentiation of sequences, variables and literals
+- `415`: parenthesized expressions of modulus of sequences, variables and literals
 
-Variable sequences and subscripted variables
+Sequences and subscripted variables
 
-- `500`: addition of variable sequences, subscripted variables and literals
-- `501`: subtraction of variable sequences, subscripted variables and literals
-- `502`: multiplication of variable sequences, subscripted variables and literals
-- `503`: division of variable sequences, subscripted variables and literals
-- `504`: exponentiation of variable sequences, subscripted variables and literals
-- `505`: modulus of variable sequences, subscripted variables and literals
+- `500`: addition of sequences, subscripted variables and literals
+- `501`: subtraction of sequences, subscripted variables and literals
+- `502`: multiplication of sequences, subscripted variables and literals
+- `503`: division of sequences, subscripted variables and literals
+- `504`: exponentiation of sequences, subscripted variables and literals
+- `505`: modulus of sequences, subscripted variables and literals
 
-- `510`: parenthesized expressions of addition of variable sequences, subscripted variables and literals
-- `511`: parenthesized expressions of subtraction of variable sequences, subscripted variables and literals
-- `512`: parenthesized expressions of multiplication of variable sequences, subscripted variables and literals
-- `513`: parenthesized expressions of division of variable sequences, subscripted variables and literals
-- `514`: parenthesized expressions of exponentiation of variable sequences, subscripted variables and literals
-- `515`: parenthesized expressions of modulus of variable sequences, subscripted variables and literals
+- `510`: parenthesized expressions of addition of sequences, subscripted variables and literals
+- `511`: parenthesized expressions of subtraction of sequences, subscripted variables and literals
+- `512`: parenthesized expressions of multiplication of sequences, subscripted variables and literals
+- `513`: parenthesized expressions of division of sequences, subscripted variables and literals
+- `514`: parenthesized expressions of exponentiation of sequences, subscripted variables and literals
+- `515`: parenthesized expressions of modulus of sequences, subscripted variables and literals
 
-Variable sequences, subscripted variables and subscripted variables
+Sequences, subscripted variables and subscripted variables
 
-- `600`: addition of variable sequences, subscripted variables, variables and literals
-- `601`: subtraction of variable sequences, subscripted variables, variables and literals
-- `602`: multiplication of variable sequences, subscripted variables, variables and literals
-- `603`: division of variable sequences, subscripted variables, variables and literals
-- `604`: exponentiation of variable sequences, subscripted variables, variables and literals
-- `605`: modulus of variable sequences, subscripted variables, variables and literals
+- `600`: addition of sequences, subscripted variables, variables and literals
+- `601`: subtraction of sequences, subscripted variables, variables and literals
+- `602`: multiplication of sequences, subscripted variables, variables and literals
+- `603`: division of sequences, subscripted variables, variables and literals
+- `604`: exponentiation of sequences, subscripted variables, variables and literals
+- `605`: modulus of sequences, subscripted variables, variables and literals
 
-- `610`: parenthesized expressions of addition of variable sequences, subscripted variables, variables and literals
-- `611`: parenthesized expressions of subtraction of variable sequences, subscripted variables, variables and literals
-- `612`: parenthesized expressions of multiplication of variable sequences, subscripted variables, variables and literals
-- `613`: parenthesized expressions of division of variable sequences, subscripted variables, variables and literals
-- `614`: parenthesized expressions of exponentiation of variable sequences, subscripted variables, variables and literals
-- `615`: parenthesized expressions of modulus of variable sequences, subscripted variables, variables and literals
+- `610`: parenthesized expressions of addition of sequences, subscripted variables, variables and literals
+- `611`: parenthesized expressions of subtraction of sequences, subscripted variables, variables and literals
+- `612`: parenthesized expressions of multiplication of sequences, subscripted variables, variables and literals
+- `613`: parenthesized expressions of division of sequences, subscripted variables, variables and literals
+- `614`: parenthesized expressions of exponentiation of sequences, subscripted variables, variables and literals
+- `615`: parenthesized expressions of modulus of sequences, subscripted variables, variables and literals
