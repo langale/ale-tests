@@ -41,12 +41,30 @@ TEST_CASE("1 + a_{2} + ... + b_{3}")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const auto varseq =
-		make_varseq("a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false);
+	const auto varseq = make_varseq(
+		"a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false
+	);
 
 	const ValVec vals{1ull, varseq};
 	const StringVec types{uint_type, varseq_type};
 	const IntVec num_children{0, 0};
+	CHECK_ADDITION(m.node, types, vals, num_children);
+}
+
+TEST_CASE("1 + a_{2} + ... + b_{3} + 4")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	const auto varseq = make_varseq(
+		"a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false
+	);
+
+	const ValVec vals{1ull, varseq, 4ull};
+	const StringVec types{uint_type, varseq_type, uint_type};
+	const IntVec num_children{0, 0, 4};
 	CHECK_ADDITION(m.node, types, vals, num_children);
 }
 
@@ -57,8 +75,9 @@ TEST_CASE("a_{2} + ... + b_{3} + 1")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const auto varseq =
-		make_varseq("a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false);
+	const auto varseq = make_varseq(
+		"a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false
+	);
 
 	const ValVec vals{varseq, 1ull};
 	const StringVec types{varseq_type, uint_type};
