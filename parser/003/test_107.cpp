@@ -41,7 +41,7 @@ static constexpr auto MAIN_TOKEN_TYPE = token_type_e::Logical_And;
 static constexpr auto MAIN_NODE_TYPE = node_type_e::Logical_And;
 
 TEST_CASE(
-	"(a_{1}_{2} + ... + a_{3}_{4}) and ... and (a_{5}_{6} + ... + a_{7}_{8})"
+	"[a_{1}_{2} + ... + a_{3}_{4}] and ... and [a_{5}_{6} + ... + a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -80,7 +80,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} - ... - a_{3}_{4}) and ... and (a_{5}_{6} + ... + a_{7}_{8})"
+	"[a_{1}_{2} - ... - a_{3}_{4}] and ... and [a_{5}_{6} + ... + a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -119,7 +119,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} - ... - a_{3}_{4}) and ... and (a_{5}_{6} - ... - a_{7}_{8})"
+	"[a_{1}_{2} - ... - a_{3}_{4}] and ... and [a_{5}_{6} - ... - a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -158,7 +158,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} * ... * a_{3}_{4}) and ... and (a_{5}_{6} * ... * a_{7}_{8})"
+	"[a_{1}_{2} * ... * a_{3}_{4}] and ... and [a_{5}_{6} * ... * a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -197,7 +197,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} / ... / a_{3}_{4}) and ... and (a_{5}_{6} / ... / a_{7}_{8})"
+	"[a_{1}_{2} / ... / a_{3}_{4}] and ... and [a_{5}_{6} / ... / a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -236,7 +236,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} ^ ... ^ a_{3}_{4}) and ... and (a_{5}_{6} ^ ... ^ a_{7}_{8})"
+	"[a_{1}_{2} ^ ... ^ a_{3}_{4}] and ... and [a_{5}_{6} ^ ... ^ a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -275,7 +275,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} % ... % a_{3}_{4}) and ... and (a_{5}_{6} % ... % a_{7}_{8})"
+	"[a_{1}_{2} % ... % a_{3}_{4}] and ... and [a_{5}_{6} % ... % a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -314,8 +314,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} and ... and a_{3}_{4}) and ... and (a_{5}_{6} and ... and "
-	"a_{7}_{8})"
+	"[a_{1}_{2} and ... and a_{3}_{4}] and ... and [a_{5}_{6} and ... and "
+	"a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -354,8 +354,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} or ... or a_{3}_{4}) and ... and (a_{5}_{6} or ... or "
-	"a_{7}_{8})"
+	"[a_{1}_{2} or ... or a_{3}_{4}] and ... and [a_{5}_{6} or ... or "
+	"a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -394,8 +394,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} == ... == a_{3}_{4}) and ... and (a_{5}_{6} == ... == "
-	"a_{7}_{8})"
+	"[a_{1}_{2} == ... == a_{3}_{4}] and ... and [a_{5}_{6} == ... == "
+	"a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -434,8 +434,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} != ... != a_{3}_{4}) and ... and (a_{5}_{6} != ... != "
-	"a_{7}_{8})"
+	"[a_{1}_{2} != ... != a_{3}_{4}] and ... and [a_{5}_{6} != ... != "
+	"a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -474,7 +474,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} < ... < a_{3}_{4}) and ... and (a_{5}_{6} < ... < a_{7}_{8})"
+	"[a_{1}_{2} < ... < a_{3}_{4}] and ... and [a_{5}_{6} < ... < a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -513,8 +513,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} <= ... <= a_{3}_{4}) and ... and (a_{5}_{6} <= ... <= "
-	"a_{7}_{8})"
+	"[a_{1}_{2} <= ... <= a_{3}_{4}] and ... and [a_{5}_{6} <= ... <= "
+	"a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -553,7 +553,7 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} > ... > a_{3}_{4}) and ... and (a_{5}_{6} > ... > a_{7}_{8})"
+	"[a_{1}_{2} > ... > a_{3}_{4}] and ... and [a_{5}_{6} > ... > a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
@@ -592,8 +592,8 @@ TEST_CASE(
 }
 
 TEST_CASE(
-	"(a_{1}_{2} >= ... >= a_{3}_{4}) and ... and (a_{5}_{6} >= ... >= "
-	"a_{7}_{8})"
+	"[a_{1}_{2} >= ... >= a_{3}_{4}] and ... and [a_{5}_{6} >= ... >= "
+	"a_{7}_{8}]"
 )
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);

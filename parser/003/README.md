@@ -1,6 +1,6 @@
-# Variable parsing sequence tests
+# Sequence parsing tests
 
-Simple tests
+Simple sequences tests
 
 - `000`: comma `,`
 - `001`: plus `+`
@@ -18,7 +18,7 @@ Simple tests
 - `013`: greater than `>`
 - `014`: greater equal `>=`
 
-Composite tests (2)
+Nested sequences tests
 
 - `101`: main is plus `+`
 - `102`: main is dash `-`
