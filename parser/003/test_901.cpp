@@ -35,48 +35,48 @@
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/detail/any_type.hpp>
-#include <ale/parser/variable_sequence.hpp>
+#include <ale/parser/sequence.hpp>
 
 TEST_CASE("a_{1} = ... = a_{10}")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(
-		err.errors.at(0), error_e::Expected_Variable_Sequence_Valid_Operator
+		err.errors.at(0), error_e::Expected_Sequence_Valid_Operator
 	);
 	CHECK_EQ(err.errors.at(1), error_e::Unexpected_Assignation);
-	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
-	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Sequence);
 }
 
 TEST_CASE("a_{1} let ... let a_{10}")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(
-		err.errors.at(0), error_e::Expected_Variable_Sequence_Valid_Operator
+		err.errors.at(0), error_e::Expected_Sequence_Valid_Operator
 	);
 	CHECK_EQ(err.errors.at(1), error_e::Unexpected_Keyword_Let);
-	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
-	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Sequence);
 }
 
 TEST_CASE("a_{1} if ... if a_{10}")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(
-		err.errors.at(0), error_e::Expected_Variable_Sequence_Valid_Operator
+		err.errors.at(0), error_e::Expected_Sequence_Valid_Operator
 	);
 	CHECK_EQ(err.errors.at(1), error_e::Unexpected_Keyword_If);
-	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
-	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Sequence);
 }
 
 MAIN_TESTS

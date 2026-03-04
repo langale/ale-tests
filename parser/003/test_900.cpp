@@ -35,72 +35,72 @@
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/detail/any_type.hpp>
-#include <ale/parser/variable_sequence.hpp>
+#include <ale/parser/sequence.hpp>
 
 TEST_CASE("a_{1}, ... + a_{10}")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.at(0), error_e::Expected_Comma);
 	CHECK_EQ(err.errors.at(1), error_e::Unexpected_Plus);
-	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
-	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Sequence);
 }
 
 TEST_CASE("a_{1} - ... + a_{10}")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_sequence);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.at(0), error_e::Expected_Dash);
 	CHECK_EQ(err.errors.at(1), error_e::Unexpected_Plus);
-	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
-	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Sequence);
 }
 
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... * (a_{5}_{6} + ... - a_{7}_{8})")
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
-	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
+	auto res = ale::parser::parse_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.at(0), error_e::Expected_Plus);
 	CHECK_EQ(err.errors.at(1), error_e::Unexpected_Dash);
-	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
-	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Sequence);
 }
 
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... - a_{7}_{8})")
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
-	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
+	auto res = ale::parser::parse_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.at(0), error_e::Expected_Asterisk);
 	CHECK_EQ(err.errors.at(1), error_e::Unexpected_Percentage);
-	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
-	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Sequence);
 }
 
 TEST_CASE("(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... + a_{7}_{8})")
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
-	auto res = ale::parser::parse_variable_sequence_nested(v, 0);
+	auto res = ale::parser::parse_sequence_nested(v, 0);
 	CHECK(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.at(0), error_e::Expected_Asterisk);
 	CHECK_EQ(err.errors.at(1), error_e::Unexpected_Percentage);
-	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Sequence);
-	CHECK_EQ(err.rules.at(1), rule_e::Parse_Variable_Sequence);
+	CHECK_EQ(err.rules.at(0), rule_e::Parse_Sequence);
+	CHECK_EQ(err.rules.at(1), rule_e::Parse_Sequence);
 }
 
 MAIN_TESTS

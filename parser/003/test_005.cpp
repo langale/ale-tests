@@ -36,11 +36,11 @@
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/parser/variable_sequence.hpp>
+#include <ale/parser/sequence.hpp>
 
 TEST_CASE("a_{1} ^ ... ^ a_{10}")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_sequence);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
@@ -69,7 +69,7 @@ TEST_CASE("a_{1} ^ ... ^ a_{10}")
 
 TEST_CASE("a_{1} ^ ... ^ b_{10}")
 {
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_variable_sequence);
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_sequence);
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
