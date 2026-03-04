@@ -42,7 +42,7 @@ TEST_CASE("1 % a_{2} % ... % b_{3}")
 	auto m = std::move(std::get<MatchedRule>(res));
 
 	const auto varseq =
-		NEW_VARSEQ("a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false);
+		make_varseq("a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false);
 
 	const ValVec vals{1ull, varseq};
 	const StringVec types{uint_type, varseq_type};
@@ -58,7 +58,7 @@ TEST_CASE("a_{2} % ... % b_{3} % 1")
 	auto m = std::move(std::get<MatchedRule>(res));
 
 	const auto varseq =
-		NEW_VARSEQ("a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false);
+		make_varseq("a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false);
 
 	const ValVec vals{varseq, 1ull};
 	const StringVec types{varseq_type, uint_type};

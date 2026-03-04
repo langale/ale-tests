@@ -54,7 +54,7 @@ TEST_CASE("1 ^ (k ^ a_{2} ^ ... ^ b_{3}) ^ c_{4}_{5}")
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
 		);
 		const auto& second = children.at(1);
@@ -87,7 +87,7 @@ TEST_CASE("1 ^ (k ^ a_{2} ^ ... ^ b_{3} ^ c_{4}_{5})")
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
 		);
 		const auto& second = children.at(1);
@@ -112,7 +112,7 @@ TEST_CASE("(a_{2} ^ ... ^ b_{3} ^ c_{4}_{5}_{6}) ^ 1 ^ k")
 
 	const auto& children = exponentiation->get_children();
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
 		);
 		const auto& first = children.at(0);
@@ -145,7 +145,7 @@ TEST_CASE("(a_{2} ^ ... ^ b_{3} ^ c_{4}_{5}_{6}) ^ (1 ^ k)")
 
 	const auto& children = exponentiation->get_children();
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
 		);
 		const auto& first = children.at(0);

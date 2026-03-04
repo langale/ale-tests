@@ -58,15 +58,24 @@ struct VarSeq {
 	bool is_op_null;
 };
 
-#define NEW_VARSEQ(                                                            \
-	left_var_, left_idxs_, right_var_, right_idxs_, op_type, is_op_null_       \
-)                                                                              \
-	VarSeq                                                                     \
-	{                                                                          \
-		.left_var = left_var_, .left_idxs = left_idxs_,                        \
-		.right_var = right_var_, .right_idxs = right_idxs_,                    \
-		.operator_type = op_type, .is_op_null = is_op_null_                    \
-	}
+[[nodiscard]] inline VarSeq make_varseq(
+	const std::string_view left_var,
+	std::vector<int64_t>&& left_idxs,
+	const std::string_view right_var,
+	std::vector<int64_t>&& right_idxs,
+	const node_type_e op_type,
+	const bool is_op_null
+)
+{
+	return VarSeq{
+		.left_var = left_var,
+		.left_idxs = std::move(left_idxs),
+		.right_var = right_var,
+		.right_idxs = std::move(right_idxs),
+		.operator_type = op_type,
+		.is_op_null = is_op_null
+	};
+}
 
 using ValVec = std::vector<
 	std::variant<std::string_view, double, int64_t, uint64_t, bool, VarSeq>>;

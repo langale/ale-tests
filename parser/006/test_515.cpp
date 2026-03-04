@@ -43,7 +43,7 @@ TEST_CASE("1 % (a_{2} % ... % b_{3}) % c_{4} % d_{5}")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const auto varseq = NEW_VARSEQ(
+	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false
 	);
 
@@ -69,7 +69,7 @@ TEST_CASE("1 % (a_{2} % ... % b_{3} % c_{4}) % d_{5}")
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false
 		);
 		const auto& second = children.at(1);
@@ -100,7 +100,7 @@ TEST_CASE("1 % (a_{2} % ... % b_{3} % c_{4} % d_{5})")
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false
 		);
 		const auto& second = children.at(1);
@@ -118,7 +118,7 @@ TEST_CASE("(a_{2} % ... % b_{3}) % c_{4} % 1 % d_{5}_{6}")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const auto varseq = NEW_VARSEQ(
+	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false
 	);
 
@@ -140,7 +140,7 @@ TEST_CASE("(a_{2} % ... % b_{3} % c_{4}) % (1 % d_{5}_{6})")
 
 	const auto& children = modulus->get_children();
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false
 		);
 		const auto& first = children.at(0);

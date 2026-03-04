@@ -44,7 +44,7 @@ TEST_CASE("1 / a_{2} / ... / b_{3} / c")
 	auto m = std::move(std::get<MatchedRule>(res));
 
 	const auto varseq =
-		NEW_VARSEQ("a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false);
+		make_varseq("a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false);
 
 	const ValVec vals{1ull, varseq, "c"sv};
 	const StringVec types{uint_type, varseq_type, var_type};
@@ -60,7 +60,7 @@ TEST_CASE("a_{2} / ... / b_{3} / c / 1")
 	auto m = std::move(std::get<MatchedRule>(res));
 
 	const auto varseq =
-		NEW_VARSEQ("a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false);
+		make_varseq("a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false);
 
 	const ValVec vals{varseq, "c"sv, 1ull};
 	const StringVec types{varseq_type, var_type, uint_type};

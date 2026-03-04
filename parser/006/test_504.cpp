@@ -43,7 +43,7 @@ TEST_CASE("1 ^ a_{2} ^ ... ^ b_{3} ^ c_{4}_{5}")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const auto varseq = NEW_VARSEQ(
+	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
@@ -60,7 +60,7 @@ TEST_CASE("a_{2} ^ ... ^ b_{3} ^ c_{4}_{5}_{6} ^ 1")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const auto varseq = NEW_VARSEQ(
+	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
 	);
 

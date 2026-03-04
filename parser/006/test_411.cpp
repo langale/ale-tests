@@ -44,7 +44,7 @@ TEST_CASE("1 - (a_{2} - ... - b_{3}) - c")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const auto varseq = NEW_VARSEQ(
+	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Arithmetic_Subtraction, false
 	);
 
@@ -70,7 +70,7 @@ TEST_CASE("1 - (a_{2} - ... - b_{3} - c)")
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Subtraction, false
 		);
 
@@ -94,7 +94,7 @@ TEST_CASE("(1 - a_{2} - ... - b_{3}) - c")
 
 	const auto& children = subtraction->get_children();
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Subtraction, false
 		);
 		const auto& first = children.at(0);
@@ -116,7 +116,7 @@ TEST_CASE("(a_{2} - ... - b_{3}) - c - 1")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	const auto varseq = NEW_VARSEQ(
+	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Arithmetic_Subtraction, false
 	);
 
@@ -138,7 +138,7 @@ TEST_CASE("(a_{2} - ... - b_{3} - c) - 1")
 
 	const auto& children = subtraction->get_children();
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Subtraction, false
 		);
 		const auto& first = children.at(0);
@@ -165,7 +165,7 @@ TEST_CASE("a_{2} - ... - b_{3} - (c - 1)")
 
 	const auto& children = subtraction->get_children();
 	{
-		const auto varseq = NEW_VARSEQ(
+		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Subtraction, false
 		);
 		const auto& first = children.at(0);
