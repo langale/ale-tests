@@ -33,7 +33,7 @@
 
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
 #include <ale/ast/binary_nodes/AssignationNode.hpp>
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
@@ -60,8 +60,8 @@ TEST_CASE("a_{1}, ..., a_{10}, b, c = 1;")
 		{
 			const auto& first = children.at(0);
 			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Variable_Sequence);
-			DYNAMIC_CAST(varseq, ale::ast::VariableSequenceNode, first);
+			CHECK_EQ(first->get_node_type(), node_type_e::Sequence);
+			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, first);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 		{
@@ -117,8 +117,8 @@ TEST_CASE("b, a_{1}, ..., a_{10}, c = 1;")
 		{
 			const auto& second = children.at(1);
 			CHECK_NE(second, nullptr);
-			CHECK_EQ(second->get_node_type(), node_type_e::Variable_Sequence);
-			DYNAMIC_CAST(varseq, ale::ast::VariableSequenceNode, second);
+			CHECK_EQ(second->get_node_type(), node_type_e::Sequence);
+			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, second);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 		{
@@ -174,8 +174,8 @@ TEST_CASE("c, b, a_{1}, ..., a_{10} = 1;")
 		{
 			const auto& third = children.at(2);
 			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Variable_Sequence);
-			DYNAMIC_CAST(varseq, ale::ast::VariableSequenceNode, third);
+			CHECK_EQ(third->get_node_type(), node_type_e::Sequence);
+			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, third);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 	}
@@ -225,8 +225,8 @@ TEST_CASE("c_{2}, b, a_{1}, ..., a_{10} = 1;")
 		{
 			const auto& third = children.at(2);
 			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Variable_Sequence);
-			DYNAMIC_CAST(varseq, ale::ast::VariableSequenceNode, third);
+			CHECK_EQ(third->get_node_type(), node_type_e::Sequence);
+			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, third);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 	}
@@ -276,8 +276,8 @@ TEST_CASE("c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8} = 444;")
 		{
 			const auto& third = children.at(2);
 			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Variable_Sequence);
-			DYNAMIC_CAST(varseq, ale::ast::VariableSequenceNode, third);
+			CHECK_EQ(third->get_node_type(), node_type_e::Sequence);
+			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, third);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 		{

@@ -32,7 +32,7 @@
 #include <tests/parser/003/utils.hpp>
 
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
@@ -44,9 +44,9 @@ TEST_CASE("a_{1} / ... / a_{10}")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
-	DYNAMIC_CAST(n, ale::ast::VariableSequenceNode, m.node);
+	DYNAMIC_CAST(n, ale::ast::SequenceNode, m.node);
 
 	CHECK_NE(n->get_operator(), nullptr);
 	CHECK_EQ(
@@ -74,9 +74,9 @@ TEST_CASE("a_{1} / ... / b_{10}")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable_Sequence);
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
-	DYNAMIC_CAST(n, ale::ast::VariableSequenceNode, m.node);
+	DYNAMIC_CAST(n, ale::ast::SequenceNode, m.node);
 
 	CHECK_NE(n->get_operator(), nullptr);
 	CHECK_EQ(

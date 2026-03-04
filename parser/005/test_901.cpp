@@ -31,7 +31,7 @@
 
 #include <tests/parser/004/utils.hpp>
 
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/assignation.hpp>

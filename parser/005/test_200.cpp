@@ -33,7 +33,7 @@
 
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
 #include <ale/ast/binary_nodes/AssignationNode.hpp>
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
@@ -52,9 +52,9 @@ TEST_CASE("a_{1}, ..., a_{10} = 1;")
 	{
 		const auto& left = n->get_left_child();
 		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Variable_Sequence);
+		CHECK_EQ(left->get_node_type(), node_type_e::Sequence);
 
-		DYNAMIC_CAST(variables, ale::ast::VariableSequenceNode, left);
+		DYNAMIC_CAST(variables, ale::ast::SequenceNode, left);
 		CHECK_NE(variables->get_operator(), nullptr);
 		CHECK_EQ(
 			variables->get_operator()->get_node_type(),

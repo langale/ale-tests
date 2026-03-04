@@ -32,7 +32,7 @@
 #include <tests/parser/006/utils.hpp>
 
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
 using namespace std::literals::string_view_literals;

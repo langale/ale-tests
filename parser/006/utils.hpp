@@ -46,7 +46,7 @@
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
-#include <ale/ast/binary_nodes/VariableSequenceNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 
 struct VarSeq {
@@ -95,8 +95,8 @@ using ValVec = std::vector<
 
 #define CHECK_VARIABLE_SEQUENCE_NODE_1(N, value_varseq)                        \
 	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Variable_Sequence);              \
-	DYNAMIC_CAST(varseq1_m, ale::ast::VariableSequenceNode, N);                \
+	CHECK_EQ(N->get_node_type(), node_type_e::Sequence);              \
+	DYNAMIC_CAST(varseq1_m, ale::ast::SequenceNode, N);                \
 	{                                                                          \
 		const auto& left = varseq1_m->get_left_child();                        \
 		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);    \
@@ -126,8 +126,8 @@ using ValVec = std::vector<
 
 #define CHECK_VARIABLE_SEQUENCE_NODE_2(N, left_seq, parent_seq, right_seq)     \
 	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Variable_Sequence);              \
-	DYNAMIC_CAST(varseq2_m, ale::ast::VariableSequenceNode, N);                \
+	CHECK_EQ(N->get_node_type(), node_type_e::Sequence);              \
+	DYNAMIC_CAST(varseq2_m, ale::ast::SequenceNode, N);                \
 	{                                                                          \
 		const auto& left_node = varseq2_m->get_left_child();                   \
 		CHECK_VARIABLE_SEQUENCE_NODE_1(left_node, left_seq);                   \
