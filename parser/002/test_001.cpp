@@ -45,7 +45,6 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/variables.hpp>
 #include <ale/parser/compounds.hpp>
-#include <ale/detail/any_type.hpp>
 
 TEST_CASE("a_{1 + 2}")
 {

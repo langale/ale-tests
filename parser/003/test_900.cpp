@@ -34,7 +34,6 @@
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
-#include <ale/detail/any_type.hpp>
 #include <ale/parser/sequence.hpp>
 
 TEST_CASE("a_{1}, ... + a_{10}")
