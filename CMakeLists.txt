@@ -5,7 +5,7 @@ message(STATUS "Configuring tests for ALE")
 message(STATUS "=========================")
 
 project(ALETESTS VERSION "${ALE_MAJOR}.${ALE_PATCH}")
-project(ALETESTS DESCRIPTION "Tests for chesspebase")
+project(ALETESTS DESCRIPTION "Tests for ALE's lexer, parser, and other")
 
 include(CTest)
 

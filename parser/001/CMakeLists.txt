@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.16)
 SET(test_set_id 001)
 
 function(add_sub_test test_id)
-    SET(test_name test_${test_set_id}_${test_id})
+    SET(test_name test_parser_${test_set_id}_${test_id})
     message(STATUS "    Add test '${test_name}'")
     add_executable(${test_name} test_${test_id}.cpp)
     configure_test_executable(${test_name})
