@@ -111,7 +111,7 @@ TEST_CASE("+(2 + 6)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Negative);
+	CHECK_EQ(n->get_node_type(), node_type_e::Positive);
 
 	DYNAMIC_CAST(plus, ale::ast::PositiveNode, n);
 	const auto& child = plus->get_child();
