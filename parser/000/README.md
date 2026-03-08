@@ -37,6 +37,15 @@ Combined operators expressions
 - `131`: `/` and `%`
 - `140`: `^` and `%`
 
+Unary operators
+
+- `200`: addition
+- `201`: subtraction
+- `202`: multiplication
+- `203`: division
+- `204`: exponentiation
+- `205`: modulus
+
 Errors
 
 - `900`: Unexpected operator
