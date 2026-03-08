@@ -34,6 +34,7 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
+#include <ale/ast/unary_nodes/PositiveNode.hpp>
 #include <ale/parser/arithmetic_expression.hpp>
 
 TEST_CASE("1 + 2 - 3")

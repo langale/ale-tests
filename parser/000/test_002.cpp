@@ -351,9 +351,7 @@ TEST_CASE("1 - - 2")
 		const auto& second = children.at(1);
 		CHECK_NE(second, nullptr);
 		CHECK_EQ(second->get_node_type(), node_type_e::Negative);
-
-		DYNAMIC_CAST(negative, ale::ast::NegativeNode, second);
-		CHECK_CHILD_IS_LITERAL(negative, uint_type, 2);
+		CHECK_UNARY_NODE(second, ale::ast::NegativeNode, uint_type, 2);
 	}
 }
 
