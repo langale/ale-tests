@@ -59,36 +59,21 @@
 	CHECK_NE(literal_m, nullptr);                                              \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
-#define CHECK_UNARY_NODE(node_type, type, actual_value)                        \
-	auto res_m = ale::parser::parse_arithmetic_expression(v, 0);               \
-	CHECK(ale::parser::result_is_matched_rule(res_m));                         \
-	auto match_m = std::move(std::get<MatchedRule>(res_m));                    \
-	CHECK_NE(match_m.node, nullptr);                                           \
-	CHECK_EQ(match_m.next_token, 2);                                           \
-	DYNAMIC_CAST(unary, node_type, match_m.node);                              \
-	CHECK_NE(unary, nullptr);                                                  \
-	const auto& literal_node = unary->get_child();                             \
+#define CHECK_NODE_IS_LITERAL(N, type, actual_value)                           \
 	if (type == double_type) {                                                 \
-		CHECK_VALUE_DECIMAL_LITERAL_NODE(literal_node, actual_value);          \
+		CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value);                     \
 	}                                                                          \
 	else if (type == int_type) {                                               \
-		CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(literal_node, actual_value);   \
+		CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value);              \
 	}                                                                          \
 	else if (type == uint_type) {                                              \
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(literal_node, actual_value); \
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value);            \
 	}
 
-#define CHECK_CHILD_IS_LITERAL(N, type, actual_value)                          \
-	const auto& child_m = N->get_child();                                      \
-	if (type == double_type) {                                                 \
-		CHECK_VALUE_DECIMAL_LITERAL_NODE(child_m, actual_value);               \
-	}                                                                          \
-	else if (type == int_type) {                                               \
-		CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(child_m, actual_value);        \
-	}                                                                          \
-	else if (type == uint_type) {                                              \
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(child_m, actual_value);      \
-	}
+#define CHECK_UNARY_NODE(N, node_type, value_type, actual_value)               \
+	DYNAMIC_CAST(unary_m, node_type, N);                                       \
+	const auto& child_m = unary_m->get_child();                                \
+	CHECK_NODE_IS_LITERAL(child_m, value_type, actual_value);
 
 #define CHECK_CHILDREN(expression, types, values)                              \
 	CHECK_EQ(types.size(), values.size());                                     \
@@ -99,15 +84,7 @@
 		const auto& node_m = expr_children.at(i);                              \
 		const auto& type_m = types.at(i);                                      \
 		const auto& value_m = values.at(i);                                    \
-		if (type_m == double_type) {                                           \
-			CHECK_VALUE_DECIMAL_LITERAL_NODE(node_m, value_m);                 \
-		}                                                                      \
-		else if (type_m == int_type) {                                         \
-			CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(node_m, value_m);          \
-		}                                                                      \
-		else if (type_m == uint_type) {                                        \
-			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(node_m, value_m);        \
-		}                                                                      \
+		CHECK_NODE_IS_LITERAL(node_m, type_m, value_m);                        \
 	}
 
 #define CHECK_CHILDREN_NARY_NODE(                                              \
