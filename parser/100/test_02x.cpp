@@ -55,7 +55,7 @@ TEST_CASE("{ declare a: u32; a = 1 }")
 	auto err = std::move(std::get<MatchError>(res));
 
 	CHECK_EQ(err.errors.front(), error_e::Expected_Semicolon);
-	CHECK_EQ(err.rules.front(), rule_e::Parse_Declaration);
+	CHECK_EQ(err.rules.front(), rule_e::Parse_Assignation);
 }
 
 TEST_CASE("{ declare a: u32; a = ; }")
