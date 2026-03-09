@@ -11,3 +11,12 @@ function(add_sub_test test_id)
 endfunction(add_sub_test)
 
 message(STATUS "Tests for instruction blocks")
+
+add_sub_test(000)
+add_sub_test(001)
+add_sub_test(00x)
+add_sub_test(010)
+add_sub_test(01x)
+add_sub_test(020)
+add_sub_test(021)
+add_sub_test(02x)
