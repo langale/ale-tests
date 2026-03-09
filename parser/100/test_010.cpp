@@ -43,8 +43,8 @@ TEST_CASE("{ const a: u32 = 1; }")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(block, ale::ast::SubscopeModifierNode, m.node);
-	CHECK_EQ(block->get_num_children(), 1);
+	constexpr types_array ts{node_type_e::Declaration_Const};
+	CHECK_TYPES_INSTRUCTION_BLOCK_NODE(m.node, ts);
 }
 
 TEST_CASE("{ const a: u32 = 1; const b: u32 = 2; }")
@@ -54,8 +54,10 @@ TEST_CASE("{ const a: u32 = 1; const b: u32 = 2; }")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(block, ale::ast::SubscopeModifierNode, m.node);
-	CHECK_EQ(block->get_num_children(), 2);
+	constexpr types_array ts{
+		node_type_e::Declaration_Const, node_type_e::Declaration_Const
+	};
+	CHECK_TYPES_INSTRUCTION_BLOCK_NODE(m.node, ts);
 }
 
 TEST_CASE("{ const a: u32 = 1; const b: u32 = 2; const c: u32 = 3; }")
@@ -65,8 +67,12 @@ TEST_CASE("{ const a: u32 = 1; const b: u32 = 2; const c: u32 = 3; }")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	DYNAMIC_CAST(block, ale::ast::SubscopeModifierNode, m.node);
-	CHECK_EQ(block->get_num_children(), 3);
+	constexpr types_array ts{
+		node_type_e::Declaration_Const,
+		node_type_e::Declaration_Const,
+		node_type_e::Declaration_Const
+	};
+	CHECK_TYPES_INSTRUCTION_BLOCK_NODE(m.node, ts);
 }
 
 MAIN_TESTS
