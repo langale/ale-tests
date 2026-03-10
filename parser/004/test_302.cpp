@@ -50,6 +50,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}, b, c: u64;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK(not n->is_constant());
+	CHECK_EQ(n->get_type(), "u64");
 
 	const auto& left = n->get_left_child();
 	CHECK_NE(left, nullptr);
@@ -81,7 +82,7 @@ TEST_CASE("declare a_{1}, ..., a_{10}, b, c: u64;")
 	}
 }
 
-TEST_CASE("declare b, a_{1}, ..., a_{10}, c: u64;")
+TEST_CASE("declare b, a_{1}, ..., a_{10}, c: u32;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -92,6 +93,7 @@ TEST_CASE("declare b, a_{1}, ..., a_{10}, c: u64;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK(not n->is_constant());
+	CHECK_EQ(n->get_type(), "u32");
 
 	{
 		const auto& left = n->get_left_child();
@@ -129,7 +131,7 @@ TEST_CASE("declare b, a_{1}, ..., a_{10}, c: u64;")
 	}
 }
 
-TEST_CASE("declare c, b, a_{1}, ..., a_{10}: u64;")
+TEST_CASE("declare c, b, a_{1}, ..., a_{10}: u16;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -140,6 +142,7 @@ TEST_CASE("declare c, b, a_{1}, ..., a_{10}: u64;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK(not n->is_constant());
+	CHECK_EQ(n->get_type(), "u16");
 
 	{
 		const auto& left = n->get_left_child();
@@ -177,7 +180,7 @@ TEST_CASE("declare c, b, a_{1}, ..., a_{10}: u64;")
 	}
 }
 
-TEST_CASE("declare c_{2}, b, a_{1}, ..., a_{10}: u64;")
+TEST_CASE("declare c_{2}, b, a_{1}, ..., a_{10}: u8;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -188,6 +191,7 @@ TEST_CASE("declare c_{2}, b, a_{1}, ..., a_{10}: u64;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK(not n->is_constant());
+	CHECK_EQ(n->get_type(), "u8");
 
 	{
 		const auto& left = n->get_left_child();
@@ -226,7 +230,7 @@ TEST_CASE("declare c_{2}, b, a_{1}, ..., a_{10}: u64;")
 	}
 }
 
-TEST_CASE("declare c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64;")
+TEST_CASE("declare c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: i64;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -237,6 +241,7 @@ TEST_CASE("declare c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK(not n->is_constant());
+	CHECK_EQ(n->get_type(), "i64");
 
 	{
 		const auto& left = n->get_left_child();

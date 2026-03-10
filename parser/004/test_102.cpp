@@ -49,6 +49,7 @@ TEST_CASE("declare a, b, c: u64;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
+	CHECK_EQ(n->get_type(), "u64");
 
 	{
 		const auto& left = n->get_left_child();
@@ -79,6 +80,7 @@ TEST_CASE("declare a_{1}, b_{2}, c_{3}: u32;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
+	CHECK_EQ(n->get_type(), "u32");
 
 	{
 		const auto& left = n->get_left_child();
@@ -109,6 +111,7 @@ TEST_CASE("declare a_{1}_{2}, b_{3}_{4}, c_{5}_{6}: u16;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
+	CHECK_EQ(n->get_type(), "u16");
 
 	{
 		const auto& left = n->get_left_child();
@@ -139,6 +142,7 @@ TEST_CASE("declare a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9}: u8;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
+	CHECK_EQ(n->get_type(), "u8");
 
 	{
 		const auto& left = n->get_left_child();

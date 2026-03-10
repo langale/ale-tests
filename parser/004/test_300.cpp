@@ -50,6 +50,7 @@ TEST_CASE("let a_{1}, ..., a_{10}, b, c: u64 = 1;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK(not n->is_constant());
+	CHECK_EQ(n->get_type(), "u64");
 
 	{
 		const auto& left = n->get_left_child();
@@ -91,7 +92,7 @@ TEST_CASE("let a_{1}, ..., a_{10}, b, c: u64 = 1;")
 	}
 }
 
-TEST_CASE("let b, a_{1}, ..., a_{10}, c: u64 = 1;")
+TEST_CASE("let b, a_{1}, ..., a_{10}, c: u32 = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -102,6 +103,7 @@ TEST_CASE("let b, a_{1}, ..., a_{10}, c: u64 = 1;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK(not n->is_constant());
+	CHECK_EQ(n->get_type(), "u32");
 
 	{
 		const auto& left = n->get_left_child();
@@ -143,7 +145,7 @@ TEST_CASE("let b, a_{1}, ..., a_{10}, c: u64 = 1;")
 	}
 }
 
-TEST_CASE("let c, b, a_{1}, ..., a_{10}: u64 = 1;")
+TEST_CASE("let c, b, a_{1}, ..., a_{10}: u16 = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -154,6 +156,7 @@ TEST_CASE("let c, b, a_{1}, ..., a_{10}: u64 = 1;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK(not n->is_constant());
+	CHECK_EQ(n->get_type(), "u16");
 
 	{
 		const auto& left = n->get_left_child();
@@ -195,7 +198,7 @@ TEST_CASE("let c, b, a_{1}, ..., a_{10}: u64 = 1;")
 	}
 }
 
-TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}: u64 = 1;")
+TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}: u8 = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
 	CHECK(ale::parser::result_is_matched_rule(res));
@@ -206,6 +209,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}: u64 = 1;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK(not n->is_constant());
+	CHECK_EQ(n->get_type(), "u8");
 
 	{
 		const auto& left = n->get_left_child();
@@ -259,6 +263,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64 = 444;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK(not n->is_constant());
+	CHECK_EQ(n->get_type(), "u64");
 
 	{
 		const auto& left = n->get_left_child();

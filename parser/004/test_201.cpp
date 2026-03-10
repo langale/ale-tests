@@ -50,6 +50,7 @@ TEST_CASE("const a_{1}, ..., a_{10}: u64 = 1;")
 	DYNAMIC_CAST(n, ale::ast::DeclarationConstNode, m.node);
 
 	CHECK(n->is_constant());
+	CHECK_EQ(n->get_type(), "u64");
 
 	{
 		const auto& left = n->get_left_child();
