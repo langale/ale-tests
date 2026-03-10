@@ -44,35 +44,41 @@ TEST_CASE("a")
 {
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
-	{
-		auto res = ale::parser::parse_variable_literal(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+	auto res = ale::parser::parse_variable_literal(v, 0);
+	CHECK(ale::parser::result_is_matched_rule(res));
 
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
-		CHECK_EQ(m.next_token, 1);
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
+	CHECK_EQ(m.next_token, 1);
 
-		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
-		CHECK_EQ(n->get_variable_name(), "a");
-	}
-	{
-		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
-		CHECK(ale::parser::result_is_unmatched_rule(res));
-	}
-	{
-		auto res = ale::parser::parse_variable_literal_types(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
-
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
-		CHECK_EQ(m.next_token, 1);
-
-		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
-		CHECK_EQ(n->get_variable_name(), "a");
-	}
+	DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
+	CHECK_EQ(n->get_variable_name(), "a");
 }
 
-TEST_CASE("a_{1}")
+TEST_CASE("a")
+{
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
+
+	auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
+	CHECK(ale::parser::result_is_unmatched_rule(res));
+}
+
+TEST_CASE("a")
+{
+	ALE_TEST_CASE_TOKENIZE_CHECK(v);
+
+	auto res = ale::parser::parse_variable_literal_types(v, 0);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
+	CHECK_EQ(m.next_token, 1);
+
+	DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
+	CHECK_EQ(n->get_variable_name(), "a");
+}
+
+TEST_CASE("a_{1")
 {
 	ale::lexer::TokenVector v;
 	v.add_token("a", token_type_e::Identifier, 1);
@@ -100,9 +106,24 @@ TEST_CASE("a_{1}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+}
+
+TEST_CASE("a_{1}")
+{
+	const auto make_token_vector = []()
+	{
+		ale::lexer::TokenVector v;
+		v.add_token("a", token_type_e::Identifier, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("1", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		return v;
+	};
 
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -114,6 +135,8 @@ TEST_CASE("a_{1}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -132,6 +155,8 @@ TEST_CASE("a_{1}")
 		}
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -205,8 +230,28 @@ TEST_CASE("a_{1}_{2}")
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
 	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+}
+
+TEST_CASE("a_{1}_{2}")
+{
+	const auto make_token_vector = []()
+	{
+		ale::lexer::TokenVector v;
+		v.add_token("a", token_type_e::Identifier, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("1", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("2", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		return v;
+	};
 
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -218,6 +263,8 @@ TEST_CASE("a_{1}_{2}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -240,6 +287,8 @@ TEST_CASE("a_{1}_{2}")
 		}
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -341,9 +390,32 @@ TEST_CASE("a_{1}_{2}_{3}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+}
+
+TEST_CASE("a_{1}_{2}_{3}")
+{
+	const auto make_token_vector = []()
+	{
+		ale::lexer::TokenVector v;
+		v.add_token("a", token_type_e::Identifier, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("1", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("2", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("3", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		return v;
+	};
 
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -355,6 +427,8 @@ TEST_CASE("a_{1}_{2}_{3}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -381,6 +455,8 @@ TEST_CASE("a_{1}_{2}_{3}")
 		}
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 

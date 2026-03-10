@@ -51,7 +51,6 @@ TEST_CASE("a_{1 + 2}")
 	ale::lexer::TokenVector v;
 	v.add_token("a", token_type_e::Identifier, 1);
 	v.add_token(token_type_e::Underscore, 1);
-
 	{
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -91,9 +90,26 @@ TEST_CASE("a_{1 + 2}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+}
+
+TEST_CASE("a_{1 + 2}")
+{
+	const auto make_token_vector = []()
+	{
+		ale::lexer::TokenVector v;
+		v.add_token("a", token_type_e::Identifier, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("1", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Plus, 1);
+		v.add_token("2", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		return v;
+	};
 
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -105,6 +121,8 @@ TEST_CASE("a_{1 + 2}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -124,6 +142,8 @@ TEST_CASE("a_{1 + 2}")
 		}
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -229,9 +249,32 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+}
+
+TEST_CASE("a_{1 + 2}_{3 * 4}")
+{
+	const auto make_token_vector = []()
+	{
+		ale::lexer::TokenVector v;
+		v.add_token("a", token_type_e::Identifier, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("1", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Plus, 1);
+		v.add_token("2", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("3", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Asterisk, 1);
+		v.add_token("4", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		return v;
+	};
 
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -243,6 +286,8 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -267,6 +312,8 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		}
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -298,7 +345,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 	v.add_token("a", token_type_e::Identifier, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
-
 	{
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -412,9 +458,38 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+}
+
+TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
+{
+	const auto make_token_vector = []()
+	{
+		ale::lexer::TokenVector v;
+		v.add_token("a", token_type_e::Identifier, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("1", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Plus, 1);
+		v.add_token("2", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("3", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Asterisk, 1);
+		v.add_token("4", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("5", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Slash, 1);
+		v.add_token("6", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		return v;
+	};
 
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -426,6 +501,8 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -455,6 +532,8 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		}
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -491,7 +570,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 	v.add_token("a", token_type_e::Identifier, 1);
 	v.add_token(token_type_e::Underscore, 1);
 	v.add_token(token_type_e::Curly_Bracket_Left, 1);
-
 	{
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_match_error(res));
@@ -646,9 +724,44 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+}
+
+TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
+{
+	const auto make_token_vector = []()
+	{
+		ale::lexer::TokenVector v;
+		v.add_token("a", token_type_e::Identifier, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("1", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Plus, 1);
+		v.add_token("2", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("3", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Asterisk, 1);
+		v.add_token("4", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("5", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Slash, 1);
+		v.add_token("6", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("7", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Dash, 1);
+		v.add_token("8", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		return v;
+	};
 
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -660,6 +773,8 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -694,6 +809,8 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		}
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -937,9 +1054,50 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+}
+
+TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
+{
+	const auto make_token_vector = []()
+	{
+		ale::lexer::TokenVector v;
+		v.add_token("a", token_type_e::Identifier, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("1", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Plus, 1);
+		v.add_token("2", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("3", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Asterisk, 1);
+		v.add_token("4", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("5", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Slash, 1);
+		v.add_token("6", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("7", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Dash, 1);
+		v.add_token("8", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("9", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Caret, 1);
+		v.add_token("10", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		return v;
+	};
 
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -951,6 +1109,8 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -990,6 +1150,8 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		}
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -1285,9 +1447,56 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Variable_Literal_Subscripted);
 	}
-	v.add_token(token_type_e::Curly_Bracket_Right, 1);
+}
+
+TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
+{
+	const auto make_token_vector = []()
+	{
+		ale::lexer::TokenVector v;
+		v.add_token("a", token_type_e::Identifier, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("1", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Plus, 1);
+		v.add_token("2", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("3", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Asterisk, 1);
+		v.add_token("4", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("5", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Slash, 1);
+		v.add_token("6", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("7", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Dash, 1);
+		v.add_token("8", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("9", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Caret, 1);
+		v.add_token("10", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		v.add_token(token_type_e::Underscore, 1);
+		v.add_token(token_type_e::Curly_Bracket_Left, 1);
+		v.add_token("11", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Percentage, 1);
+		v.add_token("12", token_type_e::Literal_Number, 1);
+		v.add_token(token_type_e::Curly_Bracket_Right, 1);
+		return v;
+	};
 
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -1299,6 +1508,8 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 
@@ -1343,6 +1554,8 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		}
 	}
 	{
+		auto v = make_token_vector();
+
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
 		CHECK(ale::parser::result_is_matched_rule(res));
 

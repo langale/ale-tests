@@ -78,7 +78,6 @@ TEST_CASE("a_{1}_{2}_")
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.at(0), error_e::Unexpected_End_Of_Program);
 	CHECK_EQ(err.rules.at(0), rule_e::Parse_Variable_Literal_Subscripted);
-
 }
 
 MAIN_TESTS
