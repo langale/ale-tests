@@ -34,8 +34,48 @@
 #include <tests/utils.hpp>
 #include <tests/parser/utils.hpp>
 
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
+
+#define CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value)             \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);       \
+	DYNAMIC_CAST(literal_m, ale::ast::LiteralUnsignedIntegerNode, N);          \
+	CHECK_NE(literal_m, nullptr);                                              \
+	CHECK_EQ(literal_m->get_value(), actual_value);
+
+#define CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value)               \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);         \
+	DYNAMIC_CAST(literal_m, ale::ast::LiteralSignedIntegerNode, N);            \
+	CHECK_NE(literal_m, nullptr);                                              \
+	CHECK_EQ(literal_m->get_value(), actual_value);
+
+#define CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value)                      \
+	CHECK_NE(N, nullptr);                                                      \
+	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Decimal);                \
+	DYNAMIC_CAST(literal_m, ale::ast::LiteralDecimalNode, N);                  \
+	CHECK_NE(literal_m, nullptr);                                              \
+	CHECK_EQ(literal_m->get_value(), actual_value);
+
+#define CHECK_NODE_IS_LITERAL(N, type, actual_value)                           \
+	if (type == double_type) {                                                 \
+		CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value);                     \
+	}                                                                          \
+	else if (type == int_type) {                                               \
+		CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value);              \
+	}                                                                          \
+	else if (type == uint_type) {                                              \
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value);            \
+	}
+
+#define CHECK_UNARY_NODE(N, node_type, value_type, actual_value)               \
+	DYNAMIC_CAST(unary_m, node_type, N);                                       \
+	const auto& child_m = unary_m->get_child();                                \
+	CHECK_NODE_IS_LITERAL(child_m, value_type, actual_value);
 
 #define CHECK_VARIABLE_NODE(N, var_name)                                       \
 	CHECK_NE(N, nullptr);                                                      \

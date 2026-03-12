@@ -31,11 +31,12 @@
 
 #include <tests/parser/005/utils.hpp>
 
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
-#include <ale/ast/binary_nodes/AssignationNode.hpp>
-#include <ale/ast/binary_nodes/SequenceNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
+#include <ale/ast/binary_nodes/AssignationNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
+#include <ale/ast/unary_nodes/NegativeNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/assignation.hpp>
 
@@ -70,6 +71,36 @@ TEST_CASE("a_{1}, ..., a_{10} = 1;")
 
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 1);
+	}
+}
+
+TEST_CASE("a_{1}, ..., a_{10} = -1;")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+
+	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
+
+	{
+		const auto& left = n->get_left_child();
+		CHECK_NE(left, nullptr);
+		CHECK_EQ(left->get_node_type(), node_type_e::Sequence);
+
+		DYNAMIC_CAST(variables, ale::ast::SequenceNode, left);
+		CHECK_NE(variables->get_operator(), nullptr);
+		CHECK_EQ(
+			variables->get_operator()->get_node_type(),
+			node_type_e::Comma_Separated_Group
+		);
+
+		CHECK_VARIABLE_SEQUENCE_NODE(variables, "a", "a");
+	}
+	{
+		const auto& right = n->get_right_child();
+		CHECK_UNARY_NODE(right, ale::ast::NegativeNode, uint_type, 1);
 	}
 }
 

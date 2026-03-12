@@ -34,6 +34,7 @@
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/binary_nodes/AssignationNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
+#include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/assignation.hpp>
@@ -146,6 +147,105 @@ TEST_CASE("a_{1}_{2}_{3} = 4;")
 
 		DYNAMIC_CAST(right, ale::ast::LiteralUnsignedIntegerNode, right_w);
 		CHECK_EQ(right->get_value(), 4);
+	}
+}
+
+TEST_CASE("a = -1;")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+
+	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
+
+	{
+		const auto& left = n->get_left_child();
+		CHECK_NE(left, nullptr);
+		CHECK_EQ(left->get_node_type(), node_type_e::Variable);
+
+		DYNAMIC_CAST(variable, ale::ast::VariableNode, left);
+		CHECK_EQ(variable->get_variable_name(), "a");
+	}
+	{
+		const auto& right_w = n->get_right_child();
+		CHECK_UNARY_NODE(right_w, ale::ast::NegativeNode, uint_type, 1);
+	}
+}
+
+TEST_CASE("a_{1} = -2;")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+
+	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
+
+	{
+		const auto& left = n->get_left_child();
+		CHECK_NE(left, nullptr);
+		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
+
+		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
+		CHECK_EQ(variable->get_variable_name(), "a");
+		CHECK_EQ(variable->get_num_children(), 1);
+	}
+	{
+		const auto& right_w = n->get_right_child();
+		CHECK_UNARY_NODE(right_w, ale::ast::NegativeNode, uint_type, 2);
+	}
+}
+
+TEST_CASE("a_{1}_{2} = -3;")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+
+	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
+
+	{
+		const auto& left = n->get_left_child();
+		CHECK_NE(left, nullptr);
+		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
+
+		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
+		CHECK_EQ(variable->get_variable_name(), "a");
+		CHECK_EQ(variable->get_num_children(), 2);
+	}
+	{
+		const auto& right_w = n->get_right_child();
+		CHECK_UNARY_NODE(right_w, ale::ast::NegativeNode, uint_type, 3);
+	}
+}
+
+TEST_CASE("a_{1}_{2}_{3} = -4;")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+
+	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
+
+	{
+		const auto& left = n->get_left_child();
+		CHECK_NE(left, nullptr);
+		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
+
+		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
+		CHECK_EQ(variable->get_variable_name(), "a");
+		CHECK_EQ(variable->get_num_children(), 3);
+	}
+	{
+		const auto& right_w = n->get_right_child();
+		CHECK_UNARY_NODE(right_w, ale::ast::NegativeNode, uint_type, 4);
 	}
 }
 
