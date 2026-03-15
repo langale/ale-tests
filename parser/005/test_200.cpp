@@ -56,9 +56,9 @@ TEST_CASE("a_{1}, ..., a_{10} = 1;")
 		CHECK_EQ(left->get_node_type(), node_type_e::Sequence);
 
 		DYNAMIC_CAST(variables, ale::ast::SequenceNode, left);
-		CHECK_NE(variables->get_operator(), nullptr);
+		CHECK(variables->get_operator_type().has_value());
 		CHECK_EQ(
-			variables->get_operator()->get_node_type(),
+			*variables->get_operator_type(),
 			node_type_e::Comma_Separated_Group
 		);
 
@@ -90,9 +90,9 @@ TEST_CASE("a_{1}, ..., a_{10} = -1;")
 		CHECK_EQ(left->get_node_type(), node_type_e::Sequence);
 
 		DYNAMIC_CAST(variables, ale::ast::SequenceNode, left);
-		CHECK_NE(variables->get_operator(), nullptr);
+		CHECK(variables->get_operator_type().has_value());
 		CHECK_EQ(
-			variables->get_operator()->get_node_type(),
+			*variables->get_operator_type(),
 			node_type_e::Comma_Separated_Group
 		);
 
