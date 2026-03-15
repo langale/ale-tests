@@ -48,10 +48,8 @@ TEST_CASE("a_{1} + ... + a_{10}")
 
 	DYNAMIC_CAST(n, ale::ast::SequenceNode, m.node);
 
-	CHECK_NE(n->get_operator(), nullptr);
-	CHECK_EQ(
-		n->get_operator()->get_node_type(), node_type_e::Arithmetic_Addition
-	);
+	CHECK(n->get_operator_type().has_value());
+	CHECK_EQ(*n->get_operator_type(), node_type_e::Arithmetic_Addition);
 
 	CHECK_EQ(
 		n->get_left_child()->get_node_type(), node_type_e::Subscripted_Variable
@@ -62,7 +60,9 @@ TEST_CASE("a_{1} + ... + a_{10}")
 	CHECK_EQ(
 		n->get_right_child()->get_node_type(), node_type_e::Subscripted_Variable
 	);
-	DYNAMIC_CAST(right, ale::ast::SubscriptedVariableNode, n->get_right_child());
+	DYNAMIC_CAST(
+		right, ale::ast::SubscriptedVariableNode, n->get_right_child()
+	);
 	CHECK_EQ(right->get_variable_name(), "a");
 }
 
@@ -76,10 +76,8 @@ TEST_CASE("a_{1} + ... + b_{10}")
 
 	DYNAMIC_CAST(n, ale::ast::SequenceNode, m.node);
 
-	CHECK_NE(n->get_operator(), nullptr);
-	CHECK_EQ(
-		n->get_operator()->get_node_type(), node_type_e::Arithmetic_Addition
-	);
+	CHECK(n->get_operator_type().has_value());
+	CHECK_EQ(*n->get_operator_type(), node_type_e::Arithmetic_Addition);
 
 	CHECK_EQ(
 		n->get_left_child()->get_node_type(), node_type_e::Subscripted_Variable
@@ -90,7 +88,9 @@ TEST_CASE("a_{1} + ... + b_{10}")
 	CHECK_EQ(
 		n->get_right_child()->get_node_type(), node_type_e::Subscripted_Variable
 	);
-	DYNAMIC_CAST(right, ale::ast::SubscriptedVariableNode, n->get_right_child());
+	DYNAMIC_CAST(
+		right, ale::ast::SubscriptedVariableNode, n->get_right_child()
+	);
 	CHECK_EQ(right->get_variable_name(), "b");
 }
 

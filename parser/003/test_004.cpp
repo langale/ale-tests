@@ -48,10 +48,8 @@ TEST_CASE("a_{1} / ... / a_{10}")
 
 	DYNAMIC_CAST(n, ale::ast::SequenceNode, m.node);
 
-	CHECK_NE(n->get_operator(), nullptr);
-	CHECK_EQ(
-		n->get_operator()->get_node_type(), node_type_e::Arithmetic_Division
-	);
+	CHECK(n->get_operator_type().has_value());
+	CHECK_EQ(*n->get_operator_type(), node_type_e::Arithmetic_Division);
 
 	CHECK_EQ(
 		n->get_left_child()->get_node_type(), node_type_e::Subscripted_Variable
@@ -78,10 +76,8 @@ TEST_CASE("a_{1} / ... / b_{10}")
 
 	DYNAMIC_CAST(n, ale::ast::SequenceNode, m.node);
 
-	CHECK_NE(n->get_operator(), nullptr);
-	CHECK_EQ(
-		n->get_operator()->get_node_type(), node_type_e::Arithmetic_Division
-	);
+	CHECK(n->get_operator_type().has_value());
+	CHECK_EQ(*n->get_operator_type(), node_type_e::Arithmetic_Division);
 
 	CHECK_EQ(
 		n->get_left_child()->get_node_type(), node_type_e::Subscripted_Variable
