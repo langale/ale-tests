@@ -95,8 +95,8 @@ using ValVec = std::vector<
 
 #define CHECK_VARIABLE_SEQUENCE_NODE_1(N, value_varseq)                        \
 	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Sequence);              \
-	DYNAMIC_CAST(varseq1_m, ale::ast::SequenceNode, N);                \
+	CHECK_EQ(N->get_node_type(), node_type_e::Sequence);                       \
+	DYNAMIC_CAST(varseq1_m, ale::ast::SequenceNode, N);                        \
 	{                                                                          \
 		const auto& left = varseq1_m->get_left_child();                        \
 		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);    \
@@ -105,13 +105,13 @@ using ValVec = std::vector<
 		CHECK_EQ(left_var->get_num_children(), value_varseq.left_idxs.size()); \
 	}                                                                          \
 	{                                                                          \
-		const auto& op = varseq1_m->get_operator();                            \
+		const auto op = varseq1_m->get_operator_type();                        \
 		if (value_varseq.is_op_null) {                                         \
-			CHECK_EQ(op, nullptr);                                             \
+			CHECK(not op.has_value());                                         \
 		}                                                                      \
 		else {                                                                 \
-			CHECK_NE(op, nullptr);                                             \
-			CHECK_EQ(op->get_node_type(), value_varseq.operator_type);         \
+			CHECK(op.has_value());                                             \
+			CHECK_EQ(*op, value_varseq.operator_type);                         \
 		}                                                                      \
 	}                                                                          \
 	{                                                                          \
@@ -126,20 +126,20 @@ using ValVec = std::vector<
 
 #define CHECK_VARIABLE_SEQUENCE_NODE_2(N, left_seq, parent_seq, right_seq)     \
 	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Sequence);              \
-	DYNAMIC_CAST(varseq2_m, ale::ast::SequenceNode, N);                \
+	CHECK_EQ(N->get_node_type(), node_type_e::Sequence);                       \
+	DYNAMIC_CAST(varseq2_m, ale::ast::SequenceNode, N);                        \
 	{                                                                          \
 		const auto& left_node = varseq2_m->get_left_child();                   \
 		CHECK_VARIABLE_SEQUENCE_NODE_1(left_node, left_seq);                   \
 	}                                                                          \
 	{                                                                          \
-		const auto& op = varseq2_m->get_operator();                            \
+		const auto op = varseq2_m->get_operator_type();                        \
 		if (parent_seq.is_op_null) {                                           \
-			CHECK_EQ(op, nullptr);                                             \
+			CHECK(not op.has_value());                                         \
 		}                                                                      \
 		else {                                                                 \
-			CHECK_NE(op, nullptr);                                             \
-			CHECK_EQ(op->get_node_type(), parent_seq.operator_type);           \
+			CHECK(op.has_value());                                             \
+			CHECK_EQ(*op, parent_seq.operator_type);                           \
 		}                                                                      \
 	}                                                                          \
 	{                                                                          \
