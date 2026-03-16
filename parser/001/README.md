@@ -63,6 +63,18 @@
 - `314`: `or` and `==`
 - `315`: `or` and `!=`
 
+## Combination of comparison operators:
+
+Same-direction comparison operators
+
+- `400`: `<` and `<=`
+- `401`: `<` and `<=` and `<`
+- `402`: `<=` and `<` and `<=`
+
+- `403`: `>` and `>=`
+- `404`: `>` and `>=` and `>`
+- `405`: `>=` and `>` and `>=`
+
 ## Errors
 
 - `900`: Unexpected operator, starting at `and`
