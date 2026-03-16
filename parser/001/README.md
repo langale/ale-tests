@@ -1,6 +1,6 @@
 # Boolean expressions test
 
-Simple tests
+## Simple tests
 
 - `000`: single literals
 - `001`: only `or` of literals
@@ -14,7 +14,7 @@ Simple tests
 - `014`: comparisons of literals with only `==`
 - `015`: comparisons of literals with only `!=`
 
-Parenthesized expressions
+## Parenthesized expressions
 
 - `100`: single literals
 - `101`: only `or` of literals
@@ -28,7 +28,7 @@ Parenthesized expressions
 - `114`: comparisons of literals with only `==`
 - `115`: comparisons of literals with only `!=`
 
-Combined operators
+## Combined operators
 
 - `200`: `and` and `or`
 - `201`: `and` and `not`
@@ -47,23 +47,23 @@ Combined operators
 - `216`: `or` and `==`
 - `217`: `or` and `!=`
 
-Boolean expressions and arithmetic expressions
+## Boolean expressions and arithmetic expressions
 
-- `300`: `and` of `<`
-- `301`: `and` of `<=`
-- `302`: `and` of `>`
-- `303`: `and` of `>=`
-- `304`: `and` of `==`
-- `305`: `and` of `!=`
+- `300`: `and` and `<`
+- `301`: `and` and `<=`
+- `302`: `and` and `>`
+- `303`: `and` and `>=`
+- `304`: `and` and `==`
+- `305`: `and` and `!=`
 
-- `310`: `or` of `<`
-- `311`: `or` of `<=`
-- `312`: `or` of `>`
-- `313`: `or` of `>=`
-- `314`: `or` of `==`
-- `315`: `or` of `!=`
+- `310`: `or` and `<`
+- `311`: `or` and `<=`
+- `312`: `or` and `>`
+- `313`: `or` and `>=`
+- `314`: `or` and `==`
+- `315`: `or` and `!=`
 
-Errors
+## Errors
 
 - `900`: Unexpected operator, starting at `and`
 - `901`: Unexpected operator, starting at `or`
