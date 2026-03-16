@@ -71,6 +71,16 @@ add_sub_test(403)
 add_sub_test(404)
 add_sub_test(405)
 
+add_sub_test(410)
+add_sub_test(411)
+add_sub_test(412)
+add_sub_test(413)
+
+add_sub_test(420)
+add_sub_test(421)
+add_sub_test(422)
+add_sub_test(423)
+
 add_sub_test(900)
 add_sub_test(901)
 add_sub_test(902)
