@@ -75,6 +75,41 @@ Same-direction comparison operators
 - `404`: `>` and `>=` and `>`
 - `405`: `>=` and `>` and `>=`
 
+Alternating-direction comparison operators
+
+- `410`: `<` and `>`
+- `411`: `<` and `>` and `<`
+- `412`: `<=` and `>=`
+- `413`: `<=` and `>=` and `<=`
+
+- `420`: `>` and `<`
+- `421`: `>` and `<` and `>`
+- `422`: `>=` and `<=`
+- `423`: `>=` and `<=` and `>=`
+
+Comparison and (in)equality operators
+
+- `430`: `==` and `<` and `==`
+- `431`: `<` and `==` and `<`
+- `432`: `==` and `<=` and `==`
+- `433`: `<=` and `==` and `<=`
+- `434`: `==` and `>` and `==`
+- `435`: `>` and `==` and `>`
+- `436`: `==` and `>=` and `==`
+- `437`: `>=` and `==` and `>=`
+
+- `440`: `!=` and `<` and `!=`
+- `441`: `<` and `!=` and `<`
+- `442`: `!=` and `<=` and `!=`
+- `443`: `<=` and `!=` and `<=`
+- `444`: `!=` and `>` and `!=`
+- `445`: `>` and `!=` and `>`
+- `446`: `!=` and `>=` and `!=`
+- `447`: `>=` and `!=` and `>=`
+
+- `450`: `==` and `!=` and `==`
+- `451`: `!=` and `==` and `!=`
+
 ## Errors
 
 - `900`: Unexpected operator, starting at `and`
