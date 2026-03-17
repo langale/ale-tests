@@ -122,6 +122,18 @@ Same-direction comparison operators
 - `504`: `>` and `>=` and `>`
 - `505`: `>=` and `>` and `>=`
 
+Alternating-direction comparison operators
+
+- `510`: `<` and `>`
+- `511`: `<` and `>` and `<`
+- `512`: `<=` and `>=`
+- `513`: `<=` and `>=` and `<=`
+
+- `520`: `>` and `<`
+- `521`: `>` and `<` and `>`
+- `522`: `>=` and `<=`
+- `523`: `>=` and `<=` and `>=`
+
 ## Errors
 
 - `900`: Unexpected operator, starting at `and`
