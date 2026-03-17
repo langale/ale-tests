@@ -134,6 +134,29 @@ Alternating-direction comparison operators
 - `522`: `>=` and `<=`
 - `523`: `>=` and `<=` and `>=`
 
+Comparison and (in)equality operators
+
+- `530`: `==` and `<` and `==`
+- `531`: `<` and `==` and `<`
+- `532`: `==` and `<=` and `==`
+- `533`: `<=` and `==` and `<=`
+- `534`: `==` and `>` and `==`
+- `535`: `>` and `==` and `>`
+- `536`: `==` and `>=` and `==`
+- `537`: `>=` and `==` and `>=`
+
+- `540`: `!=` and `<` and `!=`
+- `541`: `<` and `!=` and `<`
+- `542`: `!=` and `<=` and `!=`
+- `543`: `<=` and `!=` and `<=`
+- `544`: `!=` and `>` and `!=`
+- `545`: `>` and `!=` and `>`
+- `546`: `!=` and `>=` and `!=`
+- `547`: `>=` and `!=` and `>=`
+
+- `550`: `==` and `!=` and `==`
+- `551`: `!=` and `==` and `!=`
+
 ## Errors
 
 - `900`: Unexpected operator, starting at `and`
