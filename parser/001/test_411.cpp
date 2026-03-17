@@ -63,7 +63,7 @@ TEST_CASE("10 < 100 > 5 < 10")
 	{
 		const auto& third = children.at(2);
 		const IntVec values{5, 10};
-		CHECK_COMPARISON_GT(third, types_uint_2, values);
+		CHECK_COMPARISON_LT(third, types_uint_2, values);
 	}
 }
 
@@ -91,7 +91,7 @@ TEST_CASE("10 < 100 > 5 < 10 < 20")
 	{
 		const auto& third = children.at(2);
 		const IntVec values{5, 10, 20};
-		CHECK_COMPARISON_GT(third, types_uint_3, values);
+		CHECK_COMPARISON_LT(third, types_uint_3, values);
 	}
 }
 
@@ -119,7 +119,7 @@ TEST_CASE("10 < 70 < 100 > 5 < 10")
 	{
 		const auto& third = children.at(2);
 		const IntVec values{5, 10};
-		CHECK_COMPARISON_GT(third, types_uint_2, values);
+		CHECK_COMPARISON_LT(third, types_uint_2, values);
 	}
 }
 
@@ -147,7 +147,7 @@ TEST_CASE("10 < 100 > 70 > 5 < 10")
 	{
 		const auto& third = children.at(2);
 		const IntVec values{5, 10};
-		CHECK_COMPARISON_GT(third, types_uint_2, values);
+		CHECK_COMPARISON_LT(third, types_uint_2, values);
 	}
 }
 
@@ -175,7 +175,7 @@ TEST_CASE("10 < 40 < 100 > 70 > 5 < 10")
 	{
 		const auto& third = children.at(2);
 		const IntVec values{5, 10};
-		CHECK_COMPARISON_GT(third, types_uint_2, values);
+		CHECK_COMPARISON_LT(third, types_uint_2, values);
 	}
 }
 
@@ -203,7 +203,7 @@ TEST_CASE("10 < 40 < 100 > 70 > 5 < 10 < 40")
 	{
 		const auto& third = children.at(2);
 		const IntVec values{5, 10, 40};
-		CHECK_COMPARISON_GT(third, types_uint_3, values);
+		CHECK_COMPARISON_LT(third, types_uint_3, values);
 	}
 }
 

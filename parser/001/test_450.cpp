@@ -63,7 +63,7 @@ TEST_CASE("1 == 2 != 3 == 4")
 	{
 		const auto& third = children.at(2);
 		const IntVec values{3, 4};
-		CHECK_COMPARISON_NE(third, types_uint_2, values);
+		CHECK_COMPARISON_EQ(third, types_uint_2, values);
 	}
 }
 
