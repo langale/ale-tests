@@ -62,7 +62,7 @@ TEST_CASE("Multiplication of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 3);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
 		const auto& division = m.node;
 		const IntVec values{1, 1};
@@ -89,7 +89,7 @@ TEST_CASE("Multiplication of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 5);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
 		const auto& division = m.node;
 		const IntVec values{1, 1, 1};
@@ -116,7 +116,7 @@ TEST_CASE("Multiplication of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
 		const auto& division = m.node;
 		const IntVec values{1, 1, 1, 4};
@@ -142,7 +142,7 @@ TEST_CASE("Multiplication of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
 		DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
 		CHECK_EQ(division->get_num_children(), 2);
@@ -170,7 +170,7 @@ TEST_CASE("Multiplication of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 9);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
 		DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
 		CHECK_EQ(division->get_num_children(), 3);
@@ -210,7 +210,7 @@ TEST_CASE("Multiplication of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 19);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
 		DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
 		CHECK_EQ(division->get_num_children(), 6);
@@ -289,7 +289,7 @@ TEST_CASE("Multiplication of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 25);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
 
 		DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, m.node);
 		CHECK_EQ(division->get_num_children(), 7);
@@ -337,11 +337,11 @@ TEST_CASE("+(1 / 2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 6);
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Positive);
 
 	DYNAMIC_CAST(positive, ale::ast::PositiveNode, m.node);
 
-	CHECK_EQ(
+	REQUIRE_EQ(
 		positive->get_child()->get_node_type(), node_type_e::Arithmetic_Division
 	);
 
@@ -357,11 +357,11 @@ TEST_CASE("-(1 / 2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 6);
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negative);
 
 	DYNAMIC_CAST(negative, ale::ast::NegativeNode, m.node);
 
-	CHECK_EQ(
+	REQUIRE_EQ(
 		negative->get_child()->get_node_type(), node_type_e::Arithmetic_Division
 	);
 

@@ -48,7 +48,7 @@ TEST_CASE("a")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
 	CHECK_EQ(m.next_token, 1);
 
 	DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
@@ -71,7 +71,7 @@ TEST_CASE("a")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
 	CHECK_EQ(m.next_token, 1);
 
 	DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
@@ -128,7 +128,7 @@ TEST_CASE("a_{1}")
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
 		CHECK_EQ(m.next_token, 1);
 
 		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
@@ -141,7 +141,7 @@ TEST_CASE("a_{1}")
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 5);
 
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
@@ -161,7 +161,7 @@ TEST_CASE("a_{1}")
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 5);
 
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
@@ -256,7 +256,7 @@ TEST_CASE("a_{1}_{2}")
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
 		CHECK_EQ(m.next_token, 1);
 
 		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
@@ -269,7 +269,7 @@ TEST_CASE("a_{1}_{2}")
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 9);
 
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
@@ -293,7 +293,7 @@ TEST_CASE("a_{1}_{2}")
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 9);
 
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
@@ -420,7 +420,7 @@ TEST_CASE("a_{1}_{2}_{3}")
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Variable);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
 		CHECK_EQ(m.next_token, 1);
 
 		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
@@ -433,7 +433,7 @@ TEST_CASE("a_{1}_{2}_{3}")
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 13);
 
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
@@ -461,7 +461,7 @@ TEST_CASE("a_{1}_{2}_{3}")
 		CHECK(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
 		CHECK_EQ(m.next_token, 13);
 
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);

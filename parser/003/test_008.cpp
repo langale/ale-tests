@@ -44,7 +44,7 @@ TEST_CASE("a_{1} or ... or a_{10}")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(n, ale::ast::SequenceNode, m.node);
 
@@ -72,7 +72,7 @@ TEST_CASE("a_{1} or ... or b_{10}")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(n, ale::ast::SequenceNode, m.node);
 

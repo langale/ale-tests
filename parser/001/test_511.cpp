@@ -47,7 +47,7 @@ TEST_CASE("(10 < 100) > 200 < 300")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -81,7 +81,7 @@ TEST_CASE("(10 < 100) > 200 and 201 < 300")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -115,7 +115,7 @@ TEST_CASE("10 < (100 > 200) < 300")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 
 	DYNAMIC_CAST(n, ale::ast::ComparisonLessThanNode, m.node);
 
@@ -143,7 +143,7 @@ TEST_CASE("(10 < 50 < 100) > 200 < 300")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -177,7 +177,7 @@ TEST_CASE("(10 < 50 < 100) > 200 and 201 < 300")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -211,7 +211,7 @@ TEST_CASE("10 < 50 < (100 > 200) < 300")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 
 	DYNAMIC_CAST(n, ale::ast::ComparisonLessThanNode, m.node);
 
@@ -243,7 +243,7 @@ TEST_CASE("(10 < 100) > 200 < 300 < 400")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -277,7 +277,7 @@ TEST_CASE("(10 < 100) > 200 and 201 < 300 < 400")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -311,7 +311,7 @@ TEST_CASE("10 < (100 > 200) < 300 < 400")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 
 	DYNAMIC_CAST(n, ale::ast::ComparisonLessThanNode, m.node);
 
@@ -343,7 +343,7 @@ TEST_CASE("(10 < 50 < 100) > 200 < 300 < 400")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -377,7 +377,7 @@ TEST_CASE("(10 < 50 < 100) > 200 and 201 < 300 < 400")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -411,7 +411,7 @@ TEST_CASE("10 < 50 < (100 > 200) < 300 < 400")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 
 	DYNAMIC_CAST(n, ale::ast::ComparisonLessThanNode, m.node);
 

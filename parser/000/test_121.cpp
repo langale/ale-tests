@@ -44,7 +44,7 @@ TEST_CASE("1 * 2^3")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 2);
@@ -69,7 +69,7 @@ TEST_CASE("1 * 2 * 3^4")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
@@ -98,7 +98,7 @@ TEST_CASE("1 * 2 * (3^4)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
@@ -127,7 +127,7 @@ TEST_CASE("1 * 2 * (3^4) * 5")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 4);
@@ -160,7 +160,7 @@ TEST_CASE("1 * 2 * 3^4 * 5")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 4);
@@ -193,7 +193,7 @@ TEST_CASE("1 * (3^4) * 5 * 2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 4);
@@ -226,7 +226,7 @@ TEST_CASE("1 * 3^4 * 5^2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
@@ -256,7 +256,7 @@ TEST_CASE("1 * (3^4) * (5^2)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
@@ -286,7 +286,7 @@ TEST_CASE("(1*3) ^ (4*5) ^ 2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
 	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
 	CHECK_NE(exponentiation, nullptr);
@@ -317,7 +317,7 @@ TEST_CASE("(1*3) ^ (4*5) * 2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 2);
@@ -325,7 +325,7 @@ TEST_CASE("(1*3) ^ (4*5) * 2")
 	const auto& children_1 = multiplication->get_children();
 	{
 		const auto& first_1 = children_1.at(0);
-		CHECK_EQ(
+		REQUIRE_EQ(
 			first_1->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 

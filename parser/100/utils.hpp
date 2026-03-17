@@ -37,7 +37,7 @@
 #include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
 
 template <size_t N>
-using types_array = std::array<node_type_e, N>;
+using TypesArray = std::array<node_type_e, N>;
 
 #define CHECK_TYPES_INSTRUCTION_BLOCK_NODE(N, types)                           \
 	DYNAMIC_CAST(block_m, ale::ast::SubscopeModifierNode, N);                  \

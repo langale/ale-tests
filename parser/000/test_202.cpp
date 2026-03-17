@@ -44,7 +44,7 @@ TEST_CASE("-2 * 6")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
@@ -71,7 +71,7 @@ TEST_CASE("-(2 * 6)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Negative);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Negative);
 
 	DYNAMIC_CAST(minus, ale::ast::NegativeNode, n);
 	const auto& child = minus->get_child();
@@ -88,7 +88,7 @@ TEST_CASE("+2 * 6")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
@@ -115,7 +115,7 @@ TEST_CASE("+(2 * 6)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Positive);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Positive);
 
 	DYNAMIC_CAST(plus, ale::ast::PositiveNode, n);
 	const auto& child = plus->get_child();

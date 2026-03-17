@@ -41,40 +41,40 @@
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
 
 #define CHECK_TRUE_NODE(N)                                                     \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_True);                   \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_True);                 \
 	DYNAMIC_CAST(true_m, ale::ast::TrueNode, N);                               \
-	CHECK_NE(true_m, nullptr);
+	REQUIRE_NE(true_m, nullptr);
 
 #define CHECK_FALSE_NODE(N)                                                    \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_False);                  \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_False);                \
 	DYNAMIC_CAST(false_m, ale::ast::FalseNode, N);                             \
-	CHECK_NE(false_m, nullptr);
+	REQUIRE_NE(false_m, nullptr);
 
 #define CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value)             \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);       \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);     \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralUnsignedIntegerNode, N);          \
-	CHECK_NE(literal_m, nullptr);                                              \
+	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value)               \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);         \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);       \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralSignedIntegerNode, N);            \
-	CHECK_NE(literal_m, nullptr);                                              \
+	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value)                      \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Decimal);                \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Decimal);              \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralDecimalNode, N);                  \
-	CHECK_NE(literal_m, nullptr);                                              \
+	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_BOOLEAN_LITERAL_NODE(N, actual_value)                            \
-	CHECK_NE(N, nullptr);                                                      \
+	REQUIRE_NE(N, nullptr);                                                    \
 	const bool check_m = (N->get_node_type() == node_type_e::Literal_True) or  \
 						 (N->get_node_type() == node_type_e::Literal_False);   \
 	CHECK(check_m);                                                            \
@@ -83,14 +83,14 @@
 	}                                                                          \
 	else {                                                                     \
 		if (actual_value) {                                                    \
-			CHECK_EQ(N->get_node_type(), node_type_e::Literal_True);           \
+			REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_True);         \
 			DYNAMIC_CAST(true_m, ale::ast::TrueNode, N);                       \
-			CHECK_NE(true_m, nullptr);                                         \
+			REQUIRE_NE(true_m, nullptr);                                       \
 		}                                                                      \
 		else {                                                                 \
-			CHECK_EQ(N->get_node_type(), node_type_e::Literal_False);          \
+			REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_False);        \
 			DYNAMIC_CAST(false_m, ale::ast::FalseNode, N);                     \
-			CHECK_NE(false_m, nullptr);                                        \
+			REQUIRE_NE(false_m, nullptr);                                      \
 		}                                                                      \
 	}
 
@@ -113,13 +113,13 @@
 
 #define CHECK_UNARY_NODE(N, node_type, type, actual_value)                     \
 	DYNAMIC_CAST(unary_m, node_type, N);                                       \
-	CHECK_NE(unary_m, nullptr);                                                \
+	REQUIRE_NE(unary_m, nullptr);                                              \
 	const auto& literal_node_m = unary_m->get_child();                         \
 	CHECK_CHILD_NODE(literal_node_m, type, actual_value);
 
 #define CHECK_CHILDREN(expression, types, values)                              \
 	CHECK_EQ(types.size(), values.size());                                     \
-	CHECK_NE(expression, nullptr);                                             \
+	REQUIRE_NE(expression, nullptr);                                           \
 	CHECK_EQ(expression->get_num_children(), values.size());                   \
 	CHECK_EQ(expression->get_num_children(), types.size());                    \
 	const auto& expr_children = expression->get_children();                    \
@@ -133,10 +133,10 @@
 #define CHECK_CHILDREN_NARY_NODE(                                              \
 	N, node_type_enum_value, node_type, types, values                          \
 )                                                                              \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_enum_value);                        \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_enum_value);                      \
 	DYNAMIC_CAST(n_ary_m, node_type, N);                                       \
-	CHECK_NE(n_ary_m, nullptr);                                                \
+	REQUIRE_NE(n_ary_m, nullptr);                                              \
 	CHECK_EQ(n_ary_m->get_num_children(), values.size());                      \
 	CHECK_CHILDREN(n_ary_m, types, values);
 

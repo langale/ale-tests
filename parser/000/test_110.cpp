@@ -44,7 +44,7 @@ TEST_CASE("1 - 2*3")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 2);
@@ -69,7 +69,7 @@ TEST_CASE("1 - 2 - 3*4")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 3);
@@ -98,7 +98,7 @@ TEST_CASE("1 - 2 - (3*4)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 3);
@@ -127,7 +127,7 @@ TEST_CASE("1 - 2 - (3*4) - 5")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 4);
@@ -160,7 +160,7 @@ TEST_CASE("1 - (3*4) - 5 - 2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 4);
@@ -193,7 +193,7 @@ TEST_CASE("1 - 3*4 - 5*2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 3);
@@ -223,7 +223,7 @@ TEST_CASE("(1 - 3)*(4 - 5)*2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
 
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
@@ -253,7 +253,7 @@ TEST_CASE("(1 - 3)*(4 - 5) - 2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 2);

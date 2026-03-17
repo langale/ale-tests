@@ -52,7 +52,7 @@ TEST_CASE("Modulus of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 3);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		const auto& modulus = m.node;
 		const IntVec values{1, 2};
@@ -69,7 +69,7 @@ TEST_CASE("Modulus of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 5);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		const auto& modulus = m.node;
 		const IntVec values{1, 2, 3};
@@ -86,7 +86,7 @@ TEST_CASE("Modulus of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		const auto& modulus = m.node;
 		const IntVec values{1, 2, 3, 4};
@@ -123,7 +123,7 @@ TEST_CASE("Modulus of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
@@ -173,7 +173,7 @@ TEST_CASE("Modulus of literals (3)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 11);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
@@ -223,7 +223,7 @@ TEST_CASE("Modulus of literals (4)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
@@ -273,7 +273,7 @@ TEST_CASE("Modulus of literals (5)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 11);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
+		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 		DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticModulusNode, m.node);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
@@ -312,11 +312,11 @@ TEST_CASE("+(1 % 2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 6);
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Positive);
 
 	DYNAMIC_CAST(positive, ale::ast::PositiveNode, m.node);
 
-	CHECK_EQ(
+	REQUIRE_EQ(
 		positive->get_child()->get_node_type(), node_type_e::Arithmetic_Modulus
 	);
 
@@ -332,11 +332,11 @@ TEST_CASE("-(1%2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 6);
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negative);
 
 	DYNAMIC_CAST(negative, ale::ast::NegativeNode, m.node);
 
-	CHECK_EQ(
+	REQUIRE_EQ(
 		negative->get_child()->get_node_type(), node_type_e::Arithmetic_Modulus
 	);
 

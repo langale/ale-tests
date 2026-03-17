@@ -44,7 +44,7 @@ TEST_CASE("declare a, b, c: u64;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
@@ -53,8 +53,8 @@ TEST_CASE("declare a, b, c: u64;")
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
 
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
@@ -75,7 +75,7 @@ TEST_CASE("declare a_{1}, b_{2}, c_{3}: u32;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
@@ -84,8 +84,8 @@ TEST_CASE("declare a_{1}, b_{2}, c_{3}: u32;")
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
 
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
@@ -106,7 +106,7 @@ TEST_CASE("declare a_{1}_{2}, b_{3}_{4}, c_{5}_{6}: u16;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
@@ -115,8 +115,8 @@ TEST_CASE("declare a_{1}_{2}, b_{3}_{4}, c_{5}_{6}: u16;")
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
 
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
@@ -137,7 +137,7 @@ TEST_CASE("declare a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9}: u8;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
@@ -146,8 +146,8 @@ TEST_CASE("declare a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9}: u8;")
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
 
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);

@@ -47,7 +47,7 @@ TEST_CASE("(10 > 100) < 200")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 
 	DYNAMIC_CAST(n, ale::ast::ComparisonLessThanNode, m.node);
 
@@ -69,7 +69,7 @@ TEST_CASE("10 > (100 < 200)")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 
 	DYNAMIC_CAST(n, ale::ast::ComparisonGreaterThanNode, m.node);
 
@@ -93,7 +93,7 @@ TEST_CASE("(10 > 50) > 100 < 200")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -127,7 +127,7 @@ TEST_CASE("(10 > 50) > 100 and 101 < 200")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -163,7 +163,7 @@ TEST_CASE("10 > 100 < (150 < 200)")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -175,7 +175,7 @@ TEST_CASE("10 > 100 < (150 < 200)")
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_EQ(second->get_node_type(), node_type_e::Comparison_Less_Than);
+		REQUIRE_EQ(second->get_node_type(), node_type_e::Comparison_Less_Than);
 		DYNAMIC_CAST(lt, ale::ast::ComparisonLessThanNode, second);
 		
 		const auto& children_lt = lt->get_children();
@@ -197,7 +197,7 @@ TEST_CASE("10 > 100 and 101 < (150 < 200)")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -209,7 +209,7 @@ TEST_CASE("10 > 100 and 101 < (150 < 200)")
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_EQ(second->get_node_type(), node_type_e::Comparison_Less_Than);
+		REQUIRE_EQ(second->get_node_type(), node_type_e::Comparison_Less_Than);
 		DYNAMIC_CAST(lt, ale::ast::ComparisonLessThanNode, second);
 		
 		const auto& children_lt = lt->get_children();
@@ -233,7 +233,7 @@ TEST_CASE("(10 > 50) > 100 < (150 < 200)")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -256,7 +256,7 @@ TEST_CASE("(10 > 50) > 100 < (150 < 200)")
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_EQ(second->get_node_type(), node_type_e::Comparison_Less_Than);
+		REQUIRE_EQ(second->get_node_type(), node_type_e::Comparison_Less_Than);
 		DYNAMIC_CAST(lt, ale::ast::ComparisonLessThanNode, second);
 		
 		const auto& children_lt = lt->get_children();
@@ -278,7 +278,7 @@ TEST_CASE("(10 > 50) > 100 and 101 < (150 < 200)")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
@@ -301,7 +301,7 @@ TEST_CASE("(10 > 50) > 100 and 101 < (150 < 200)")
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_EQ(second->get_node_type(), node_type_e::Comparison_Less_Than);
+		REQUIRE_EQ(second->get_node_type(), node_type_e::Comparison_Less_Than);
 		DYNAMIC_CAST(lt, ale::ast::ComparisonLessThanNode, second);
 		
 		const auto& children_lt = lt->get_children();

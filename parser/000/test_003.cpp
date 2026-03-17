@@ -237,7 +237,7 @@ TEST_CASE("+(1 * 2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 6);
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Positive);
 
 	DYNAMIC_CAST(positive, ale::ast::PositiveNode, m.node);
 
@@ -253,7 +253,7 @@ TEST_CASE("-(1 * 2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 6);
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negative);
 
 	DYNAMIC_CAST(negative, ale::ast::NegativeNode, m.node);
 

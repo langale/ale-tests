@@ -45,14 +45,14 @@ TEST_CASE("a = 1;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Variable);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Variable);
 
 		DYNAMIC_CAST(variable, ale::ast::VariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
@@ -72,14 +72,14 @@ TEST_CASE("a_{1} = 2;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
 
 		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
@@ -100,14 +100,14 @@ TEST_CASE("a_{1}_{2} = 3;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
 
 		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
@@ -128,14 +128,14 @@ TEST_CASE("a_{1}_{2}_{3} = 4;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
 
 		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
@@ -156,14 +156,14 @@ TEST_CASE("a = -1;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Variable);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Variable);
 
 		DYNAMIC_CAST(variable, ale::ast::VariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
@@ -180,14 +180,14 @@ TEST_CASE("a_{1} = -2;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
 
 		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
@@ -205,14 +205,14 @@ TEST_CASE("a_{1}_{2} = -3;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
 
 		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
@@ -230,14 +230,14 @@ TEST_CASE("a_{1}_{2}_{3} = -4;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
 
 		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");

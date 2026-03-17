@@ -44,7 +44,7 @@ TEST_CASE("-2 / 6")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticDivisionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
@@ -56,7 +56,7 @@ TEST_CASE("-2 / 6")
 	}
 	{
 		const auto& second = addition_children.at(1);
-		CHECK_EQ(second->get_node_type(), node_type_e::Literal_Unsigned_Integer);
+		REQUIRE_EQ(second->get_node_type(), node_type_e::Literal_Unsigned_Integer);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 6);
 	}
 }
@@ -69,7 +69,7 @@ TEST_CASE("-(2 / 6)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Negative);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Negative);
 
 	DYNAMIC_CAST(minus, ale::ast::NegativeNode, n);
 	const auto& child = minus->get_child();
@@ -86,7 +86,7 @@ TEST_CASE("+2 / 6")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticDivisionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
@@ -98,7 +98,7 @@ TEST_CASE("+2 / 6")
 	}
 	{
 		const auto& second = addition_children.at(1);
-		CHECK_EQ(second->get_node_type(), node_type_e::Literal_Unsigned_Integer);
+		REQUIRE_EQ(second->get_node_type(), node_type_e::Literal_Unsigned_Integer);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 6);
 	}
 }
@@ -111,7 +111,7 @@ TEST_CASE("+(2 / 6)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Positive);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Positive);
 
 	DYNAMIC_CAST(plus, ale::ast::PositiveNode, n);
 	const auto& child = plus->get_child();

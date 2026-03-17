@@ -38,15 +38,15 @@
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
 
 #define CHECK_VARIABLE_NODE(N, var_name)                                       \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Variable);                       \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Variable);                     \
 	DYNAMIC_CAST(variable_m, ale::ast::VariableNode, N);                       \
 	CHECK_NE(variable_m, nullptr);                                             \
 	CHECK_EQ(variable_m->get_variable_name(), var_name);
 
 #define CHECK_SUBSCRIPTED_VARIABLE_NODE(N, var_name, num_children)             \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Subscripted_Variable);           \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Subscripted_Variable);         \
 	DYNAMIC_CAST(variable_m, ale::ast::SubscriptedVariableNode, N);            \
 	CHECK_NE(variable_m, nullptr);                                             \
 	CHECK_EQ(variable_m->get_variable_name(), var_name);                       \
@@ -65,7 +65,7 @@
 
 #define CHECK_CHILDREN(expression, types, values, children)                    \
 	CHECK_EQ(types.size(), values.size());                                     \
-	CHECK_NE(expression, nullptr);                                             \
+	REQUIRE_NE(expression, nullptr);                                           \
 	CHECK_EQ(expression->get_num_children(), values.size());                   \
 	CHECK_EQ(expression->get_num_children(), types.size());                    \
 	const auto& expr_children = expression->get_children();                    \

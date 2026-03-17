@@ -37,8 +37,8 @@
 #define CHECK_SIMPLE_VARIABLE_SEQUENCE(                                        \
 	N, left_type, operator_type, right_type                                    \
 )                                                                              \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_left_child()->get_node_type(), left_type);                 \
-	CHECK(N->get_operator_type().has_value());                                 \
-	CHECK_EQ(*N->get_operator_type(), operator_type);                          \
-	CHECK_EQ(N->get_right_child()->get_node_type(), right_type);
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_left_child()->get_node_type(), left_type);               \
+	REQUIRE(N->get_operator_type().has_value());                               \
+	REQUIRE_EQ(*N->get_operator_type(), operator_type);                        \
+	REQUIRE_EQ(N->get_right_child()->get_node_type(), right_type);

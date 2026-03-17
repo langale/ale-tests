@@ -81,25 +81,25 @@ using ValVec = std::vector<
 	std::variant<std::string_view, double, int64_t, uint64_t, bool, VarSeq>>;
 
 #define CHECK_VARIABLE_NODE(N, var_name)                                       \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Variable);                       \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Variable);                     \
 	DYNAMIC_CAST(variable_m, ale::ast::VariableNode, N);                       \
 	CHECK_EQ(variable_m->get_variable_name(), var_name);
 
 #define CHECK_SUBSCRIPTED_VARIABLE_NODE(N, var_name, num_children)             \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Subscripted_Variable);           \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Subscripted_Variable);         \
 	DYNAMIC_CAST(variable_m, ale::ast::SubscriptedVariableNode, N);            \
 	CHECK_EQ(variable_m->get_variable_name(), var_name);                       \
 	CHECK_EQ(variable_m->get_num_children(), num_children);
 
 #define CHECK_VARIABLE_SEQUENCE_NODE_1(N, value_varseq)                        \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Sequence);                       \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Sequence);                     \
 	DYNAMIC_CAST(varseq1_m, ale::ast::SequenceNode, N);                        \
 	{                                                                          \
 		const auto& left = varseq1_m->get_left_child();                        \
-		CHECK_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);    \
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);    \
 		DYNAMIC_CAST(left_var, ale::ast::SubscriptedVariableNode, left);       \
 		CHECK_EQ(left_var->get_variable_name(), value_varseq.left_var);        \
 		CHECK_EQ(left_var->get_num_children(), value_varseq.left_idxs.size()); \
@@ -125,8 +125,8 @@ using ValVec = std::vector<
 	}
 
 #define CHECK_VARIABLE_SEQUENCE_NODE_2(N, left_seq, parent_seq, right_seq)     \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Sequence);                       \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Sequence);                     \
 	DYNAMIC_CAST(varseq2_m, ale::ast::SequenceNode, N);                        \
 	{                                                                          \
 		const auto& left_node = varseq2_m->get_left_child();                   \
@@ -148,52 +148,52 @@ using ValVec = std::vector<
 	}
 
 #define CHECK_TRUE_NODE(N)                                                     \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_True);                   \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_True);                 \
 	DYNAMIC_CAST(true_m, ale::ast::TrueNode, N);                               \
-	CHECK_NE(true_m, nullptr);
+	REQUIRE_NE(true_m, nullptr);
 
 #define CHECK_FALSE_NODE(N)                                                    \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_False);                  \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_False);                \
 	DYNAMIC_CAST(false_m, ale::ast::FalseNode, N);                             \
-	CHECK_NE(false_m, nullptr);
+	REQUIRE_NE(false_m, nullptr);
 
 #define CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value)             \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);       \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);     \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralUnsignedIntegerNode, N);          \
-	CHECK_NE(literal_m, nullptr);                                              \
+	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value)               \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);         \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);       \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralSignedIntegerNode, N);            \
-	CHECK_NE(literal_m, nullptr);                                              \
+	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value)                      \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Decimal);                \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Decimal);              \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralDecimalNode, N);                  \
-	CHECK_NE(literal_m, nullptr);                                              \
+	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_BOOLEAN_LITERAL_NODE(N, actual_value)                            \
-	CHECK_NE(N, nullptr);                                                      \
+	REQUIRE_NE(N, nullptr);                                                    \
 	const bool check_m = (N->get_node_type() == node_type_e::Literal_True) or  \
 						 (N->get_node_type() == node_type_e::Literal_False);   \
 	CHECK(check_m);                                                            \
 	if (actual_value) {                                                        \
-		CHECK_EQ(N->get_node_type(), node_type_e::Literal_True);               \
+		REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_True);             \
 		DYNAMIC_CAST(true_m, ale::ast::TrueNode, N);                           \
-		CHECK_NE(true_m, nullptr);                                             \
+		REQUIRE_NE(true_m, nullptr);                                           \
 	}                                                                          \
 	else {                                                                     \
-		CHECK_EQ(N->get_node_type(), node_type_e::Literal_False);              \
+		REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_False);            \
 		DYNAMIC_CAST(false_m, ale::ast::FalseNode, N);                         \
-		CHECK_NE(false_m, nullptr);                                            \
+		REQUIRE_NE(false_m, nullptr);                                          \
 	}
 
 #define CHECK_CHILD_NODE(N, type, variant_value, num_children)                 \
@@ -238,7 +238,7 @@ using ValVec = std::vector<
 
 #define CHECK_CHILDREN(N, types, values, children_size)                        \
 	CHECK_EQ(types.size(), values.size());                                     \
-	CHECK_NE(N, nullptr);                                                      \
+	REQUIRE_NE(N, nullptr);                                                    \
 	CHECK_EQ(N->get_num_children(), values.size());                            \
 	CHECK_EQ(N->get_num_children(), types.size());                             \
 	const auto& expr_children = N->get_children();                             \
@@ -253,10 +253,10 @@ using ValVec = std::vector<
 #define CHECK_CHILDREN_NARY_NODE(                                              \
 	N, node_type_enum_value, node_type, types, values, num_children            \
 )                                                                              \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_enum_value);                        \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_enum_value);                      \
 	DYNAMIC_CAST(n_ary_m, node_type, N);                                       \
-	CHECK_NE(n_ary_m, nullptr);                                                \
+	REQUIRE_NE(n_ary_m, nullptr);                                              \
 	CHECK_EQ(n_ary_m->get_num_children(), values.size());                      \
 	CHECK_CHILDREN(n_ary_m, types, values, num_children);
 

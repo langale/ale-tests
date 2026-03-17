@@ -50,7 +50,7 @@ TEST_CASE("1 + 2 > 3 or 4 > 5 + 6")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
@@ -100,7 +100,7 @@ TEST_CASE("1 - 2 > 3 or 4 > 5 - 6")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
@@ -150,7 +150,7 @@ TEST_CASE("1 * 2 > 3 or 4 > 5 * 6")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
@@ -200,7 +200,7 @@ TEST_CASE("1 / 2 > 3 or 4 > 5 / 6")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
@@ -250,7 +250,7 @@ TEST_CASE("1 ^ 2 > 3 or 4 > 5 ^ 6")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
@@ -300,7 +300,7 @@ TEST_CASE("1 % 2 > 3 or 4 > 5 % 6")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 

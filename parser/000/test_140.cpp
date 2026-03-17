@@ -44,7 +44,7 @@ TEST_CASE("1 ^ 2%3")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 	DYNAMIC_CAST(division, ale::ast::ArithmeticModulusNode, n);
 	CHECK_EQ(division->get_num_children(), 2);
@@ -69,7 +69,7 @@ TEST_CASE("1 ^ 2 ^ 3%4")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, n);
 	CHECK_EQ(modulus->get_num_children(), 2);
@@ -94,7 +94,7 @@ TEST_CASE("1 ^ 2 ^ (3%4)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
 	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
 	CHECK_EQ(exponentiation->get_num_children(), 3);
@@ -123,7 +123,7 @@ TEST_CASE("1 ^ 2 ^ (3%4) ^ 5")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
 	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
 	CHECK_EQ(exponentiation->get_num_children(), 4);
@@ -156,7 +156,7 @@ TEST_CASE("1 ^ (3%4) ^ 5 ^ 2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
 	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
 	CHECK_EQ(exponentiation->get_num_children(), 4);
@@ -189,7 +189,7 @@ TEST_CASE("1 ^ 3%4 ^ 5%2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 	DYNAMIC_CAST(division_1, ale::ast::ArithmeticModulusNode, n);
 	CHECK_EQ(division_1->get_num_children(), 2);
@@ -197,7 +197,7 @@ TEST_CASE("1 ^ 3%4 ^ 5%2")
 	const auto& children_1 = division_1->get_children();
 	{
 		const auto& first_1 = children_1.at(0);
-		CHECK_EQ(
+		REQUIRE_EQ(
 			first_1->get_node_type(), node_type_e::Arithmetic_Exponentiation
 		);
 
@@ -244,7 +244,7 @@ TEST_CASE("1 ^ (3%4) ^ (5%2)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
 	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
 	CHECK_EQ(exponentiation->get_num_children(), 3);
@@ -274,7 +274,7 @@ TEST_CASE("(1^3) % (4^5) % 2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Modulus);
 
 	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, n);
 	CHECK_EQ(modulus->get_num_children(), 3);
@@ -304,7 +304,7 @@ TEST_CASE("(1^3) % (4^5) ^ 2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
 	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
 	CHECK_EQ(exponentiation->get_num_children(), 2);

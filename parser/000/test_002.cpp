@@ -62,7 +62,9 @@ TEST_CASE("Subtraction of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 3);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+		REQUIRE_EQ(
+			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
+		);
 
 		const auto& subtraction = m.node;
 		const IntVec values{1, 1};
@@ -89,7 +91,9 @@ TEST_CASE("Subtraction of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 5);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+		REQUIRE_EQ(
+			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
+		);
 
 		const auto& subtraction = m.node;
 		const IntVec values{1, 1, 1};
@@ -116,7 +120,9 @@ TEST_CASE("Subtraction of literals (1)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+		REQUIRE_EQ(
+			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
+		);
 
 		const auto& subtraction = m.node;
 		const IntVec values{1, 1, 1, 4};
@@ -142,7 +148,9 @@ TEST_CASE("Subtraction of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+		REQUIRE_EQ(
+			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
+		);
 
 		DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, m.node);
 		CHECK_EQ(subtraction->get_num_children(), 2);
@@ -170,7 +178,9 @@ TEST_CASE("Subtraction of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 9);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+		REQUIRE_EQ(
+			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
+		);
 
 		DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, m.node);
 		CHECK_EQ(subtraction->get_num_children(), 3);
@@ -256,7 +266,9 @@ TEST_CASE("Subtraction of literals (2)")
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 15);
-		CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+		REQUIRE_EQ(
+			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
+		);
 
 		DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, m.node);
 		CHECK_EQ(subtraction->get_num_children(), 4);
@@ -291,11 +303,11 @@ TEST_CASE("+(1 - 2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 6);
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Positive);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Positive);
 
 	DYNAMIC_CAST(positive, ale::ast::PositiveNode, m.node);
 
-	CHECK_EQ(
+	REQUIRE_EQ(
 		positive->get_child()->get_node_type(),
 		node_type_e::Arithmetic_Subtraction
 	);
@@ -312,11 +324,11 @@ TEST_CASE("-(1 - 2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 6);
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Negative);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negative);
 
 	DYNAMIC_CAST(negative, ale::ast::NegativeNode, m.node);
 
-	CHECK_EQ(
+	REQUIRE_EQ(
 		negative->get_child()->get_node_type(),
 		node_type_e::Arithmetic_Subtraction
 	);
@@ -333,13 +345,13 @@ TEST_CASE("1 - - 2")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 4);
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 	auto subtraction =
 		dynamic_cast<const ale::ast::ArithmeticSubtractionNode * const>(
 			m.node.get()
 		);
-	CHECK_NE(subtraction, nullptr);
+	REQUIRE_NE(subtraction, nullptr);
 	CHECK_EQ(subtraction->get_num_children(), 2);
 
 	const auto& children = subtraction->get_children();
@@ -349,8 +361,8 @@ TEST_CASE("1 - - 2")
 	}
 	{
 		const auto& second = children.at(1);
-		CHECK_NE(second, nullptr);
-		CHECK_EQ(second->get_node_type(), node_type_e::Negative);
+		REQUIRE_NE(second, nullptr);
+		REQUIRE_EQ(second->get_node_type(), node_type_e::Negative);
 		CHECK_UNARY_NODE(second, ale::ast::NegativeNode, uint_type, 2);
 	}
 }

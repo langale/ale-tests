@@ -66,7 +66,7 @@
 
 #define DYNAMIC_CAST(var, type, N)                                             \
 	auto var = dynamic_cast<const type * const>(N.get());                      \
-	CHECK_NE(var, nullptr);
+	REQUIRE_NE(var, nullptr);
 
 template <typename type_t>
 struct std::formatter<std::vector<type_t>> : std::formatter<std::string> {

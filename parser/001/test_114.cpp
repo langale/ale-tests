@@ -63,7 +63,7 @@ TEST_CASE("(1 == 2) == 3")
 	CHECK(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 
 	DYNAMIC_CAST(n, ale::ast::ComparisonEqualNode, m.node);
 	CHECK_EQ(n->get_num_children(), 2);
@@ -86,7 +86,7 @@ TEST_CASE("(1 == 2) == 3 == 4")
 	CHECK(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 
 	DYNAMIC_CAST(n, ale::ast::ComparisonEqualNode, m.node);
 	CHECK_EQ(n->get_num_children(), 3);
@@ -113,7 +113,7 @@ TEST_CASE("(1 == 2) == (3 == 4)")
 	CHECK(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 
 	DYNAMIC_CAST(n, ale::ast::ComparisonEqualNode, m.node);
 	CHECK_EQ(n->get_num_children(), 2);
@@ -137,7 +137,7 @@ TEST_CASE("1 == (2 == 3) == 4")
 	CHECK(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 
 	DYNAMIC_CAST(n, ale::ast::ComparisonEqualNode, m.node);
 	CHECK_EQ(n->get_num_children(), 3);

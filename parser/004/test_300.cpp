@@ -45,7 +45,7 @@ TEST_CASE("let a_{1}, ..., a_{10}, b, c: u64 = 1;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
@@ -54,8 +54,8 @@ TEST_CASE("let a_{1}, ..., a_{10}, b, c: u64 = 1;")
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
 
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
@@ -69,8 +69,8 @@ TEST_CASE("let a_{1}, ..., a_{10}, b, c: u64 = 1;")
 		}
 		{
 			const auto& second = children.at(1);
-			CHECK_NE(second, nullptr);
-			CHECK_EQ(second->get_node_type(), node_type_e::Variable);
+			REQUIRE_NE(second, nullptr);
+			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
@@ -98,7 +98,7 @@ TEST_CASE("let b, a_{1}, ..., a_{10}, c: u32 = 1;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
@@ -107,8 +107,8 @@ TEST_CASE("let b, a_{1}, ..., a_{10}, c: u32 = 1;")
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
 
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
@@ -122,8 +122,8 @@ TEST_CASE("let b, a_{1}, ..., a_{10}, c: u32 = 1;")
 		}
 		{
 			const auto& second = children.at(1);
-			CHECK_NE(second, nullptr);
-			CHECK_EQ(second->get_node_type(), node_type_e::Sequence);
+			REQUIRE_NE(second, nullptr);
+			REQUIRE_EQ(second->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, second);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
@@ -151,7 +151,7 @@ TEST_CASE("let c, b, a_{1}, ..., a_{10}: u16 = 1;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
@@ -160,8 +160,8 @@ TEST_CASE("let c, b, a_{1}, ..., a_{10}: u16 = 1;")
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
 
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
@@ -175,8 +175,8 @@ TEST_CASE("let c, b, a_{1}, ..., a_{10}: u16 = 1;")
 		}
 		{
 			const auto& second = children.at(1);
-			CHECK_NE(second, nullptr);
-			CHECK_EQ(second->get_node_type(), node_type_e::Variable);
+			REQUIRE_NE(second, nullptr);
+			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
@@ -204,7 +204,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}: u8 = 1;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
@@ -213,8 +213,8 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}: u8 = 1;")
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
 
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
@@ -229,8 +229,8 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}: u8 = 1;")
 		}
 		{
 			const auto& second = children.at(1);
-			CHECK_NE(second, nullptr);
-			CHECK_EQ(second->get_node_type(), node_type_e::Variable);
+			REQUIRE_NE(second, nullptr);
+			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
@@ -258,7 +258,7 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64 = 444;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
@@ -267,8 +267,8 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64 = 444;")
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
 
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 4);
@@ -283,8 +283,8 @@ TEST_CASE("let c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8}: u64 = 444;")
 		}
 		{
 			const auto& second = children.at(1);
-			CHECK_NE(second, nullptr);
-			CHECK_EQ(second->get_node_type(), node_type_e::Variable);
+			REQUIRE_NE(second, nullptr);
+			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}

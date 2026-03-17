@@ -55,7 +55,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -99,7 +99,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -143,7 +143,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -187,7 +187,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -231,7 +231,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -275,7 +275,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -319,7 +319,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -364,7 +364,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -409,7 +409,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -454,7 +454,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -499,7 +499,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -543,7 +543,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -588,7 +588,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -632,7 +632,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());
@@ -677,7 +677,7 @@ TEST_CASE(
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Sequence);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(first_level, ale::ast::SequenceNode, m.node);
 	CHECK(first_level->get_operator_type().has_value());

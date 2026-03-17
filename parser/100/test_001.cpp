@@ -43,7 +43,7 @@ TEST_CASE("{ let a: u32 = 1; a = 4; }")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	constexpr types_array ts{
+	constexpr TypesArray ts{
 		node_type_e::Declaration_Let, node_type_e::Assignation
 	};
 	CHECK_TYPES_INSTRUCTION_BLOCK_NODE(m.node, ts);
@@ -56,7 +56,7 @@ TEST_CASE("{ let a: u32 = 1; a = 5; let b: u32 = 2; b = 3; }")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	constexpr types_array ts{
+	constexpr TypesArray ts{
 		node_type_e::Declaration_Let,
 		node_type_e::Assignation,
 		node_type_e::Declaration_Let,
@@ -72,7 +72,7 @@ TEST_CASE("{ let a: u32 = 1; b = 5; let b: u32 = 2; a = 3; }")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	constexpr types_array ts{
+	constexpr TypesArray ts{
 		node_type_e::Declaration_Let,
 		node_type_e::Assignation,
 		node_type_e::Declaration_Let,
@@ -88,7 +88,7 @@ TEST_CASE("{ let a: u32 = 1; let b: u32 = 2; a = 3; b = 5; }")
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
-	constexpr types_array ts{
+	constexpr TypesArray ts{
 		node_type_e::Declaration_Let,
 		node_type_e::Declaration_Let,
 		node_type_e::Assignation,

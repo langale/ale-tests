@@ -44,7 +44,7 @@ TEST_CASE("1 + 2^3")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
@@ -69,7 +69,7 @@ TEST_CASE("1 + 2 + 3^4")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 3);
@@ -98,7 +98,7 @@ TEST_CASE("1 + 2 + (3^4)")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 3);
@@ -127,7 +127,7 @@ TEST_CASE("1 + 2 + (3^4) + 5")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 4);
@@ -160,7 +160,7 @@ TEST_CASE("1 + (3^4) + 5 + 2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 4);
@@ -193,7 +193,7 @@ TEST_CASE("1 + 3^4 + 5^2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 3);
@@ -223,7 +223,7 @@ TEST_CASE("(1 + 3)^(4 + 5)^2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
 
 	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
 	CHECK_NE(exponentiation, nullptr);
@@ -254,7 +254,7 @@ TEST_CASE("(1 + 3)^(4 + 5) + 2")
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
 	const auto& n = m.node;
-	CHECK_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
+	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
 
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);

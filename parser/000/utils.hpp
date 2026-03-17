@@ -39,24 +39,24 @@
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
 
 #define CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value)             \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);       \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);     \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralUnsignedIntegerNode, N);          \
-	CHECK_NE(literal_m, nullptr);                                              \
+	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value)               \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);         \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);       \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralSignedIntegerNode, N);            \
-	CHECK_NE(literal_m, nullptr);                                              \
+	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value)                      \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_e::Literal_Decimal);                \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Decimal);              \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralDecimalNode, N);                  \
-	CHECK_NE(literal_m, nullptr);                                              \
+	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_NODE_IS_LITERAL(N, type, actual_value)                           \
@@ -77,7 +77,7 @@
 
 #define CHECK_CHILDREN(expression, types, values)                              \
 	CHECK_EQ(types.size(), values.size());                                     \
-	CHECK_NE(expression, nullptr);                                             \
+	REQUIRE_NE(expression, nullptr);                                           \
 	CHECK_EQ(expression->get_num_children(), values.size());                   \
 	const auto& expr_children = expression->get_children();                    \
 	for (size_t i = 0; i < expr_children.size(); ++i) {                        \
@@ -90,10 +90,10 @@
 #define CHECK_CHILDREN_NARY_NODE(                                              \
 	N, node_type_enum_value, node_type_ast, types, values                      \
 )                                                                              \
-	CHECK_NE(N, nullptr);                                                      \
-	CHECK_EQ(N->get_node_type(), node_type_enum_value);                        \
+	REQUIRE_NE(N, nullptr);                                                    \
+	REQUIRE_EQ(N->get_node_type(), node_type_enum_value);                      \
 	DYNAMIC_CAST(n_ary_m, node_type_ast, N);                                   \
-	CHECK_NE(n_ary_m, nullptr);                                                \
+	REQUIRE_NE(n_ary_m, nullptr);                                              \
 	CHECK_EQ(n_ary_m->get_num_children(), values.size());                      \
 	CHECK_CHILDREN(n_ary_m, types, values);
 

@@ -46,14 +46,14 @@ TEST_CASE("a_{1}, ..., a_{10} = 1;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Sequence);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Sequence);
 
 		DYNAMIC_CAST(variables, ale::ast::SequenceNode, left);
 		CHECK(variables->get_operator_type().has_value());
@@ -80,14 +80,14 @@ TEST_CASE("a_{1}, ..., a_{10} = -1;")
 	CHECK(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Assignation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		CHECK_NE(left, nullptr);
-		CHECK_EQ(left->get_node_type(), node_type_e::Sequence);
+		REQUIRE_NE(left, nullptr);
+		REQUIRE_EQ(left->get_node_type(), node_type_e::Sequence);
 
 		DYNAMIC_CAST(variables, ale::ast::SequenceNode, left);
 		CHECK(variables->get_operator_type().has_value());

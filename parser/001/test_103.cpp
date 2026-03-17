@@ -54,7 +54,7 @@ TEST_CASE("(not not false)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Negation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negation);
 	DYNAMIC_CAST(neg, ale::ast::NegationNode, m.node);
 
 	CHECK_UNARY_NODE(
@@ -79,7 +79,7 @@ TEST_CASE("(not not 2)")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
-	CHECK_EQ(m.node->get_node_type(), node_type_e::Negation);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negation);
 	DYNAMIC_CAST(neg, ale::ast::NegationNode, m.node);
 
 	CHECK_UNARY_NODE(neg->get_child(), ale::ast::NegationNode, uint_type, 2);
