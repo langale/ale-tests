@@ -110,6 +110,18 @@ Comparison and (in)equality operators
 - `450`: `==` and `!=` and `==`
 - `451`: `!=` and `==` and `!=`
 
+## Combination of comparison operators in parenthesized expressions:
+
+Same-direction comparison operators
+
+- `500`: `<` and `<=`
+- `501`: `<` and `<=` and `<`
+- `502`: `<=` and `<` and `<=`
+
+- `503`: `>` and `>=`
+- `504`: `>` and `>=` and `>`
+- `505`: `>=` and `>` and `>=`
+
 ## Errors
 
 - `900`: Unexpected operator, starting at `and`
