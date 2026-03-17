@@ -39,6 +39,8 @@
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
+// ---------------------------------------------------------------------
+
 TEST_CASE("10 <= 100 >= 5 <= 10")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
@@ -66,6 +68,92 @@ TEST_CASE("10 <= 100 >= 5 <= 10")
 		CHECK_COMPARISON_LE(third, types_uint_2, values);
 	}
 }
+
+TEST_CASE("10 <= 100 and 101 >= 5 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 100};
+		CHECK_COMPARISON_LE(first, types_uint_2, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 5};
+		CHECK_COMPARISON_GE(second, types_uint_2, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{5, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+TEST_CASE("10 <= 100 >= 5 and 6 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 100};
+		CHECK_COMPARISON_LE(first, types_uint_2, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{100, 5};
+		CHECK_COMPARISON_GE(second, types_uint_2, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+TEST_CASE("10 <= 100 and 101 >= 5 and 6 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 100};
+		CHECK_COMPARISON_LE(first, types_uint_2, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 5};
+		CHECK_COMPARISON_GE(second, types_uint_2, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+// ---------------------------------------------------------------------
 
 TEST_CASE("10 <= 100 >= 5 <= 10 <= 20")
 {
@@ -95,6 +183,92 @@ TEST_CASE("10 <= 100 >= 5 <= 10 <= 20")
 	}
 }
 
+TEST_CASE("10 <= 100 and 101 >= 5 <= 10 <= 20")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 100};
+		CHECK_COMPARISON_LE(first, types_uint_2, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 5};
+		CHECK_COMPARISON_GE(second, types_uint_2, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{5, 10, 20};
+		CHECK_COMPARISON_LE(third, types_uint_3, values);
+	}
+}
+
+TEST_CASE("10 <= 100 >= 5 and 6 <= 10 <= 20")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 100};
+		CHECK_COMPARISON_LE(first, types_uint_2, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{100, 5};
+		CHECK_COMPARISON_GE(second, types_uint_2, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10, 20};
+		CHECK_COMPARISON_LE(third, types_uint_3, values);
+	}
+}
+
+TEST_CASE("10 <= 100 and 101 >= 5 and 6 <= 10 <= 20")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 100};
+		CHECK_COMPARISON_LE(first, types_uint_2, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 5};
+		CHECK_COMPARISON_GE(second, types_uint_2, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10, 20};
+		CHECK_COMPARISON_LE(third, types_uint_3, values);
+	}
+}
+
+// ---------------------------------------------------------------------
+
 TEST_CASE("10 <= 70 <= 100 >= 5 <= 10")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
@@ -122,6 +296,92 @@ TEST_CASE("10 <= 70 <= 100 >= 5 <= 10")
 		CHECK_COMPARISON_LE(third, types_uint_2, values);
 	}
 }
+
+TEST_CASE("10 <= 70 <= 100 and 101 >= 5 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 70, 100};
+		CHECK_COMPARISON_LE(first, types_uint_3, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 5};
+		CHECK_COMPARISON_GE(second, types_uint_2, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{5, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+TEST_CASE("10 <= 70 <= 100 >= 5 and 6 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 70, 100};
+		CHECK_COMPARISON_LE(first, types_uint_3, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{100, 5};
+		CHECK_COMPARISON_GE(second, types_uint_2, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+TEST_CASE("10 <= 70 <= 100 and 101 >= 5 and 6 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 70, 100};
+		CHECK_COMPARISON_LE(first, types_uint_3, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 5};
+		CHECK_COMPARISON_GE(second, types_uint_2, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+// ---------------------------------------------------------------------
 
 TEST_CASE("10 <= 100 >= 70 >= 5 <= 10")
 {
@@ -151,6 +411,92 @@ TEST_CASE("10 <= 100 >= 70 >= 5 <= 10")
 	}
 }
 
+TEST_CASE("10 <= 100 and 101 >= 70 >= 5 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 100};
+		CHECK_COMPARISON_LE(first, types_uint_2, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 70, 5};
+		CHECK_COMPARISON_GE(second, types_uint_3, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{5, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+TEST_CASE("10 <= 100 >= 70 >= 5 and 6 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 100};
+		CHECK_COMPARISON_LE(first, types_uint_2, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{100, 70, 5};
+		CHECK_COMPARISON_GE(second, types_uint_3, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+TEST_CASE("10 <= 100 and 101 >= 70 >= 5 and 6 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 100};
+		CHECK_COMPARISON_LE(first, types_uint_2, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 70, 5};
+		CHECK_COMPARISON_GE(second, types_uint_3, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+// ---------------------------------------------------------------------
+
 TEST_CASE("10 <= 40 <= 100 >= 70 >= 5 <= 10")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
@@ -179,6 +525,92 @@ TEST_CASE("10 <= 40 <= 100 >= 70 >= 5 <= 10")
 	}
 }
 
+TEST_CASE("10 <= 40 <= 100 and 101 >= 70 >= 5 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 40, 100};
+		CHECK_COMPARISON_LE(first, types_uint_3, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 70, 5};
+		CHECK_COMPARISON_GE(second, types_uint_3, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{5, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+TEST_CASE("10 <= 40 <= 100 >= 70 >= 5 and 6 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 40, 100};
+		CHECK_COMPARISON_LE(first, types_uint_3, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{100, 70, 5};
+		CHECK_COMPARISON_GE(second, types_uint_3, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+TEST_CASE("10 <= 40 <= 100 and 101 >= 70 >= 5 and 6 <= 10")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 40, 100};
+		CHECK_COMPARISON_LE(first, types_uint_3, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 70, 5};
+		CHECK_COMPARISON_GE(second, types_uint_3, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10};
+		CHECK_COMPARISON_LE(third, types_uint_2, values);
+	}
+}
+
+// ---------------------------------------------------------------------
+
 TEST_CASE("10 <= 40 <= 100 >= 70 >= 5 <= 10 <= 40")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
@@ -203,6 +635,90 @@ TEST_CASE("10 <= 40 <= 100 >= 70 >= 5 <= 10 <= 40")
 	{
 		const auto& third = children.at(2);
 		const IntVec values{5, 10, 40};
+		CHECK_COMPARISON_LE(third, types_uint_3, values);
+	}
+}
+
+TEST_CASE("10 <= 40 <= 100 and 101 >= 70 >= 5 <= 10 <= 40")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 40, 100};
+		CHECK_COMPARISON_LE(first, types_uint_3, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 70, 5};
+		CHECK_COMPARISON_GE(second, types_uint_3, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{5, 10, 40};
+		CHECK_COMPARISON_LE(third, types_uint_3, values);
+	}
+}
+
+TEST_CASE("10 <= 40 <= 100 >= 70 >= 5 and 6 <= 10 <= 40")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 40, 100};
+		CHECK_COMPARISON_LE(first, types_uint_3, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{100, 70, 5};
+		CHECK_COMPARISON_GE(second, types_uint_3, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10, 40};
+		CHECK_COMPARISON_LE(third, types_uint_3, values);
+	}
+}
+
+TEST_CASE("10 <= 40 <= 100 and 101 >= 70 >= 5 and 6 <= 10 <= 40")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	CHECK_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const IntVec values{10, 40, 100};
+		CHECK_COMPARISON_LE(first, types_uint_3, values);
+	}
+	{
+		const auto& second = children.at(1);
+		const IntVec values{101, 70, 5};
+		CHECK_COMPARISON_GE(second, types_uint_3, values);
+	}
+	{
+		const auto& third = children.at(2);
+		const IntVec values{6, 10, 40};
 		CHECK_COMPARISON_LE(third, types_uint_3, values);
 	}
 }
