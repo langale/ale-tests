@@ -46,3 +46,19 @@
 - `215`: `or` or `>=`
 - `216`: `or` or `==`
 - `217`: `or` or `!=`
+
+## Boolean expressions or arithmetic expressions
+
+- `300`: `and` or `<`
+- `301`: `and` or `<=`
+- `302`: `and` or `>`
+- `303`: `and` or `>=`
+- `304`: `and` or `==`
+- `305`: `and` or `!=`
+
+- `310`: `or` or `<`
+- `311`: `or` or `<=`
+- `312`: `or` or `>`
+- `313`: `or` or `>=`
+- `314`: `or` or `==`
+- `315`: `or` or `!=`
