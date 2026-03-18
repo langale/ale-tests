@@ -1,0 +1,70 @@
+/*********************************************************************
+ *
+ * Tests for the ALE language
+ * Copyright (C) 2024 - 2026 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *     https://github.com/langale/ale
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig
+ *
+ ********************************************************************/
+
+#include <tests/parser/007/utils.hpp>
+
+#include <ale/lexer/TokenVector.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
+#include <ale/parser/boolean_expression.hpp>
+
+using namespace std::literals::string_view_literals;
+
+TEST_CASE("a")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+
+	CHECK_VARIABLE_NODE(m.node, "a");
+}
+
+TEST_CASE("a_{1}")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+
+	CHECK_SUBSCRIPTED_VARIABLE_NODE(m.node, "a", 1);
+}
+
+TEST_CASE("a_{1}_{2}")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+
+	CHECK_SUBSCRIPTED_VARIABLE_NODE(m.node, "a", 2);
+}
+
+MAIN_TESTS
