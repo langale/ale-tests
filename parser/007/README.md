@@ -62,3 +62,50 @@
 - `313`: `or` or `>=`
 - `314`: `or` or `==`
 - `315`: `or` or `!=`
+
+## Combination of comparison operators:
+
+Same-direction comparison operators
+
+x- `400`: `<` and `<=`
+x- `401`: `<` and `<=` and `<`
+x- `402`: `<=` and `<` and `<=`
+
+x- `403`: `>` and `>=`
+x- `404`: `>` and `>=` and `>`
+x- `405`: `>=` and `>` and `>=`
+
+Alternating-direction comparison operators
+
+x- `410`: `<` and `>`
+x- `411`: `<` and `>` and `<`
+x- `412`: `<=` and `>=`
+x- `413`: `<=` and `>=` and `<=`
+
+x- `420`: `>` and `<`
+x- `421`: `>` and `<` and `>`
+x- `422`: `>=` and `<=`
+x- `423`: `>=` and `<=` and `>=`
+
+Comparison and (in)equality operators
+
+x- `430`: `==` and `<` and `==`
+x- `431`: `<` and `==` and `<`
+x- `432`: `==` and `<=` and `==`
+x- `433`: `<=` and `==` and `<=`
+x- `434`: `==` and `>` and `==`
+x- `435`: `>` and `==` and `>`
+x- `436`: `==` and `>=` and `==`
+x- `437`: `>=` and `==` and `>=`
+
+x- `440`: `!=` and `<` and `!=`
+- `441`: `<` and `!=` and `<`
+x- `442`: `!=` and `<=` and `!=`
+- `443`: `<=` and `!=` and `<=`
+x- `444`: `!=` and `>` and `!=`
+- `445`: `>` and `!=` and `>`
+x- `446`: `!=` and `>=` and `!=`
+- `447`: `>=` and `!=` and `>=`
+
+x- `450`: `==` and `!=` and `==`
+x- `451`: `!=` and `==` and `!=`
