@@ -36,6 +36,16 @@
 
 using namespace std::literals::string_view_literals;
 
+TEST_CASE("(a)")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	auto m = std::move(std::get<MatchedRule>(res));
+
+	CHECK_VARIABLE_NODE(m.node, "a");
+}
+
 TEST_CASE("1 + (a)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
