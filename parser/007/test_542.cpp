@@ -1,0 +1,347 @@
+/*********************************************************************
+ *
+ * Tests for the ALE language
+ * Copyright (C) 2024 - 2026 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *     https://github.com/langale/ale
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig
+ *
+ ********************************************************************/
+
+#include <tests/parser/007/utils.hpp>
+
+#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonLessEqualNode.hpp>
+#include <ale/lexer/TokenVector.hpp>
+#include <ale/lexer/utils/token_type_enum.hpp>
+#include <ale/parser/utils/ParseResult.hpp>
+#include <ale/parser/boolean_expression.hpp>
+
+using namespace std::literals::string_view_literals;
+
+TEST_CASE("(10 != a) <= 200 != 300")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Less_Equal);
+		DYNAMIC_CAST(left, ale::ast::ComparisonLessEqualNode, first);
+		const auto& children_left = left->get_children();
+		{
+			const auto& first_left = children_left.at(0);
+			const ValVec vals{10ull, "a"sv};
+			const StringVec types{uint_type, var_type};
+			const IntVec num_children{0, 0};
+			CHECK_COMPARISON_NE(first_left, types, vals, num_children);
+		}
+		{
+			const auto& second_left = children_left.at(1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second_left, 200);
+		}
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{200ull, 300ull};
+		const StringVec types{uint_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_NE(second, types, vals, num_children);
+	}
+}
+
+TEST_CASE("(10 != a) <= 200 and 200 != 300")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Less_Equal);
+		DYNAMIC_CAST(left, ale::ast::ComparisonLessEqualNode, first);
+		const auto& children_left = left->get_children();
+		{
+			const auto& first_left = children_left.at(0);
+			const ValVec vals{10ull, "a"sv};
+			const StringVec types{uint_type, var_type};
+			const IntVec num_children{0, 0};
+			CHECK_COMPARISON_NE(first_left, types, vals, num_children);
+		}
+		{
+			const auto& second_left = children_left.at(1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second_left, 200);
+		}
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{200ull, 300ull};
+		const StringVec types{uint_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_NE(second, types, vals, num_children);
+	}
+}
+
+TEST_CASE("(10 != a) <= (200 != 300)")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
+
+	DYNAMIC_CAST(n, ale::ast::ComparisonLessEqualNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const ValVec vals{10ull, "a"sv};
+		const StringVec types{uint_type, var_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_NE(first, types, vals, num_children);
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{200ull, 300ull};
+		const StringVec types{uint_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_NE(second, types, vals, num_children);
+	}
+}
+
+TEST_CASE("(10 != a_{1}) <= 200 != 300")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Less_Equal);
+		DYNAMIC_CAST(left, ale::ast::ComparisonLessEqualNode, first);
+		const auto& children_left = left->get_children();
+		{
+			const auto& first_left = children_left.at(0);
+			const ValVec vals{10ull, "a"sv};
+			const StringVec types{uint_type, subvar_type};
+			const IntVec num_children{0, 1};
+			CHECK_COMPARISON_NE(first_left, types, vals, num_children);
+		}
+		{
+			const auto& second_left = children_left.at(1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second_left, 200);
+		}
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{200ull, 300ull};
+		const StringVec types{uint_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_NE(second, types, vals, num_children);
+	}
+}
+
+TEST_CASE("(10 != a_{1}) <= 200 and 200 != 300")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Less_Equal);
+		DYNAMIC_CAST(left, ale::ast::ComparisonLessEqualNode, first);
+		const auto& children_left = left->get_children();
+		{
+			const auto& first_left = children_left.at(0);
+			const ValVec vals{10ull, "a"sv};
+			const StringVec types{uint_type, subvar_type};
+			const IntVec num_children{0, 1};
+			CHECK_COMPARISON_NE(first_left, types, vals, num_children);
+		}
+		{
+			const auto& second_left = children_left.at(1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second_left, 200);
+		}
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{200ull, 300ull};
+		const StringVec types{uint_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_NE(second, types, vals, num_children);
+	}
+}
+
+TEST_CASE("(10 != a_{1}) <= (200 != 300)")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
+
+	DYNAMIC_CAST(n, ale::ast::ComparisonLessEqualNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const ValVec vals{10ull, "a"sv};
+		const StringVec types{uint_type, subvar_type};
+		const IntVec num_children{0, 1};
+		CHECK_COMPARISON_NE(first, types, vals, num_children);
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{200ull, 300ull};
+		const StringVec types{uint_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_NE(second, types, vals, num_children);
+	}
+}
+
+TEST_CASE("(10 != a_{1}_{2}) <= 200 != 300")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Less_Equal);
+		DYNAMIC_CAST(left, ale::ast::ComparisonLessEqualNode, first);
+		const auto& children_left = left->get_children();
+		{
+			const auto& first_left = children_left.at(0);
+			const ValVec vals{10ull, "a"sv};
+			const StringVec types{uint_type, subvar_type};
+			const IntVec num_children{0, 2};
+			CHECK_COMPARISON_NE(first_left, types, vals, num_children);
+		}
+		{
+			const auto& second_left = children_left.at(1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second_left, 200);
+		}
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{200ull, 300ull};
+		const StringVec types{uint_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_NE(second, types, vals, num_children);
+	}
+}
+
+TEST_CASE("(10 != a_{1}_{2}) <= 200 and 200 != 300")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
+
+	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Less_Equal);
+		DYNAMIC_CAST(left, ale::ast::ComparisonLessEqualNode, first);
+		const auto& children_left = left->get_children();
+		{
+			const auto& first_left = children_left.at(0);
+			const ValVec vals{10ull, "a"sv};
+			const StringVec types{uint_type, subvar_type};
+			const IntVec num_children{0, 2};
+			CHECK_COMPARISON_NE(first_left, types, vals, num_children);
+		}
+		{
+			const auto& second_left = children_left.at(1);
+			CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second_left, 200);
+		}
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{200ull, 300ull};
+		const StringVec types{uint_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_NE(second, types, vals, num_children);
+	}
+}
+
+TEST_CASE("(10 != a_{1}_{2}) <= (200 != 300)")
+{
+	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
+	CHECK(ale::parser::result_is_matched_rule(res));
+
+	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
+
+	DYNAMIC_CAST(n, ale::ast::ComparisonLessEqualNode, m.node);
+
+	const auto& children = n->get_children();
+	{
+		const auto& first = children.at(0);
+		const ValVec vals{10ull, "a"sv};
+		const StringVec types{uint_type, subvar_type};
+		const IntVec num_children{0, 2};
+		CHECK_COMPARISON_NE(first, types, vals, num_children);
+	}
+	{
+		const auto& second = children.at(1);
+		const ValVec vals{200ull, 300ull};
+		const StringVec types{uint_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_NE(second, types, vals, num_children);
+	}
+}
+
+MAIN_TESTS
