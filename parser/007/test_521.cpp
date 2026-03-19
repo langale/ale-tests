@@ -32,7 +32,7 @@
 #include <tests/parser/007/utils.hpp>
 
 #include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonLessThanNode.hpp>
 #include <ale/lexer/TokenVector.hpp>
 #include <ale/lexer/utils/token_type_enum.hpp>
@@ -62,7 +62,7 @@ TEST_CASE("(10 > a) < 200 > 300")
 			const ValVec vals{10ull, "a"sv};
 			const StringVec types{uint_type, var_type};
 			const IntVec num_children{0, 0};
-			CHECK_COMPARISON_GE(first_left, types, vals, num_children);
+			CHECK_COMPARISON_GT(first_left, types, vals, num_children);
 		}
 		{
 			const auto& second_left = children_left.at(1);
@@ -74,7 +74,7 @@ TEST_CASE("(10 > a) < 200 > 300")
 		const ValVec vals{200ull, 300ull};
 		const StringVec types{uint_type, uint_type};
 		const IntVec num_children{0, 0};
-		CHECK_COMPARISON_GE(second, types, vals, num_children);
+		CHECK_COMPARISON_GT(second, types, vals, num_children);
 	}
 }
 
@@ -99,7 +99,7 @@ TEST_CASE("(10 > a) < 200 and 200 > 300")
 			const ValVec vals{10ull, "a"sv};
 			const StringVec types{uint_type, var_type};
 			const IntVec num_children{0, 0};
-			CHECK_COMPARISON_GE(first_left, types, vals, num_children);
+			CHECK_COMPARISON_GT(first_left, types, vals, num_children);
 		}
 		{
 			const auto& second_left = children_left.at(1);
@@ -111,7 +111,7 @@ TEST_CASE("(10 > a) < 200 and 200 > 300")
 		const ValVec vals{200ull, 300ull};
 		const StringVec types{uint_type, uint_type};
 		const IntVec num_children{0, 0};
-		CHECK_COMPARISON_GE(second, types, vals, num_children);
+		CHECK_COMPARISON_GT(second, types, vals, num_children);
 	}
 }
 
@@ -131,14 +131,14 @@ TEST_CASE("(10 > a) < (200 > 300)")
 		const ValVec vals{10ull, "a"sv};
 		const StringVec types{uint_type, var_type};
 		const IntVec num_children{0, 0};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
+		CHECK_COMPARISON_GT(first, types, vals, num_children);
 	}
 	{
 		const auto& second = children.at(1);
 		const ValVec vals{200ull, 300ull};
 		const StringVec types{uint_type, uint_type};
 		const IntVec num_children{0, 0};
-		CHECK_COMPARISON_GE(second, types, vals, num_children);
+		CHECK_COMPARISON_GT(second, types, vals, num_children);
 	}
 }
 
@@ -163,7 +163,7 @@ TEST_CASE("(10 > a_{1}) < 200 > 300")
 			const ValVec vals{10ull, "a"sv};
 			const StringVec types{uint_type, subvar_type};
 			const IntVec num_children{0, 1};
-			CHECK_COMPARISON_GE(first_left, types, vals, num_children);
+			CHECK_COMPARISON_GT(first_left, types, vals, num_children);
 		}
 		{
 			const auto& second_left = children_left.at(1);
@@ -175,7 +175,7 @@ TEST_CASE("(10 > a_{1}) < 200 > 300")
 		const ValVec vals{200ull, 300ull};
 		const StringVec types{uint_type, uint_type};
 		const IntVec num_children{0, 0};
-		CHECK_COMPARISON_GE(second, types, vals, num_children);
+		CHECK_COMPARISON_GT(second, types, vals, num_children);
 	}
 }
 
@@ -200,7 +200,7 @@ TEST_CASE("(10 > a_{1}) < 200 and 200 > 300")
 			const ValVec vals{10ull, "a"sv};
 			const StringVec types{uint_type, subvar_type};
 			const IntVec num_children{0, 1};
-			CHECK_COMPARISON_GE(first_left, types, vals, num_children);
+			CHECK_COMPARISON_GT(first_left, types, vals, num_children);
 		}
 		{
 			const auto& second_left = children_left.at(1);
@@ -212,7 +212,7 @@ TEST_CASE("(10 > a_{1}) < 200 and 200 > 300")
 		const ValVec vals{200ull, 300ull};
 		const StringVec types{uint_type, uint_type};
 		const IntVec num_children{0, 0};
-		CHECK_COMPARISON_GE(second, types, vals, num_children);
+		CHECK_COMPARISON_GT(second, types, vals, num_children);
 	}
 }
 
@@ -232,14 +232,14 @@ TEST_CASE("(10 > a_{1}) < (200 > 300)")
 		const ValVec vals{10ull, "a"sv};
 		const StringVec types{uint_type, subvar_type};
 		const IntVec num_children{0, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
+		CHECK_COMPARISON_GT(first, types, vals, num_children);
 	}
 	{
 		const auto& second = children.at(1);
 		const ValVec vals{200ull, 300ull};
 		const StringVec types{uint_type, uint_type};
 		const IntVec num_children{0, 0};
-		CHECK_COMPARISON_GE(second, types, vals, num_children);
+		CHECK_COMPARISON_GT(second, types, vals, num_children);
 	}
 }
 
@@ -264,7 +264,7 @@ TEST_CASE("(10 > a_{1}_{2}) < 200 > 300")
 			const ValVec vals{10ull, "a"sv};
 			const StringVec types{uint_type, subvar_type};
 			const IntVec num_children{0, 2};
-			CHECK_COMPARISON_GE(first_left, types, vals, num_children);
+			CHECK_COMPARISON_GT(first_left, types, vals, num_children);
 		}
 		{
 			const auto& second_left = children_left.at(1);
@@ -276,7 +276,7 @@ TEST_CASE("(10 > a_{1}_{2}) < 200 > 300")
 		const ValVec vals{200ull, 300ull};
 		const StringVec types{uint_type, uint_type};
 		const IntVec num_children{0, 0};
-		CHECK_COMPARISON_GE(second, types, vals, num_children);
+		CHECK_COMPARISON_GT(second, types, vals, num_children);
 	}
 }
 
@@ -301,7 +301,7 @@ TEST_CASE("(10 > a_{1}_{2}) < 200 and 200 > 300")
 			const ValVec vals{10ull, "a"sv};
 			const StringVec types{uint_type, subvar_type};
 			const IntVec num_children{0, 2};
-			CHECK_COMPARISON_GE(first_left, types, vals, num_children);
+			CHECK_COMPARISON_GT(first_left, types, vals, num_children);
 		}
 		{
 			const auto& second_left = children_left.at(1);
@@ -313,7 +313,7 @@ TEST_CASE("(10 > a_{1}_{2}) < 200 and 200 > 300")
 		const ValVec vals{200ull, 300ull};
 		const StringVec types{uint_type, uint_type};
 		const IntVec num_children{0, 0};
-		CHECK_COMPARISON_GE(second, types, vals, num_children);
+		CHECK_COMPARISON_GT(second, types, vals, num_children);
 	}
 }
 
@@ -333,14 +333,14 @@ TEST_CASE("(10 > a_{1}_{2}) < (200 > 300)")
 		const ValVec vals{10ull, "a"sv};
 		const StringVec types{uint_type, subvar_type};
 		const IntVec num_children{0, 2};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
+		CHECK_COMPARISON_GT(first, types, vals, num_children);
 	}
 	{
 		const auto& second = children.at(1);
 		const ValVec vals{200ull, 300ull};
 		const StringVec types{uint_type, uint_type};
 		const IntVec num_children{0, 0};
-		CHECK_COMPARISON_GE(second, types, vals, num_children);
+		CHECK_COMPARISON_GT(second, types, vals, num_children);
 	}
 }
 
