@@ -37,7 +37,7 @@
 TEST_CASE("1 + (a_{2} + ... + b_{3})")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
@@ -54,7 +54,7 @@ TEST_CASE("1 + (a_{2} + ... + b_{3})")
 TEST_CASE("(a_{2} + ... + b_{3}) + 1")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
@@ -73,7 +73,7 @@ TEST_CASE(
 )
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
@@ -107,7 +107,7 @@ TEST_CASE(
 )
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
@@ -142,7 +142,7 @@ TEST_CASE(
 )
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 
@@ -181,7 +181,7 @@ TEST_CASE(
 )
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 

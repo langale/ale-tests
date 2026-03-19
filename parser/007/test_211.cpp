@@ -43,7 +43,7 @@ using namespace std::literals::string_view_literals;
 TEST_CASE("true or not a")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -66,7 +66,7 @@ TEST_CASE("true or not a")
 TEST_CASE("a or not false")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -89,7 +89,7 @@ TEST_CASE("a or not false")
 TEST_CASE("true or (not a)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -112,7 +112,7 @@ TEST_CASE("true or (not a)")
 TEST_CASE("a or (not false)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -137,7 +137,7 @@ TEST_CASE("a or (not false)")
 TEST_CASE("true or not a_{1}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -160,7 +160,7 @@ TEST_CASE("true or not a_{1}")
 TEST_CASE("a_{1} or not false")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -183,7 +183,7 @@ TEST_CASE("a_{1} or not false")
 TEST_CASE("true or (not a_{1})")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -206,7 +206,7 @@ TEST_CASE("true or (not a_{1})")
 TEST_CASE("a_{1} or (not false)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -231,7 +231,7 @@ TEST_CASE("a_{1} or (not false)")
 TEST_CASE("true or not a_{1}_{2}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -254,7 +254,7 @@ TEST_CASE("true or not a_{1}_{2}")
 TEST_CASE("a_{1}_{2} or not false")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -277,7 +277,7 @@ TEST_CASE("a_{1}_{2} or not false")
 TEST_CASE("true or (not a_{1}_{2})")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -300,7 +300,7 @@ TEST_CASE("true or (not a_{1}_{2})")
 TEST_CASE("a_{1}_{2} or (not false)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);

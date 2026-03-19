@@ -48,7 +48,7 @@ TEST_CASE("Exponentiation of literals (1)")
 	SUBCASE("1 ^ 2")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 3);
@@ -70,7 +70,7 @@ TEST_CASE("Exponentiation of literals (1)")
 	SUBCASE("1 ^ 2 ^ 3")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 5);
@@ -92,7 +92,7 @@ TEST_CASE("Exponentiation of literals (1)")
 	SUBCASE("1 ^ 2 ^ 3 ^ 4")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
@@ -134,7 +134,7 @@ TEST_CASE("Exponentiation of literals (2)")
 	SUBCASE("1 ^ (2 ^ 3)")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
@@ -188,7 +188,7 @@ TEST_CASE("Exponentiation of literals (3)")
 	SUBCASE("1 ^ (2 ^ (3 ^ 4))")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 11);
@@ -243,7 +243,7 @@ TEST_CASE("Exponentiation of literals (4)")
 	SUBCASE("(1 ^ 2) ^ 3")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 7);
@@ -297,7 +297,7 @@ TEST_CASE("Exponentiation of literals (5)")
 	SUBCASE("((1 ^ 2) ^ 3) ^ 4")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		CHECK_EQ(m.next_token, 11);
@@ -341,7 +341,7 @@ TEST_CASE("Exponentiation of literals (5)")
 TEST_CASE("+(1^2)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 6);
@@ -362,7 +362,7 @@ TEST_CASE("+(1^2)")
 TEST_CASE("-(1^2)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_EQ(m.next_token, 6);

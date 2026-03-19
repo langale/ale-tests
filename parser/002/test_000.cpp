@@ -45,7 +45,7 @@ TEST_CASE("a")
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	auto res = ale::parser::parse_variable_literal(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -68,7 +68,7 @@ TEST_CASE("a")
 	ALE_TEST_CASE_TOKENIZE_CHECK(v);
 
 	auto res = ale::parser::parse_variable_literal_types(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -125,7 +125,7 @@ TEST_CASE("a_{1}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -138,7 +138,7 @@ TEST_CASE("a_{1}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -158,7 +158,7 @@ TEST_CASE("a_{1}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -253,7 +253,7 @@ TEST_CASE("a_{1}_{2}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -266,7 +266,7 @@ TEST_CASE("a_{1}_{2}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -290,7 +290,7 @@ TEST_CASE("a_{1}_{2}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -417,7 +417,7 @@ TEST_CASE("a_{1}_{2}_{3}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -430,7 +430,7 @@ TEST_CASE("a_{1}_{2}_{3}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -458,7 +458,7 @@ TEST_CASE("a_{1}_{2}_{3}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);

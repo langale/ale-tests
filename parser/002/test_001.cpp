@@ -111,7 +111,7 @@ TEST_CASE("a_{1 + 2}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -124,7 +124,7 @@ TEST_CASE("a_{1 + 2}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -145,7 +145,7 @@ TEST_CASE("a_{1 + 2}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -276,7 +276,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -289,7 +289,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -315,7 +315,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -491,7 +491,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -504,7 +504,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -535,7 +535,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -763,7 +763,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -776,7 +776,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -812,7 +812,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -1099,7 +1099,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -1112,7 +1112,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -1153,7 +1153,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -1498,7 +1498,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
@@ -1511,7 +1511,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_subscripted(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
@@ -1557,7 +1557,7 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		auto v = make_token_vector();
 
 		auto res = ale::parser::parse_variable_literal_types(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);

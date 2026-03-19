@@ -43,7 +43,7 @@ using namespace std::literals::string_view_literals;
 TEST_CASE("9 != a or b != 7")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -71,7 +71,7 @@ TEST_CASE("9 != a or b != 7")
 TEST_CASE("(9 != a) or b != 7")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -99,7 +99,7 @@ TEST_CASE("(9 != a) or b != 7")
 TEST_CASE("9 != a or (b != 7)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -127,7 +127,7 @@ TEST_CASE("9 != a or (b != 7)")
 TEST_CASE("(9 != a) or (b != 7)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -157,7 +157,7 @@ TEST_CASE("(9 != a) or (b != 7)")
 TEST_CASE("9 != a_{1} or b != 7")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -185,7 +185,7 @@ TEST_CASE("9 != a_{1} or b != 7")
 TEST_CASE("(9 != a_{1}) or b != 7")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -213,7 +213,7 @@ TEST_CASE("(9 != a_{1}) or b != 7")
 TEST_CASE("9 != a_{1} or (b != 7)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -241,7 +241,7 @@ TEST_CASE("9 != a_{1} or (b != 7)")
 TEST_CASE("(9 != a_{1}) or (b != 7)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -271,7 +271,7 @@ TEST_CASE("(9 != a_{1}) or (b != 7)")
 TEST_CASE("9 != a or b_{3}_{11} != 7")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -299,7 +299,7 @@ TEST_CASE("9 != a or b_{3}_{11} != 7")
 TEST_CASE("(9 != a) or b_{3}_{11} != 7")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -327,7 +327,7 @@ TEST_CASE("(9 != a) or b_{3}_{11} != 7")
 TEST_CASE("9 != a or (b_{3}_{11} != 7)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -355,7 +355,7 @@ TEST_CASE("9 != a or (b_{3}_{11} != 7)")
 TEST_CASE("(9 != a) or (b_{3}_{11} != 7)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);

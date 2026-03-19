@@ -42,7 +42,7 @@
 TEST_CASE("a = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
@@ -69,7 +69,7 @@ TEST_CASE("a = 1;")
 TEST_CASE("a_{1} = 2;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
@@ -97,7 +97,7 @@ TEST_CASE("a_{1} = 2;")
 TEST_CASE("a_{1}_{2} = 3;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
@@ -125,7 +125,7 @@ TEST_CASE("a_{1}_{2} = 3;")
 TEST_CASE("a_{1}_{2}_{3} = 4;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
@@ -153,7 +153,7 @@ TEST_CASE("a_{1}_{2}_{3} = 4;")
 TEST_CASE("a = -1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
@@ -177,7 +177,7 @@ TEST_CASE("a = -1;")
 TEST_CASE("a_{1} = -2;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
@@ -202,7 +202,7 @@ TEST_CASE("a_{1} = -2;")
 TEST_CASE("a_{1}_{2} = -3;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
@@ -227,7 +227,7 @@ TEST_CASE("a_{1}_{2} = -3;")
 TEST_CASE("a_{1}_{2}_{3} = -4;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);

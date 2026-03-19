@@ -49,7 +49,7 @@ using namespace std::literals::string_view_literals;
 TEST_CASE("1 + a <= 3 or b <= 5 + 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -101,7 +101,7 @@ TEST_CASE("1 + a <= 3 or b <= 5 + 6")
 TEST_CASE("1 - a <= 3 or b <= 5 - 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -153,7 +153,7 @@ TEST_CASE("1 - a <= 3 or b <= 5 - 6")
 TEST_CASE("1 * a <= 3 or b <= 5 * 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -205,7 +205,7 @@ TEST_CASE("1 * a <= 3 or b <= 5 * 6")
 TEST_CASE("1 / a <= 3 or b <= 5 / 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -257,7 +257,7 @@ TEST_CASE("1 / a <= 3 or b <= 5 / 6")
 TEST_CASE("1 ^ a <= 3 or b <= 5 ^ 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -309,7 +309,7 @@ TEST_CASE("1 ^ a <= 3 or b <= 5 ^ 6")
 TEST_CASE("1 % a <= 3 or b <= 5 % 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -363,7 +363,7 @@ TEST_CASE("1 % a <= 3 or b <= 5 % 6")
 TEST_CASE("1 + a_{1} <= 3 or b_{2}_{7} <= 5 + 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -415,7 +415,7 @@ TEST_CASE("1 + a_{1} <= 3 or b_{2}_{7} <= 5 + 6")
 TEST_CASE("1 - a_{1} <= 3 or b_{2}_{7} <= 5 - 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -467,7 +467,7 @@ TEST_CASE("1 - a_{1} <= 3 or b_{2}_{7} <= 5 - 6")
 TEST_CASE("1 * a_{1} <= 3 or b_{2}_{7} <= 5 * 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -519,7 +519,7 @@ TEST_CASE("1 * a_{1} <= 3 or b_{2}_{7} <= 5 * 6")
 TEST_CASE("1 / a_{1} <= 3 or b_{2}_{7} <= 5 / 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -571,7 +571,7 @@ TEST_CASE("1 / a_{1} <= 3 or b_{2}_{7} <= 5 / 6")
 TEST_CASE("1 ^ a_{1} <= 3 or b_{2}_{7} <= 5 ^ 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
@@ -623,7 +623,7 @@ TEST_CASE("1 ^ a_{1} <= 3 or b_{2}_{7} <= 5 ^ 6")
 TEST_CASE("1 % a_{1} <= 3 or b_{2}_{7} <= 5 % 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);

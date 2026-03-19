@@ -36,7 +36,7 @@
 #include <ale/parser/arithmetic_expression.hpp>
 
 #define TEST_LITERAL(type, actual_value)                                       \
-	CHECK(ale::parser::result_is_matched_rule(res));                           \
+	REQUIRE(ale::parser::result_is_matched_rule(res));                           \
 	MatchedRule m = std::move(std::get<MatchedRule>(res));                     \
 	CHECK_NE(m.node, nullptr);                                                 \
 	CHECK_EQ(m.next_token, 1);                                                 \
@@ -61,7 +61,7 @@ TEST_CASE("1234")
 TEST_CASE("+1234")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_UNARY_NODE(m.node, ale::ast::PositiveNode, uint_type, 1234);
@@ -74,7 +74,7 @@ TEST_CASE("+1235")
 	v.add_token("1235", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_UNARY_NODE(m.node, ale::ast::PositiveNode, uint_type, 1235);
@@ -85,7 +85,7 @@ TEST_CASE("+1235")
 TEST_CASE("-1234")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_UNARY_NODE(m.node, ale::ast::NegativeNode, uint_type, 1234);
@@ -98,7 +98,7 @@ TEST_CASE("-1235")
 	v.add_token("1235", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_UNARY_NODE(m.node, ale::ast::NegativeNode, uint_type, 1235);
@@ -125,7 +125,7 @@ TEST_CASE("0.1234")
 TEST_CASE("+0.1234")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_UNARY_NODE(m.node, ale::ast::PositiveNode, double_type, 0.1234);
@@ -138,7 +138,7 @@ TEST_CASE("+0.1235")
 	v.add_token("0.1235", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_UNARY_NODE(m.node, ale::ast::PositiveNode, double_type, 0.1235);
@@ -149,7 +149,7 @@ TEST_CASE("+0.1235")
 TEST_CASE("-0.1234")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_UNARY_NODE(m.node, ale::ast::NegativeNode, double_type, 0.1234);
@@ -162,7 +162,7 @@ TEST_CASE("-0.1235")
 	v.add_token("0.1235", token_type_e::Literal_Number, 1);
 
 	auto res = ale::parser::parse_arithmetic_expression(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	CHECK_UNARY_NODE(m.node, ale::ast::NegativeNode, double_type, 0.1235);

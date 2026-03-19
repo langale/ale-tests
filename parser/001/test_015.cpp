@@ -47,7 +47,7 @@ TEST_CASE("Comparison != (1)")
 	SUBCASE("3 != 4")
 	{
 		auto res = ale::parser::parse_boolean_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		const IntVec values{3, 4};
 		CHECK_COMPARISON_NE(m.node, types_uint_2, values);
@@ -59,7 +59,7 @@ TEST_CASE("Comparison != (1)")
 	SUBCASE("3 != 4 != 5")
 	{
 		auto res = ale::parser::parse_boolean_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		const IntVec values{3, 4, 5};
 		CHECK_COMPARISON_NE(m.node, types_uint_3, values);
@@ -71,7 +71,7 @@ TEST_CASE("Comparison != (1)")
 	SUBCASE("3 != 4 != 5 != 6")
 	{
 		auto res = ale::parser::parse_boolean_expression(v, 0);
-		CHECK(ale::parser::result_is_matched_rule(res));
+		REQUIRE(ale::parser::result_is_matched_rule(res));
 		MatchedRule m = std::move(std::get<MatchedRule>(res));
 		const IntVec values{3, 4, 5, 6};
 		CHECK_COMPARISON_NE(m.node, types_uint_4, values);

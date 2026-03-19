@@ -39,7 +39,7 @@
 TEST_CASE("1 ^ 2%3")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
@@ -64,7 +64,7 @@ TEST_CASE("1 ^ 2%3")
 TEST_CASE("1 ^ 2 ^ 3%4")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
@@ -89,7 +89,7 @@ TEST_CASE("1 ^ 2 ^ 3%4")
 TEST_CASE("1 ^ 2 ^ (3%4)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
@@ -118,7 +118,7 @@ TEST_CASE("1 ^ 2 ^ (3%4)")
 TEST_CASE("1 ^ 2 ^ (3%4) ^ 5")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
@@ -151,7 +151,7 @@ TEST_CASE("1 ^ 2 ^ (3%4) ^ 5")
 TEST_CASE("1 ^ (3%4) ^ 5 ^ 2")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
@@ -184,7 +184,7 @@ TEST_CASE("1 ^ (3%4) ^ 5 ^ 2")
 TEST_CASE("1 ^ 3%4 ^ 5%2")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
@@ -239,7 +239,7 @@ TEST_CASE("1 ^ 3%4 ^ 5%2")
 TEST_CASE("1 ^ (3%4) ^ (5%2)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
@@ -269,7 +269,7 @@ TEST_CASE("1 ^ (3%4) ^ (5%2)")
 TEST_CASE("(1^3) % (4^5) % 2")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 
@@ -299,7 +299,7 @@ TEST_CASE("(1^3) % (4^5) % 2")
 TEST_CASE("(1^3) % (4^5) ^ 2")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 

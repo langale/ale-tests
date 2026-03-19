@@ -40,7 +40,7 @@
 TEST_CASE("(1 != 2)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	const IntVec values{1, 2};
@@ -50,7 +50,7 @@ TEST_CASE("(1 != 2)")
 TEST_CASE("(1 != 2 != 3)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	const IntVec values{1, 2, 3};
@@ -60,7 +60,7 @@ TEST_CASE("(1 != 2 != 3)")
 TEST_CASE("(1 != 2) != 3")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Not_Equal);
@@ -83,7 +83,7 @@ TEST_CASE("(1 != 2) != 3")
 TEST_CASE("(1 != 2) != 3 != 4")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Not_Equal);
@@ -110,7 +110,7 @@ TEST_CASE("(1 != 2) != 3 != 4")
 TEST_CASE("(1 != 2) != (3 != 4)")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Not_Equal);
@@ -134,7 +134,7 @@ TEST_CASE("(1 != 2) != (3 != 4)")
 TEST_CASE("1 != (2 != 3) != 4")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 	
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Not_Equal);

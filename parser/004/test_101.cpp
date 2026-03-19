@@ -41,7 +41,7 @@
 TEST_CASE("const a, b, c: u64 = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Const);
@@ -76,7 +76,7 @@ TEST_CASE("const a, b, c: u64 = 1;")
 TEST_CASE("const a_{1}, b_{2}, c_{3}: u32 = 4;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Const);
@@ -111,7 +111,7 @@ TEST_CASE("const a_{1}, b_{2}, c_{3}: u32 = 4;")
 TEST_CASE("const a_{1}_{2}, b_{3}_{4}, c_{5}_{6}: u16 = 7;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Const);
@@ -146,7 +146,7 @@ TEST_CASE("const a_{1}_{2}, b_{3}_{4}, c_{5}_{6}: u16 = 7;")
 TEST_CASE("const a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9}: u8 = 10;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Const);

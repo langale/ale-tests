@@ -50,7 +50,7 @@ TEST_CASE("[a_{1}_{2} + ... + a_{3}_{4}] * ... * [a_{5}_{6} + ... + a_{7}_{8}]")
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -92,7 +92,7 @@ TEST_CASE("[a_{1}_{2} + ... + a_{3}_{4}] * ... * [a_{5}_{6} / ... / a_{7}_{8}]")
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -134,7 +134,7 @@ TEST_CASE("[a_{1}_{2} - ... - a_{3}_{4}] * ... * [a_{5}_{6} - ... - a_{7}_{8}]")
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -176,7 +176,7 @@ TEST_CASE("[a_{1}_{2} * ... * a_{3}_{4}] * ... * [a_{5}_{6} * ... * a_{7}_{8}]")
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -218,7 +218,7 @@ TEST_CASE("[a_{1}_{2} / ... / a_{3}_{4}] * ... * [a_{5}_{6} / ... / a_{7}_{8}]")
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -260,7 +260,7 @@ TEST_CASE("[a_{1}_{2} ^ ... ^ a_{3}_{4}] * ... * [a_{5}_{6} ^ ... ^ a_{7}_{8}]")
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -302,7 +302,7 @@ TEST_CASE("[a_{1}_{2} % ... % a_{3}_{4}] * ... * [a_{5}_{6} % ... % a_{7}_{8}]")
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -347,7 +347,7 @@ TEST_CASE(
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -391,7 +391,7 @@ TEST_CASE(
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -435,7 +435,7 @@ TEST_CASE(
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -479,7 +479,7 @@ TEST_CASE(
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -521,7 +521,7 @@ TEST_CASE("[a_{1}_{2} < ... < a_{3}_{4}] * ... * [a_{5}_{6} < ... < a_{7}_{8}]")
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -565,7 +565,7 @@ TEST_CASE(
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -607,7 +607,7 @@ TEST_CASE("[a_{1}_{2} > ... > a_{3}_{4}] * ... * [a_{5}_{6} > ... > a_{7}_{8}]")
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
@@ -651,7 +651,7 @@ TEST_CASE(
 	}
 
 	auto res = ale::parser::parse_sequence_nested(v, 0);
-	CHECK(ale::parser::result_is_matched_rule(res));
+	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
