@@ -99,11 +99,15 @@ using ValVec = std::vector<Val>;
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Sequence);                     \
 	DYNAMIC_CAST(varseq1_m, ale::ast::SequenceNode, N);                        \
 	{                                                                          \
-		const auto& left = varseq1_m->get_left_child();                        \
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);  \
-		DYNAMIC_CAST(left_var, ale::ast::SubscriptedVariableNode, left);       \
-		CHECK_EQ(left_var->get_variable_name(), value_varseq.left_var);        \
-		CHECK_EQ(left_var->get_num_children(), value_varseq.left_idxs.size()); \
+		const auto& left_m = varseq1_m->get_left_child();                      \
+		REQUIRE_EQ(                                                            \
+			left_m->get_node_type(), node_type_e::Subscripted_Variable         \
+		);                                                                     \
+		DYNAMIC_CAST(left_var_m, ale::ast::SubscriptedVariableNode, left_m);   \
+		CHECK_EQ(left_var_m->get_variable_name(), value_varseq.left_var);      \
+		CHECK_EQ(                                                              \
+			left_var_m->get_num_children(), value_varseq.left_idxs.size()      \
+		);                                                                     \
 	}                                                                          \
 	{                                                                          \
 		const auto op = varseq1_m->get_operator_type();                        \
@@ -116,12 +120,12 @@ using ValVec = std::vector<Val>;
 		}                                                                      \
 	}                                                                          \
 	{                                                                          \
-		const auto& right = varseq1_m->get_right_child();                      \
-		CHECK_EQ(right->get_node_type(), node_type_e::Subscripted_Variable);   \
-		DYNAMIC_CAST(right_var, ale::ast::SubscriptedVariableNode, right);     \
-		CHECK_EQ(right_var->get_variable_name(), value_varseq.right_var);      \
+		const auto& right_m = varseq1_m->get_right_child();                    \
+		CHECK_EQ(right_m->get_node_type(), node_type_e::Subscripted_Variable); \
+		DYNAMIC_CAST(right_var_m, ale::ast::SubscriptedVariableNode, right_m); \
+		CHECK_EQ(right_var_m->get_variable_name(), value_varseq.right_var);    \
 		CHECK_EQ(                                                              \
-			right_var->get_num_children(), value_varseq.right_idxs.size()      \
+			right_var_m->get_num_children(), value_varseq.right_idxs.size()    \
 		);                                                                     \
 	}
 
@@ -130,13 +134,13 @@ using ValVec = std::vector<Val>;
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Sequence);                     \
 	DYNAMIC_CAST(varseq2_m, ale::ast::SequenceNode, N);                        \
 	{                                                                          \
-		const auto& left_node = varseq2_m->get_left_child();                   \
-		CHECK_VARIABLE_SEQUENCE_NODE_1(left_node, left_seq);                   \
+		const auto& left_node_m = varseq2_m->get_left_child();                 \
+		CHECK_VARIABLE_SEQUENCE_NODE_1(left_node_m, left_seq);                 \
 	}                                                                          \
 	{                                                                          \
-		const auto op = varseq2_m->get_operator_type();                        \
+		const auto op_m = varseq2_m->get_operator_type();                      \
 		if (parent_seq.is_op_null) {                                           \
-			CHECK(not op.has_value());                                         \
+			CHECK(not op_m.has_value());                                       \
 		}                                                                      \
 		else {                                                                 \
 			CHECK(op.has_value());                                             \
@@ -144,8 +148,8 @@ using ValVec = std::vector<Val>;
 		}                                                                      \
 	}                                                                          \
 	{                                                                          \
-		const auto& right_node = varseq2_m->get_right_child();                 \
-		CHECK_VARIABLE_SEQUENCE_NODE_1(right_node, right_seq);                 \
+		const auto& right_node_m = varseq2_m->get_right_child();               \
+		CHECK_VARIABLE_SEQUENCE_NODE_1(right_node_m, right_seq);               \
 	}
 
 #define CHECK_TRUE_NODE(N)                                                     \
@@ -200,38 +204,38 @@ using ValVec = std::vector<Val>;
 #define CHECK_CHILD_NODE(N, type, variant_value, num_children)                 \
 	if (type == bool_type) {                                                   \
 		CHECK(std::holds_alternative<bool>(variant_value));                    \
-		const auto actual_value = std::get<bool>(variant_value);               \
-		CHECK_BOOLEAN_LITERAL_NODE(N, actual_value);                           \
+		const auto actual_value_m = std::get<bool>(variant_value);             \
+		CHECK_BOOLEAN_LITERAL_NODE(N, actual_value_m);                         \
 	}                                                                          \
 	else if (type == double_type) {                                            \
 		CHECK(std::holds_alternative<double>(variant_value));                  \
-		const auto actual_value = std::get<double>(variant_value);             \
-		CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value);                     \
+		const auto actual_value_m = std::get<double>(variant_value);           \
+		CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value_m);                   \
 	}                                                                          \
 	else if (type == int_type) {                                               \
 		CHECK(std::holds_alternative<int64_t>(variant_value));                 \
-		const auto actual_value = std::get<int64_t>(variant_value);            \
-		CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value);              \
+		const auto actual_value_m = std::get<int64_t>(variant_value);          \
+		CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value_m);            \
 	}                                                                          \
 	else if (type == uint_type) {                                              \
 		CHECK(std::holds_alternative<uint64_t>(variant_value));                \
-		const auto actual_value = std::get<uint64_t>(variant_value);           \
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value);            \
+		const auto actual_value_m = std::get<uint64_t>(variant_value);         \
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value_m);          \
 	}                                                                          \
 	else if (type == var_type) {                                               \
 		CHECK(std::holds_alternative<std::string_view>(variant_value));        \
-		const auto actual_value = std::get<std::string_view>(variant_value);   \
-		CHECK_VARIABLE_NODE(N, actual_value);                                  \
+		const auto actual_value_m = std::get<std::string_view>(variant_value); \
+		CHECK_VARIABLE_NODE(N, actual_value_m);                                \
 	}                                                                          \
 	else if (type == subvar_type) {                                            \
 		CHECK(std::holds_alternative<std::string_view>(variant_value));        \
-		const auto actual_value = std::get<std::string_view>(variant_value);   \
-		CHECK_SUBSCRIPTED_VARIABLE_NODE(N, actual_value, num_children);        \
+		const auto actual_value_m = std::get<std::string_view>(variant_value); \
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(N, actual_value_m, num_children);      \
 	}                                                                          \
 	else if (type == varseq_type) {                                            \
 		CHECK(std::holds_alternative<VarSeq>(variant_value));                  \
-		const auto actual_value = std::get<VarSeq>(variant_value);             \
-		CHECK_VARIABLE_SEQUENCE_NODE_1(N, actual_value);                       \
+		const auto actual_value_m = std::get<VarSeq>(variant_value);           \
+		CHECK_VARIABLE_SEQUENCE_NODE_1(N, actual_value_m);                     \
 	}                                                                          \
 	else {                                                                     \
 		CHECK(false);                                                          \
