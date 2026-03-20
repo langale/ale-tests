@@ -39,7 +39,7 @@
 
 using namespace std::literals::string_view_literals;
 
-TEST_CASE("W_{5} <= a_{2} < ... < b_{3} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} < ... < b_{3} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -66,14 +66,14 @@ TEST_CASE("W_{5} <= a_{2} < ... < b_{3} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
+		const ValVec vals{"b"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} and b_{3} < ... < c_{4} and c_{4} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} and b_{3} < ... < c_{4} and c_{4} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -100,14 +100,14 @@ TEST_CASE("W_{5} <= a_{2} and b_{3} < ... < c_{4} and c_{4} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
+		const ValVec vals{"c"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} <= ... <= b_{3} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} <= ... <= b_{3} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -134,14 +134,14 @@ TEST_CASE("W_{5} <= a_{2} <= ... <= b_{3} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
+		const ValVec vals{"b"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} and b_{3} <= ... <= c_{4} and c_{4} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} and b_{3} <= ... <= c_{4} and c_{4} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -168,14 +168,14 @@ TEST_CASE("W_{5} <= a_{2} and b_{3} <= ... <= c_{4} and c_{4} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
+		const ValVec vals{"c"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} > ... > b_{3} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} > ... > b_{3} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -202,14 +202,14 @@ TEST_CASE("W_{5} <= a_{2} > ... > b_{3} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
+		const ValVec vals{"b"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} and b_{3} > ... > c_{4} and c_{4} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} and b_{3} > ... > c_{4} and c_{4} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -236,14 +236,14 @@ TEST_CASE("W_{5} <= a_{2} and b_{3} > ... > c_{4} and c_{4} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
+		const ValVec vals{"c"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} >= ... >= b_{3} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} >= ... >= b_{3} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -270,14 +270,14 @@ TEST_CASE("W_{5} <= a_{2} >= ... >= b_{3} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
+		const ValVec vals{"b"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} and b_{3} >= ... >= c_{4} and c_{4} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} and b_{3} >= ... >= c_{4} and c_{4} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -304,14 +304,14 @@ TEST_CASE("W_{5} <= a_{2} and b_{3} >= ... >= c_{4} and c_{4} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
+		const ValVec vals{"c"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} == ... == b_{3} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} == ... == b_{3} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -338,14 +338,14 @@ TEST_CASE("W_{5} <= a_{2} == ... == b_{3} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
+		const ValVec vals{"b"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} and b_{3} == ... == c_{4} and c_{4} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} and b_{3} == ... == c_{4} and c_{4} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -372,14 +372,14 @@ TEST_CASE("W_{5} <= a_{2} and b_{3} == ... == c_{4} and c_{4} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
+		const ValVec vals{"c"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} != ... != b_{3} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} != ... != b_{3} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -406,14 +406,14 @@ TEST_CASE("W_{5} <= a_{2} != ... != b_{3} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
+		const ValVec vals{"b"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
 	}
 }
 
-TEST_CASE("W_{5} <= a_{2} and b_{3} != ... != c_{4} and c_{4} <= W_{5}")
+TEST_CASE("W_{5} <= a_{2} and b_{3} != ... != c_{4} and c_{4} <= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -440,7 +440,7 @@ TEST_CASE("W_{5} <= a_{2} and b_{3} != ... != c_{4} and c_{4} <= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
+		const ValVec vals{"c"sv, "X"sv};
 		const StringVec types{subvar_type, subvar_type};
 		const IntVec num_children{1, 1};
 		CHECK_COMPARISON_LE(third, types, vals, num_children);
