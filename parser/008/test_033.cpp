@@ -85,7 +85,7 @@ TEST_CASE("1 >= (a_{2} < ... < b_{3}) >= 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Greater_Equal);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -102,7 +102,7 @@ TEST_CASE("1 >= (a_{2} < ... < b_{3}) >= 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 
@@ -181,7 +181,7 @@ TEST_CASE("1 >= (a_{2} <= ... <= b_{3}) >= 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Greater_Equal);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -198,7 +198,7 @@ TEST_CASE("1 >= (a_{2} <= ... <= b_{3}) >= 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 
@@ -277,7 +277,7 @@ TEST_CASE("1 >= (a_{2} > ... > b_{3}) >= 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Greater_Equal);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -294,7 +294,7 @@ TEST_CASE("1 >= (a_{2} > ... > b_{3}) >= 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 
@@ -373,7 +373,7 @@ TEST_CASE("1 >= (a_{2} >= ... >= b_{3}) >= 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Greater_Equal);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -390,7 +390,7 @@ TEST_CASE("1 >= (a_{2} >= ... >= b_{3}) >= 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 
@@ -469,7 +469,7 @@ TEST_CASE("1 >= (a_{2} == ... == b_{3}) >= 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Greater_Equal);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -486,7 +486,7 @@ TEST_CASE("1 >= (a_{2} == ... == b_{3}) >= 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 
@@ -565,7 +565,7 @@ TEST_CASE("1 >= (a_{2} != ... != b_{3}) >= 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Greater_Equal);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -582,7 +582,7 @@ TEST_CASE("1 >= (a_{2} != ... != b_{3}) >= 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 

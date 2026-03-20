@@ -39,23 +39,20 @@
 
 using namespace std::literals::string_view_literals;
 
-TEST_CASE("W_{5} >= a_{2} + ... + b_{3} >= W_{5}")
+TEST_CASE("W_{1} >= a_{2} + ... + b_{3} >= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "W", 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -66,64 +63,24 @@ TEST_CASE("W_{5} >= a_{2} + ... + b_{3} >= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(third, "X", 1);
 	}
 }
 
-TEST_CASE("W_{5} >= a_{2} and b_{3} + ... + c_{4} and c_{4} >= W_{5}")
+TEST_CASE("W_{1} >= a_{2} - ... - b_{3} >= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
-	}
-	{
-		const auto& second = children.at(1);
-		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Addition, false
-		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
-	}
-}
-
-TEST_CASE("W_{5} >= a_{2} - ... - b_{3} >= W_{5}")
-{
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	REQUIRE(ale::parser::result_is_matched_rule(res));
-
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
-
-	const auto& children = logical->get_children();
-	{
-		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "W", 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -134,64 +91,24 @@ TEST_CASE("W_{5} >= a_{2} - ... - b_{3} >= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(third, "X", 1);
 	}
 }
 
-TEST_CASE("W_{5} >= a_{2} and b_{3} - ... - c_{4} and c_{4} >= W_{5}")
+TEST_CASE("W_{1} >= a_{2} * ... * b_{3} >= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
-	}
-	{
-		const auto& second = children.at(1);
-		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Subtraction, false
-		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
-	}
-}
-
-TEST_CASE("W_{5} >= a_{2} * ... * b_{3} >= W_{5}")
-{
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	REQUIRE(ale::parser::result_is_matched_rule(res));
-
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
-
-	const auto& children = logical->get_children();
-	{
-		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "W", 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -202,64 +119,24 @@ TEST_CASE("W_{5} >= a_{2} * ... * b_{3} >= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(third, "X", 1);
 	}
 }
 
-TEST_CASE("W_{5} >= a_{2} and b_{3} * ... * c_{4} and c_{4} >= W_{5}")
+TEST_CASE("W_{1} >= a_{2} / ... / b_{3} >= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
-	}
-	{
-		const auto& second = children.at(1);
-		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Multiplication, false
-		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
-	}
-}
-
-TEST_CASE("W_{5} >= a_{2} / ... / b_{3} >= W_{5}")
-{
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	REQUIRE(ale::parser::result_is_matched_rule(res));
-
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
-
-	const auto& children = logical->get_children();
-	{
-		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "W", 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -270,64 +147,24 @@ TEST_CASE("W_{5} >= a_{2} / ... / b_{3} >= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(third, "X", 1);
 	}
 }
 
-TEST_CASE("W_{5} >= a_{2} and b_{3} / ... / c_{4} and c_{4} >= W_{5}")
+TEST_CASE("W_{1} >= a_{2} ^ ... ^ b_{3} >= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
-	}
-	{
-		const auto& second = children.at(1);
-		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Division, false
-		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
-	}
-}
-
-TEST_CASE("W_{5} >= a_{2} ^ ... ^ b_{3} >= W_{5}")
-{
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	REQUIRE(ale::parser::result_is_matched_rule(res));
-
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
-
-	const auto& children = logical->get_children();
-	{
-		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "W", 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -338,64 +175,24 @@ TEST_CASE("W_{5} >= a_{2} ^ ... ^ b_{3} >= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(third, "X", 1);
 	}
 }
 
-TEST_CASE("W_{5} >= a_{2} and b_{3} ^ ... ^ c_{4} and c_{4} >= W_{5}")
+TEST_CASE("W_{1} >= a_{2} % ... % b_{3} >= X_{6}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Equal);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
-	}
-	{
-		const auto& second = children.at(1);
-		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Exponentiation, false
-		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
-	}
-}
-
-TEST_CASE("W_{5} >= a_{2} % ... % b_{3} >= W_{5}")
-{
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	REQUIRE(ale::parser::result_is_matched_rule(res));
-
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
-
-	const auto& children = logical->get_children();
-	{
-		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "W", 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -406,44 +203,7 @@ TEST_CASE("W_{5} >= a_{2} % ... % b_{3} >= W_{5}")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
-	}
-}
-
-TEST_CASE("W_{5} >= a_{2} and b_{3} % ... % c_{4} and c_{4} >= W_{5}")
-{
-	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
-	REQUIRE(ale::parser::result_is_matched_rule(res));
-
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
-
-	const auto& children = logical->get_children();
-	{
-		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(first, types, vals, num_children);
-	}
-	{
-		const auto& second = children.at(1);
-		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Modulus, false
-		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, "W"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(third, "X", 1);
 	}
 }
 

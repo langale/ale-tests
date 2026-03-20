@@ -71,7 +71,7 @@ TEST_CASE("1 < a_{2} < ... < b_{3} < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LT(third, types, vals, num_children);
@@ -85,7 +85,7 @@ TEST_CASE("1 < (a_{2} < ... < b_{3}) < 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -102,7 +102,7 @@ TEST_CASE("1 < (a_{2} < ... < b_{3}) < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 
@@ -167,7 +167,7 @@ TEST_CASE("1 < a_{2} <= ... <= b_{3} < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LT(third, types, vals, num_children);
@@ -181,7 +181,7 @@ TEST_CASE("1 < (a_{2} <= ... <= b_{3}) < 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -198,7 +198,7 @@ TEST_CASE("1 < (a_{2} <= ... <= b_{3}) < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 
@@ -263,7 +263,7 @@ TEST_CASE("1 < a_{2} > ... > b_{3} < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LT(third, types, vals, num_children);
@@ -277,7 +277,7 @@ TEST_CASE("1 < (a_{2} > ... > b_{3}) < 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -294,7 +294,7 @@ TEST_CASE("1 < (a_{2} > ... > b_{3}) < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 
@@ -359,7 +359,7 @@ TEST_CASE("1 < a_{2} >= ... >= b_{3} < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LT(third, types, vals, num_children);
@@ -373,7 +373,7 @@ TEST_CASE("1 < (a_{2} >= ... >= b_{3}) < 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -390,7 +390,7 @@ TEST_CASE("1 < (a_{2} >= ... >= b_{3}) < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 
@@ -455,7 +455,7 @@ TEST_CASE("1 < a_{2} == ... == b_{3} < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LT(third, types, vals, num_children);
@@ -469,7 +469,7 @@ TEST_CASE("1 < (a_{2} == ... == b_{3}) < 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -486,7 +486,7 @@ TEST_CASE("1 < (a_{2} == ... == b_{3}) < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 
@@ -551,7 +551,7 @@ TEST_CASE("1 < a_{2} != ... != b_{3} < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LT(third, types, vals, num_children);
@@ -565,7 +565,7 @@ TEST_CASE("1 < (a_{2} != ... != b_{3}) < 5")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Less_Than);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -582,7 +582,7 @@ TEST_CASE("1 < (a_{2} != ... != b_{3}) < 5")
 	}
 	{
 		const auto& third = children.at(2);
-		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 5);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 5);
 	}
 }
 

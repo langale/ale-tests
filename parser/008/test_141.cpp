@@ -53,9 +53,12 @@ TEST_CASE("1 <= a_{2} + ... + b_{3} >= 4")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{0, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
@@ -63,18 +66,14 @@ TEST_CASE("1 <= a_{2} + ... + b_{3} >= 4")
 		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 4ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
-TEST_CASE("1 <= a_{2} and b_{3} + ... + c_{4} and c_{4} >= 5")
+TEST_CASE("1 <= a_{2} + ... + b_{3} and c_{4} + ... + d_{5} >= 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -87,24 +86,23 @@ TEST_CASE("1 <= a_{2} and b_{3} + ... + c_{4} and c_{4} >= 5")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Addition, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Addition, false
+			"c", {4}, "d", {5}, node_type_e::Arithmetic_Addition, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, 5ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 6ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
@@ -121,9 +119,12 @@ TEST_CASE("1 <= a_{2} - ... - b_{3} >= 4")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Subtraction, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{0, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
@@ -131,18 +132,14 @@ TEST_CASE("1 <= a_{2} - ... - b_{3} >= 4")
 		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Subtraction, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 4ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
-TEST_CASE("1 <= a_{2} and b_{3} - ... - c_{4} and c_{4} >= 5")
+TEST_CASE("1 <= a_{2} - ... - b_{3} and c_{4} - ... - d_{5} >= 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -155,24 +152,23 @@ TEST_CASE("1 <= a_{2} and b_{3} - ... - c_{4} and c_{4} >= 5")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Subtraction, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Subtraction, false
+			"c", {4}, "d", {5}, node_type_e::Arithmetic_Subtraction, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, 5ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 6ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
@@ -189,9 +185,12 @@ TEST_CASE("1 <= a_{2} * ... * b_{3} >= 4")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Multiplication, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{0, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
@@ -199,18 +198,14 @@ TEST_CASE("1 <= a_{2} * ... * b_{3} >= 4")
 		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Multiplication, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 4ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
-TEST_CASE("1 <= a_{2} and b_{3} * ... * c_{4} and c_{4} >= 5")
+TEST_CASE("1 <= a_{2} * ... * b_{3} and c_{4} * ... * d_{5} >= 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -223,24 +218,23 @@ TEST_CASE("1 <= a_{2} and b_{3} * ... * c_{4} and c_{4} >= 5")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Multiplication, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Multiplication, false
+			"c", {4}, "d", {5}, node_type_e::Arithmetic_Multiplication, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, 5ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 6ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
@@ -257,9 +251,12 @@ TEST_CASE("1 <= a_{2} / ... / b_{3} >= 4")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{0, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
@@ -267,18 +264,14 @@ TEST_CASE("1 <= a_{2} / ... / b_{3} >= 4")
 		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 4ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
-TEST_CASE("1 <= a_{2} and b_{3} / ... / c_{4} and c_{4} >= 5")
+TEST_CASE("1 <= a_{2} / ... / b_{3} and c_{4} / ... / d_{5} >= 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -291,24 +284,23 @@ TEST_CASE("1 <= a_{2} and b_{3} / ... / c_{4} and c_{4} >= 5")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Division, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Division, false
+			"c", {4}, "d", {5}, node_type_e::Arithmetic_Division, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, 5ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 6ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
@@ -325,9 +317,12 @@ TEST_CASE("1 <= a_{2} ^ ... ^ b_{3} >= 4")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{0, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
@@ -335,18 +330,14 @@ TEST_CASE("1 <= a_{2} ^ ... ^ b_{3} >= 4")
 		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 4ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
-TEST_CASE("1 <= a_{2} and b_{3} ^ ... ^ c_{4} and c_{4} >= 5")
+TEST_CASE("1 <= a_{2} ^ ... ^ b_{3} and c_{4} ^ ... ^ d_{5} >= 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -359,24 +350,23 @@ TEST_CASE("1 <= a_{2} and b_{3} ^ ... ^ c_{4} and c_{4} >= 5")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Exponentiation, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Exponentiation, false
+			"c", {4}, "d", {5}, node_type_e::Arithmetic_Exponentiation, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, 5ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 6ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
@@ -393,9 +383,12 @@ TEST_CASE("1 <= a_{2} % ... % b_{3} >= 4")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{0, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
@@ -403,18 +396,14 @@ TEST_CASE("1 <= a_{2} % ... % b_{3} >= 4")
 		const auto varseq = make_varseq(
 			"a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 4ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
-TEST_CASE("1 <= a_{2} and b_{3} % ... % c_{4} and c_{4} >= 5")
+TEST_CASE("1 <= a_{2} % ... % b_{3} and c_{4} % ... % d_{5} >= 6")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
@@ -427,24 +416,23 @@ TEST_CASE("1 <= a_{2} and b_{3} % ... % c_{4} and c_{4} >= 5")
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
+		const auto varseq = make_varseq(
+			"a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false
+		);
+		const ValVec vals{1ull, varseq};
+		const StringVec types{uint_type, varseq_type};
+		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_LE(first, types, vals, num_children);
 	}
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Arithmetic_Modulus, false
+			"c", {4}, "d", {5}, node_type_e::Arithmetic_Modulus, false
 		);
-		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
-	}
-	{
-		const auto& third = children.at(2);
-		const ValVec vals{"c"sv, 5ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GE(third, types, vals, num_children);
+		const ValVec vals{varseq, 6ull};
+		const StringVec types{varseq_type, uint_type};
+		const IntVec num_children{0, 0};
+		CHECK_COMPARISON_GE(second, types, vals, num_children);
 	}
 }
 
