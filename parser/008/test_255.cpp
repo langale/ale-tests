@@ -46,16 +46,13 @@ TEST_CASE("W_{5} != a_{2} and ... and b_{3}")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Not_Equal);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_NE(first, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "W", 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -100,16 +97,13 @@ TEST_CASE("W_{5} != a_{2} or ... or b_{3}")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Not_Equal);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_NE(first, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "W", 1);
 	}
 	{
 		const auto& second = children.at(1);

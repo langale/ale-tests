@@ -46,10 +46,10 @@ TEST_CASE("a_{2} and ... and b_{3} <= 4")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
 		const auto varseq = make_varseq(
@@ -59,10 +59,7 @@ TEST_CASE("a_{2} and ... and b_{3} <= 4")
 	}
 	{
 		const auto& second = children.at(1);
-		const ValVec vals{"b"sv, 4ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_LE(second, types, vals, num_children);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 4);
 	}
 }
 
@@ -100,10 +97,10 @@ TEST_CASE("a_{2} or ... or b_{3} <= 4")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
 		const auto varseq = make_varseq(
@@ -113,10 +110,7 @@ TEST_CASE("a_{2} or ... or b_{3} <= 4")
 	}
 	{
 		const auto& second = children.at(1);
-		const ValVec vals{"b"sv, 4ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_LE(second, types, vals, num_children);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 4);
 	}
 }
 

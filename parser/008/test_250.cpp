@@ -46,21 +46,18 @@ TEST_CASE("W_{5} < a_{2} and ... and b_{3}")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
+	DYNAMIC_CAST(logical, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_LT(first, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "W", 1);
 	}
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"a", {2}, "b", {3}, node_type_e::Comparison_Less_Than, false
+			"a", {2}, "b", {3}, node_type_e::Logical_And, false
 		);
 		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
 	}
@@ -87,7 +84,7 @@ TEST_CASE("W_{5} < a_{2} and b_{3} and ... and c_{4}")
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Comparison_Less_Than, false
+			"b", {3}, "c", {4}, node_type_e::Logical_And, false
 		);
 		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
 	}
@@ -100,21 +97,18 @@ TEST_CASE("W_{5} < a_{2} or ... or b_{3}")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
+	DYNAMIC_CAST(logical, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{"W"sv, "a"sv};
-		const StringVec types{subvar_type, subvar_type};
-		const IntVec num_children{1, 1};
-		CHECK_COMPARISON_LT(first, types, vals, num_children);
+		CHECK_SUBSCRIPTED_VARIABLE_NODE(first, "W", 1);
 	}
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"a", {2}, "b", {3}, node_type_e::Comparison_Greater_Than, false
+			"a", {2}, "b", {3}, node_type_e::Logical_Or, false
 		);
 		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
 	}
@@ -141,7 +135,7 @@ TEST_CASE("W_{5} < a_{2} and b_{3} or ... or c_{4}")
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Comparison_Greater_Than, false
+			"b", {3}, "c", {4}, node_type_e::Logical_Or, false
 		);
 		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
 	}
@@ -168,7 +162,7 @@ TEST_CASE("W_{5} < a_{2} and (b_{3} or ... or c_{4})")
 	{
 		const auto& second = children.at(1);
 		const auto varseq = make_varseq(
-			"b", {3}, "c", {4}, node_type_e::Comparison_Greater_Than, false
+			"b", {3}, "c", {4}, node_type_e::Logical_Or, false
 		);
 		CHECK_VARIABLE_SEQUENCE_NODE_1(second, varseq);
 	}

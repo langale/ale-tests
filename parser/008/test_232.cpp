@@ -46,16 +46,13 @@ TEST_CASE("1 > a_{2} and ... and b_{3} > 4")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
-		CHECK_COMPARISON_GT(first, types, vals, num_children);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -66,10 +63,7 @@ TEST_CASE("1 > a_{2} and ... and b_{3} > 4")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GT(third, types, vals, num_children);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 4);
 	}
 }
 
@@ -114,16 +108,13 @@ TEST_CASE("1 > a_{2} or ... or b_{3} > 4")
 
 	MatchedRule m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
+	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
+	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
-	const auto& children = logical->get_children();
+	const auto& children = comp->get_children();
 	{
 		const auto& first = children.at(0);
-		const ValVec vals{1ull, "a"sv};
-		const StringVec types{uint_type, subvar_type};
-		const IntVec num_children{0, 1};
-		CHECK_COMPARISON_GT(first, types, vals, num_children);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
@@ -134,10 +125,7 @@ TEST_CASE("1 > a_{2} or ... or b_{3} > 4")
 	}
 	{
 		const auto& third = children.at(2);
-		const ValVec vals{"b"sv, 4ull};
-		const StringVec types{subvar_type, uint_type};
-		const IntVec num_children{1, 0};
-		CHECK_COMPARISON_GT(third, types, vals, num_children);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(third, 4);
 	}
 }
 
