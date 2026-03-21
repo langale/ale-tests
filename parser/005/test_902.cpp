@@ -39,7 +39,7 @@
 TEST_CASE("a = 1")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -48,7 +48,7 @@ TEST_CASE("a = 1")
 TEST_CASE("a, b = 1")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -57,7 +57,7 @@ TEST_CASE("a, b = 1")
 TEST_CASE("a_{1} = 1")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
@@ -66,7 +66,7 @@ TEST_CASE("a_{1} = 1")
 TEST_CASE("a_{1}, ..., a_{10} = 1")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);

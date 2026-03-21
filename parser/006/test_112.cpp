@@ -42,6 +42,8 @@ TEST_CASE("(a_{2}) * 1")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull};
 	const StringVec types{subvar_type, uint_type};
@@ -55,6 +57,8 @@ TEST_CASE("1 * (a_{2})")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv};
 	const StringVec types{uint_type, subvar_type};
@@ -70,6 +74,8 @@ TEST_CASE("(a_{3} * 1) * 2")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull, 2ull};
 	const StringVec types{subvar_type, uint_type, uint_type};
@@ -83,6 +89,8 @@ TEST_CASE("1 * (a_{3} * 2)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, 2ull};
 	const StringVec types{uint_type, subvar_type, uint_type};
@@ -96,6 +104,8 @@ TEST_CASE("(1 * 2) * a_{3}")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, 2ull, "a"sv};
 	const StringVec types{uint_type, uint_type, subvar_type};
@@ -111,6 +121,8 @@ TEST_CASE("(a_{4} * 1) * 2 * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull, 2ull, 3ull};
 	const StringVec types{subvar_type, uint_type, uint_type, uint_type};
@@ -124,6 +136,8 @@ TEST_CASE("(1 * a_{4} * 2) * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, 2ull, 3ull};
 	const StringVec types{uint_type, subvar_type, uint_type, uint_type};
@@ -137,6 +151,8 @@ TEST_CASE("1 * (2 * a_{4}) * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, 2ull, "a"sv, 3ull};
 	const StringVec types{uint_type, uint_type, subvar_type, uint_type};
@@ -150,6 +166,8 @@ TEST_CASE("1 * 2 * (3 * a_{4})")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, 2ull, 3ull, "a"sv};
 	const StringVec types{uint_type, uint_type, uint_type, subvar_type};
@@ -165,6 +183,8 @@ TEST_CASE("(a_{2} * 1) * b_{4} * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull, "b"sv, 3ull};
 	const StringVec types{subvar_type, uint_type, subvar_type, uint_type};
@@ -178,6 +198,8 @@ TEST_CASE("1 * (a_{2} * b_{4}) * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, "b"sv, 3ull};
 	const StringVec types{uint_type, subvar_type, subvar_type, uint_type};
@@ -191,6 +213,8 @@ TEST_CASE("1 * b_{2} * (a_{4} * 3)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "b"sv, "a"sv, 3ull};
 	const StringVec types{uint_type, subvar_type, subvar_type, uint_type};
@@ -204,6 +228,8 @@ TEST_CASE("1 * (b_{2} * 3) * a_{4}")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "b"sv, 3ull, "a"sv};
 	const StringVec types{uint_type, subvar_type, uint_type, subvar_type};
@@ -219,6 +245,8 @@ TEST_CASE("(a_{1}_{2} * 3) * 4")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 3ull, 4ull};
 	const StringVec types{subvar_type, uint_type, uint_type};
@@ -232,6 +260,8 @@ TEST_CASE("1 * (a_{2}_{3} * 4)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, 4ull};
 	const StringVec types{uint_type, subvar_type, uint_type};
@@ -245,6 +275,8 @@ TEST_CASE("1 * (2 * a_{3}_{4})")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, 2ull, "a"sv};
 	const StringVec types{uint_type, uint_type, subvar_type};
@@ -260,6 +292,8 @@ TEST_CASE("a_{8}_{9} * (1 * b_{2}) * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull, "b"sv, 3ull};
 	const StringVec types{subvar_type, uint_type, subvar_type, uint_type};
@@ -273,6 +307,8 @@ TEST_CASE("(1 * a_{8}_{9}) * b_{2} * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, "b"sv, 3ull};
 	const StringVec types{uint_type, subvar_type, subvar_type, uint_type};
@@ -286,6 +322,8 @@ TEST_CASE("1 * (b_{2} * a_{8}_{9}) * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "b"sv, "a"sv, 3ull};
 	const StringVec types{uint_type, subvar_type, subvar_type, uint_type};
@@ -299,6 +337,8 @@ TEST_CASE("(1 * b_{2}) * (3 * a_{8}_{9})")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "b"sv, 3ull, "a"sv};
 	const StringVec types{uint_type, subvar_type, uint_type, subvar_type};

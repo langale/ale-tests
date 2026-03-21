@@ -40,6 +40,8 @@ TEST_CASE("1 - 2")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2};
 	CHECK_SUBTRACTION(m.node, types_uint_2, values);
@@ -51,6 +53,8 @@ TEST_CASE("(1 - 2)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2};
 	CHECK_SUBTRACTION(m.node, types_uint_2, values);
@@ -62,6 +66,8 @@ TEST_CASE("(1 - 2 - 3)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3};
 	CHECK_SUBTRACTION(m.node, types_uint_3, values);
@@ -73,6 +79,8 @@ TEST_CASE("(1 - 2) - 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 2);
@@ -95,6 +103,8 @@ TEST_CASE("1 - (2) - 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
 	const IntVec values{1, 2, 3};
@@ -107,6 +117,8 @@ TEST_CASE("1 - (2 - 3)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 2);
@@ -129,6 +141,8 @@ TEST_CASE("(1 - 2) - (3 - 4)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 2);
@@ -152,6 +166,8 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 2);
@@ -175,6 +191,8 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - 6")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 3);
@@ -202,6 +220,8 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - 6 - 7")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 4);
@@ -233,6 +253,8 @@ TEST_CASE("(1 - 2) - (3 - 4 - 5) - (6 - 7)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(n, ale::ast::ArithmeticSubtractionNode, m.node);
 	CHECK_EQ(n->get_num_children(), 3);

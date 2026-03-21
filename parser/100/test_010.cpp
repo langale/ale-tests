@@ -42,6 +42,8 @@ TEST_CASE("{ const a: u32 = 1; }")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	constexpr TypesArray ts{node_type_e::Declaration_Const};
 	CHECK_TYPES_INSTRUCTION_BLOCK_NODE(m.node, ts);
@@ -53,6 +55,8 @@ TEST_CASE("{ const a: u32 = 1; const b: u32 = 2; }")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	constexpr TypesArray ts{
 		node_type_e::Declaration_Const, node_type_e::Declaration_Const
@@ -66,6 +70,8 @@ TEST_CASE("{ const a: u32 = 1; const b: u32 = 2; const c: u32 = 3; }")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	constexpr TypesArray ts{
 		node_type_e::Declaration_Const,

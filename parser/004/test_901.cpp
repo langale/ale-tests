@@ -39,7 +39,7 @@
 TEST_CASE("let a = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Colon);
@@ -48,7 +48,7 @@ TEST_CASE("let a = 1;")
 TEST_CASE("let a: = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
@@ -58,7 +58,7 @@ TEST_CASE("let a: = 1;")
 TEST_CASE("let a_{1} = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Colon);
@@ -67,7 +67,7 @@ TEST_CASE("let a_{1} = 1;")
 TEST_CASE("let a_{1}, ..., a_{10}: = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
@@ -77,7 +77,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: = 1;")
 TEST_CASE("const a = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Colon);
@@ -86,7 +86,7 @@ TEST_CASE("const a = 1;")
 TEST_CASE("const a: = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
@@ -96,7 +96,7 @@ TEST_CASE("const a: = 1;")
 TEST_CASE("const a_{1} = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Colon);
@@ -105,7 +105,7 @@ TEST_CASE("const a_{1} = 1;")
 TEST_CASE("const a_{1}: = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
@@ -114,7 +114,7 @@ TEST_CASE("const a_{1}: = 1;")
 TEST_CASE("const a, b_{1}, ..., b_{10}, : u64 = 1;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
@@ -124,7 +124,7 @@ TEST_CASE("const a, b_{1}, ..., b_{10}, : u64 = 1;")
 TEST_CASE("declare a;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Colon);
@@ -133,7 +133,7 @@ TEST_CASE("declare a;")
 TEST_CASE("declare a: ;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
@@ -143,7 +143,7 @@ TEST_CASE("declare a: ;")
 TEST_CASE("declare a_{1};")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Colon);
@@ -152,7 +152,7 @@ TEST_CASE("declare a_{1};")
 TEST_CASE("declare a_{1}: ;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);
@@ -161,7 +161,7 @@ TEST_CASE("declare a_{1}: ;")
 TEST_CASE("declare a_{1}, ..., a_{10}: ;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Expected_Identifier);

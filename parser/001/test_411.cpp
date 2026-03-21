@@ -46,7 +46,9 @@ TEST_CASE("10 < 100 > 5 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -74,7 +76,9 @@ TEST_CASE("10 < 100 and 101 > 5 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -102,7 +106,9 @@ TEST_CASE("10 < 100 > 5 and 6 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -130,7 +136,9 @@ TEST_CASE("10 < 100 and 101 > 5 and 6 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -160,7 +168,9 @@ TEST_CASE("10 < 100 > 5 < 10 < 20")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -188,7 +198,9 @@ TEST_CASE("10 < 100 and 101 > 5 < 10 < 20")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -216,7 +228,9 @@ TEST_CASE("10 < 100 > 5 and 6 < 10 < 20")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -244,7 +258,9 @@ TEST_CASE("10 < 100 and 101 > 5 and 6 < 10 < 20")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -274,7 +290,9 @@ TEST_CASE("10 < 70 < 100 > 5 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -302,7 +320,9 @@ TEST_CASE("10 < 70 < 100 and 101 > 5 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -330,7 +350,9 @@ TEST_CASE("10 < 70 < 100 > 5 and 6 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -358,7 +380,9 @@ TEST_CASE("10 < 70 < 100 and 101 > 5 and 6 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -388,7 +412,9 @@ TEST_CASE("10 < 100 > 70 > 5 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -416,7 +442,9 @@ TEST_CASE("10 < 100 and 101 > 70 > 5 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -444,7 +472,9 @@ TEST_CASE("10 < 100 > 70 > 5 and 6 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -472,7 +502,9 @@ TEST_CASE("10 < 100 and 101 > 70 > 5 and 6 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -502,7 +534,9 @@ TEST_CASE("10 < 40 < 100 > 70 > 5 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -530,7 +564,9 @@ TEST_CASE("10 < 40 < 100 and 101 > 70 > 5 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -558,7 +594,9 @@ TEST_CASE("10 < 40 < 100 > 70 > 5 and 6 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -586,7 +624,9 @@ TEST_CASE("10 < 40 < 100 and 101 > 70 > 5 and 6 < 10")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -616,7 +656,9 @@ TEST_CASE("10 < 40 < 100 > 70 > 5 < 10 < 40")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -644,7 +686,9 @@ TEST_CASE("10 < 40 < 100 and 101 > 70 > 5 < 10 < 40")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -672,7 +716,9 @@ TEST_CASE("10 < 40 < 100 > 70 > 5 and 6 < 10 < 40")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
@@ -700,7 +746,9 @@ TEST_CASE("10 < 40 < 100 and 101 > 70 > 5 and 6 < 10 < 40")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);

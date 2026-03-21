@@ -45,6 +45,8 @@ TEST_CASE("a, b, c = 1;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
@@ -77,6 +79,8 @@ TEST_CASE("a_{1}, b_{2}, c_{3} = 4;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
@@ -109,6 +113,8 @@ TEST_CASE("a_{1}_{2}, b_{3}_{4}, c_{5}_{6} = 7;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
@@ -141,6 +147,8 @@ TEST_CASE("a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9} = 10;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
@@ -173,6 +181,8 @@ TEST_CASE("a, b, c = -1;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
@@ -201,6 +211,8 @@ TEST_CASE("a_{1}, b_{2}, c_{3} = -4;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
@@ -229,6 +241,8 @@ TEST_CASE("a_{1}_{2}, b_{3}_{4}, c_{5}_{6} = -7;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
@@ -257,6 +271,8 @@ TEST_CASE("a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9} = -10;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);

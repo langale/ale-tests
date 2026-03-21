@@ -43,6 +43,8 @@ TEST_CASE("1 % (a_{2} % ... % b_{3}) % c")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto varseq =
 		make_varseq("a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false);
@@ -59,6 +61,8 @@ TEST_CASE("1 % (a_{2} % ... % b_{3} % c)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, m.node);
 	CHECK_EQ(modulus->get_num_children(), 2);
@@ -87,6 +91,8 @@ TEST_CASE("(1 % a_{2} % ... % b_{3}) % c")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, m.node);
 	CHECK_EQ(modulus->get_num_children(), 2);
@@ -114,6 +120,8 @@ TEST_CASE("(a_{2} % ... % b_{3}) % c % 1")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto varseq =
 		make_varseq("a", {2}, "b", {3}, node_type_e::Arithmetic_Modulus, false);
@@ -130,6 +138,8 @@ TEST_CASE("(a_{2} % ... % b_{3} % c) % 1")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, m.node);
 	CHECK_EQ(modulus->get_num_children(), 2);
@@ -157,6 +167,8 @@ TEST_CASE("a_{2} % ... % b_{3} % (c % 1)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, m.node);
 	CHECK_EQ(modulus->get_num_children(), 2);
@@ -186,6 +198,8 @@ TEST_CASE(
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, m.node);
 	CHECK_EQ(modulus->get_num_children(), 2);
@@ -219,6 +233,8 @@ TEST_CASE(
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, m.node);
 	CHECK_EQ(modulus->get_num_children(), 2);
@@ -253,6 +269,8 @@ TEST_CASE(
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, m.node);
 	CHECK_EQ(modulus->get_num_children(), 2);
@@ -299,6 +317,8 @@ TEST_CASE(
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	DYNAMIC_CAST(modulus, ale::ast::ArithmeticModulusNode, m.node);
 	CHECK_EQ(modulus->get_num_children(), 2);

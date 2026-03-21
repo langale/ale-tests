@@ -46,6 +46,8 @@ TEST_CASE("a_{1}, ..., a_{10} = 1;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
@@ -80,6 +82,8 @@ TEST_CASE("a_{1}, ..., a_{10} = -1;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
 
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);

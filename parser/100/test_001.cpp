@@ -42,6 +42,8 @@ TEST_CASE("{ let a: u32 = 1; a = 4; }")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	constexpr TypesArray ts{
 		node_type_e::Declaration_Let, node_type_e::Assignation
@@ -55,6 +57,8 @@ TEST_CASE("{ let a: u32 = 1; a = 5; let b: u32 = 2; b = 3; }")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	constexpr TypesArray ts{
 		node_type_e::Declaration_Let,
@@ -71,6 +75,8 @@ TEST_CASE("{ let a: u32 = 1; b = 5; let b: u32 = 2; a = 3; }")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	constexpr TypesArray ts{
 		node_type_e::Declaration_Let,
@@ -87,6 +93,8 @@ TEST_CASE("{ let a: u32 = 1; let b: u32 = 2; a = 3; b = 5; }")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	constexpr TypesArray ts{
 		node_type_e::Declaration_Let,

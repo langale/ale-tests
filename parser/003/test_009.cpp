@@ -43,7 +43,9 @@ TEST_CASE("a_{1} == ... == a_{10}")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_sequence);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(n, ale::ast::SequenceNode, m.node);
@@ -71,7 +73,9 @@ TEST_CASE("a_{1} == ... == b_{10}")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_sequence);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Sequence);
 
 	DYNAMIC_CAST(n, ale::ast::SequenceNode, m.node);

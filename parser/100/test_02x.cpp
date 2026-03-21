@@ -39,7 +39,7 @@ using namespace std::literals::string_view_literals;
 TEST_CASE("{ declare a: u32;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_instruction_block);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 
@@ -50,7 +50,7 @@ TEST_CASE("{ declare a: u32;")
 TEST_CASE("{ declare a: u32; a = 1 }")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_instruction_block);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 
@@ -61,7 +61,7 @@ TEST_CASE("{ declare a: u32; a = 1 }")
 TEST_CASE("{ declare a: u32; a = ; }")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_instruction_block);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 

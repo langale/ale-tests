@@ -44,6 +44,8 @@ TEST_CASE("const a: u64 = 1;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Const);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationConstNode, m.node);
@@ -75,6 +77,8 @@ TEST_CASE("const a_{1}: u32 = 2;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Const);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationConstNode, m.node);
@@ -107,6 +111,8 @@ TEST_CASE("const a_{1}_{2}: u16 = 3;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Const);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationConstNode, m.node);
@@ -139,6 +145,8 @@ TEST_CASE("const a_{1}_{2}_{3}: u8 = 4;")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Const);
 
 	DYNAMIC_CAST(n, ale::ast::DeclarationConstNode, m.node);

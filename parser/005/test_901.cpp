@@ -39,7 +39,7 @@
 TEST_CASE("a = ;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 	
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Semicolon);
@@ -48,7 +48,7 @@ TEST_CASE("a = ;")
 TEST_CASE("a, b = ;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Semicolon);
@@ -57,7 +57,7 @@ TEST_CASE("a, b = ;")
 TEST_CASE("a_{1} = ;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Semicolon);
@@ -66,7 +66,7 @@ TEST_CASE("a_{1} = ;")
 TEST_CASE("a_{1}, ..., a_{10} = ;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_assignation);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Semicolon);

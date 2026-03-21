@@ -48,7 +48,9 @@ TEST_CASE("Comparison > (1)")
 	{
 		auto res = ale::parser::parse_boolean_expression(v, 0);
 		REQUIRE(ale::parser::result_is_matched_rule(res));
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		auto m = std::move(std::get<MatchedRule>(res));
+		REQUIRE_NE(m.node, nullptr);
+		REQUIRE_EQ(m.next_token, v.size());
 		const IntVec values{1, 2};
 		CHECK_COMPARISON_GT(m.node, types_uint_2, values);
 	}
@@ -60,7 +62,9 @@ TEST_CASE("Comparison > (1)")
 	{
 		auto res = ale::parser::parse_boolean_expression(v, 0);
 		REQUIRE(ale::parser::result_is_matched_rule(res));
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		auto m = std::move(std::get<MatchedRule>(res));
+		REQUIRE_NE(m.node, nullptr);
+		REQUIRE_EQ(m.next_token, v.size());
 		const IntVec values{1, 2, 3};
 		CHECK_COMPARISON_GT(m.node, types_uint_3, values);
 	}
@@ -72,7 +76,9 @@ TEST_CASE("Comparison > (1)")
 	{
 		auto res = ale::parser::parse_boolean_expression(v, 0);
 		REQUIRE(ale::parser::result_is_matched_rule(res));
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
+		auto m = std::move(std::get<MatchedRule>(res));
+		REQUIRE_NE(m.node, nullptr);
+		REQUIRE_EQ(m.next_token, v.size());
 		const IntVec values{1, 2, 3, 4};
 		CHECK_COMPARISON_GT(m.node, types_uint_4, values);
 	}

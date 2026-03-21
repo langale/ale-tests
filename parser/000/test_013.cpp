@@ -40,6 +40,8 @@ TEST_CASE("(1)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(m.node, 1);
 }
 
@@ -49,6 +51,8 @@ TEST_CASE("(1 * 2)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2};
 	CHECK_MULTIPLICATION(m.node, types_uint_2, values);
@@ -60,6 +64,8 @@ TEST_CASE("(1 * (2 * 3))")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3};
 	CHECK_MULTIPLICATION(m.node, types_uint_3, values);
@@ -71,6 +77,8 @@ TEST_CASE("1 * (2 * 3)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3};
 	CHECK_MULTIPLICATION(m.node, types_uint_3, values);
@@ -82,6 +90,8 @@ TEST_CASE("(1 * 2) * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3};
 	CHECK_MULTIPLICATION(m.node, types_uint_3, values);
@@ -93,6 +103,8 @@ TEST_CASE("(1 * 2) * 3 * 4")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4};
 	CHECK_MULTIPLICATION(m.node, types_uint_4, values);
@@ -104,6 +116,8 @@ TEST_CASE("(1 * 2) * (3 * 4)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4};
 	CHECK_MULTIPLICATION(m.node, types_uint_4, values);
@@ -115,6 +129,8 @@ TEST_CASE("1 * 2 * 3 * 4")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4};
 	CHECK_MULTIPLICATION(m.node, types_uint_4, values);
@@ -126,6 +142,8 @@ TEST_CASE("1 * (2 * 3) * 4")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4};
 	CHECK_MULTIPLICATION(m.node, types_uint_4, values);
@@ -137,6 +155,8 @@ TEST_CASE("(1 * (2 * 3) * 4)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4};
 	CHECK_MULTIPLICATION(m.node, types_uint_4, values);
@@ -148,6 +168,8 @@ TEST_CASE("1 * (2 * 3) * 4 * (5 * 6 * 7 * 8)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
 	CHECK_MULTIPLICATION(m.node, types_uint_8, values);
@@ -159,6 +181,8 @@ TEST_CASE("1 * (2 * 3) * 4 * (5 * 6) * (7 * 8)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
 	CHECK_MULTIPLICATION(m.node, types_uint_8, values);
@@ -170,6 +194,8 @@ TEST_CASE("1 * (2 * 3) * 4 * ((5 * 6) * (7 * 8))")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
 	CHECK_MULTIPLICATION(m.node, types_uint_8, values);
@@ -181,6 +207,8 @@ TEST_CASE("1 * ((2 * 3) * 4) * ((5 * 6) * (7 * 8))")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
 	CHECK_MULTIPLICATION(m.node, types_uint_8, values);
@@ -192,6 +220,8 @@ TEST_CASE("(1 * (2 * 3) * 4) * ((5 * 6) * (7 * 8))")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
 	CHECK_MULTIPLICATION(m.node, types_uint_8, values);
@@ -203,6 +233,8 @@ TEST_CASE("((1 * (2 * 3) * 4) * ((5 * 6) * (7 * 8)))")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const IntVec values{1, 2, 3, 4, 5, 6, 7, 8};
 	CHECK_MULTIPLICATION(m.node, types_uint_8, values);

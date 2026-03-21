@@ -41,9 +41,9 @@ TEST_CASE("(true)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_NE(m.node, nullptr);
-	CHECK_EQ(m.next_token, 3);
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	CHECK_TRUE_NODE(m.node);
 }
@@ -53,9 +53,9 @@ TEST_CASE("(false)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_NE(m.node, nullptr);
-	CHECK_EQ(m.next_token, 3);
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	CHECK_FALSE_NODE(m.node);
 }

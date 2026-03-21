@@ -42,7 +42,9 @@ TEST_CASE("(not false)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	CHECK_UNARY_NODE(m.node, ale::ast::NegationNode, bool_type, false);
 }
@@ -52,7 +54,9 @@ TEST_CASE("(not not false)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negation);
 	DYNAMIC_CAST(neg, ale::ast::NegationNode, m.node);
@@ -67,7 +71,9 @@ TEST_CASE("(not 1)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	CHECK_UNARY_NODE(m.node, ale::ast::NegationNode, uint_type, true);
 }
@@ -77,7 +83,9 @@ TEST_CASE("(not not 2)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negation);
 	DYNAMIC_CAST(neg, ale::ast::NegationNode, m.node);

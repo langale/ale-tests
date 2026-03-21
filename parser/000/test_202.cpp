@@ -41,7 +41,9 @@ TEST_CASE("-2 * 6")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
 	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
@@ -68,7 +70,9 @@ TEST_CASE("-(2 * 6)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
 	REQUIRE_EQ(n->get_node_type(), node_type_e::Negative);
@@ -85,7 +89,9 @@ TEST_CASE("+2 * 6")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
 	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
@@ -112,7 +118,9 @@ TEST_CASE("+(2 * 6)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
 	REQUIRE_EQ(n->get_node_type(), node_type_e::Positive);

@@ -42,6 +42,8 @@ TEST_CASE("a - 1 - b_{2}")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull, "b"sv};
 	const StringVec types{var_type, uint_type, subvar_type};
@@ -55,6 +57,8 @@ TEST_CASE("b_{2} - 1 - a")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"b"sv, 1ull, "a"sv};
 	const StringVec types{subvar_type, uint_type, var_type};
@@ -70,6 +74,8 @@ TEST_CASE("a - 1 - 2 - b_{3}")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull, 2ull, "b"sv};
 	const StringVec types{var_type, uint_type, uint_type, subvar_type};
@@ -83,6 +89,8 @@ TEST_CASE("1 - a - 2 - b_{3}")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, 2ull, "b"sv};
 	const StringVec types{uint_type, var_type, uint_type, subvar_type};
@@ -96,6 +104,8 @@ TEST_CASE("1 - 2 - a - b_{3}")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, 2ull, "a"sv, "b"sv};
 	const StringVec types{uint_type, uint_type, var_type, subvar_type};
@@ -111,6 +121,8 @@ TEST_CASE("a - 1 - b_{3} - c_{5}_{6}")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull, "b"sv, "c"sv};
 	const StringVec types{var_type, uint_type, subvar_type, subvar_type};
@@ -124,6 +136,8 @@ TEST_CASE("1 - a - c_{5}_{6} - b_{3}")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, "c"sv, "b"sv};
 	const StringVec types{uint_type, var_type, subvar_type, subvar_type};
@@ -137,6 +151,8 @@ TEST_CASE("1 - c_{5}_{6} - a - b_{3}")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "c"sv, "a"sv, "b"sv};
 	const StringVec types{uint_type, subvar_type, var_type, subvar_type};
@@ -150,6 +166,8 @@ TEST_CASE("c_{5}_{6} - 2 - b_{3} - a")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"c"sv, 2ull, "b"sv, "a"sv};
 	const StringVec types{subvar_type, uint_type, subvar_type, var_type};

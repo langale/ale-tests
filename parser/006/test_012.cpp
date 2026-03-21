@@ -42,6 +42,8 @@ TEST_CASE("1 * (a)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv};
 	const StringVec types{uint_type, var_type};
@@ -57,6 +59,8 @@ TEST_CASE("(1 * a) * 2")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, 2ull};
 	const StringVec types{uint_type, var_type, uint_type};
@@ -70,6 +74,8 @@ TEST_CASE("1 * (a * 2)")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, 2ull};
 	const StringVec types{uint_type, var_type, uint_type};
@@ -85,6 +91,8 @@ TEST_CASE("(a * 1) * 2 * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull, 2ull, 3ull};
 	const StringVec types{var_type, uint_type, uint_type, uint_type};
@@ -98,6 +106,8 @@ TEST_CASE("1 * (a * 2) * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, 2ull, 3ull};
 	const StringVec types{uint_type, var_type, uint_type, uint_type};
@@ -113,6 +123,8 @@ TEST_CASE("(a * 1 * b) * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull, "b"sv, 3ull};
 	const StringVec types{var_type, uint_type, var_type, uint_type};
@@ -126,6 +138,8 @@ TEST_CASE("1 * (a * b) * 3")
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
 	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv, "b"sv, 3ull};
 	const StringVec types{uint_type, var_type, var_type, uint_type};

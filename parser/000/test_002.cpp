@@ -47,7 +47,7 @@ TEST_CASE("Subtraction of literals (1)")
 	SUBCASE("1-")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
+		REQUIRE(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_2);
@@ -60,8 +60,9 @@ TEST_CASE("Subtraction of literals (1)")
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
 		REQUIRE(ale::parser::result_is_matched_rule(res));
 
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.next_token, 3);
+		auto m = std::move(std::get<MatchedRule>(res));
+		REQUIRE_NE(m.node, nullptr);
+		REQUIRE_EQ(m.next_token, v.size());
 		REQUIRE_EQ(
 			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
 		);
@@ -76,7 +77,7 @@ TEST_CASE("Subtraction of literals (1)")
 	SUBCASE("1-1-")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
+		REQUIRE(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_2);
@@ -89,8 +90,9 @@ TEST_CASE("Subtraction of literals (1)")
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
 		REQUIRE(ale::parser::result_is_matched_rule(res));
 
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.next_token, 5);
+		auto m = std::move(std::get<MatchedRule>(res));
+		REQUIRE_NE(m.node, nullptr);
+		REQUIRE_EQ(m.next_token, v.size());
 		REQUIRE_EQ(
 			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
 		);
@@ -105,7 +107,7 @@ TEST_CASE("Subtraction of literals (1)")
 	SUBCASE("1-1-1-")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
+		REQUIRE(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_2);
@@ -118,8 +120,9 @@ TEST_CASE("Subtraction of literals (1)")
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
 		REQUIRE(ale::parser::result_is_matched_rule(res));
 
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.next_token, 7);
+		auto m = std::move(std::get<MatchedRule>(res));
+		REQUIRE_NE(m.node, nullptr);
+		REQUIRE_EQ(m.next_token, v.size());
 		REQUIRE_EQ(
 			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
 		);
@@ -146,8 +149,9 @@ TEST_CASE("Subtraction of literals (2)")
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
 		REQUIRE(ale::parser::result_is_matched_rule(res));
 
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.next_token, 7);
+		auto m = std::move(std::get<MatchedRule>(res));
+		REQUIRE_NE(m.node, nullptr);
+		REQUIRE_EQ(m.next_token, v.size());
 		REQUIRE_EQ(
 			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
 		);
@@ -176,8 +180,9 @@ TEST_CASE("Subtraction of literals (2)")
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
 		REQUIRE(ale::parser::result_is_matched_rule(res));
 
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.next_token, 9);
+		auto m = std::move(std::get<MatchedRule>(res));
+		REQUIRE_NE(m.node, nullptr);
+		REQUIRE_EQ(m.next_token, v.size());
 		REQUIRE_EQ(
 			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
 		);
@@ -207,7 +212,7 @@ TEST_CASE("Subtraction of literals (2)")
 	SUBCASE("1 - (2 - 3) - 4 - ")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
+		REQUIRE(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_2);
@@ -218,7 +223,7 @@ TEST_CASE("Subtraction of literals (2)")
 	SUBCASE("1 - (2 - 3) - 4 - (")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
+		REQUIRE(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Boolean_1);
@@ -229,7 +234,7 @@ TEST_CASE("Subtraction of literals (2)")
 	SUBCASE("1 - (2 - 3) - 4 - (5")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
+		REQUIRE(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_4);
@@ -240,7 +245,7 @@ TEST_CASE("Subtraction of literals (2)")
 	SUBCASE("1 - (2 - 3) - 4 - (5 - ")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
+		REQUIRE(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_2);
@@ -251,7 +256,7 @@ TEST_CASE("Subtraction of literals (2)")
 	SUBCASE("1 - (2 - 3) - 4 - (5 - 6")
 	{
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
-		CHECK(ale::parser::result_is_match_error(res));
+		REQUIRE(ale::parser::result_is_match_error(res));
 		const MatchError err = std::get<MatchError>(res);
 		CHECK_EQ(err.errors.front(), error_e::Unexpected_End_Of_Program);
 		CHECK_EQ(err.rules.front(), rule_e::Parse_Expression_Arithmetic_4);
@@ -264,8 +269,9 @@ TEST_CASE("Subtraction of literals (2)")
 		auto res = ale::parser::parse_arithmetic_expression(v, 0);
 		REQUIRE(ale::parser::result_is_matched_rule(res));
 
-		MatchedRule m = std::move(std::get<MatchedRule>(res));
-		CHECK_EQ(m.next_token, 15);
+		auto m = std::move(std::get<MatchedRule>(res));
+		REQUIRE_NE(m.node, nullptr);
+		REQUIRE_EQ(m.next_token, v.size());
 		REQUIRE_EQ(
 			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
 		);
@@ -301,8 +307,9 @@ TEST_CASE("+(1 - 2)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.next_token, 6);
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Positive);
 
 	DYNAMIC_CAST(positive, ale::ast::PositiveNode, m.node);
@@ -322,8 +329,9 @@ TEST_CASE("-(1 - 2)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.next_token, 6);
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negative);
 
 	DYNAMIC_CAST(negative, ale::ast::NegativeNode, m.node);
@@ -343,8 +351,9 @@ TEST_CASE("1 - - 2")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
-	CHECK_EQ(m.next_token, 4);
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
 	auto subtraction =

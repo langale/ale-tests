@@ -44,7 +44,9 @@ TEST_CASE("(1 <= a)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv};
 	const StringVec types{uint_type, var_type};
@@ -57,7 +59,9 @@ TEST_CASE("(a <= 1)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull};
 	const StringVec types{var_type, uint_type};
@@ -70,7 +74,9 @@ TEST_CASE("(a <= 1) <= 2")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -95,7 +101,9 @@ TEST_CASE("a <= (1 <= 2)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -120,7 +128,9 @@ TEST_CASE("(1 <= a) <= 2")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -145,7 +155,9 @@ TEST_CASE("1 <= (a <= 2)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -170,7 +182,9 @@ TEST_CASE("(1 <= 2) <= a")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -195,7 +209,9 @@ TEST_CASE("1 <= (2 <= a)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -222,7 +238,9 @@ TEST_CASE("(1 <= a_{2})")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv};
 	const StringVec types{uint_type, subvar_type};
@@ -235,7 +253,9 @@ TEST_CASE("(a_{2} <= 1)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull};
 	const StringVec types{subvar_type, uint_type};
@@ -248,7 +268,9 @@ TEST_CASE("(a_{3} <= 1) <= 2")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -273,7 +295,9 @@ TEST_CASE("a_{3} <= (1 <= 2)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -298,7 +322,9 @@ TEST_CASE("(1 <= a_{3}) <= 2")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -323,7 +349,9 @@ TEST_CASE("1 <= (a_{3} <= 2)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -348,7 +376,9 @@ TEST_CASE("(1 <= 2) <= a_{3}")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -373,7 +403,9 @@ TEST_CASE("1 <= (2 <= a_{3})")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -400,7 +432,9 @@ TEST_CASE("(1 <= a_{2}_{3})")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{1ull, "a"sv};
 	const StringVec types{uint_type, subvar_type};
@@ -413,7 +447,9 @@ TEST_CASE("(a_{2}_{3} <= 1)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const ValVec vals{"a"sv, 1ull};
 	const StringVec types{subvar_type, uint_type};
@@ -426,7 +462,9 @@ TEST_CASE("(a_{3}_{4} <= 1) <= 2")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -451,7 +489,9 @@ TEST_CASE("a_{3}_{4} <= (1 <= 2)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -476,7 +516,9 @@ TEST_CASE("(1 <= a_{3}_{4}) <= 2")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -501,7 +543,9 @@ TEST_CASE("1 <= (a_{3}_{4} <= 2)")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -526,7 +570,9 @@ TEST_CASE("(1 <= 2) <= a_{3}_{4}")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
@@ -551,7 +597,9 @@ TEST_CASE("1 <= (2 <= a_{3}_{4})")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);

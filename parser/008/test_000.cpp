@@ -42,7 +42,9 @@ TEST_CASE("a_{1} < ... < b_{2}")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Comparison_Less_Than, false
@@ -55,7 +57,9 @@ TEST_CASE("a_{1} <= ... <= b_{2}")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Comparison_Less_Equal, false
@@ -68,7 +72,9 @@ TEST_CASE("a_{1} > ... > b_{2}")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Comparison_Greater_Than, false
@@ -81,7 +87,9 @@ TEST_CASE("a_{1} >= ... >= b_{2}")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Comparison_Greater_Equal, false
@@ -94,7 +102,9 @@ TEST_CASE("a_{1} == ... == b_{2}")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto varseq =
 		make_varseq("a", {2}, "b", {3}, node_type_e::Comparison_Equal, false);
@@ -106,7 +116,9 @@ TEST_CASE("a_{1} != ... != b_{2}")
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
 	REQUIRE(ale::parser::result_is_matched_rule(res));
 
-	MatchedRule m = std::move(std::get<MatchedRule>(res));
+	auto m = std::move(std::get<MatchedRule>(res));
+	REQUIRE_NE(m.node, nullptr);
+	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto varseq = make_varseq(
 		"a", {2}, "b", {3}, node_type_e::Comparison_Not_Equal, false

@@ -36,7 +36,7 @@
 TEST_CASE("2 + ) 3")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
@@ -46,7 +46,7 @@ TEST_CASE("2 + ) 3")
 TEST_CASE("2 - ) 3")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
@@ -56,7 +56,7 @@ TEST_CASE("2 - ) 3")
 TEST_CASE("2 * ) 3")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
@@ -66,7 +66,7 @@ TEST_CASE("2 * ) 3")
 TEST_CASE("2 / ) 3")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
@@ -76,7 +76,7 @@ TEST_CASE("2 / ) 3")
 TEST_CASE("2 ^ ) 3")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);
@@ -86,7 +86,7 @@ TEST_CASE("2 ^ ) 3")
 TEST_CASE("2 % ) 3")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_arithmetic_expression);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	const MatchError err = std::get<MatchError>(res);
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Parenthesis_Right);

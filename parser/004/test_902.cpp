@@ -39,7 +39,7 @@
 TEST_CASE("let a: u64 =;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Semicolon);
@@ -48,7 +48,7 @@ TEST_CASE("let a: u64 =;")
 TEST_CASE("let a_{1}: u64 =;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Semicolon);
@@ -57,7 +57,7 @@ TEST_CASE("let a_{1}: u64 =;")
 TEST_CASE("let a_{1}, ..., a_{10}: u64 =;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Semicolon);
@@ -66,7 +66,7 @@ TEST_CASE("let a_{1}, ..., a_{10}: u64 =;")
 TEST_CASE("const a: u64 =;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Semicolon);
@@ -75,7 +75,7 @@ TEST_CASE("const a: u64 =;")
 TEST_CASE("const a_{1}: u64 =;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Semicolon);
@@ -84,7 +84,7 @@ TEST_CASE("const a_{1}: u64 =;")
 TEST_CASE("const a_{1}, ..., a_{10}: u64 =;")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_declaration);
-	CHECK(ale::parser::result_is_match_error(res));
+	REQUIRE(ale::parser::result_is_match_error(res));
 
 	auto err = std::move(std::get<MatchError>(res));
 	CHECK_EQ(err.errors.front(), error_e::Unexpected_Semicolon);
