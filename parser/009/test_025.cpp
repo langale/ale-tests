@@ -29,13 +29,15 @@
  *
  ********************************************************************/
 
-#include <tests/parser/008/utils.hpp>
+#include <tests/parser/009/utils.hpp>
 
 #include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/parser/boolean_expression.hpp>
+
 using namespace std::literals::string_view_literals;
+
 TEST_CASE("a_{1} and ... and b_{2} != c_{3} and ... and d_{4}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
@@ -218,5 +220,4 @@ TEST_CASE("(a_{1} or ... or b_{2}) != (c_{3} or ... or d_{4})")
 	CHECK_COMPARISON_NE(m.node, types, vals, num_children);
 }
 
-// ---------------------------------------------------------------------
 MAIN_TESTS

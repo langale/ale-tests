@@ -29,7 +29,7 @@
  *
  ********************************************************************/
 
-#include <tests/parser/008/utils.hpp>
+#include <tests/parser/009/utils.hpp>
 
 #include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
@@ -39,7 +39,9 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
 #include <ale/parser/boolean_expression.hpp>
+
 using namespace std::literals::string_view_literals;
+
 TEST_CASE("a_{1} + ... + b_{2} > c_{3} + ... + d_{4}")
 {
 	ALE_TEST_CASE_BUILD_AST(v, ale::parser::parse_boolean_expression);
@@ -1694,5 +1696,4 @@ TEST_CASE("(a_{1} % ... % b_{2}) > (c_{3} % ... % d_{4})")
 	CHECK_COMPARISON_GT(m.node, types, vals, num_children);
 }
 
-// ---------------------------------------------------------------------
 MAIN_TESTS
