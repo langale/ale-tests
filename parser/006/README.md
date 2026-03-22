@@ -121,3 +121,12 @@ Sequences, subscripted variables and subscripted variables
 - `613`: parenthesized expressions of division of sequences, subscripted variables, variables and literals
 - `614`: parenthesized expressions of exponentiation of sequences, subscripted variables, variables and literals
 - `615`: parenthesized expressions of modulus of sequences, subscripted variables, variables and literals
+
+Arithmetic operators with sequences
+
+- `700`: addition (`+`) of two sequences
+- `701`: subtraction (`-`) of two sequences
+- `702`: multiplication (`*`) of two sequences
+- `703`: division (`/`) of two sequences
+- `704`: exponentiation (`^`) of two sequences
+- `705`: modulus (`%`) of two sequences
