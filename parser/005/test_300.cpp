@@ -48,45 +48,31 @@ TEST_CASE("a_{1}, ..., a_{10}, b, c = 1;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
-
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, first);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 		{
 			const auto& second = children.at(1);
-			REQUIRE_NE(second, nullptr);
-			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, third);
 			CHECK_EQ(var->get_variable_name(), "c");
 		}
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 1);
 	}
@@ -100,45 +86,31 @@ TEST_CASE("b, a_{1}, ..., a_{10}, c = 2;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
-
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, first);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
 		{
 			const auto& second = children.at(1);
-			REQUIRE_NE(second, nullptr);
-			REQUIRE_EQ(second->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, second);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, third);
 			CHECK_EQ(var->get_variable_name(), "c");
 		}
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 2);
 	}
@@ -152,45 +124,31 @@ TEST_CASE("c, b, a_{1}, ..., a_{10} = 3;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
-
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, first);
 			CHECK_EQ(var->get_variable_name(), "c");
 		}
 		{
 			const auto& second = children.at(1);
-			REQUIRE_NE(second, nullptr);
-			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, third);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 3);
 	}
@@ -204,46 +162,32 @@ TEST_CASE("c_{2}, b, a_{1}, ..., a_{10} = 4;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
-
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Subscripted_Variable);
 			DYNAMIC_CAST(var, ale::ast::SubscriptedVariableNode, first);
 			CHECK_EQ(var->get_variable_name(), "c");
 			CHECK_EQ(var->get_num_children(), 1);
 		}
 		{
 			const auto& second = children.at(1);
-			REQUIRE_NE(second, nullptr);
-			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, third);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 4);
 	}
@@ -257,46 +201,31 @@ TEST_CASE("c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8} = 444;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
-
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 4);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Subscripted_Variable);
 			DYNAMIC_CAST(var, ale::ast::SubscriptedVariableNode, first);
 			CHECK_EQ(var->get_variable_name(), "c");
 			CHECK_EQ(var->get_num_children(), 1);
 		}
 		{
 			const auto& second = children.at(1);
-			REQUIRE_NE(second, nullptr);
-			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, third);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 		{
 			const auto& fourth = children.at(3);
-			CHECK_NE(fourth, nullptr);
-			CHECK_EQ(
-				fourth->get_node_type(), node_type_e::Subscripted_Variable
-			);
 			DYNAMIC_CAST(var, ale::ast::SubscriptedVariableNode, fourth);
 			CHECK_EQ(var->get_variable_name(), "d");
 			CHECK_EQ(var->get_num_children(), 2);
@@ -304,9 +233,6 @@ TEST_CASE("c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8} = 444;")
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 444);
 	}
@@ -320,36 +246,25 @@ TEST_CASE("a_{1}, ..., a_{10}, b, c = -1;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
-
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, first);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 		{
 			const auto& second = children.at(1);
-			REQUIRE_NE(second, nullptr);
-			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, third);
 			CHECK_EQ(var->get_variable_name(), "c");
 		}
@@ -368,36 +283,25 @@ TEST_CASE("b, a_{1}, ..., a_{10}, c = -2;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
-
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, first);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
 		{
 			const auto& second = children.at(1);
-			REQUIRE_NE(second, nullptr);
-			REQUIRE_EQ(second->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, second);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, third);
 			CHECK_EQ(var->get_variable_name(), "c");
 		}
@@ -416,36 +320,25 @@ TEST_CASE("c, b, a_{1}, ..., a_{10} = -3;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
-
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, first);
 			CHECK_EQ(var->get_variable_name(), "c");
 		}
 		{
 			const auto& second = children.at(1);
-			REQUIRE_NE(second, nullptr);
-			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, third);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
@@ -464,37 +357,26 @@ TEST_CASE("c_{2}, b, a_{1}, ..., a_{10} = -4;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
-
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Subscripted_Variable);
 			DYNAMIC_CAST(var, ale::ast::SubscriptedVariableNode, first);
 			CHECK_EQ(var->get_variable_name(), "c");
 			CHECK_EQ(var->get_num_children(), 1);
 		}
 		{
 			const auto& second = children.at(1);
-			REQUIRE_NE(second, nullptr);
-			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, third);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
@@ -513,46 +395,31 @@ TEST_CASE("c_{2}, b, a_{1}, ..., a_{10}, d_{5}_{8} = -444;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Assignation);
-
 	DYNAMIC_CAST(n, ale::ast::AssignationNode, m.node);
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 4);
 		const auto& children = variables->get_children();
 		{
 			const auto& first = children.at(0);
-			CHECK_NE(first, nullptr);
-			CHECK_EQ(first->get_node_type(), node_type_e::Subscripted_Variable);
 			DYNAMIC_CAST(var, ale::ast::SubscriptedVariableNode, first);
 			CHECK_EQ(var->get_variable_name(), "c");
 			CHECK_EQ(var->get_num_children(), 1);
 		}
 		{
 			const auto& second = children.at(1);
-			REQUIRE_NE(second, nullptr);
-			REQUIRE_EQ(second->get_node_type(), node_type_e::Variable);
 			DYNAMIC_CAST(var, ale::ast::VariableNode, second);
 			CHECK_EQ(var->get_variable_name(), "b");
 		}
 		{
 			const auto& third = children.at(2);
-			CHECK_NE(third, nullptr);
-			CHECK_EQ(third->get_node_type(), node_type_e::Sequence);
 			DYNAMIC_CAST(varseq, ale::ast::SequenceNode, third);
 			CHECK_VARIABLE_SEQUENCE_NODE(varseq, "a", "a");
 		}
 		{
 			const auto& fourth = children.at(3);
-			CHECK_NE(fourth, nullptr);
-			CHECK_EQ(
-				fourth->get_node_type(), node_type_e::Subscripted_Variable
-			);
 			DYNAMIC_CAST(var, ale::ast::SubscriptedVariableNode, fourth);
 			CHECK_EQ(var->get_variable_name(), "d");
 			CHECK_EQ(var->get_num_children(), 2);

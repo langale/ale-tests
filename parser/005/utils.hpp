@@ -44,21 +44,18 @@
 	REQUIRE_NE(N, nullptr);                                                    \
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);     \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralUnsignedIntegerNode, N);          \
-	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value)               \
 	REQUIRE_NE(N, nullptr);                                                    \
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);       \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralSignedIntegerNode, N);            \
-	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value)                      \
 	REQUIRE_NE(N, nullptr);                                                    \
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Decimal);              \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralDecimalNode, N);                  \
-	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_NODE_IS_LITERAL(N, type, actual_value)                           \
@@ -81,14 +78,12 @@
 	REQUIRE_NE(N, nullptr);                                                    \
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Variable);                     \
 	DYNAMIC_CAST(variable_m, ale::ast::VariableNode, N);                       \
-	CHECK_NE(variable_m, nullptr);                                             \
 	CHECK_EQ(variable_m->get_variable_name(), var_name);
 
 #define CHECK_SUBSCRIPTED_VARIABLE_NODE(N, var_name, num_children)             \
 	REQUIRE_NE(N, nullptr);                                                    \
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Subscripted_Variable);         \
 	DYNAMIC_CAST(variable_m, ale::ast::SubscriptedVariableNode, N);            \
-	CHECK_NE(variable_m, nullptr);                                             \
 	CHECK_EQ(variable_m->get_variable_name(), var_name);                       \
 	CHECK_EQ(variable_m->get_num_children(), num_children);
 
