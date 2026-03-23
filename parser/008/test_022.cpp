@@ -65,7 +65,7 @@ TEST_CASE("a_{2} < ... < b_{3} > 5")
 	}
 	{
 		const auto& second = children.at(1);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_GT(second, types, vals, num_children);
@@ -146,7 +146,7 @@ TEST_CASE("a_{2} <= ... <= b_{3} > 5")
 	}
 	{
 		const auto& second = children.at(1);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_GT(second, types, vals, num_children);
@@ -227,7 +227,7 @@ TEST_CASE("a_{2} > ... > b_{3} > 5")
 	}
 	{
 		const auto& second = children.at(1);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_GT(second, types, vals, num_children);
@@ -308,7 +308,7 @@ TEST_CASE("a_{2} >= ... >= b_{3} > 5")
 	}
 	{
 		const auto& second = children.at(1);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_GT(second, types, vals, num_children);
@@ -389,7 +389,7 @@ TEST_CASE("a_{2} == ... == b_{3} > 5")
 	}
 	{
 		const auto& second = children.at(1);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_GT(second, types, vals, num_children);
@@ -470,7 +470,7 @@ TEST_CASE("a_{2} != ... != b_{3} > 5")
 	}
 	{
 		const auto& second = children.at(1);
-		const ValVec vals{"b"sv, 4ull};
+		const ValVec vals{"b"sv, 5ull};
 		const StringVec types{subvar_type, uint_type};
 		const IntVec num_children{1, 0};
 		CHECK_COMPARISON_GT(second, types, vals, num_children);
