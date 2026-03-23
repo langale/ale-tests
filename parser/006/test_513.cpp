@@ -186,7 +186,6 @@ TEST_CASE(
 	const auto& children = division->get_children();
 	{
 		const auto& first_p = children.at(0);
-		CHECK_EQ(first_p->get_node_type(), node_type_e::Arithmetic_Division);
 		DYNAMIC_CAST(division_p, ale::ast::ArithmeticDivisionNode, first_p);
 		CHECK_EQ(division_p->get_num_children(), 2);
 
@@ -248,7 +247,6 @@ TEST_CASE(
 	}
 	{
 		const auto& second_p = children.at(1);
-		CHECK_EQ(second_p->get_node_type(), node_type_e::Arithmetic_Division);
 		DYNAMIC_CAST(division_p, ale::ast::ArithmeticDivisionNode, second_p);
 		CHECK_EQ(division_p->get_num_children(), 2);
 

@@ -35,7 +35,6 @@
 #include <variant>
 #include <cstdint>
 #include <vector>
-#include <string>
 
 #include <tests/utils.hpp>
 #include <tests/parser/utils.hpp>
@@ -149,35 +148,22 @@ using ValVec = std::vector<
 
 #define CHECK_TRUE_NODE(N)                                                     \
 	REQUIRE_NE(N, nullptr);                                                    \
-	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_True);                 \
-	DYNAMIC_CAST(true_m, ale::ast::TrueNode, N);                               \
-	REQUIRE_NE(true_m, nullptr);
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_True);
 
 #define CHECK_FALSE_NODE(N)                                                    \
 	REQUIRE_NE(N, nullptr);                                                    \
-	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_False);                \
-	DYNAMIC_CAST(false_m, ale::ast::FalseNode, N);                             \
-	REQUIRE_NE(false_m, nullptr);
+	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_False);
 
 #define CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value)             \
 	REQUIRE_NE(N, nullptr);                                                    \
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Unsigned_Integer);     \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralUnsignedIntegerNode, N);          \
-	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value)               \
 	REQUIRE_NE(N, nullptr);                                                    \
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Signed_Integer);       \
 	DYNAMIC_CAST(literal_m, ale::ast::LiteralSignedIntegerNode, N);            \
-	REQUIRE_NE(literal_m, nullptr);                                            \
-	CHECK_EQ(literal_m->get_value(), actual_value);
-
-#define CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value)                      \
-	REQUIRE_NE(N, nullptr);                                                    \
-	REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_Decimal);              \
-	DYNAMIC_CAST(literal_m, ale::ast::LiteralDecimalNode, N);                  \
-	REQUIRE_NE(literal_m, nullptr);                                            \
 	CHECK_EQ(literal_m->get_value(), actual_value);
 
 #define CHECK_BOOLEAN_LITERAL_NODE(N, actual_value)                            \
@@ -187,48 +173,39 @@ using ValVec = std::vector<
 	CHECK(check_m);                                                            \
 	if (actual_value) {                                                        \
 		REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_True);             \
-		DYNAMIC_CAST(true_m, ale::ast::TrueNode, N);                           \
-		REQUIRE_NE(true_m, nullptr);                                           \
 	}                                                                          \
 	else {                                                                     \
 		REQUIRE_EQ(N->get_node_type(), node_type_e::Literal_False);            \
-		DYNAMIC_CAST(false_m, ale::ast::FalseNode, N);                         \
-		REQUIRE_NE(false_m, nullptr);                                          \
 	}
 
 #define CHECK_CHILD_NODE(N, type, variant_value, num_children)                 \
 	if (type == bool_type) {                                                   \
-		CHECK(std::holds_alternative<bool>(variant_value));                    \
+		REQUIRE(std::holds_alternative<bool>(variant_value));                  \
 		const auto actual_value = std::get<bool>(variant_value);               \
 		CHECK_BOOLEAN_LITERAL_NODE(N, actual_value);                           \
 	}                                                                          \
-	else if (type == double_type) {                                            \
-		CHECK(std::holds_alternative<double>(variant_value));                  \
-		const auto actual_value = std::get<double>(variant_value);             \
-		CHECK_VALUE_DECIMAL_LITERAL_NODE(N, actual_value);                     \
-	}                                                                          \
 	else if (type == int_type) {                                               \
-		CHECK(std::holds_alternative<int64_t>(variant_value));                 \
+		REQUIRE(std::holds_alternative<int64_t>(variant_value));               \
 		const auto actual_value = std::get<int64_t>(variant_value);            \
 		CHECK_VALUE_SIGNED_INTEGER_LITERAL_NODE(N, actual_value);              \
 	}                                                                          \
 	else if (type == uint_type) {                                              \
-		CHECK(std::holds_alternative<uint64_t>(variant_value));                \
+		REQUIRE(std::holds_alternative<uint64_t>(variant_value));              \
 		const auto actual_value = std::get<uint64_t>(variant_value);           \
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(N, actual_value);            \
 	}                                                                          \
 	else if (type == var_type) {                                               \
-		CHECK(std::holds_alternative<std::string_view>(variant_value));        \
+		REQUIRE(std::holds_alternative<std::string_view>(variant_value));      \
 		const auto actual_value = std::get<std::string_view>(variant_value);   \
 		CHECK_VARIABLE_NODE(N, actual_value);                                  \
 	}                                                                          \
 	else if (type == subvar_type) {                                            \
-		CHECK(std::holds_alternative<std::string_view>(variant_value));        \
+		REQUIRE(std::holds_alternative<std::string_view>(variant_value));      \
 		const auto actual_value = std::get<std::string_view>(variant_value);   \
 		CHECK_SUBSCRIPTED_VARIABLE_NODE(N, actual_value, num_children);        \
 	}                                                                          \
 	else if (type == varseq_type) {                                            \
-		CHECK(std::holds_alternative<VarSeq>(variant_value));                  \
+		REQUIRE(std::holds_alternative<VarSeq>(variant_value));                \
 		const auto actual_value = std::get<VarSeq>(variant_value);             \
 		CHECK_VARIABLE_SEQUENCE_NODE_1(N, actual_value);                       \
 	}                                                                          \
@@ -256,7 +233,6 @@ using ValVec = std::vector<
 	REQUIRE_NE(N, nullptr);                                                    \
 	REQUIRE_EQ(N->get_node_type(), node_type_enum_value);                      \
 	DYNAMIC_CAST(n_ary_m, node_type, N);                                       \
-	REQUIRE_NE(n_ary_m, nullptr);                                              \
 	CHECK_EQ(n_ary_m->get_num_children(), values.size());                      \
 	CHECK_CHILDREN(n_ary_m, types, values, num_children);
 

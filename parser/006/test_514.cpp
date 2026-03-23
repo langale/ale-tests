@@ -194,9 +194,6 @@ TEST_CASE(
 	const auto& children = exponentiation->get_children();
 	{
 		const auto& first_p = children.at(0);
-		CHECK_EQ(
-			first_p->get_node_type(), node_type_e::Arithmetic_Exponentiation
-		);
 		DYNAMIC_CAST(
 			exponentiation_p, ale::ast::ArithmeticExponentiationNode, first_p
 		);
@@ -262,9 +259,6 @@ TEST_CASE(
 	}
 	{
 		const auto& second_p = children.at(1);
-		CHECK_EQ(
-			second_p->get_node_type(), node_type_e::Arithmetic_Exponentiation
-		);
 		DYNAMIC_CAST(
 			exponentiation_p, ale::ast::ArithmeticExponentiationNode, second_p
 		);

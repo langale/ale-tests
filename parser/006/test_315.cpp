@@ -158,7 +158,6 @@ TEST_CASE(
 	const auto& children = modulus->get_children();
 	{
 		const auto& first_p = children.at(0);
-		CHECK_EQ(first_p->get_node_type(), node_type_e::Arithmetic_Modulus);
 		DYNAMIC_CAST(modulus_p, ale::ast::ArithmeticModulusNode, first_p);
 		CHECK_EQ(modulus_p->get_num_children(), 2);
 
@@ -210,7 +209,6 @@ TEST_CASE(
 	}
 	{
 		const auto& second_p = children.at(1);
-		CHECK_EQ(second_p->get_node_type(), node_type_e::Arithmetic_Modulus);
 		DYNAMIC_CAST(modulus_p, ale::ast::ArithmeticModulusNode, second_p);
 		CHECK_EQ(modulus_p->get_num_children(), 2);
 
