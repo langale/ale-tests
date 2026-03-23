@@ -34,6 +34,8 @@
 #include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
 #include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
 using namespace std::literals::string_view_literals;
@@ -55,7 +57,6 @@ TEST_CASE("77 and a_{1} and ... and b_{2} > c_{3} and ... and d_{4}")
 		"c", {3}, "d", {4}, node_type_e::Logical_And, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -91,7 +92,6 @@ TEST_CASE("77 or a_{1} and ... and b_{2} > c_{3} and ... and d_{4}")
 		"c", {3}, "d", {4}, node_type_e::Logical_And, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -127,7 +127,6 @@ TEST_CASE("77 and a_{1} and ... and b_{2} > c_{3} or ... or d_{4}")
 		"c", {3}, "d", {4}, node_type_e::Logical_Or, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -163,7 +162,6 @@ TEST_CASE("77 or a_{1} and ... and b_{2} > c_{3} or ... or d_{4}")
 		"c", {3}, "d", {4}, node_type_e::Logical_Or, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -199,7 +197,6 @@ TEST_CASE("77 and a_{1} or ... or b_{2} > c_{3} or ... or d_{4}")
 		"c", {3}, "d", {4}, node_type_e::Logical_Or, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -235,7 +232,6 @@ TEST_CASE("77 or a_{1} or ... or b_{2} > c_{3} or ... or d_{4}")
 		"c", {3}, "d", {4}, node_type_e::Logical_Or, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();

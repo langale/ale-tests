@@ -38,6 +38,8 @@
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
 using namespace std::literals::string_view_literals;
@@ -59,7 +61,6 @@ TEST_CASE("77 and a_{1} + ... + b_{2} <= c_{3} + ... + d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Addition, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -102,7 +103,6 @@ TEST_CASE("77 or a_{1} + ... + b_{2} <= c_{3} + ... + d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Addition, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -145,7 +145,6 @@ TEST_CASE("77 and a_{1} + ... + b_{2} <= c_{3} - ... - d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Subtraction, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -188,7 +187,6 @@ TEST_CASE("77 or a_{1} + ... + b_{2} <= c_{3} - ... - d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Subtraction, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -231,7 +229,6 @@ TEST_CASE("77 and a_{1} + ... + b_{2} <= c_{3} * ... * d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Multiplication, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -274,7 +271,6 @@ TEST_CASE("77 or a_{1} + ... + b_{2} <= c_{3} * ... * d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Multiplication, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -317,7 +313,6 @@ TEST_CASE("77 and a_{1} + ... + b_{2} <= c_{3} / ... / d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Division, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -360,7 +355,6 @@ TEST_CASE("77 or a_{1} + ... + b_{2} <= c_{3} / ... / d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Division, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -403,7 +397,6 @@ TEST_CASE("77 and a_{1} + ... + b_{2} <= c_{3} ^ ... ^ d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -446,7 +439,6 @@ TEST_CASE("77 or a_{1} + ... + b_{2} <= c_{3} ^ ... ^ d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -489,7 +481,6 @@ TEST_CASE("77 and a_{1} + ... + b_{2} <= c_{3} % ... % d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -532,7 +523,6 @@ TEST_CASE("77 or a_{1} + ... + b_{2} <= c_{3} % ... % d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -575,7 +565,6 @@ TEST_CASE("77 and a_{1} - ... - b_{2} <= c_{3} - ... - d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Subtraction, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -618,7 +607,6 @@ TEST_CASE("77 or a_{1} - ... - b_{2} <= c_{3} - ... - d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Subtraction, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -661,7 +649,6 @@ TEST_CASE("77 and a_{1} - ... - b_{2} <= c_{3} * ... * d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Multiplication, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -704,7 +691,6 @@ TEST_CASE("77 or a_{1} - ... - b_{2} <= c_{3} * ... * d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Multiplication, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -747,7 +733,6 @@ TEST_CASE("77 and a_{1} - ... - b_{2} <= c_{3} / ... / d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Division, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -790,7 +775,6 @@ TEST_CASE("77 or a_{1} - ... - b_{2} <= c_{3} / ... / d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Division, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -833,7 +817,6 @@ TEST_CASE("77 and a_{1} - ... - b_{2} <= c_{3} ^ ... ^ d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -876,7 +859,6 @@ TEST_CASE("77 or a_{1} - ... - b_{2} <= c_{3} ^ ... ^ d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -919,7 +901,6 @@ TEST_CASE("77 and a_{1} - ... - b_{2} <= c_{3} % ... % d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -962,7 +943,6 @@ TEST_CASE("77 or a_{1} - ... - b_{2} <= c_{3} % ... % d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1005,7 +985,6 @@ TEST_CASE("77 and a_{1} * ... * b_{2} <= c_{3} * ... * d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Multiplication, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1048,7 +1027,6 @@ TEST_CASE("77 or a_{1} * ... * b_{2} <= c_{3} * ... * d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Multiplication, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1091,7 +1069,6 @@ TEST_CASE("77 and a_{1} * ... * b_{2} <= c_{3} / ... / d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Division, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1134,7 +1111,6 @@ TEST_CASE("77 or a_{1} * ... * b_{2} <= c_{3} / ... / d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Division, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1177,7 +1153,6 @@ TEST_CASE("77 and a_{1} * ... * b_{2} <= c_{3} ^ ... ^ d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1220,7 +1195,6 @@ TEST_CASE("77 or a_{1} * ... * b_{2} <= c_{3} ^ ... ^ d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1263,7 +1237,6 @@ TEST_CASE("77 and a_{1} * ... * b_{2} <= c_{3} % ... % d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1306,7 +1279,6 @@ TEST_CASE("77 or a_{1} * ... * b_{2} <= c_{3} % ... % d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1349,7 +1321,6 @@ TEST_CASE("77 and a_{1} / ... / b_{2} <= c_{3} / ... / d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Division, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1392,7 +1363,6 @@ TEST_CASE("77 or a_{1} / ... / b_{2} <= c_{3} / ... / d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Division, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1435,7 +1405,6 @@ TEST_CASE("77 and a_{1} / ... / b_{2} <= c_{3} ^ ... ^ d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1478,7 +1447,6 @@ TEST_CASE("77 or a_{1} / ... / b_{2} <= c_{3} ^ ... ^ d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1521,7 +1489,6 @@ TEST_CASE("77 and a_{1} / ... / b_{2} <= c_{3} % ... % d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1564,7 +1531,6 @@ TEST_CASE("77 or a_{1} / ... / b_{2} <= c_{3} % ... % d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1607,7 +1573,6 @@ TEST_CASE("77 and a_{1} ^ ... ^ b_{2} <= c_{3} ^ ... ^ d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1650,7 +1615,6 @@ TEST_CASE("77 or a_{1} ^ ... ^ b_{2} <= c_{3} ^ ... ^ d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Exponentiation, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1693,7 +1657,6 @@ TEST_CASE("77 and a_{1} ^ ... ^ b_{2} <= c_{3} % ... % d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1736,7 +1699,6 @@ TEST_CASE("77 or a_{1} ^ ... ^ b_{2} <= c_{3} % ... % d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1779,7 +1741,6 @@ TEST_CASE("77 and a_{1} % ... % b_{2} <= c_{3} % ... % d_{4} and 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -1822,7 +1783,6 @@ TEST_CASE("77 or a_{1} % ... % b_{2} <= c_{3} % ... % d_{4} or 88")
 		"c", {3}, "d", {4}, node_type_e::Arithmetic_Modulus, false
 	);
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, m.node);
 
 	const auto& children = comp->get_children();

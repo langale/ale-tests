@@ -39,6 +39,8 @@
 #include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
 using namespace std::literals::string_view_literals;
@@ -52,12 +54,11 @@ TEST_CASE("77 and a_{1} < ... < b_{2} > c_{3} < ... < d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -86,12 +87,11 @@ TEST_CASE("77 or a_{1} < ... < b_{2} > c_{3} < ... < d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -120,12 +120,11 @@ TEST_CASE("77 and a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -154,12 +153,11 @@ TEST_CASE("77 or a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -188,12 +186,11 @@ TEST_CASE("77 and a_{1} < ... < b_{2} > c_{3} > ... > d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -222,12 +219,11 @@ TEST_CASE("77 or a_{1} < ... < b_{2} > c_{3} > ... > d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -256,12 +252,11 @@ TEST_CASE("77 and a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -290,12 +285,11 @@ TEST_CASE("77 or a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -324,12 +318,11 @@ TEST_CASE("77 and a_{1} < ... < b_{2} > c_{3} == ... == d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -358,12 +351,11 @@ TEST_CASE("77 or a_{1} < ... < b_{2} > c_{3} == ... == d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -392,12 +384,11 @@ TEST_CASE("77 and a_{1} < ... < b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -426,12 +417,11 @@ TEST_CASE("77 or a_{1} < ... < b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -460,12 +450,11 @@ TEST_CASE("77 and a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -494,12 +483,11 @@ TEST_CASE("77 or a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -528,12 +516,11 @@ TEST_CASE("77 and a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -562,12 +549,11 @@ TEST_CASE("77 or a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -596,12 +582,11 @@ TEST_CASE("77 and a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -630,12 +615,11 @@ TEST_CASE("77 or a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -664,12 +648,11 @@ TEST_CASE("77 and a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -698,12 +681,11 @@ TEST_CASE("77 or a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -732,12 +714,11 @@ TEST_CASE("77 and a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -766,12 +747,11 @@ TEST_CASE("77 or a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -800,12 +780,11 @@ TEST_CASE("77 and a_{1} > ... > b_{2} > c_{3} > ... > d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -834,12 +813,11 @@ TEST_CASE("77 or a_{1} > ... > b_{2} > c_{3} > ... > d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -868,12 +846,11 @@ TEST_CASE("77 and a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -902,12 +879,11 @@ TEST_CASE("77 or a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -936,12 +912,11 @@ TEST_CASE("77 and a_{1} > ... > b_{2} > c_{3} == ... == d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -970,12 +945,11 @@ TEST_CASE("77 or a_{1} > ... > b_{2} > c_{3} == ... == d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1004,12 +978,11 @@ TEST_CASE("77 and a_{1} > ... > b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1038,12 +1011,11 @@ TEST_CASE("77 or a_{1} > ... > b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1072,12 +1044,11 @@ TEST_CASE("77 and a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1106,12 +1077,11 @@ TEST_CASE("77 or a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1140,12 +1110,11 @@ TEST_CASE("77 and a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1174,12 +1143,11 @@ TEST_CASE("77 or a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1208,12 +1176,11 @@ TEST_CASE("77 and a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1242,12 +1209,11 @@ TEST_CASE("77 or a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1276,12 +1242,11 @@ TEST_CASE("77 and a_{1} == ... == b_{2} > c_{3} == ... == d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1310,12 +1275,11 @@ TEST_CASE("77 or a_{1} == ... == b_{2} > c_{3} == ... == d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1344,12 +1308,11 @@ TEST_CASE("77 and a_{1} == ... == b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1378,12 +1341,11 @@ TEST_CASE("77 or a_{1} == ... == b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1412,12 +1374,11 @@ TEST_CASE("77 and a_{1} != ... != b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(
@@ -1446,12 +1407,11 @@ TEST_CASE("77 or a_{1} != ... != b_{2} > c_{3} != ... != d_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
 	DYNAMIC_CAST(logical, ale::ast::LogicalOrNode, m.node);
 	const auto& children = logical->get_children();
 	{
 		const auto& first = children.at(0);
-		CHECK_VALUE_UNSIGNED_LITERAL_NODE(first, 77ull);
+		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 77ull);
 	}
 	{
 		const auto varseq_left = make_varseq(

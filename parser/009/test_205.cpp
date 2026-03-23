@@ -39,6 +39,13 @@
 #include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonLessThanNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonLessEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
 using namespace std::literals::string_view_literals;
@@ -52,7 +59,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} < ... < d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -97,7 +103,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} < ... < d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -142,7 +147,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} < ... < d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -187,7 +191,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} < ... < d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -232,7 +235,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} < ... < d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -277,7 +279,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} < ... < d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -322,7 +323,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} <= ... <= d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -367,7 +367,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} <= ... <= d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -412,7 +411,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} <= ... <= d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -457,7 +455,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} <= ... <= d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -502,7 +499,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} <= ... <= d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -547,7 +543,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} <= ... <= d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -592,7 +587,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} > ... > d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -637,7 +631,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} > ... > d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -682,7 +675,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} > ... > d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -727,7 +719,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} > ... > d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -772,7 +763,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} > ... > d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -817,7 +807,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} > ... > d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -862,7 +851,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} >= ... >= d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -907,7 +895,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} >= ... >= d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -952,7 +939,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} >= ... >= d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -997,7 +983,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} >= ... >= d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1042,7 +1027,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} >= ... >= d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1087,7 +1071,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} >= ... >= d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1132,7 +1115,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} == ... == d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1177,7 +1159,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} == ... == d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1222,7 +1203,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} == ... == d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1267,7 +1247,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} == ... == d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1312,7 +1291,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} == ... == d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1357,7 +1335,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} == ... == d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1402,7 +1379,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} != ... != d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1447,7 +1423,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} != ... != d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1492,7 +1467,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} != ... != d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1537,7 +1511,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} != ... != d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1582,7 +1555,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} != ... != d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1627,7 +1599,6 @@ TEST_CASE("a_{1} < ... < b_{2} != c_{3} != ... != d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1672,7 +1643,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} <= ... <= d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1717,7 +1687,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} <= ... <= d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1762,7 +1731,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} <= ... <= d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1807,7 +1775,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} <= ... <= d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1852,7 +1819,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} <= ... <= d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1897,7 +1863,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} <= ... <= d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1942,7 +1907,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} > ... > d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -1987,7 +1951,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} > ... > d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2032,7 +1995,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} > ... > d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2077,7 +2039,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} > ... > d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2122,7 +2083,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} > ... > d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2167,7 +2127,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} > ... > d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2212,7 +2171,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} >= ... >= d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2257,7 +2215,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} >= ... >= d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2302,7 +2259,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} >= ... >= d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2347,7 +2303,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} >= ... >= d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2392,7 +2347,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} >= ... >= d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2437,7 +2391,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} >= ... >= d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2482,7 +2435,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} == ... == d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2527,7 +2479,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} == ... == d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2572,7 +2523,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} == ... == d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2617,7 +2567,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} == ... == d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2662,7 +2611,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} == ... == d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2707,7 +2655,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} == ... == d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2752,7 +2699,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} != ... != d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2797,7 +2743,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} != ... != d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2842,7 +2787,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} != ... != d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2887,7 +2831,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} != ... != d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2932,7 +2875,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} != ... != d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -2977,7 +2919,6 @@ TEST_CASE("a_{1} <= ... <= b_{2} != c_{3} != ... != d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3022,7 +2963,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} > ... > d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3067,7 +3007,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} > ... > d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3112,7 +3051,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} > ... > d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3157,7 +3095,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} > ... > d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3202,7 +3139,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} > ... > d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3247,7 +3183,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} > ... > d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3292,7 +3227,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} >= ... >= d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3337,7 +3271,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} >= ... >= d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3382,7 +3315,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} >= ... >= d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3427,7 +3359,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} >= ... >= d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3472,7 +3403,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} >= ... >= d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3517,7 +3447,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} >= ... >= d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3562,7 +3491,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} == ... == d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3607,7 +3535,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} == ... == d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3652,7 +3579,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} == ... == d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3697,7 +3623,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} == ... == d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3742,7 +3667,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} == ... == d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3787,7 +3711,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} == ... == d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3832,7 +3755,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} != ... != d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3877,7 +3799,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} != ... != d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3922,7 +3843,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} != ... != d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -3967,7 +3887,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} != ... != d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4012,7 +3931,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} != ... != d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4057,7 +3975,6 @@ TEST_CASE("a_{1} > ... > b_{2} != c_{3} != ... != d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4102,7 +4019,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} >= ... >= d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4147,7 +4063,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} >= ... >= d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4192,7 +4107,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} >= ... >= d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4237,7 +4151,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} >= ... >= d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4282,7 +4195,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} >= ... >= d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4327,7 +4239,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} >= ... >= d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4372,7 +4283,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} == ... == d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4417,7 +4327,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} == ... == d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4462,7 +4371,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} == ... == d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4507,7 +4415,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} == ... == d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4552,7 +4459,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} == ... == d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4597,7 +4503,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} == ... == d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4642,7 +4547,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} != ... != d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4687,7 +4591,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} != ... != d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4732,7 +4635,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} != ... != d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4777,7 +4679,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} != ... != d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4822,7 +4723,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} != ... != d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4867,7 +4767,6 @@ TEST_CASE("a_{1} >= ... >= b_{2} != c_{3} != ... != d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4912,7 +4811,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} == ... == d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -4957,7 +4855,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} == ... == d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5002,7 +4899,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} == ... == d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5047,7 +4943,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} == ... == d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5092,7 +4987,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} == ... == d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5137,7 +5031,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} == ... == d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5182,7 +5075,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} != ... != d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5227,7 +5119,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} != ... != d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5272,7 +5163,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} != ... != d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5317,7 +5207,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} != ... != d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5362,7 +5251,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} != ... != d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5407,7 +5295,6 @@ TEST_CASE("a_{1} == ... == b_{2} != c_{3} != ... != d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5452,7 +5339,6 @@ TEST_CASE("a_{1} != ... != b_{2} != c_{3} != ... != d_{4} < 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5497,7 +5383,6 @@ TEST_CASE("a_{1} != ... != b_{2} != c_{3} != ... != d_{4} <= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5542,7 +5427,6 @@ TEST_CASE("a_{1} != ... != b_{2} != c_{3} != ... != d_{4} > 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5587,7 +5471,6 @@ TEST_CASE("a_{1} != ... != b_{2} != c_{3} != ... != d_{4} >= 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5632,7 +5515,6 @@ TEST_CASE("a_{1} != ... != b_{2} != c_{3} != ... != d_{4} == 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -5677,7 +5559,6 @@ TEST_CASE("a_{1} != ... != b_{2} != c_{3} != ... != d_{4} != 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();

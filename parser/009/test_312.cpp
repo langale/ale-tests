@@ -39,6 +39,12 @@
 #include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
 #include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
 #include <ale/parser/boolean_expression.hpp>
 
 using namespace std::literals::string_view_literals;
@@ -52,8 +58,7 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} < ... < d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -69,23 +74,22 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} < ... < d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -105,8 +109,7 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} < ... < d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -122,23 +125,22 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} < ... < d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -158,8 +160,7 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} < ... < d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -175,23 +176,22 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} < ... < d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -211,8 +211,7 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} < ... < d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -228,23 +227,22 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} < ... < d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -264,8 +262,7 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} < ... < d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -281,23 +278,22 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} < ... < d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -317,8 +313,7 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} < ... < d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -334,23 +329,22 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} < ... < d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -370,8 +364,7 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -387,23 +380,22 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -423,8 +415,7 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -440,23 +431,22 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -476,8 +466,7 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -493,23 +482,22 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -529,8 +517,7 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -546,23 +533,22 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -582,8 +568,7 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -599,23 +584,22 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -635,8 +619,7 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -652,23 +635,22 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} <= ... <= d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -688,8 +670,7 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} > ... > d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -705,23 +686,22 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} > ... > d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -741,8 +721,7 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} > ... > d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -758,23 +737,22 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} > ... > d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -794,8 +772,7 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} > ... > d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -811,23 +788,22 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} > ... > d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -847,8 +823,7 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} > ... > d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -864,23 +839,22 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} > ... > d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -900,8 +874,7 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} > ... > d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -917,23 +890,22 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} > ... > d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -953,8 +925,7 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} > ... > d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -970,23 +941,22 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} > ... > d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1006,8 +976,7 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1023,23 +992,22 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1059,8 +1027,7 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1076,23 +1043,22 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1112,8 +1078,7 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1129,23 +1094,22 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1165,8 +1129,7 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1182,23 +1145,22 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1218,8 +1180,7 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1235,23 +1196,22 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1271,8 +1231,7 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1288,23 +1247,22 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} >= ... >= d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1324,8 +1282,7 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} == ... == d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1341,23 +1298,22 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} == ... == d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1377,8 +1333,7 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} == ... == d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1394,23 +1349,22 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} == ... == d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1430,8 +1384,7 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} == ... == d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1447,23 +1400,22 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} == ... == d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1483,8 +1435,7 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} == ... == d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1500,23 +1451,22 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} == ... == d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1536,8 +1486,7 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} == ... == d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1553,23 +1502,22 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} == ... == d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1589,8 +1537,7 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} == ... == d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1606,23 +1553,22 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} == ... == d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1642,8 +1588,7 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} != ... != d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1659,23 +1604,22 @@ TEST_CASE("77 + a_{1} < ... < b_{2} > c_{3} != ... != d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1695,8 +1639,7 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} != ... != d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1712,23 +1655,22 @@ TEST_CASE("77 - a_{1} < ... < b_{2} > c_{3} != ... != d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1748,8 +1690,7 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} != ... != d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1765,23 +1706,22 @@ TEST_CASE("77 * a_{1} < ... < b_{2} > c_{3} != ... != d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1801,8 +1741,7 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} != ... != d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1818,23 +1757,22 @@ TEST_CASE("77 / a_{1} < ... < b_{2} > c_{3} != ... != d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1854,8 +1792,7 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} != ... != d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1871,23 +1808,22 @@ TEST_CASE("77 ^ a_{1} < ... < b_{2} > c_{3} != ... != d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1907,8 +1843,7 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} != ... != d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Than, false
@@ -1924,23 +1859,22 @@ TEST_CASE("77 % a_{1} < ... < b_{2} > c_{3} != ... != d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -1960,8 +1894,7 @@ TEST_CASE("77 + a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -1977,23 +1910,22 @@ TEST_CASE("77 + a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2013,8 +1945,7 @@ TEST_CASE("77 - a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2030,23 +1961,22 @@ TEST_CASE("77 - a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2066,8 +1996,7 @@ TEST_CASE("77 * a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2083,23 +2012,22 @@ TEST_CASE("77 * a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2119,8 +2047,7 @@ TEST_CASE("77 / a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2136,23 +2063,22 @@ TEST_CASE("77 / a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2172,8 +2098,7 @@ TEST_CASE("77 ^ a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2189,23 +2114,22 @@ TEST_CASE("77 ^ a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2225,8 +2149,7 @@ TEST_CASE("77 % a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2242,23 +2165,22 @@ TEST_CASE("77 % a_{1} <= ... <= b_{2} > c_{3} <= ... <= d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2278,8 +2200,7 @@ TEST_CASE("77 + a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2295,23 +2216,22 @@ TEST_CASE("77 + a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2331,8 +2251,7 @@ TEST_CASE("77 - a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2348,23 +2267,22 @@ TEST_CASE("77 - a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2384,8 +2302,7 @@ TEST_CASE("77 * a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2401,23 +2318,22 @@ TEST_CASE("77 * a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2437,8 +2353,7 @@ TEST_CASE("77 / a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2454,23 +2369,22 @@ TEST_CASE("77 / a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2490,8 +2404,7 @@ TEST_CASE("77 ^ a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2507,23 +2420,22 @@ TEST_CASE("77 ^ a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2543,8 +2455,7 @@ TEST_CASE("77 % a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2560,23 +2471,22 @@ TEST_CASE("77 % a_{1} <= ... <= b_{2} > c_{3} > ... > d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2596,8 +2506,7 @@ TEST_CASE("77 + a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2613,23 +2522,22 @@ TEST_CASE("77 + a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2649,8 +2557,7 @@ TEST_CASE("77 - a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2666,23 +2573,22 @@ TEST_CASE("77 - a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2702,8 +2608,7 @@ TEST_CASE("77 * a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2719,23 +2624,22 @@ TEST_CASE("77 * a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2755,8 +2659,7 @@ TEST_CASE("77 / a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2772,23 +2675,22 @@ TEST_CASE("77 / a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2808,8 +2710,7 @@ TEST_CASE("77 ^ a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2825,23 +2726,22 @@ TEST_CASE("77 ^ a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2861,8 +2761,7 @@ TEST_CASE("77 % a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2878,23 +2777,22 @@ TEST_CASE("77 % a_{1} <= ... <= b_{2} > c_{3} >= ... >= d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2914,8 +2812,7 @@ TEST_CASE("77 + a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2931,23 +2828,22 @@ TEST_CASE("77 + a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -2967,8 +2863,7 @@ TEST_CASE("77 - a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -2984,23 +2879,22 @@ TEST_CASE("77 - a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3020,8 +2914,7 @@ TEST_CASE("77 * a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -3037,23 +2930,22 @@ TEST_CASE("77 * a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3073,8 +2965,7 @@ TEST_CASE("77 / a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -3090,23 +2981,22 @@ TEST_CASE("77 / a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3126,8 +3016,7 @@ TEST_CASE("77 ^ a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -3143,23 +3032,22 @@ TEST_CASE("77 ^ a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3179,8 +3067,7 @@ TEST_CASE("77 % a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -3196,23 +3083,22 @@ TEST_CASE("77 % a_{1} <= ... <= b_{2} > c_{3} == ... == d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3232,8 +3118,7 @@ TEST_CASE("77 + a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -3249,23 +3134,22 @@ TEST_CASE("77 + a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3285,8 +3169,7 @@ TEST_CASE("77 - a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -3302,23 +3185,22 @@ TEST_CASE("77 - a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3338,8 +3220,7 @@ TEST_CASE("77 * a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -3355,23 +3236,22 @@ TEST_CASE("77 * a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3391,8 +3271,7 @@ TEST_CASE("77 / a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -3408,23 +3287,22 @@ TEST_CASE("77 / a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3444,8 +3322,7 @@ TEST_CASE("77 ^ a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -3461,23 +3338,22 @@ TEST_CASE("77 ^ a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3497,8 +3373,7 @@ TEST_CASE("77 % a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Less_Equal, false
@@ -3514,23 +3389,22 @@ TEST_CASE("77 % a_{1} <= ... <= b_{2} > c_{3} != ... != d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3550,8 +3424,7 @@ TEST_CASE("77 + a_{1} > ... > b_{2} > c_{3} > ... > d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -3567,23 +3440,22 @@ TEST_CASE("77 + a_{1} > ... > b_{2} > c_{3} > ... > d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3603,8 +3475,7 @@ TEST_CASE("77 - a_{1} > ... > b_{2} > c_{3} > ... > d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -3620,23 +3491,22 @@ TEST_CASE("77 - a_{1} > ... > b_{2} > c_{3} > ... > d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3656,8 +3526,7 @@ TEST_CASE("77 * a_{1} > ... > b_{2} > c_{3} > ... > d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -3673,23 +3542,22 @@ TEST_CASE("77 * a_{1} > ... > b_{2} > c_{3} > ... > d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3709,8 +3577,7 @@ TEST_CASE("77 / a_{1} > ... > b_{2} > c_{3} > ... > d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -3726,23 +3593,22 @@ TEST_CASE("77 / a_{1} > ... > b_{2} > c_{3} > ... > d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3762,8 +3628,7 @@ TEST_CASE("77 ^ a_{1} > ... > b_{2} > c_{3} > ... > d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -3779,23 +3644,22 @@ TEST_CASE("77 ^ a_{1} > ... > b_{2} > c_{3} > ... > d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3815,8 +3679,7 @@ TEST_CASE("77 % a_{1} > ... > b_{2} > c_{3} > ... > d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -3832,23 +3695,22 @@ TEST_CASE("77 % a_{1} > ... > b_{2} > c_{3} > ... > d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3868,8 +3730,7 @@ TEST_CASE("77 + a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -3885,23 +3746,22 @@ TEST_CASE("77 + a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3921,8 +3781,7 @@ TEST_CASE("77 - a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -3938,23 +3797,22 @@ TEST_CASE("77 - a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -3974,8 +3832,7 @@ TEST_CASE("77 * a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -3991,23 +3848,22 @@ TEST_CASE("77 * a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4027,8 +3883,7 @@ TEST_CASE("77 / a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4044,23 +3899,22 @@ TEST_CASE("77 / a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4080,8 +3934,7 @@ TEST_CASE("77 ^ a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4097,23 +3950,22 @@ TEST_CASE("77 ^ a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4133,8 +3985,7 @@ TEST_CASE("77 % a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4150,23 +4001,22 @@ TEST_CASE("77 % a_{1} > ... > b_{2} > c_{3} >= ... >= d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4186,8 +4036,7 @@ TEST_CASE("77 + a_{1} > ... > b_{2} > c_{3} == ... == d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4203,23 +4052,22 @@ TEST_CASE("77 + a_{1} > ... > b_{2} > c_{3} == ... == d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4239,8 +4087,7 @@ TEST_CASE("77 - a_{1} > ... > b_{2} > c_{3} == ... == d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4256,23 +4103,22 @@ TEST_CASE("77 - a_{1} > ... > b_{2} > c_{3} == ... == d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4292,8 +4138,7 @@ TEST_CASE("77 * a_{1} > ... > b_{2} > c_{3} == ... == d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4309,23 +4154,22 @@ TEST_CASE("77 * a_{1} > ... > b_{2} > c_{3} == ... == d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4345,8 +4189,7 @@ TEST_CASE("77 / a_{1} > ... > b_{2} > c_{3} == ... == d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4362,23 +4205,22 @@ TEST_CASE("77 / a_{1} > ... > b_{2} > c_{3} == ... == d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4398,8 +4240,7 @@ TEST_CASE("77 ^ a_{1} > ... > b_{2} > c_{3} == ... == d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4415,23 +4256,22 @@ TEST_CASE("77 ^ a_{1} > ... > b_{2} > c_{3} == ... == d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4451,8 +4291,7 @@ TEST_CASE("77 % a_{1} > ... > b_{2} > c_{3} == ... == d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4468,23 +4307,22 @@ TEST_CASE("77 % a_{1} > ... > b_{2} > c_{3} == ... == d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4504,8 +4342,7 @@ TEST_CASE("77 + a_{1} > ... > b_{2} > c_{3} != ... != d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4521,23 +4358,22 @@ TEST_CASE("77 + a_{1} > ... > b_{2} > c_{3} != ... != d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4557,8 +4393,7 @@ TEST_CASE("77 - a_{1} > ... > b_{2} > c_{3} != ... != d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4574,23 +4409,22 @@ TEST_CASE("77 - a_{1} > ... > b_{2} > c_{3} != ... != d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4610,8 +4444,7 @@ TEST_CASE("77 * a_{1} > ... > b_{2} > c_{3} != ... != d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4627,23 +4460,22 @@ TEST_CASE("77 * a_{1} > ... > b_{2} > c_{3} != ... != d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4663,8 +4495,7 @@ TEST_CASE("77 / a_{1} > ... > b_{2} > c_{3} != ... != d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4680,23 +4511,22 @@ TEST_CASE("77 / a_{1} > ... > b_{2} > c_{3} != ... != d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4716,8 +4546,7 @@ TEST_CASE("77 ^ a_{1} > ... > b_{2} > c_{3} != ... != d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4733,23 +4562,22 @@ TEST_CASE("77 ^ a_{1} > ... > b_{2} > c_{3} != ... != d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4769,8 +4597,7 @@ TEST_CASE("77 % a_{1} > ... > b_{2} > c_{3} != ... != d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Than, false
@@ -4786,23 +4613,22 @@ TEST_CASE("77 % a_{1} > ... > b_{2} > c_{3} != ... != d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4822,8 +4648,7 @@ TEST_CASE("77 + a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -4839,23 +4664,22 @@ TEST_CASE("77 + a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4875,8 +4699,7 @@ TEST_CASE("77 - a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -4892,23 +4715,22 @@ TEST_CASE("77 - a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4928,8 +4750,7 @@ TEST_CASE("77 * a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -4945,23 +4766,22 @@ TEST_CASE("77 * a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -4981,8 +4801,7 @@ TEST_CASE("77 / a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -4998,23 +4817,22 @@ TEST_CASE("77 / a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5034,8 +4852,7 @@ TEST_CASE("77 ^ a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5051,23 +4868,22 @@ TEST_CASE("77 ^ a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5087,8 +4903,7 @@ TEST_CASE("77 % a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5104,23 +4919,22 @@ TEST_CASE("77 % a_{1} >= ... >= b_{2} > c_{3} >= ... >= d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5140,8 +4954,7 @@ TEST_CASE("77 + a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5157,23 +4970,22 @@ TEST_CASE("77 + a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5193,8 +5005,7 @@ TEST_CASE("77 - a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5210,23 +5021,22 @@ TEST_CASE("77 - a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5246,8 +5056,7 @@ TEST_CASE("77 * a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5263,23 +5072,22 @@ TEST_CASE("77 * a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5299,8 +5107,7 @@ TEST_CASE("77 / a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5316,23 +5123,22 @@ TEST_CASE("77 / a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5352,8 +5158,7 @@ TEST_CASE("77 ^ a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5369,23 +5174,22 @@ TEST_CASE("77 ^ a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5405,8 +5209,7 @@ TEST_CASE("77 % a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5422,23 +5225,22 @@ TEST_CASE("77 % a_{1} >= ... >= b_{2} > c_{3} == ... == d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5458,8 +5260,7 @@ TEST_CASE("77 + a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5475,23 +5276,22 @@ TEST_CASE("77 + a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5511,8 +5311,7 @@ TEST_CASE("77 - a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5528,23 +5327,22 @@ TEST_CASE("77 - a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5564,8 +5362,7 @@ TEST_CASE("77 * a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5581,23 +5378,22 @@ TEST_CASE("77 * a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5617,8 +5413,7 @@ TEST_CASE("77 / a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5634,23 +5429,22 @@ TEST_CASE("77 / a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5670,8 +5464,7 @@ TEST_CASE("77 ^ a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5687,23 +5480,22 @@ TEST_CASE("77 ^ a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5723,8 +5515,7 @@ TEST_CASE("77 % a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Greater_Equal, false
@@ -5740,23 +5531,22 @@ TEST_CASE("77 % a_{1} >= ... >= b_{2} > c_{3} != ... != d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5776,8 +5566,7 @@ TEST_CASE("77 + a_{1} == ... == b_{2} > c_{3} == ... == d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -5793,23 +5582,22 @@ TEST_CASE("77 + a_{1} == ... == b_{2} > c_{3} == ... == d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5829,8 +5617,7 @@ TEST_CASE("77 - a_{1} == ... == b_{2} > c_{3} == ... == d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -5846,23 +5633,22 @@ TEST_CASE("77 - a_{1} == ... == b_{2} > c_{3} == ... == d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5882,8 +5668,7 @@ TEST_CASE("77 * a_{1} == ... == b_{2} > c_{3} == ... == d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -5899,23 +5684,22 @@ TEST_CASE("77 * a_{1} == ... == b_{2} > c_{3} == ... == d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5935,8 +5719,7 @@ TEST_CASE("77 / a_{1} == ... == b_{2} > c_{3} == ... == d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -5952,23 +5735,22 @@ TEST_CASE("77 / a_{1} == ... == b_{2} > c_{3} == ... == d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -5988,8 +5770,7 @@ TEST_CASE("77 ^ a_{1} == ... == b_{2} > c_{3} == ... == d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -6005,23 +5786,22 @@ TEST_CASE("77 ^ a_{1} == ... == b_{2} > c_{3} == ... == d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6041,8 +5821,7 @@ TEST_CASE("77 % a_{1} == ... == b_{2} > c_{3} == ... == d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -6058,23 +5837,22 @@ TEST_CASE("77 % a_{1} == ... == b_{2} > c_{3} == ... == d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6094,8 +5872,7 @@ TEST_CASE("77 + a_{1} == ... == b_{2} > c_{3} != ... != d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -6111,23 +5888,22 @@ TEST_CASE("77 + a_{1} == ... == b_{2} > c_{3} != ... != d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6147,8 +5923,7 @@ TEST_CASE("77 - a_{1} == ... == b_{2} > c_{3} != ... != d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -6164,23 +5939,22 @@ TEST_CASE("77 - a_{1} == ... == b_{2} > c_{3} != ... != d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6200,8 +5974,7 @@ TEST_CASE("77 * a_{1} == ... == b_{2} > c_{3} != ... != d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -6217,23 +5990,22 @@ TEST_CASE("77 * a_{1} == ... == b_{2} > c_{3} != ... != d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6253,8 +6025,7 @@ TEST_CASE("77 / a_{1} == ... == b_{2} > c_{3} != ... != d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -6270,23 +6041,22 @@ TEST_CASE("77 / a_{1} == ... == b_{2} > c_{3} != ... != d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6306,8 +6076,7 @@ TEST_CASE("77 ^ a_{1} == ... == b_{2} > c_{3} != ... != d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -6323,23 +6092,22 @@ TEST_CASE("77 ^ a_{1} == ... == b_{2} > c_{3} != ... != d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6359,8 +6127,7 @@ TEST_CASE("77 % a_{1} == ... == b_{2} > c_{3} != ... != d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Equal, false
@@ -6376,23 +6143,22 @@ TEST_CASE("77 % a_{1} == ... == b_{2} > c_{3} != ... != d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6412,8 +6178,7 @@ TEST_CASE("77 + a_{1} != ... != b_{2} > c_{3} != ... != d_{4} + 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Addition);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Addition, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticAdditionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Not_Equal, false
@@ -6429,23 +6194,22 @@ TEST_CASE("77 + a_{1} != ... != b_{2} > c_{3} != ... != d_{4} + 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6465,8 +6229,7 @@ TEST_CASE("77 - a_{1} != ... != b_{2} > c_{3} != ... != d_{4} - 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Subtraction, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Not_Equal, false
@@ -6482,23 +6245,22 @@ TEST_CASE("77 - a_{1} != ... != b_{2} > c_{3} != ... != d_{4} - 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6518,8 +6280,7 @@ TEST_CASE("77 * a_{1} != ... != b_{2} > c_{3} != ... != d_{4} * 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Multiplication);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Multiplication, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticMultiplicationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Not_Equal, false
@@ -6535,23 +6296,22 @@ TEST_CASE("77 * a_{1} != ... != b_{2} > c_{3} != ... != d_{4} * 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6571,8 +6331,7 @@ TEST_CASE("77 / a_{1} != ... != b_{2} > c_{3} != ... != d_{4} / 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Division);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Division, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticDivisionNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Not_Equal, false
@@ -6588,23 +6347,22 @@ TEST_CASE("77 / a_{1} != ... != b_{2} > c_{3} != ... != d_{4} / 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6624,8 +6382,7 @@ TEST_CASE("77 ^ a_{1} != ... != b_{2} > c_{3} != ... != d_{4} ^ 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Exponentiation, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticExponentiationNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Not_Equal, false
@@ -6641,23 +6398,22 @@ TEST_CASE("77 ^ a_{1} != ... != b_{2} > c_{3} != ... != d_{4} ^ 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
@@ -6677,8 +6433,7 @@ TEST_CASE("77 % a_{1} != ... != b_{2} > c_{3} != ... != d_{4} % 88")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Modulus);
-	DYNAMIC_CAST(arithmetic, ale::ast::Arithmetic_Modulus, m.node);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticModulusNode, m.node);
 
 	const auto varseq_ab = make_varseq(
 		"a", {1}, "b", {2}, node_type_e::Comparison_Not_Equal, false
@@ -6694,23 +6449,22 @@ TEST_CASE("77 % a_{1} != ... != b_{2} > c_{3} != ... != d_{4} % 88")
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Greater_Than);
-		DYNAMIC_CAST(comp2, ale::ast::Comparison_Greater_Than, first);
+		DYNAMIC_CAST(comp2, ale::ast::ComparisonGreaterThanNode, first);
 		const auto& children2 = comp2->get_children();
 		{
 			const auto& first2 = children2.at(0);
-			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);
 		}
 		{
 			const auto& second2 = children2.at(1);
 			const ValVec vals{"b"sv, "c"sv};
 			const StringVec types{subvar_type, subvar_type};
 			const IntVec num_children{1, 1};
-			CHECK_COMPARISON_GT(second2, varseq_cd);
+			CHECK_COMPARISON_GT(second2, types, vals, num_children);
 		}
 		{
 			const auto& third2 = children2.at(2);
-			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);
+			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);
 		}
 	}
 	{
