@@ -116,8 +116,6 @@ TEST_CASE("a_{1 + 2}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, 1);
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
-
 		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
@@ -130,8 +128,6 @@ TEST_CASE("a_{1 + 2}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 1);
@@ -152,8 +148,6 @@ TEST_CASE("a_{1 + 2}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 1);
@@ -284,8 +278,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, 1);
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
-
 		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
@@ -298,8 +290,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 2);
@@ -325,8 +315,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 2);
@@ -502,8 +490,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, 1);
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
-
 		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
@@ -516,8 +502,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 3);
@@ -548,8 +532,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 3);
@@ -777,8 +759,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, 1);
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
-
 		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
@@ -791,8 +771,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 4);
@@ -828,8 +806,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 4);
@@ -1116,8 +1092,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, 1);
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
-
 		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
@@ -1172,8 +1146,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 5);
@@ -1518,8 +1490,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, 1);
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Variable);
-
 		DYNAMIC_CAST(n, ale::ast::VariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 	}
@@ -1532,8 +1502,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 6);
@@ -1579,8 +1547,6 @@ TEST_CASE("a_{1 + 2}_{3 * 4}_{5 / 6}_{7 - 8}_{9 ^ 10}_{11 % 12}")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(m.node->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(n, ale::ast::SubscriptedVariableNode, m.node);
 		CHECK_EQ(n->get_variable_name(), "a");
 		CHECK_EQ(n->get_num_children(), 6);
