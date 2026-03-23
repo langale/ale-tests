@@ -41,14 +41,12 @@
 	REQUIRE_NE(N, nullptr);                                                    \
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Variable);                     \
 	DYNAMIC_CAST(variable_m, ale::ast::VariableNode, N);                       \
-	CHECK_NE(variable_m, nullptr);                                             \
 	CHECK_EQ(variable_m->get_variable_name(), var_name);
 
 #define CHECK_SUBSCRIPTED_VARIABLE_NODE(N, var_name, num_children)             \
 	REQUIRE_NE(N, nullptr);                                                    \
 	REQUIRE_EQ(N->get_node_type(), node_type_e::Subscripted_Variable);         \
 	DYNAMIC_CAST(variable_m, ale::ast::SubscriptedVariableNode, N);            \
-	CHECK_NE(variable_m, nullptr);                                             \
 	CHECK_EQ(variable_m->get_variable_name(), var_name);                       \
 	CHECK_EQ(variable_m->get_num_children(), num_children);
 

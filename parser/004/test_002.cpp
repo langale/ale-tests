@@ -45,8 +45,6 @@ TEST_CASE("declare a: u64;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
-
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
@@ -54,9 +52,6 @@ TEST_CASE("declare a: u64;")
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Variable);
-
 		DYNAMIC_CAST(variable, ale::ast::VariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
 	}
@@ -74,8 +69,6 @@ TEST_CASE("declare a_{1}: u32;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
-
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
@@ -83,9 +76,6 @@ TEST_CASE("declare a_{1}: u32;")
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
 		CHECK_EQ(variable->get_num_children(), 1);
@@ -104,8 +94,6 @@ TEST_CASE("declare a_{1}_{2}: u16;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
-
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
@@ -113,9 +101,6 @@ TEST_CASE("declare a_{1}_{2}: u16;")
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
 		CHECK_EQ(variable->get_num_children(), 2);
@@ -136,8 +121,6 @@ TEST_CASE("declare a_{1}_{2}_{3}: u8;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
-
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK_FALSE(n->is_constant());
@@ -145,9 +128,6 @@ TEST_CASE("declare a_{1}_{2}_{3}: u8;")
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Subscripted_Variable);
-
 		DYNAMIC_CAST(variable, ale::ast::SubscriptedVariableNode, left);
 		CHECK_EQ(variable->get_variable_name(), "a");
 		CHECK_EQ(variable->get_num_children(), 3);

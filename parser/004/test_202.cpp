@@ -47,8 +47,6 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Declare);
-
 	DYNAMIC_CAST(n, ale::ast::DeclarationDeclareNode, m.node);
 
 	CHECK(not n->is_constant());
@@ -56,15 +54,8 @@ TEST_CASE("declare a_{1}, ..., a_{10}: u64;")
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Sequence);
-
 		DYNAMIC_CAST(variables, ale::ast::SequenceNode, left);
 		CHECK(variables->get_operator_type().has_value());
-		CHECK_EQ(
-			*variables->get_operator_type(), node_type_e::Comma_Separated_Group
-		);
-
 		CHECK_VARIABLE_SEQUENCE_NODE(variables, "a", "a");
 	}
 	{

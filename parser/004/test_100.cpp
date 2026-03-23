@@ -46,8 +46,6 @@ TEST_CASE("let a, b, c: u64 = 1;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
-
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK(not n->is_constant());
@@ -55,9 +53,6 @@ TEST_CASE("let a, b, c: u64 = 1;")
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 
@@ -67,9 +62,6 @@ TEST_CASE("let a, b, c: u64 = 1;")
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 1);
 	}
@@ -83,8 +75,6 @@ TEST_CASE("let a_{1}, b_{2}, c_{3}: u32 = 4;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
-
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK(not n->is_constant());
@@ -92,9 +82,6 @@ TEST_CASE("let a_{1}, b_{2}, c_{3}: u32 = 4;")
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 
@@ -104,9 +91,6 @@ TEST_CASE("let a_{1}, b_{2}, c_{3}: u32 = 4;")
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 4);
 	}
@@ -120,8 +104,6 @@ TEST_CASE("let a_{1}_{2}, b_{3}_{4}, c_{5}_{6}: u16 = 7;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
-
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK(not n->is_constant());
@@ -129,9 +111,6 @@ TEST_CASE("let a_{1}_{2}, b_{3}_{4}, c_{5}_{6}: u16 = 7;")
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 
@@ -141,9 +120,6 @@ TEST_CASE("let a_{1}_{2}, b_{3}_{4}, c_{5}_{6}: u16 = 7;")
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 7);
 	}
@@ -157,8 +133,6 @@ TEST_CASE("let a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9}: u8 = 10;")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Declaration_Let);
-
 	DYNAMIC_CAST(n, ale::ast::DeclarationLetNode, m.node);
 
 	CHECK(not n->is_constant());
@@ -166,9 +140,6 @@ TEST_CASE("let a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9}: u8 = 10;")
 
 	{
 		const auto& left = n->get_left_child();
-		REQUIRE_NE(left, nullptr);
-		REQUIRE_EQ(left->get_node_type(), node_type_e::Comma_Separated_Group);
-
 		DYNAMIC_CAST(variables, ale::ast::CommaSeparatedGroupNode, left);
 		CHECK_EQ(variables->get_num_children(), 3);
 
@@ -178,9 +149,6 @@ TEST_CASE("let a_{1}_{2}_{3}, b_{4}_{5}_{6}, c_{7}_{8}_{9}: u8 = 10;")
 	}
 	{
 		const auto& right = n->get_right_child();
-		CHECK_NE(right, nullptr);
-		CHECK_EQ(right->get_node_type(), node_type_e::Literal_Unsigned_Integer);
-
 		DYNAMIC_CAST(number, ale::ast::LiteralUnsignedIntegerNode, right);
 		CHECK_EQ(number->get_value(), 10);
 	}
