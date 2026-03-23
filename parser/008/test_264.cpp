@@ -48,7 +48,6 @@ TEST_CASE("a_{2} and ... and b_{3} == W_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -74,7 +73,6 @@ TEST_CASE("b_{3} and ... and c_{4} and c_{4} == W_{5}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -103,7 +101,6 @@ TEST_CASE("a_{2} or ... or b_{3} == W_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -129,7 +126,6 @@ TEST_CASE("b_{3} or ... or c_{4} and c_{4} == W_{5}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -158,7 +154,6 @@ TEST_CASE("(b_{3} or ... or c_{4}) and c_{4} == W_{5}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();

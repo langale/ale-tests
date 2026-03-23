@@ -48,7 +48,6 @@ TEST_CASE("1 < a_{2} < ... < b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -77,7 +76,6 @@ TEST_CASE("1 < (a_{2} < ... < b_{3})")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -103,7 +101,6 @@ TEST_CASE("1 < a_{2} and b_{3} < ... < c_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -132,7 +129,6 @@ TEST_CASE("1 < a_{2} <= ... <= b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -161,7 +157,6 @@ TEST_CASE("1 < (a_{2} <= ... <= b_{3})")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -187,7 +182,6 @@ TEST_CASE("1 < a_{2} and b_{3} <= ... <= c_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -216,7 +210,6 @@ TEST_CASE("1 < a_{2} > ... > b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -245,7 +238,6 @@ TEST_CASE("1 < (a_{2} > ... > b_{3})")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -271,7 +263,6 @@ TEST_CASE("1 < a_{2} and b_{3} > ... > c_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -300,7 +291,6 @@ TEST_CASE("1 < a_{2} >= ... >= b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -329,7 +319,6 @@ TEST_CASE("1 < (a_{2} >= ... >= b_{3})")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -355,7 +344,6 @@ TEST_CASE("1 < a_{2} and b_{3} >= ... >= c_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -384,7 +372,6 @@ TEST_CASE("1 < a_{2} == ... == b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -413,7 +400,6 @@ TEST_CASE("1 < (a_{2} == ... == b_{3})")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -439,7 +425,6 @@ TEST_CASE("1 < a_{2} and b_{3} == ... == c_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -468,7 +453,6 @@ TEST_CASE("1 < a_{2} != ... != b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -497,7 +481,6 @@ TEST_CASE("1 < (a_{2} != ... != b_{3})")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Less_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonLessThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -523,7 +506,6 @@ TEST_CASE("1 < a_{2} and b_{3} != ... != c_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();

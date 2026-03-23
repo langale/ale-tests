@@ -48,7 +48,6 @@ TEST_CASE("W_{5} != a_{2} < ... < b_{3} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -84,7 +83,6 @@ TEST_CASE("W_{5} != a_{2} and b_{3} < ... < c_{4} and c_{4} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -120,7 +118,6 @@ TEST_CASE("W_{5} != a_{2} <= ... <= b_{3} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -156,7 +153,6 @@ TEST_CASE("W_{5} != a_{2} and b_{3} <= ... <= c_{4} and c_{4} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -192,7 +188,6 @@ TEST_CASE("W_{5} != a_{2} > ... > b_{3} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -228,7 +223,6 @@ TEST_CASE("W_{5} != a_{2} and b_{3} > ... > c_{4} and c_{4} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -264,7 +258,6 @@ TEST_CASE("W_{5} != a_{2} >= ... >= b_{3} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -300,7 +293,6 @@ TEST_CASE("W_{5} != a_{2} and b_{3} >= ... >= c_{4} and c_{4} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -336,7 +328,6 @@ TEST_CASE("W_{5} != a_{2} == ... == b_{3} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -372,7 +363,6 @@ TEST_CASE("W_{5} != a_{2} and b_{3} == ... == c_{4} and c_{4} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -408,7 +398,6 @@ TEST_CASE("W_{5} != a_{2} != ... != b_{3} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();
@@ -444,7 +433,6 @@ TEST_CASE("W_{5} != a_{2} and b_{3} != ... != c_{4} and c_{4} != X_{6}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
 	DYNAMIC_CAST(logical, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = logical->get_children();

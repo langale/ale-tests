@@ -48,7 +48,6 @@ TEST_CASE("W_{5} > a_{2} + ... + b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -74,7 +73,6 @@ TEST_CASE("W_{5} > a_{2} - ... - b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -100,7 +98,6 @@ TEST_CASE("W_{5} > a_{2} * ... * b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -126,7 +123,6 @@ TEST_CASE("W_{5} > a_{2} / ... / b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -152,7 +148,6 @@ TEST_CASE("W_{5} > a_{2} ^ ... ^ b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -178,7 +173,6 @@ TEST_CASE("W_{5} > a_{2} % ... % b_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 	REQUIRE_NE(m.node, nullptr);
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Greater_Than);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterThanNode, m.node);
 
 	const auto& children = comp->get_children();
