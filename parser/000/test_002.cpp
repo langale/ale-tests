@@ -29,7 +29,7 @@
  *
  ********************************************************************/
 
-#include <tests/parser/000/utils2.hpp>
+#include <tests/parser/000/utils.hpp>
 
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>

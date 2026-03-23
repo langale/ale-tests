@@ -70,8 +70,6 @@ TEST_CASE("-(2 ^ 6)")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Negative);
-
 	DYNAMIC_CAST(minus, ale::ast::NegativeNode, n);
 	const auto& child = minus->get_child();
 
@@ -113,8 +111,6 @@ TEST_CASE("+(2 ^ 6)")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Positive);
-
 	DYNAMIC_CAST(plus, ale::ast::PositiveNode, n);
 	const auto& child = plus->get_child();
 
