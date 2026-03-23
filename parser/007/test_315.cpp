@@ -54,15 +54,12 @@ TEST_CASE("1 + a != 3 or b != 5 + 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -108,15 +105,12 @@ TEST_CASE("1 - a != 3 or b != 5 - 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -162,15 +156,12 @@ TEST_CASE("1 * a != 3 or b != 5 * 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -216,15 +207,12 @@ TEST_CASE("1 / a != 3 or b != 5 / 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -270,15 +258,12 @@ TEST_CASE("1 ^ a != 3 or b != 5 ^ 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -324,15 +309,12 @@ TEST_CASE("1 % a != 3 or b != 5 % 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -380,15 +362,12 @@ TEST_CASE("1 + a_{1} != 3 or b_{2}_{7} != 5 + 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -434,15 +413,12 @@ TEST_CASE("1 - a_{1} != 3 or b_{2}_{7} != 5 - 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -488,15 +464,12 @@ TEST_CASE("1 * a_{1} != 3 or b_{2}_{7} != 5 * 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -542,15 +515,12 @@ TEST_CASE("1 / a_{1} != 3 or b_{2}_{7} != 5 / 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -596,15 +566,12 @@ TEST_CASE("1 ^ a_{1} != 3 or b_{2}_{7} != 5 ^ 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -650,15 +617,12 @@ TEST_CASE("1 % a_{1} != 3 or b_{2}_{7} != 5 % 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& and_first = or_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonNotEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();

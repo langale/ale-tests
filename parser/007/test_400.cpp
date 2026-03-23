@@ -49,8 +49,6 @@ TEST_CASE("10 < a <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -78,8 +76,6 @@ TEST_CASE("10 < a and b <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -107,8 +103,6 @@ TEST_CASE("10 < a_{1} <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -136,8 +130,6 @@ TEST_CASE("10 < a_{1} and b_{2} <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -165,8 +157,6 @@ TEST_CASE("10 < a_{1}_{2} <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -194,8 +184,6 @@ TEST_CASE("10 < a_{1}_{2} and b_{3}_{4} <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -225,8 +213,6 @@ TEST_CASE("10 < 50 < a <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -254,8 +240,6 @@ TEST_CASE("10 < 50 < a and b <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -283,8 +267,6 @@ TEST_CASE("10 < 50 < a_{1} <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -312,8 +294,6 @@ TEST_CASE("10 < 50 < a_{1} and b_{2} <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -341,8 +321,6 @@ TEST_CASE("10 < 50 < a_{1}_{2} <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -370,8 +348,6 @@ TEST_CASE("10 < 50 < a_{1}_{3} and b_{2}_{4} <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -401,8 +377,6 @@ TEST_CASE("10 < a <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -430,8 +404,6 @@ TEST_CASE("10 < a and b <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -459,8 +431,6 @@ TEST_CASE("10 < a_{1} <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -488,8 +458,6 @@ TEST_CASE("10 < a_{1} and b_{2} <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -517,8 +485,6 @@ TEST_CASE("10 < a_{1}_{2} <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -546,8 +512,6 @@ TEST_CASE("10 < a_{1}_{3} and b_{2}_{4} <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -577,8 +541,6 @@ TEST_CASE("10 < 50 < a <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -606,8 +568,6 @@ TEST_CASE("10 < 50 < a and b <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -635,8 +595,6 @@ TEST_CASE("10 < 50 < a_{1} <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -664,8 +622,6 @@ TEST_CASE("10 < 50 < a_{1} and b_{2} <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -693,8 +649,6 @@ TEST_CASE("10 < 50 < a_{1}_{2} <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -722,8 +676,6 @@ TEST_CASE("10 < 50 < a_{1}_{3} and b_{2}_{4} <= 150 <= 200")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();

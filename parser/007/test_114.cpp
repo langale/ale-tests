@@ -78,7 +78,6 @@ TEST_CASE("(a == 1) == 2")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -105,7 +104,6 @@ TEST_CASE("a == (1 == 2)")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -132,7 +130,6 @@ TEST_CASE("(1 == a) == 2")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -159,7 +156,6 @@ TEST_CASE("1 == (a == 2)")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -186,7 +182,6 @@ TEST_CASE("(1 == 2) == a")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -213,7 +208,6 @@ TEST_CASE("1 == (2 == a)")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -272,7 +266,6 @@ TEST_CASE("(a_{3} == 1) == 2")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -299,7 +292,6 @@ TEST_CASE("a_{3} == (1 == 2)")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -326,7 +318,6 @@ TEST_CASE("(1 == a_{3}) == 2")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -353,7 +344,6 @@ TEST_CASE("1 == (a_{3} == 2)")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -380,7 +370,6 @@ TEST_CASE("(1 == 2) == a_{3}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -407,7 +396,6 @@ TEST_CASE("1 == (2 == a_{3})")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -466,7 +454,6 @@ TEST_CASE("(a_{3}_{4} == 1) == 2")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -493,7 +480,6 @@ TEST_CASE("a_{3}_{4} == (1 == 2)")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -520,7 +506,6 @@ TEST_CASE("(1 == a_{3}_{4}) == 2")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -547,7 +532,6 @@ TEST_CASE("1 == (a_{3}_{4} == 2)")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -574,7 +558,6 @@ TEST_CASE("(1 == 2) == a_{3}_{4}")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();
@@ -601,7 +584,6 @@ TEST_CASE("1 == (2 == a_{3}_{4})")
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
 
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Equal);
 	DYNAMIC_CAST(comp, ale::ast::ComparisonEqualNode, m.node);
 
 	const auto& children = comp->get_children();

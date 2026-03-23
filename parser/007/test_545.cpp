@@ -49,14 +49,11 @@ TEST_CASE("(10 > a) != 200 > 300")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(left, ale::ast::ComparisonNotEqualNode, first);
 		const auto& children_left = left->get_children();
 		{
@@ -88,14 +85,11 @@ TEST_CASE("(10 > a) != 200 and 200 > 300")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(left, ale::ast::ComparisonNotEqualNode, first);
 		const auto& children_left = left->get_children();
 		{
@@ -127,8 +121,6 @@ TEST_CASE("(10 > a) != (200 > 300)")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Not_Equal);
-
 	DYNAMIC_CAST(n, ale::ast::ComparisonNotEqualNode, m.node);
 
 	const auto& children = n->get_children();
@@ -156,14 +148,11 @@ TEST_CASE("(10 > a_{1}) != 200 > 300")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(left, ale::ast::ComparisonNotEqualNode, first);
 		const auto& children_left = left->get_children();
 		{
@@ -195,14 +184,11 @@ TEST_CASE("(10 > a_{1}) != 200 and 200 > 300")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(left, ale::ast::ComparisonNotEqualNode, first);
 		const auto& children_left = left->get_children();
 		{
@@ -234,8 +220,6 @@ TEST_CASE("(10 > a_{1}) != (200 > 300)")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Not_Equal);
-
 	DYNAMIC_CAST(n, ale::ast::ComparisonNotEqualNode, m.node);
 
 	const auto& children = n->get_children();
@@ -263,14 +247,11 @@ TEST_CASE("(10 > a_{1}_{2}) != 200 > 300")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(left, ale::ast::ComparisonNotEqualNode, first);
 		const auto& children_left = left->get_children();
 		{
@@ -302,14 +283,11 @@ TEST_CASE("(10 > a_{1}_{2}) != 200 and 200 > 300")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
 	{
 		const auto& first = children.at(0);
-		REQUIRE_EQ(first->get_node_type(), node_type_e::Comparison_Not_Equal);
 		DYNAMIC_CAST(left, ale::ast::ComparisonNotEqualNode, first);
 		const auto& children_left = left->get_children();
 		{
@@ -341,8 +319,6 @@ TEST_CASE("(10 > a_{1}_{2}) != (200 > 300)")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Comparison_Not_Equal);
-
 	DYNAMIC_CAST(n, ale::ast::ComparisonNotEqualNode, m.node);
 
 	const auto& children = n->get_children();

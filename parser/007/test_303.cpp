@@ -54,15 +54,12 @@ TEST_CASE("1 + a >= 3 and b >= 5 + 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -80,9 +77,6 @@ TEST_CASE("1 + a >= 3 and b >= 5 + 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -108,15 +102,12 @@ TEST_CASE("1 - a >= 3 and b >= 5 - 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -134,9 +125,6 @@ TEST_CASE("1 - a >= 3 and b >= 5 - 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -162,15 +150,12 @@ TEST_CASE("1 * a >= 3 and b >= 5 * 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -188,9 +173,6 @@ TEST_CASE("1 * a >= 3 and b >= 5 * 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -216,15 +198,12 @@ TEST_CASE("1 / a >= 3 and b >= 5 / 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -242,9 +221,6 @@ TEST_CASE("1 / a >= 3 and b >= 5 / 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -270,15 +246,12 @@ TEST_CASE("1 ^ a >= 3 and b >= 5 ^ 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -296,9 +269,6 @@ TEST_CASE("1 ^ a >= 3 and b >= 5 ^ 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -324,15 +294,12 @@ TEST_CASE("1 % a >= 3 and b >= 5 % 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -350,9 +317,6 @@ TEST_CASE("1 % a >= 3 and b >= 5 % 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -380,15 +344,12 @@ TEST_CASE("1 + a_{1} >= 3 and b_{2}_{7} >= 5 + 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -406,9 +367,6 @@ TEST_CASE("1 + a_{1} >= 3 and b_{2}_{7} >= 5 + 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -434,15 +392,12 @@ TEST_CASE("1 - a_{1} >= 3 and b_{2}_{7} >= 5 - 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -460,9 +415,6 @@ TEST_CASE("1 - a_{1} >= 3 and b_{2}_{7} >= 5 - 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -488,15 +440,12 @@ TEST_CASE("1 * a_{1} >= 3 and b_{2}_{7} >= 5 * 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -514,9 +463,6 @@ TEST_CASE("1 * a_{1} >= 3 and b_{2}_{7} >= 5 * 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -542,15 +488,12 @@ TEST_CASE("1 / a_{1} >= 3 and b_{2}_{7} >= 5 / 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -568,9 +511,6 @@ TEST_CASE("1 / a_{1} >= 3 and b_{2}_{7} >= 5 / 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -596,15 +536,12 @@ TEST_CASE("1 ^ a_{1} >= 3 and b_{2}_{7} >= 5 ^ 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -622,9 +559,6 @@ TEST_CASE("1 ^ a_{1} >= 3 and b_{2}_{7} >= 5 ^ 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -650,15 +584,12 @@ TEST_CASE("1 % a_{1} >= 3 and b_{2}_{7} >= 5 % 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& and_children = n->get_children();
 	{
 		const auto& and_first = and_children.at(0);
-		CHECK_EQ(and_first->get_node_type(), node_type_e::Comparison_Greater_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
@@ -676,9 +607,6 @@ TEST_CASE("1 % a_{1} >= 3 and b_{2}_{7} >= 5 % 6")
 	}
 	{
 		const auto& and_second = and_children.at(1);
-		CHECK_EQ(
-			and_second->get_node_type(), node_type_e::Comparison_Greater_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonGreaterEqualNode, and_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children = comp->get_children();
