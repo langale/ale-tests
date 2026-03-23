@@ -47,8 +47,6 @@ TEST_CASE("1 != 2 == 3 != 4")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -77,8 +75,6 @@ TEST_CASE("1 != 2 == 3 != 4 != 5")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -107,8 +103,6 @@ TEST_CASE("1 != 2 != 3 == 4 != 5")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -137,8 +131,6 @@ TEST_CASE("1 != 2 != 3 == 4 != 5 != 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -169,8 +161,6 @@ TEST_CASE("1 != 2 == 3 != 4 == 5 != 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -209,8 +199,6 @@ TEST_CASE("1 != 2 != 3 == 4 != 5 == 6 != 7")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -249,8 +237,6 @@ TEST_CASE("1 != 2 == 3 != 4 != 5 == 6 != 7")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -289,8 +275,6 @@ TEST_CASE("1 != 2 != 3 == 4 != 5 != 6 == 7 != 8")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -329,8 +313,6 @@ TEST_CASE("1 != 2 != 3 == 4 != 5 == 6 != 7 != 8")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -369,8 +351,6 @@ TEST_CASE("1 != 2 == 3 != 4 != 5 == 6 != 7 != 8")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();
@@ -409,8 +389,6 @@ TEST_CASE("1 != 2 != 3 == 4 != 5 != 6 == 7 != 8 != 9")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_And);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalAndNode, m.node);
 
 	const auto& children = n->get_children();

@@ -52,15 +52,12 @@ TEST_CASE("1 + 2 <= 3 or 4 <= 5 + 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& or_first = or_children.at(0);
-		CHECK_EQ(or_first->get_node_type(), node_type_e::Comparison_Less_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -76,9 +73,6 @@ TEST_CASE("1 + 2 <= 3 or 4 <= 5 + 6")
 	}
 	{
 		const auto& or_second = or_children.at(1);
-		CHECK_EQ(
-			or_second->get_node_type(), node_type_e::Comparison_Less_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -102,15 +96,12 @@ TEST_CASE("1 - 2 <= 3 or 4 <= 5 - 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& or_first = or_children.at(0);
-		CHECK_EQ(or_first->get_node_type(), node_type_e::Comparison_Less_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -126,9 +117,6 @@ TEST_CASE("1 - 2 <= 3 or 4 <= 5 - 6")
 	}
 	{
 		const auto& or_second = or_children.at(1);
-		CHECK_EQ(
-			or_second->get_node_type(), node_type_e::Comparison_Less_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -152,15 +140,12 @@ TEST_CASE("1 * 2 <= 3 or 4 <= 5 * 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& or_first = or_children.at(0);
-		CHECK_EQ(or_first->get_node_type(), node_type_e::Comparison_Less_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -176,9 +161,6 @@ TEST_CASE("1 * 2 <= 3 or 4 <= 5 * 6")
 	}
 	{
 		const auto& or_second = or_children.at(1);
-		CHECK_EQ(
-			or_second->get_node_type(), node_type_e::Comparison_Less_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -202,15 +184,12 @@ TEST_CASE("1 / 2 <= 3 or 4 <= 5 / 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& or_first = or_children.at(0);
-		CHECK_EQ(or_first->get_node_type(), node_type_e::Comparison_Less_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -226,9 +205,6 @@ TEST_CASE("1 / 2 <= 3 or 4 <= 5 / 6")
 	}
 	{
 		const auto& or_second = or_children.at(1);
-		CHECK_EQ(
-			or_second->get_node_type(), node_type_e::Comparison_Less_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -252,15 +228,12 @@ TEST_CASE("1 ^ 2 <= 3 or 4 <= 5 ^ 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& or_first = or_children.at(0);
-		CHECK_EQ(or_first->get_node_type(), node_type_e::Comparison_Less_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -276,9 +249,6 @@ TEST_CASE("1 ^ 2 <= 3 or 4 <= 5 ^ 6")
 	}
 	{
 		const auto& or_second = or_children.at(1);
-		CHECK_EQ(
-			or_second->get_node_type(), node_type_e::Comparison_Less_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -302,15 +272,12 @@ TEST_CASE("1 % 2 <= 3 or 4 <= 5 % 6")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Logical_Or);
-
 	DYNAMIC_CAST(n, ale::ast::LogicalOrNode, m.node);
 
 	CHECK_EQ(n->get_num_children(), 2);
 	const auto& or_children = n->get_children();
 	{
 		const auto& or_first = or_children.at(0);
-		CHECK_EQ(or_first->get_node_type(), node_type_e::Comparison_Less_Equal);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_first);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
@@ -326,9 +293,6 @@ TEST_CASE("1 % 2 <= 3 or 4 <= 5 % 6")
 	}
 	{
 		const auto& or_second = or_children.at(1);
-		CHECK_EQ(
-			or_second->get_node_type(), node_type_e::Comparison_Less_Equal
-		);
 		DYNAMIC_CAST(comp, ale::ast::ComparisonLessEqualNode, or_second);
 		CHECK_EQ(comp->get_num_children(), 2);
 		const auto& comp_children_lt = comp->get_children();
