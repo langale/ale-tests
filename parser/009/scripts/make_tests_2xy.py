@@ -1,3 +1,4 @@
+from sys import argv
 
 def COMPARISON(): return "comparison"
 def ARITHMETIC(): return "arithmetic"
@@ -180,7 +181,7 @@ def print_comparison_arithmetic_test(f, C, D, E, F):
 	f.write(f'	REQUIRE_NE(m.node, nullptr);\n')
 	f.write(f'	REQUIRE_EQ(m.next_token, v.size());\n')
 	f.write(f'\n')
-	f.write(f'	DYNAMIC_CAST(arithmetic, ale::ast::{arithmetic_node_type(F)}, m.node);\n')
+	f.write(f'	DYNAMIC_CAST(arithmetic, ale::ast::{arithmetic_node_name(F)}, m.node);\n')
 	f.write(f'\n')
 	f.write(f'	const auto varseq_ab = make_varseq(\n')
 	f.write(f'		"a", {{1}}, "b", {{2}}, node_type_e::{comparison_node_type(C)}, false\n')
@@ -192,22 +193,22 @@ def print_comparison_arithmetic_test(f, C, D, E, F):
 	f.write(f'	const auto& children = arithmetic->get_children();\n')
 	f.write(f'	{{\n')
 	f.write(f'		const auto& first = children.at(0);\n')
-	f.write(f'		DYNAMIC_CAST(comp2, ale::ast::{comparison_node_type(D)}, first);\n')
+	f.write(f'		DYNAMIC_CAST(comp2, ale::ast::{comparison_node_name(D)}, first);\n')
 	f.write(f'		const auto& children2 = comp2->get_children();\n')
 	f.write(f'		{{\n')
 	f.write(f'			const auto& first2 = children2.at(0);\n')
-	f.write(f'			CHECK_VARIABLE_SEQUENCE_NODE(first2, varseq_ab);\n')
+	f.write(f'			CHECK_VARIABLE_SEQUENCE_NODE_1(first2, varseq_ab);\n')
 	f.write(f'		}}\n')
 	f.write(f'		{{\n')
 	f.write(f'			const auto& second2 = children2.at(1);\n')
 	f.write(f'			const ValVec vals{{"b"sv, "c"sv}};\n')
 	f.write(f'			const StringVec types{{subvar_type, subvar_type}};\n')
 	f.write(f'			const IntVec num_children{{1, 1}};\n')
-	f.write(f'			CHECK_COMPARISON_{comparison_macro_name(D)}(second2, varseq_cd);\n')
+	f.write(f'			CHECK_COMPARISON_{comparison_macro_name(D)}(second2, types, vals, num_children);\n')
 	f.write(f'		}}\n')
 	f.write(f'		{{\n')
 	f.write(f'			const auto& third2 = children2.at(2);\n')
-	f.write(f'			CHECK_VARIABLE_SEQUENCE_NODE(third2, varseq_cd);\n')
+	f.write(f'			CHECK_VARIABLE_SEQUENCE_NODE_1(third2, varseq_cd);\n')
 	f.write(f'		}}\n')
 	f.write(f'	}}\n')
 	f.write(f'	{{\n')
@@ -246,7 +247,7 @@ def print_comparison_logical_test(f, C, D, E, F):
 	f.write(f'	}}\n')
 	f.write(f'	{{\n')
 	f.write(f'		const auto& second = children.at(1);\n')
-	f.write(f'		CHECK_VALUE_UNSIGNED_LITERAL_NODE(second, 88ull);\n')
+	f.write(f'		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 88ull);\n')
 	f.write(f'	}}\n')
 	f.write(f'}}\n')
 
@@ -285,7 +286,7 @@ def print_arithmetic_comparison_test(f, C, D, E, F):
 		f.write(f'		const ValVec vals{{varseq_ab, varseq_cd}};\n')
 		f.write(f'		const StringVec types{{varseq_type, varseq_type}};\n')
 		f.write(f'		const IntVec num_children{{0, 0}};\n')
-		f.write(f'		CHECK_COMPARISON_{comparison_macro_name(D)}(second, types, vals, num_children);\n')
+		f.write(f'		CHECK_COMPARISON_{comparison_macro_name(D)}(first, types, vals, num_children);\n')
 		f.write(f'	}}\n')
 		f.write(f'	{{\n')
 		f.write(f'		const auto& second = children.at(1);\n')
@@ -484,27 +485,44 @@ def print_logical_logical_test(f, C, D, E, F):
 
 # ----------------------------------------------------------------------
 
-def print_includes(f, D, D_type, ops):
+def print_includes(f, D, C_E_type, C_E_ops, F_type, F_ops):
 	f.write('#include <tests/parser/009/utils.hpp>\n')
 	f.write('\n')
 	f.write(f'#include <ale/ast/n_ary_nodes/{include_comparison_name(D)}.hpp>\n')
-	if D_type == "comparison":
+	
+	if C_E_type == COMPARISON():
 		f.write(f'#include <ale/ast/n_ary_nodes/{include_logical_name("and")}.hpp>\n')
-		for op in ops:
+		for op in C_E_ops:
 			f.write(f'#include <ale/ast/n_ary_nodes/{include_comparison_name(op)}.hpp>\n')
-	elif D_type == "arithmetic":
-		for op in ops:
+		
+	elif C_E_type == ARITHMETIC():
+		for op in C_E_ops:
 			f.write(f'#include <ale/ast/n_ary_nodes/{include_arithmetic_name(op)}.hpp>\n')
-	elif D_type == "logical":
-		for op in ops:
+		
+	elif C_E_type == LOGICAL():
+		for op in C_E_ops:
 			f.write(f'#include <ale/ast/n_ary_nodes/{include_logical_name(op)}.hpp>\n')
+	
+	if F_type == COMPARISON():
+		f.write(f'#include <ale/ast/n_ary_nodes/{include_logical_name("and")}.hpp>\n')
+		for op in F_ops:
+			f.write(f'#include <ale/ast/n_ary_nodes/{include_comparison_name(op)}.hpp>\n')
+		
+	elif F_type == ARITHMETIC():
+		for op in F_ops:
+			f.write(f'#include <ale/ast/n_ary_nodes/{include_arithmetic_name(op)}.hpp>\n')
+		
+	elif F_type == LOGICAL():
+		for op in F_ops:
+			f.write(f'#include <ale/ast/n_ary_nodes/{include_logical_name(op)}.hpp>\n')
+	
 	f.write(f'#include <ale/parser/boolean_expression.hpp>\n')
 
 def print_test_file(filename, D, C_E_ops, C_E_type, F_ops, F_type,):
 	
 	with open(filename, 'w') as f:
 		print_header(f)
-		print_includes(f, D, C_E_type, C_E_ops)
+		print_includes(f, D, C_E_type, C_E_ops, F_type, F_ops)
 		
 		f.write('\n')
 		f.write('using namespace std::literals::string_view_literals;\n')
@@ -554,41 +572,53 @@ arithmetic_ops = ['+', '-', '*', '/', '^', '%']
 comparison_ops = ['<', '<=', '>', '>=', '==', '!=']
 logical_ops = ['and', 'or']
 
+which_tests = argv[1]
+print(f"{which_tests=}")
+
 i = 0
 for D in comparison_ops:
 	
 	# ==============
 	
-	filename = f"test_20{i}.cpp"
-	print_test_file(filename, D, comparison_ops, COMPARISON(), comparison_ops, COMPARISON())
+	if which_tests == "all" or which_tests == "0x":
+		filename = f"test_20{i}.cpp"
+		print_test_file(filename, D, comparison_ops, COMPARISON(), comparison_ops, COMPARISON())
 	
-	filename = f"test_21{i}.cpp"
-	print_test_file(filename, D, comparison_ops, COMPARISON(), arithmetic_ops, ARITHMETIC())
+	if which_tests == "all" or which_tests == "1x":
+		filename = f"test_21{i}.cpp"
+		print_test_file(filename, D, comparison_ops, COMPARISON(), arithmetic_ops, ARITHMETIC())
 	
-	filename = f"test_22{i}.cpp"
-	print_test_file(filename, D, comparison_ops, COMPARISON(), logical_ops, LOGICAL())
-	
-	# ==============
-	
-	filename = f"test_23{i}.cpp"
-	print_test_file(filename, D, arithmetic_ops, ARITHMETIC(), comparison_ops, COMPARISON())
-	
-	filename = f"test_24{i}.cpp"
-	print_test_file(filename, D, arithmetic_ops, ARITHMETIC(), arithmetic_ops, ARITHMETIC())
-	
-	filename = f"test_25{i}.cpp"
-	print_test_file(filename, D, arithmetic_ops, ARITHMETIC(), logical_ops, LOGICAL())
+	if which_tests == "all" or which_tests == "2x":
+		filename = f"test_22{i}.cpp"
+		print_test_file(filename, D, comparison_ops, COMPARISON(), logical_ops, LOGICAL())
 	
 	# ==============
 	
-	filename = f"test_26{i}.cpp"
-	print_test_file(filename, D, logical_ops, LOGICAL(), comparison_ops, COMPARISON())
+	if which_tests == "all" or which_tests == "3x":
+		filename = f"test_23{i}.cpp"
+		print_test_file(filename, D, arithmetic_ops, ARITHMETIC(), comparison_ops, COMPARISON())
 	
-	filename = f"test_27{i}.cpp"
-	print_test_file(filename, D, logical_ops, LOGICAL(), arithmetic_ops, ARITHMETIC())
+	if which_tests == "all" or which_tests == "4x":
+		filename = f"test_24{i}.cpp"
+		print_test_file(filename, D, arithmetic_ops, ARITHMETIC(), arithmetic_ops, ARITHMETIC())
 	
-	filename = f"test_28{i}.cpp"
-	print_test_file(filename, D, logical_ops, LOGICAL(), logical_ops, LOGICAL())
+	if which_tests == "all" or which_tests == "5x":
+		filename = f"test_25{i}.cpp"
+		print_test_file(filename, D, arithmetic_ops, ARITHMETIC(), logical_ops, LOGICAL())
+	
+	# ==============
+	
+	if which_tests == "all" or which_tests == "6x":
+		filename = f"test_26{i}.cpp"
+		print_test_file(filename, D, logical_ops, LOGICAL(), comparison_ops, COMPARISON())
+	
+	if which_tests == "all" or which_tests == "7x":
+		filename = f"test_27{i}.cpp"
+		print_test_file(filename, D, logical_ops, LOGICAL(), arithmetic_ops, ARITHMETIC())
+	
+	if which_tests == "all" or which_tests == "8x":
+		filename = f"test_28{i}.cpp"
+		print_test_file(filename, D, logical_ops, LOGICAL(), logical_ops, LOGICAL())
 	
 	# ==============
 	
