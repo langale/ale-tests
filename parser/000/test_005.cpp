@@ -53,10 +53,7 @@ TEST_CASE("Exponentiation of literals (1)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
-		);
-
+		
 		DYNAMIC_CAST(
 			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
 		);
@@ -76,10 +73,7 @@ TEST_CASE("Exponentiation of literals (1)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
-		);
-
+		
 		DYNAMIC_CAST(
 			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
 		);
@@ -99,10 +93,6 @@ TEST_CASE("Exponentiation of literals (1)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
-		);
-
 		DYNAMIC_CAST(
 			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
 		);
@@ -142,10 +132,6 @@ TEST_CASE("Exponentiation of literals (2)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
-		);
-
 		DYNAMIC_CAST(
 			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
 		);
@@ -197,10 +183,6 @@ TEST_CASE("Exponentiation of literals (3)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
-		);
-
 		DYNAMIC_CAST(
 			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
 		);
@@ -253,10 +235,6 @@ TEST_CASE("Exponentiation of literals (4)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
-		);
-
 		DYNAMIC_CAST(
 			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
 		);
@@ -308,10 +286,6 @@ TEST_CASE("Exponentiation of literals (5)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Exponentiation
-		);
-
 		DYNAMIC_CAST(
 			exponentiation, ale::ast::ArithmeticExponentiationNode, m.node
 		);
@@ -353,8 +327,6 @@ TEST_CASE("+(1^2)")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Positive);
-
 	DYNAMIC_CAST(positive, ale::ast::PositiveNode, m.node);
 
 	REQUIRE_EQ(
@@ -375,8 +347,6 @@ TEST_CASE("-(1^2)")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negative);
-
 	DYNAMIC_CAST(negative, ale::ast::NegativeNode, m.node);
 
 	REQUIRE_EQ(

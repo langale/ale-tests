@@ -46,8 +46,6 @@ TEST_CASE("1 * 2/3")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
-
 	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, n);
 	CHECK_EQ(division->get_num_children(), 2);
 
@@ -73,8 +71,6 @@ TEST_CASE("1 * 2 * 3/4")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
-
 	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, n);
 	CHECK_EQ(division->get_num_children(), 2);
 
@@ -100,8 +96,6 @@ TEST_CASE("1 * 2 * (3/4)")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
-
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
@@ -131,8 +125,6 @@ TEST_CASE("1 * 2 * (3/4) * 5")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
-
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 4);
 
@@ -166,8 +158,6 @@ TEST_CASE("1 * (3/4) * 5 * 2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
-
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 4);
 
@@ -209,10 +199,6 @@ TEST_CASE("1 * 3/4 * 5/2")
 	const auto& children_1 = division_1->get_children();
 	{
 		const auto& first_1 = children_1.at(0);
-		REQUIRE_EQ(
-			first_1->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
-
 		DYNAMIC_CAST(
 			multiplication_2, ale::ast::ArithmeticMultiplicationNode, first_1
 		);
@@ -221,10 +207,6 @@ TEST_CASE("1 * 3/4 * 5/2")
 		const auto& children_2 = multiplication_2->get_children();
 		{
 			const auto& first_2 = children_2.at(0);
-			CHECK_EQ(
-				first_2->get_node_type(), node_type_e::Arithmetic_Division
-			);
-
 			DYNAMIC_CAST(division_3, ale::ast::ArithmeticDivisionNode, first_2);
 			CHECK_EQ(division_3->get_num_children(), 2);
 
@@ -260,8 +242,6 @@ TEST_CASE("1 * (3/4) * (5/2)")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
-
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
@@ -292,8 +272,6 @@ TEST_CASE("(1*3) / (4*5) / 2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
-
 	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, n);
 	CHECK_EQ(division->get_num_children(), 3);
 
@@ -324,16 +302,12 @@ TEST_CASE("(1*3) / (4*5) * 2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
-
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 2);
 
 	const auto& children_1 = multiplication->get_children();
 	{
 		const auto& first_1 = children_1.at(0);
-		CHECK_EQ(first_1->get_node_type(), node_type_e::Arithmetic_Division);
-
 		DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, first_1);
 		CHECK_EQ(division->get_num_children(), 2);
 

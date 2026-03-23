@@ -46,8 +46,6 @@ TEST_CASE("1 - 2*3")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
-
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 2);
 
@@ -73,8 +71,6 @@ TEST_CASE("1 - 2 - 3*4")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
-
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 3);
 
@@ -104,8 +100,6 @@ TEST_CASE("1 - 2 - (3*4)")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
-
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 3);
 
@@ -135,8 +129,6 @@ TEST_CASE("1 - 2 - (3*4) - 5")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
-
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 4);
 
@@ -170,8 +162,6 @@ TEST_CASE("1 - (3*4) - 5 - 2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
-
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 4);
 
@@ -205,8 +195,6 @@ TEST_CASE("1 - 3*4 - 5*2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
-
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 3);
 
@@ -237,8 +225,6 @@ TEST_CASE("(1 - 3)*(4 - 5)*2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Multiplication);
-
 	DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, n);
 	CHECK_EQ(multiplication->get_num_children(), 3);
 
@@ -269,18 +255,12 @@ TEST_CASE("(1 - 3)*(4 - 5) - 2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
-
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 2);
 
 	const auto& children = subtraction->get_children();
 	{
 		const auto& parent = children.at(0);
-		CHECK_EQ(
-			parent->get_node_type(), node_type_e::Arithmetic_Multiplication
-		);
-
 		DYNAMIC_CAST(multiplication, ale::ast::ArithmeticMultiplicationNode, parent);
 		CHECK_EQ(multiplication->get_num_children(), 2);
 

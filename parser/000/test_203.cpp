@@ -46,19 +46,16 @@ TEST_CASE("-2 / 6")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, n);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	DYNAMIC_CAST(addition, ale::ast::ArithmeticDivisionNode, n);
-	CHECK_EQ(addition->get_num_children(), 2);
-
-	const auto& addition_children = addition->get_children();
+	const auto& division_children = division->get_children();
 	{
-		const auto& first = addition_children.at(0);
+		const auto& first = division_children.at(0);
 		CHECK_UNARY_NODE(first, ale::ast::NegativeNode, uint_type, 2);
 	}
 	{
-		const auto& second = addition_children.at(1);
-		REQUIRE_EQ(second->get_node_type(), node_type_e::Literal_Unsigned_Integer);
+		const auto& second = division_children.at(1);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 6);
 	}
 }
@@ -92,19 +89,16 @@ TEST_CASE("+2 / 6")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Division);
+	DYNAMIC_CAST(division, ale::ast::ArithmeticDivisionNode, n);
+	CHECK_EQ(division->get_num_children(), 2);
 
-	DYNAMIC_CAST(addition, ale::ast::ArithmeticDivisionNode, n);
-	CHECK_EQ(addition->get_num_children(), 2);
-
-	const auto& addition_children = addition->get_children();
+	const auto& division_children = division->get_children();
 	{
-		const auto& first = addition_children.at(0);
+		const auto& first = division_children.at(0);
 		CHECK_UNARY_NODE(first, ale::ast::PositiveNode, uint_type, 2);
 	}
 	{
-		const auto& second = addition_children.at(1);
-		REQUIRE_EQ(second->get_node_type(), node_type_e::Literal_Unsigned_Integer);
+		const auto& second = division_children.at(1);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 6);
 	}
 }

@@ -47,8 +47,6 @@ TEST_CASE("1 + 2 - 3")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
-
 	DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction->get_num_children(), 2);
 
@@ -74,8 +72,6 @@ TEST_CASE("1 - 2 + 3")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
 
@@ -101,16 +97,12 @@ TEST_CASE("1 - 2 + 3 - 4")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Subtraction);
-
 	DYNAMIC_CAST(subtraction_1, ale::ast::ArithmeticSubtractionNode, n);
 	CHECK_EQ(subtraction_1->get_num_children(), 2);
 
 	const auto& subtraction_1_children = subtraction_1->get_children();
 	{
 		const auto& first = subtraction_1_children.at(0);
-		CHECK_NE(first, nullptr);
-
 		DYNAMIC_CAST(addition_2, ale::ast::ArithmeticAdditionNode, first);
 		CHECK_EQ(addition_2->get_num_children(), 2);
 
@@ -149,8 +141,6 @@ TEST_CASE("1 + 2 - 3 + 4")
 	const auto& addition_1_children = addition_1->get_children();
 	{
 		const auto& first = addition_1_children.at(0);
-		CHECK_NE(first, nullptr);
-
 		DYNAMIC_CAST(subtraction_2, ale::ast::ArithmeticSubtractionNode, first);
 		CHECK_EQ(subtraction_2->get_num_children(), 2);
 
@@ -181,8 +171,6 @@ TEST_CASE("2 + - 3")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
 
@@ -193,14 +181,9 @@ TEST_CASE("2 + - 3")
 	}
 	{
 		const auto& second = addition_children.at(1);
-		REQUIRE_EQ(second->get_node_type(), node_type_e::Negative);
-
 		DYNAMIC_CAST(negative, ale::ast::NegativeNode, second);
 
 		const auto& node = negative->get_child();
-		REQUIRE_EQ(
-			node->get_node_type(), node_type_e::Literal_Unsigned_Integer
-		);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(node, 3);
 	}
 }

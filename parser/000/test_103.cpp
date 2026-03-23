@@ -46,8 +46,6 @@ TEST_CASE("1 + 2^3")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
 
@@ -73,8 +71,6 @@ TEST_CASE("1 + 2 + 3^4")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 3);
 
@@ -104,8 +100,6 @@ TEST_CASE("1 + 2 + (3^4)")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 3);
 
@@ -135,8 +129,6 @@ TEST_CASE("1 + 2 + (3^4) + 5")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 4);
 
@@ -170,8 +162,6 @@ TEST_CASE("1 + (3^4) + 5 + 2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 4);
 
@@ -205,8 +195,6 @@ TEST_CASE("1 + 3^4 + 5^2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 3);
 
@@ -237,10 +225,7 @@ TEST_CASE("(1 + 3)^(4 + 5)^2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Exponentiation);
-
 	DYNAMIC_CAST(exponentiation, ale::ast::ArithmeticExponentiationNode, n);
-	CHECK_NE(exponentiation, nullptr);
 	CHECK_EQ(exponentiation->get_num_children(), 3);
 
 	const auto& children = exponentiation->get_children();
@@ -270,22 +255,15 @@ TEST_CASE("(1 + 3)^(4 + 5) + 2")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
 
 	const auto& children = addition->get_children();
 	{
 		const auto& parent = children.at(0);
-		CHECK_EQ(
-			parent->get_node_type(), node_type_e::Arithmetic_Exponentiation
-		);
-
 		DYNAMIC_CAST(
 			exponentiation, ale::ast::ArithmeticExponentiationNode, parent
 		);
-		CHECK_NE(exponentiation, nullptr);
 		CHECK_EQ(exponentiation->get_num_children(), 2);
 
 		const auto& grand_children = exponentiation->get_children();

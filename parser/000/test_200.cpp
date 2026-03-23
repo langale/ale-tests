@@ -46,8 +46,6 @@ TEST_CASE("-2 + 6")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
 
@@ -58,7 +56,6 @@ TEST_CASE("-2 + 6")
 	}
 	{
 		const auto& second = addition_children.at(1);
-		REQUIRE_EQ(second->get_node_type(), node_type_e::Literal_Unsigned_Integer);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 6);
 	}
 }
@@ -92,8 +89,6 @@ TEST_CASE("+2 + 6")
 	REQUIRE_EQ(m.next_token, v.size());
 
 	const auto& n = m.node;
-	REQUIRE_EQ(n->get_node_type(), node_type_e::Arithmetic_Addition);
-
 	DYNAMIC_CAST(addition, ale::ast::ArithmeticAdditionNode, n);
 	CHECK_EQ(addition->get_num_children(), 2);
 
@@ -104,7 +99,6 @@ TEST_CASE("+2 + 6")
 	}
 	{
 		const auto& second = addition_children.at(1);
-		REQUIRE_EQ(second->get_node_type(), node_type_e::Literal_Unsigned_Integer);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(second, 6);
 	}
 }

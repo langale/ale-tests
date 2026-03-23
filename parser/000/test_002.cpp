@@ -29,7 +29,7 @@
  *
  ********************************************************************/
 
-#include <tests/parser/000/utils.hpp>
+#include <tests/parser/000/utils2.hpp>
 
 #include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
@@ -63,9 +63,6 @@ TEST_CASE("Subtraction of literals (1)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
-		);
 
 		const auto& subtraction = m.node;
 		const IntVec values{1, 1};
@@ -93,13 +90,9 @@ TEST_CASE("Subtraction of literals (1)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
-		);
 
-		const auto& subtraction = m.node;
 		const IntVec values{1, 1, 1};
-		CHECK_SUBTRACTION(subtraction, types_uint_3, values);
+		CHECK_SUBTRACTION(m.node, types_uint_3, values);
 	}
 
 	v.add_token(token_type_e::Dash, 1);
@@ -123,13 +116,9 @@ TEST_CASE("Subtraction of literals (1)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
-		);
 
-		const auto& subtraction = m.node;
 		const IntVec values{1, 1, 1, 4};
-		CHECK_SUBTRACTION(subtraction, types_uint_4, values);
+		CHECK_SUBTRACTION(m.node, types_uint_4, values);
 	}
 }
 
@@ -152,14 +141,11 @@ TEST_CASE("Subtraction of literals (2)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
-		);
 
-		DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, m.node);
-		CHECK_EQ(subtraction->get_num_children(), 2);
+		DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
+		CHECK_EQ(arithmetic->get_num_children(), 2);
 
-		const auto& children = subtraction->get_children();
+		const auto& children = arithmetic->get_children();
 
 		{
 			const auto& first = children.at(0);
@@ -183,14 +169,11 @@ TEST_CASE("Subtraction of literals (2)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
-		);
 
-		DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, m.node);
-		CHECK_EQ(subtraction->get_num_children(), 3);
+		DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
+		CHECK_EQ(arithmetic->get_num_children(), 3);
 
-		const auto& children = subtraction->get_children();
+		const auto& children = arithmetic->get_children();
 
 		{
 			const auto& first = children.at(0);
@@ -272,14 +255,11 @@ TEST_CASE("Subtraction of literals (2)")
 		auto m = std::move(std::get<MatchedRule>(res));
 		REQUIRE_NE(m.node, nullptr);
 		REQUIRE_EQ(m.next_token, v.size());
-		REQUIRE_EQ(
-			m.node->get_node_type(), node_type_e::Arithmetic_Subtraction
-		);
 
-		DYNAMIC_CAST(subtraction, ale::ast::ArithmeticSubtractionNode, m.node);
-		CHECK_EQ(subtraction->get_num_children(), 4);
+		DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
+		CHECK_EQ(arithmetic->get_num_children(), 4);
 
-		const auto& children = subtraction->get_children();
+		const auto& children = arithmetic->get_children();
 
 		{
 			const auto& first = children.at(0);
@@ -310,14 +290,7 @@ TEST_CASE("+(1 - 2)")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Positive);
-
 	DYNAMIC_CAST(positive, ale::ast::PositiveNode, m.node);
-
-	REQUIRE_EQ(
-		positive->get_child()->get_node_type(),
-		node_type_e::Arithmetic_Subtraction
-	);
 
 	const auto& subtraction = positive->get_child();
 	const IntVec values{1, 2};
@@ -332,14 +305,7 @@ TEST_CASE("-(1 - 2)")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Negative);
-
 	DYNAMIC_CAST(negative, ale::ast::NegativeNode, m.node);
-
-	REQUIRE_EQ(
-		negative->get_child()->get_node_type(),
-		node_type_e::Arithmetic_Subtraction
-	);
 
 	const auto& subtraction = negative->get_child();
 	const IntVec values{1, 2};
@@ -354,24 +320,18 @@ TEST_CASE("1 - - 2")
 	auto m = std::move(std::get<MatchedRule>(res));
 	REQUIRE_NE(m.node, nullptr);
 	REQUIRE_EQ(m.next_token, v.size());
-	REQUIRE_EQ(m.node->get_node_type(), node_type_e::Arithmetic_Subtraction);
 
-	auto subtraction =
-		dynamic_cast<const ale::ast::ArithmeticSubtractionNode * const>(
-			m.node.get()
-		);
-	REQUIRE_NE(subtraction, nullptr);
-	CHECK_EQ(subtraction->get_num_children(), 2);
+	DYNAMIC_CAST(arithmetic, ale::ast::ArithmeticSubtractionNode, m.node);
+	
+	CHECK_EQ(arithmetic->get_num_children(), 2);
 
-	const auto& children = subtraction->get_children();
+	const auto& children = arithmetic->get_children();
 	{
 		const auto& first = children.at(0);
 		CHECK_VALUE_UNSIGNED_INTEGER_LITERAL_NODE(first, 1);
 	}
 	{
 		const auto& second = children.at(1);
-		REQUIRE_NE(second, nullptr);
-		REQUIRE_EQ(second->get_node_type(), node_type_e::Negative);
 		CHECK_UNARY_NODE(second, ale::ast::NegativeNode, uint_type, 2);
 	}
 }
