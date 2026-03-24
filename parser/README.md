@@ -1,5 +1,7 @@
 # Tests for ALE's parser
 
+Some of these tests are run by an XML-based tester in `tester_xml`.
+
 Arithmetic, Boolean expressions, and declarations and assignments of variables. 
 
 - `000`: arithmetic expressions

@@ -1,0 +1,677 @@
+/*********************************************************************
+ *
+ * Tests for the ALE language
+ * Copyright (C) 2024 - 2026 Lluís Alemany Puig
+ *
+ * This file is part of the implementation of ALE. The full code is
+ * available at:
+ *
+ *     https://github.com/langale/ale
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Contact:
+ *
+ *     Lluís Alemany Puig
+ *     lluis.alemany.puig@gmail.com
+ *     https://github.com/lluisalemanypuig
+ *
+ ********************************************************************/
+
+#include <print>
+
+// n-ary nodes
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonLessThanNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonLessEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
+#include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
+#include <ale/ast/n_ary_nodes/ProgramNode.hpp>
+#include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
+#include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
+// ternary nodes
+#include <ale/ast/ternary_nodes/IfElseNode.hpp>
+// binary nodes
+#include <ale/ast/binary_nodes/AssignationNode.hpp>
+#include <ale/ast/binary_nodes/DeclarationNode.hpp>
+#include <ale/ast/binary_nodes/SequenceNode.hpp>
+#include <ale/ast/binary_nodes/WhileLoopNode.hpp>
+// unary nodes
+#include <ale/ast/unary_nodes/NegationNode.hpp>
+#include <ale/ast/unary_nodes/NegativeNode.hpp>
+#include <ale/ast/unary_nodes/PositiveNode.hpp>
+// zero ary nodes
+#include <ale/ast/zero_ary_nodes/literal_nodes/LiteralStringNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
+#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
+#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
+#include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+
+#include <tests/parser/tester_xml/src/utils.hpp>
+
+namespace tester {
+
+// N-ary nodes
+
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ArithmeticAdditionNode&,
+	const ale::ast::ArithmeticAdditionNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ArithmeticSubtractionNode&,
+	const ale::ast::ArithmeticSubtractionNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ArithmeticMultiplicationNode&,
+	const ale::ast::ArithmeticMultiplicationNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ArithmeticDivisionNode&,
+	const ale::ast::ArithmeticDivisionNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ArithmeticExponentiationNode&,
+	const ale::ast::ArithmeticExponentiationNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ArithmeticModulusNode&,
+	const ale::ast::ArithmeticModulusNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ComparisonEqualNode&,
+	const ale::ast::ComparisonEqualNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ComparisonNotEqualNode&,
+	const ale::ast::ComparisonNotEqualNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ComparisonLessEqualNode&,
+	const ale::ast::ComparisonLessEqualNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ComparisonLessThanNode&,
+	const ale::ast::ComparisonLessThanNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ComparisonGreaterEqualNode&,
+	const ale::ast::ComparisonGreaterEqualNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ComparisonGreaterThanNode&,
+	const ale::ast::ComparisonGreaterThanNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::LogicalAndNode&,
+	const ale::ast::LogicalAndNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::LogicalOrNode&,
+	const ale::ast::LogicalOrNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::SubscopeModifierNode&,
+	const ale::ast::SubscopeModifierNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::CommaSeparatedGroupNode&,
+	const ale::ast::CommaSeparatedGroupNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>& branch,
+	const ale::ast::SubscriptedVariableNode& received,
+	const ale::ast::SubscriptedVariableNode& expected
+)
+{
+	if (received.get_variable_name() != expected.get_variable_name()) {
+		std::println("In branch [{}], mismatch in variable name.", branch);
+		std::println("    Received: {}.", received.get_variable_name());
+		std::println("    Expected: {}.", expected.get_variable_name());
+		return false;
+	}
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::ProgramNode&,
+	const ale::ast::ProgramNode&
+)
+{
+	return true;
+}
+
+// Ternary nodes
+
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::IfElseNode&,
+	const ale::ast::IfElseNode&
+)
+{
+	return true;
+}
+
+// Binary nodes
+
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::AssignationNode&,
+	const ale::ast::AssignationNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>& branch,
+	const ale::ast::DeclarationNode& received,
+	const ale::ast::DeclarationNode& expected
+)
+{
+	if (received.get_type() != expected.get_type()) {
+		std::println("In branch [{}], mismatch variable type.", branch);
+		std::println("    Received: {}.", received.get_type());
+		std::println("    Expected: {}.", expected.get_type());
+		return false;
+	}
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>& branch,
+	const ale::ast::SequenceNode& received,
+	const ale::ast::SequenceNode& expected
+)
+{
+	const auto received_operator_w = received.get_operator_type();
+	const auto expected_operator_w = expected.get_operator_type();
+	if (received_operator_w.has_value() != expected_operator_w.has_value()) {
+		std::println(
+			"In branch [{}], mismatch in the existence of operator.", branch
+		);
+
+		std::println("    Received: {}.", received_operator_w.has_value());
+		std::println("    Expected: {}.", expected_operator_w.has_value());
+		return false;
+	}
+	if (received_operator_w.has_value()) {
+		const auto received_operator = *received_operator_w;
+		const auto expected_operator = *expected_operator_w;
+		if (received_operator != expected_operator) {
+			std::println("In branch [{}], mismatch in operator type.", branch);
+			std::println("    Received: {}.", received_operator);
+			std::println("    Expected: {}.", expected_operator);
+			return false;
+		}
+	}
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::WhileLoopNode&,
+	const ale::ast::WhileLoopNode&
+)
+{
+	return true;
+}
+
+// Unary nodes
+
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::NegationNode&,
+	const ale::ast::NegationNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::NegativeNode&,
+	const ale::ast::NegativeNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::PositiveNode&,
+	const ale::ast::PositiveNode&
+)
+{
+	return true;
+}
+
+// Zero ary nodes
+
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::TrueNode&,
+	const ale::ast::TrueNode&
+)
+{
+	return true;
+}
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>&,
+	const ale::ast::FalseNode&,
+	const ale::ast::FalseNode&
+)
+{
+	return true;
+}
+
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>& branch,
+	const ale::ast::LiteralSignedIntegerNode& received,
+	const ale::ast::LiteralSignedIntegerNode& expected
+)
+{
+	if (received.get_value() != expected.get_value()) {
+		std::println("In branch [{}], mismatch in the value.", branch);
+		std::println("    Received: {}.", received.get_value());
+		std::println("    Expected: {}.", expected.get_value());
+		return false;
+	}
+	return true;
+}
+
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>& branch,
+	const ale::ast::LiteralUnsignedIntegerNode& received,
+	const ale::ast::LiteralUnsignedIntegerNode& expected
+)
+{
+	if (received.get_value() != expected.get_value()) {
+		std::println("In branch [{}], mismatch in the value.", branch);
+		std::println("    Received: {}.", received.get_value());
+		std::println("    Expected: {}.", expected.get_value());
+		return false;
+	}
+	return true;
+}
+
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>& branch,
+	const ale::ast::LiteralDecimalNode& received,
+	const ale::ast::LiteralDecimalNode& expected
+)
+{
+	if (received.get_value() != expected.get_value()) {
+		std::println("In branch [{}], mismatch in the value.", branch);
+		std::println("    Received: {}.", received.get_value());
+		std::println("    Expected: {}.", expected.get_value());
+		return false;
+	}
+	return true;
+}
+
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>& branch,
+	const ale::ast::LiteralStringNode& received,
+	const ale::ast::LiteralStringNode& expected
+)
+{
+	if (received.get_value() != expected.get_value()) {
+		std::println("In branch [{}], mismatch in the value.", branch);
+		std::println("    Received: {}.", received.get_value());
+		std::println("    Expected: {}.", expected.get_value());
+		return false;
+	}
+	return true;
+}
+
+[[nodiscard]] bool compare_attributes(
+	const std::vector<size_t>& branch,
+	const ale::ast::VariableNode& received,
+	const ale::ast::VariableNode& expected
+)
+{
+	if (received.get_variable_name() != expected.get_variable_name()) {
+		std::println("In branch [{}], mismatch in the variable names.", branch);
+		std::println("    Received: {}.", received.get_variable_name());
+		std::println("    Expected: {}.", expected.get_variable_name());
+		return false;
+	}
+	return true;
+}
+
+#define DYNAMIC_CAST(type, n) dynamic_cast<const ale::ast::type *>(n.get())
+
+bool compare_attributes(
+	const std::vector<size_t>& branch,
+	const std::unique_ptr<ale::ast::Node>& received,
+	const std::unique_ptr<ale::ast::Node>& expected
+) noexcept
+{
+	const auto t = received->get_node_type();
+#if defined DEBUG
+	assert(t == expected->get_node_type());
+#endif
+
+	switch (t) {
+		// n-ary nodes
+	case ale::ast::node_type_e::Arithmetic_Addition:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ArithmeticAdditionNode, received),
+			*DYNAMIC_CAST(ArithmeticAdditionNode, expected)
+		);
+	case ale::ast::node_type_e::Arithmetic_Subtraction:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ArithmeticSubtractionNode, received),
+			*DYNAMIC_CAST(ArithmeticSubtractionNode, expected)
+		);
+
+	case ale::ast::node_type_e::Arithmetic_Multiplication:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ArithmeticMultiplicationNode, received),
+			*DYNAMIC_CAST(ArithmeticMultiplicationNode, expected)
+		);
+
+	case ale::ast::node_type_e::Arithmetic_Division:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ArithmeticDivisionNode, received),
+			*DYNAMIC_CAST(ArithmeticDivisionNode, expected)
+		);
+
+	case ale::ast::node_type_e::Arithmetic_Exponentiation:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ArithmeticExponentiationNode, received),
+			*DYNAMIC_CAST(ArithmeticExponentiationNode, expected)
+		);
+
+	case ale::ast::node_type_e::Arithmetic_Modulus:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ArithmeticModulusNode, received),
+			*DYNAMIC_CAST(ArithmeticModulusNode, expected)
+		);
+
+	case ale::ast::node_type_e::Comparison_Equal:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ComparisonEqualNode, received),
+			*DYNAMIC_CAST(ComparisonEqualNode, expected)
+		);
+
+	case ale::ast::node_type_e::Comparison_Not_Equal:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ComparisonNotEqualNode, received),
+			*DYNAMIC_CAST(ComparisonNotEqualNode, expected)
+		);
+
+	case ale::ast::node_type_e::Comparison_Less_Equal:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ComparisonLessEqualNode, received),
+			*DYNAMIC_CAST(ComparisonLessEqualNode, expected)
+		);
+	case ale::ast::node_type_e::Comparison_Less_Than:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ComparisonLessThanNode, received),
+			*DYNAMIC_CAST(ComparisonLessThanNode, expected)
+		);
+	case ale::ast::node_type_e::Comparison_Greater_Equal:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ComparisonGreaterEqualNode, received),
+			*DYNAMIC_CAST(ComparisonGreaterEqualNode, expected)
+		);
+	case ale::ast::node_type_e::Comparison_Greater_Than:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ComparisonGreaterThanNode, received),
+			*DYNAMIC_CAST(ComparisonGreaterThanNode, expected)
+		);
+	case ale::ast::node_type_e::Logical_And:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(LogicalAndNode, received),
+			*DYNAMIC_CAST(LogicalAndNode, expected)
+		);
+	case ale::ast::node_type_e::Logical_Or:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(LogicalOrNode, received),
+			*DYNAMIC_CAST(LogicalOrNode, expected)
+		);
+	case ale::ast::node_type_e::Subscope_Modifier:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(SubscopeModifierNode, received),
+			*DYNAMIC_CAST(SubscopeModifierNode, expected)
+		);
+	case ale::ast::node_type_e::Comma_Separated_Group:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(CommaSeparatedGroupNode, received),
+			*DYNAMIC_CAST(CommaSeparatedGroupNode, expected)
+		);
+	case ale::ast::node_type_e::Subscripted_Variable:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(SubscriptedVariableNode, received),
+			*DYNAMIC_CAST(SubscriptedVariableNode, expected)
+		);
+	case ale::ast::node_type_e::Program:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(ProgramNode, received),
+			*DYNAMIC_CAST(ProgramNode, expected)
+		);
+
+		// ternary nodes
+
+	case ale::ast::node_type_e::If_Else_Statement:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(IfElseNode, received),
+			*DYNAMIC_CAST(IfElseNode, expected)
+		);
+
+		// binary nodes
+
+	case ale::ast::node_type_e::Assignation:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(AssignationNode, received),
+			*DYNAMIC_CAST(AssignationNode, expected)
+		);
+	case ale::ast::node_type_e::Declaration_Declare:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(DeclarationNode, received),
+			*DYNAMIC_CAST(DeclarationNode, expected)
+		);
+	case ale::ast::node_type_e::Declaration_Const:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(DeclarationNode, received),
+			*DYNAMIC_CAST(DeclarationNode, expected)
+		);
+	case ale::ast::node_type_e::Declaration_Let:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(DeclarationNode, received),
+			*DYNAMIC_CAST(DeclarationNode, expected)
+		);
+	case ale::ast::node_type_e::Sequence:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(SequenceNode, received),
+			*DYNAMIC_CAST(SequenceNode, expected)
+		);
+	case ale::ast::node_type_e::While_Loop:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(WhileLoopNode, received),
+			*DYNAMIC_CAST(WhileLoopNode, expected)
+		);
+
+		// unary nodes
+
+	case ale::ast::node_type_e::Negation:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(NegationNode, received),
+			*DYNAMIC_CAST(NegationNode, expected)
+		);
+	case ale::ast::node_type_e::Negative:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(NegativeNode, received),
+			*DYNAMIC_CAST(NegativeNode, expected)
+		);
+	case ale::ast::node_type_e::Positive:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(PositiveNode, received),
+			*DYNAMIC_CAST(PositiveNode, expected)
+		);
+
+		// zeroary nodes
+
+	case ale::ast::node_type_e::Literal_True:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(TrueNode, received),
+			*DYNAMIC_CAST(TrueNode, expected)
+		);
+	case ale::ast::node_type_e::Literal_False:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(FalseNode, received),
+			*DYNAMIC_CAST(FalseNode, expected)
+		);
+	case ale::ast::node_type_e::Literal_Signed_Integer:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(LiteralSignedIntegerNode, received),
+			*DYNAMIC_CAST(LiteralSignedIntegerNode, expected)
+		);
+
+	case ale::ast::node_type_e::Literal_Unsigned_Integer:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(LiteralUnsignedIntegerNode, received),
+			*DYNAMIC_CAST(LiteralUnsignedIntegerNode, expected)
+		);
+	case ale::ast::node_type_e::Literal_Decimal:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(LiteralDecimalNode, received),
+			*DYNAMIC_CAST(LiteralDecimalNode, expected)
+		);
+	case ale::ast::node_type_e::Literal_String:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(LiteralStringNode, received),
+			*DYNAMIC_CAST(LiteralStringNode, expected)
+		);
+
+	case ale::ast::node_type_e::Variable:
+		return compare_attributes(
+			branch,
+			*DYNAMIC_CAST(VariableNode, received),
+			*DYNAMIC_CAST(VariableNode, expected)
+		);
+
+		// others
+
+	default: return false;
+	}
+}
+
+} // namespace tester
