@@ -29,7 +29,8 @@
  *
  ********************************************************************/
 
-#include <iostream>
+#include <filesystem>
+#include <regex>
 #include <print>
 
 #include "pugixml.hpp"
@@ -57,139 +58,294 @@ parse_fragment_file(const char *filename)
 	return std::optional<pugi::xml_document>{std::in_place, std::move(doc)};
 }
 
-[[nodiscard]] std::pair<size_t, size_t>
-test_file(const std::string_view file_name)
+[[nodiscard]] bool run_test(
+	const pugi::xml_node& test_node,
+	const size_t current_test,
+	const size_t total_tests
+)
 {
+	const auto id = test_node.find_attribute(tester::find_id).as_string();
+	const auto rule = test_node.find_attribute(tester::find_rule).as_string();
+	const auto input = test_node.find_attribute(tester::find_input).as_string();
+	const auto result =
+		test_node.find_attribute(tester::find_result).as_string();
+
+	tester::ParsingFunction func = tester::make_function(rule);
+
+	// Reading chars
+
+	auto read_res_w = ale::lexer::read_chars(input);
+	if (not read_res_w) {
+		std::println(
+			"            In test {}/{} ({}): Could not read chars.",
+			current_test,
+			total_tests,
+			id
+		);
+		return false;
+	}
+	const auto chars = std::move(*read_res_w);
+
+	// Tokenize input
+
+	auto tokenize_res_w = ale::lexer::tokenize(chars);
+	if (not tokenize_res_w) {
+		std::println(
+			"            In test {}/{} ({}): Could not tokenize input.",
+			current_test,
+			total_tests,
+			id
+		);
+		return false;
+	}
+	auto token_vector = std::move(*tokenize_res_w);
+
+	// Parse input
+
+	auto res = func(token_vector, 0);
+
+	const auto res_str = tester::parse_result_to_string(res);
+	if (res_str != result) {
+		std::println(
+			"            In test {}/{} ({}): Results do not coincide.",
+			current_test,
+			total_tests,
+			id
+		);
+		std::println("            Received: {}.", res_str);
+		std::println("            Expected: {}.", result);
+		return false;
+	}
+
+	if (res_str == tester::MATCHED_RULE) {
+		pugi::xml_node tree_node = test_node.child("tree").first_child();
+		const auto expected_tree = tester::construct_tree(tree_node);
+		const ale::parser::MatchedRule m =
+			std::move(std::get<ale::parser::MatchedRule>(res));
+
+		if (m.next_token != token_vector.size()) {
+			std::println(
+				"            In test {}/{} ({}): Some tokens were not consumed.",
+				current_test,
+				total_tests,
+				id
+			);
+			return false;
+		}
+
+		const auto comp_res = tester::compare_trees(m.node, expected_tree);
+		if (not comp_res) {
+			std::println(
+				"            In test {}/{} ({}): Trees do not coincide.",
+				current_test,
+				total_tests,
+				id
+			);
+			return false;
+		}
+	}
+	else if (res_str == tester::MATCH_ERROR) {
+		const ale::parser::MatchError errs =
+			std::move(std::get<ale::parser::MatchError>(res));
+
+		pugi::xml_node error_node = test_node.child("error_list");
+		const auto comp_res = tester::compare_errors(errs, error_node);
+		if (not comp_res) {
+			std::println(
+				"            In test {}/{} ({}): Errors do not coincide.",
+				current_test,
+				total_tests,
+				id
+			);
+			return false;
+		}
+	}
+	else {
+		std::println("Unhandled result type {}.", res_str);
+		return false;
+	}
+
+	return true;
+}
+
+[[nodiscard]] std::pair<size_t, size_t> filter_test_ids(
+	const std::string_view filename, const std::string_view id_pattern
+)
+{
+	std::regex id_regexp(std::string{id_pattern});
+	try {
+		id_regexp = std::regex(std::string{id_pattern});
+	} catch (const std::regex_error& e) {
+		std::println("Error when creating id regular expression.");
+		std::println("Message: {}.", e.what());
+		return {0, 0};
+	}
+
 	std::optional<pugi::xml_document> doc_w =
-		parse_fragment_file(file_name.data());
+		parse_fragment_file(filename.data());
 
 	if (not doc_w) {
 		return {0, 0};
 	}
 
-	pugi::xml_document doc = std::move(*doc_w);
+	const pugi::xml_document doc = std::move(*doc_w);
 
 	size_t total_tests = 0;
-	for ([[maybe_unused]] pugi::xml_node _ : doc.children()) {
+	for (pugi::xml_node node : doc.children()) {
+		const auto id = node.find_attribute(tester::find_id).as_string();
+		if (not std::regex_match(id, id_regexp)) {
+			continue;
+		}
 		++total_tests;
 	}
 
 	size_t current_test = 0;
 	size_t passed_tests = 0;
 	for (pugi::xml_node node : doc.children()) {
-		++current_test;
-
 		const auto id = node.find_attribute(tester::find_id).as_string();
-		const auto rule = node.find_attribute(tester::find_rule).as_string();
-		const auto input = node.find_attribute(tester::find_input).as_string();
-		const auto result =
-			node.find_attribute(tester::find_result).as_string();
-
-		tester::ParsingFunction func = tester::make_function(rule);
-
-		// Reading chars
-
-		auto read_res_w = ale::lexer::read_chars(input);
-		if (not read_res_w) {
-			std::println(
-				"In test {}/{} ({}): Could not read chars.",
-				current_test,
-				total_tests,
-				id
-			);
-			continue;
-		}
-		const auto chars = std::move(*read_res_w);
-
-		// Tokenize input
-
-		auto tokenize_res_w = ale::lexer::tokenize(chars);
-		if (not tokenize_res_w) {
-			std::println(
-				"In test {}/{} ({}): Could not tokenize input.",
-				current_test,
-				total_tests,
-				id
-			);
-			continue;
-		}
-		auto token_vector = std::move(*tokenize_res_w);
-
-		// Parse input
-
-		auto res = func(token_vector, 0);
-
-		const auto res_str = tester::parse_result_to_string(res);
-		if (res_str != result) {
-			std::println(
-				"In test {}/{} ({}): Results do not coincide.",
-				current_test,
-				total_tests,
-				id
-			);
-			std::println("    Received: {}.", res_str);
-			std::println("    Expected: {}.", result);
+		if (not std::regex_match(id, id_regexp)) {
 			continue;
 		}
 
-		if (res_str == tester::MATCHED_RULE) {
-			pugi::xml_node tree_node = node.child("tree").first_child();
-			const auto expected_tree = tester::construct_tree(tree_node);
-			const ale::parser::MatchedRule m =
-				std::move(std::get<ale::parser::MatchedRule>(res));
+		std::println("        Run test: '{}': ", id);
+		const auto res = run_test(node, current_test, total_tests);
+		passed_tests += res;
 
-			if (m.next_token != token_vector.size()) {
-				std::println(
-					"In test {}/{} ({}): Some tokens were not consumed.",
-					current_test,
-					total_tests,
-					id
-				);
-				continue;
-			}
-
-			const auto comp_res = tester::compare_trees(m.node, expected_tree);
-			if (not comp_res) {
-				std::println(
-					"In test {}/{} ({}): Trees do not coincide.",
-					current_test,
-					total_tests,
-					id
-				);
-				continue;
-			}
-		}
-		else if (res_str == tester::MATCH_ERROR) {
-			const ale::parser::MatchError errs =
-				std::move(std::get<ale::parser::MatchError>(res));
-
-			pugi::xml_node error_node = node.child("error_list");
-			const auto comp_res = tester::compare_errors(errs, error_node);
-			if (not comp_res) {
-				std::println(
-					"In test {}/{} ({}): Errors do not coincide.",
-					current_test,
-					total_tests,
-					id
-				);
-				continue;
-			}
+		if (res) {
+			std::println("        Passed.");
 		}
 		else {
-			std::println("Unhandled result type {}.", res_str);
-			continue;
+			std::println("        Failed.");
 		}
 
-		++passed_tests;
+		++current_test;
 	}
 
 	return {passed_tests, total_tests};
 }
 
-int main()
+[[nodiscard]] std::pair<size_t, size_t> filter_files(
+	const std::filesystem::directory_entry& dir,
+	const std::string_view file_pattern,
+	const std::string_view id_pattern
+)
+{
+	static const std::regex is_test_xml(R"(^test_.*\.xml$)");
+
+	std::regex file_regexp;
+	try {
+		file_regexp = std::regex(std::string{file_pattern});
+	} catch (const std::regex_error& e) {
+		std::println("Error when creating file regular expression.");
+		std::println("Message: {}.", e.what());
+		return {0, 0};
+	}
+
+	size_t passed = 0;
+	size_t total = 0;
+
+	std::filesystem::directory_iterator dir_iter{dir.path()};
+	for (const std::filesystem::directory_entry& file : dir_iter) {
+		if (not file.is_regular_file()) {
+			continue;
+		}
+
+		const auto filename = file.path().filename().string();
+		if (not std::regex_match(filename, is_test_xml)) {
+			continue;
+		}
+
+		const std::string file_full_path = file.path().string();
+		if (not std::regex_match(filename, file_regexp)) {
+			continue;
+		}
+
+		std::println("    Run over file: '{}'.", file_full_path);
+		const auto [passed_file, total_file] =
+			filter_test_ids(file_full_path, id_pattern);
+
+		passed += passed_file;
+		total += total_file;
+	}
+
+	return {passed, total};
+}
+
+[[nodiscard]] std::pair<size_t, size_t> filter_directories(
+	const std::string_view directory_pattern,
+	const std::string_view file_pattern,
+	const std::string_view id_pattern
+)
+{
+	std::regex dir_regexp;
+	try {
+		dir_regexp = std::regex(std::string{directory_pattern});
+	} catch (const std::regex_error& e) {
+		std::println("Error when creating directory regular expression.");
+		std::println("Message: {}.", e.what());
+		return {0, 0};
+	}
+
+	std::println(
+		"    Inspect directories within base root path: {}.",
+		ROOT_DIRECTORY_TESTS_PARSER
+	);
+
+	size_t passed = 0;
+	size_t total = 0;
+
+	std::filesystem::directory_iterator dir_iter(ROOT_DIRECTORY_TESTS_PARSER);
+	for (const std::filesystem::directory_entry& dir : dir_iter) {
+		if (not dir.is_directory()) {
+			continue;
+		}
+
+		const auto dirname = dir.path().filename().string();
+		if (not std::regex_match(dirname, dir_regexp)) {
+			continue;
+		}
+
+		std::println("Run over directory: '{}'.", dir.path().string());
+		const auto [passed_dir, total_dir] =
+			filter_files(dir, file_pattern, id_pattern);
+
+		passed += passed_dir;
+		total += total_dir;
+	}
+
+	return {passed, total};
+}
+
+int main(int argc, char *argv[])
 {
 	std::println("Root directory: {}.", ROOT_DIRECTORY_TESTS_PARSER);
+
+	std::string_view directory_pattern = ".*";
+	std::string_view file_pattern = ".*";
+	std::string_view id_pattern = ".*";
+
+	for (int i = 1; i < argc; ++i) {
+		const std::string_view option{argv[i]};
+		if (option == "--directory") {
+			directory_pattern = argv[i + 1];
+			++i;
+		}
+		else if (option == "--file") {
+			file_pattern = argv[i + 1];
+			++i;
+		}
+		else if (option == "--id") {
+			id_pattern = argv[i + 1];
+			++i;
+		}
+	}
+
+	std::println("Find within directory: '{}'.", directory_pattern);
+	std::println("Find within file:      '{}'.", file_pattern);
+	std::println("Find within id:        '{}'.", id_pattern);
+
 	const auto [passed, total] =
-		test_file(ROOT_DIRECTORY_TESTS_PARSER "/009/test.xml");
+		filter_directories(directory_pattern, file_pattern, id_pattern);
+
 	std::println("Results: {}/{}.", passed, total);
 }
