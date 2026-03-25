@@ -12,7 +12,6 @@ add_subdirectory(004)
 add_subdirectory(005)
 add_subdirectory(006)
 add_subdirectory(007)
-add_subdirectory(008)
 
 add_subdirectory(100)
 add_subdirectory(101)
