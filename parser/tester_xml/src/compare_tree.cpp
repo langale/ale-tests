@@ -32,7 +32,7 @@
 #if defined DEBUG
 #include <cassert>
 #endif
-
+#include <expected>
 #include <vector>
 #include <print>
 
@@ -52,23 +52,28 @@ namespace tester {
 #define DYNAMIC_CAST(var, type, N)                                             \
 	auto var = dynamic_cast<ale::ast::type *>(N.get());
 
-bool compare_trees(
+#define FORMAT(...)                                                            \
+	std::string                                                                \
+	{                                                                          \
+		std::format(__VA_ARGS__).c_str()                                       \
+	}
+
+std::expected<bool, std::string> compare_trees(
 	std::vector<size_t> branch,
 	const std::unique_ptr<ale::ast::Node>& received_tree,
-	const std::unique_ptr<ale::ast::Node>& expected_tree
+	const std::unique_ptr<ale::ast::Node>& expected_tree,
+	const std::string_view tab
 )
 {
 	if (received_tree == nullptr) {
-		std::println(
-			"            In received branch [{}], the node is null.", branch
-		);
-		return false;
+		return std::unexpected{
+			FORMAT("In received branch [{}], the node is null.\n", branch)
+		};
 	}
 	if (expected_tree == nullptr) {
-		std::println(
-			"            In expected branch [{}], the node is null.", branch
-		);
-		return false;
+		return std::unexpected{
+			FORMAT("In expected branch [{}], the node is null.\n", branch)
+		};
 	}
 
 	const auto received_type = received_tree->get_node_type();
@@ -77,26 +82,25 @@ bool compare_trees(
 #if defined DEBUG
 		assert(branch == branch);
 #endif
-		std::println(
-			"            In branch [{}], the node types do not coincide.",
-			branch
-		);
-		std::println("                Received type: {}.", received_type);
-		std::println("                Expected type: {}.", expected_type);
-		return false;
+
+		return std::unexpected{
+			FORMAT(
+				"In branch [{}], the node types do not coincide.\n", branch
+			) +
+			FORMAT("{}    Received type: {}.\n", tab, received_type) +
+			FORMAT("{}    Expected type: {}.\n", tab, expected_type)
+		};
 	}
 
 	if (not compare_attributes(branch, received_tree, expected_tree)) {
-		std::println(
-			"            In branch [{}], the attributes do not coincide.",
-			branch
-		);
-		return false;
+		return std::unexpected{
+			FORMAT("In branch [{}], the attributes do not coincide.\n", branch)
+		};
 	}
 
 	if (ale::ast::is_node_n_ary(received_type)) {
-		DYNAMIC_CAST(received_node, NAryNode, received_tree);
-		DYNAMIC_CAST(expected_node, NAryNode, expected_tree);
+		DYNAMIC_CAST(const received_node, NAryNode, received_tree);
+		DYNAMIC_CAST(const expected_node, NAryNode, expected_tree);
 #if defined DEBUG
 		assert(received_node != nullptr);
 		assert(expected_node != nullptr);
@@ -105,15 +109,16 @@ bool compare_trees(
 		const size_t n_children_received = received_node->get_num_children();
 		const size_t n_children_expected = expected_node->get_num_children();
 		if (n_children_received != n_children_expected) {
-			std::println(
-				"            n branch [{}], the number of children do not "
-				"coincide.",
-				branch
-			);
-			std::println("            Number of children:");
-			std::println("                Received: {}.", n_children_received);
-			std::println("                Expected: {}.", n_children_expected);
-			return false;
+			return std::unexpected{
+				FORMAT(
+					"In branch [{}], the number of children do not "
+					"coincide.\n",
+					branch
+				) +
+				FORMAT("{}Number of children:\n", tab) +
+				FORMAT("{}    Received: {}.\n", tab, n_children_received) +
+				FORMAT("{}    Expected: {}.\n", tab, n_children_expected)
+			};
 		}
 
 		branch.push_back(0);
@@ -121,150 +126,142 @@ bool compare_trees(
 			const auto& received_child = received_node->get_child(i);
 			const auto& expected_child = expected_node->get_child(i);
 			branch.back() = i;
-			if (not compare_trees(branch, received_child, expected_child)) {
-				return false;
+			auto res =
+				compare_trees(branch, received_child, expected_child, tab);
+			if (not res) {
+				return std::unexpected{std::move(res.error())};
 			}
 		}
 		branch.pop_back();
 	}
 	else if (ale::ast::is_node_ternary(received_type)) {
-		DYNAMIC_CAST(received_node, TernaryNode, received_tree);
-		DYNAMIC_CAST(expected_node, TernaryNode, expected_tree);
+		DYNAMIC_CAST(const received_node, TernaryNode, received_tree);
+		DYNAMIC_CAST(const expected_node, TernaryNode, expected_tree);
 #if defined DEBUG
 		assert(received_node != nullptr);
 		assert(expected_node != nullptr);
 #endif
 
 		const auto& rec_1st = received_node->get_first_child();
+		const bool rec1_null = rec_1st == nullptr;
 		const auto& exp_1st = expected_node->get_first_child();
-		if ((rec_1st == nullptr) != (exp_1st == nullptr)) {
-			std::println(
-				"            In branch [{}], mismatch in existence of first "
-				"child.",
-				branch
-			);
-			std::println(
-				"                Received, nullptr? {}.", rec_1st == nullptr
-			);
-			std::println(
-				"                Expected, nullptr? {}.", exp_1st == nullptr
-			);
-			return false;
+		const bool exp1_null = exp_1st == nullptr;
+		if (rec1_null != exp1_null) {
+			return std::unexpected{
+				FORMAT(
+					"In branch [{}], mismatch in existence of first child.\n",
+					branch
+				) +
+				FORMAT("{}    Received, nullptr? {}.\n", tab, exp1_null) +
+				FORMAT("{}    Expected, nullptr? {}.\n", tab, exp1_null)
+			};
 		}
 		if (rec_1st != nullptr) {
 			branch.push_back(0);
-			const auto res = compare_trees(branch, rec_1st, exp_1st);
+			auto res = compare_trees(branch, rec_1st, exp_1st, tab);
 			branch.pop_back();
 			if (not res) {
-				return false;
+				return std::unexpected{std::move(res.error())};
 			}
 		}
 
 		const auto& rec_2nd = received_node->get_second_child();
+		const bool rec2_null = rec_2nd == nullptr;
 		const auto& exp_2nd = expected_node->get_second_child();
-		if ((rec_2nd == nullptr) != (exp_2nd == nullptr)) {
-			std::println(
-				"            In branch [{}], mismatch in existence of second "
-				"child.",
-				branch
-			);
-			std::println(
-				"            Received, nullptr? {}.", rec_2nd == nullptr
-			);
-			std::println(
-				"            Expected, nullptr? {}.", exp_2nd == nullptr
-			);
-			return false;
+		const bool exp2_null = exp_2nd == nullptr;
+		if (rec2_null != exp2_null) {
+			return std::unexpected{
+				FORMAT(
+					"In branch [{}], mismatch in existence of second child.\n",
+					branch
+				) +
+				FORMAT("{}    Received, nullptr? {}.\n", tab, rec2_null) +
+				FORMAT("{}    Expected, nullptr? {}.\n", tab, exp2_null)
+			};
 		}
 		if (rec_2nd != nullptr) {
 			branch.push_back(1);
-			const auto res = compare_trees(branch, rec_2nd, rec_2nd);
+			auto res = compare_trees(branch, rec_2nd, rec_2nd, tab);
 			branch.pop_back();
-			if (not res) {
-				return false;
+			if (not res.has_value()) {
+				return std::unexpected{std::move(res.error())};
 			}
 		}
 
 		const auto& rec_3rd = received_node->get_third_child();
+		const bool rec3_null = rec_3rd == nullptr;
 		const auto& exp_3rd = expected_node->get_third_child();
-		if ((rec_3rd == nullptr) != (exp_3rd == nullptr)) {
-			std::println(
-				"            In branch [{}], mismatch in existence of third "
-				"child.",
-				branch
-			);
-			std::println(
-				"                Received, nullptr? {}.", rec_3rd == nullptr
-			);
-			std::println(
-				"                Expected, nullptr? {}.", exp_3rd == nullptr
-			);
-			return false;
+		const bool exp3_null = exp_3rd == nullptr;
+		if (rec3_null != exp3_null) {
+			return std::unexpected{
+				FORMAT(
+					"In branch [{}], mismatch in existence of third child.\n",
+					branch
+				) +
+				FORMAT("{}    Received, nullptr? {}.\n", tab, rec3_null) +
+				FORMAT("{}    Expected, nullptr? {}.\n", tab, exp3_null)
+			};
 		}
 		if (rec_3rd != nullptr) {
 			branch.push_back(2);
-			const auto res = compare_trees(branch, rec_3rd, rec_3rd);
+			auto res = compare_trees(branch, rec_3rd, rec_3rd, tab);
 			branch.pop_back();
 			if (not res) {
-				return false;
+				return std::unexpected{std::move(res.error())};
 			}
 		}
 	}
 	else if (ale::ast::is_node_binary(received_type)) {
-		DYNAMIC_CAST(received_node, BinaryNode, received_tree);
-		DYNAMIC_CAST(expected_node, BinaryNode, expected_tree);
+		DYNAMIC_CAST(const received_node, BinaryNode, received_tree);
+		DYNAMIC_CAST(const expected_node, BinaryNode, expected_tree);
 #if defined DEBUG
 		assert(received_node != nullptr);
 		assert(expected_node != nullptr);
 #endif
 
 		const auto& rec_left = received_node->get_left_child();
+		const bool recl_null = rec_left == nullptr;
 		const auto& exp_left = expected_node->get_left_child();
-		if ((rec_left == nullptr) != (exp_left == nullptr)) {
-			std::println(
-				"            In branch [{}], mismatch in existence of left "
-				"child.",
-				branch
-			);
-			std::println(
-				"            Received, nullptr? {}.", rec_left == nullptr
-			);
-			std::println(
-				"            Expected, nullptr? {}.", exp_left == nullptr
-			);
-			return false;
+		const bool expl_null = exp_left == nullptr;
+		if (recl_null != expl_null) {
+			return std::unexpected{
+				FORMAT(
+					"In branch [{}], mismatch in existence of left child.\n",
+					branch
+				) +
+				FORMAT("{}    Received, nullptr? {}.\n", tab, recl_null) +
+				FORMAT("{}    Expected, nullptr? {}.\n", tab, expl_null)
+			};
 		}
 		if (rec_left != nullptr) {
 			branch.push_back(0);
-			const auto res = compare_trees(branch, rec_left, exp_left);
+			auto res = compare_trees(branch, rec_left, exp_left, tab);
 			branch.pop_back();
 			if (not res) {
-				return false;
+				return std::unexpected{std::move(res.error())};
 			}
 		}
 
 		const auto& rec_right = received_node->get_right_child();
+		const bool recr_null = rec_right == nullptr;
 		const auto& exp_right = expected_node->get_right_child();
-		if ((rec_right == nullptr) != (exp_right == nullptr)) {
-			std::println(
-				"            In branch [{}], mismatch in existence of right "
-				"child.",
-				branch
-			);
-			std::println(
-				"            Received, nullptr? {}.", rec_right == nullptr
-			);
-			std::println(
-				"            Expected, nullptr? {}.", exp_right == nullptr
-			);
-			return false;
+		const bool expr_null = exp_right == nullptr;
+		if (recr_null != expr_null) {
+			return std::unexpected{
+				FORMAT(
+					"In branch [{}], mismatch in existence of right child.\n",
+					branch
+				) +
+				FORMAT("{}    Received, nullptr? {}.\n", tab, recr_null) +
+				FORMAT("{}    Expected, nullptr? {}.\n", tab, expr_null)
+			};
 		}
 		if (rec_right != nullptr) {
 			branch.push_back(1);
-			const auto res = compare_trees(branch, rec_right, rec_right);
+			auto res = compare_trees(branch, rec_right, rec_right, tab);
 			branch.pop_back();
 			if (not res) {
-				return false;
+				return std::unexpected{std::move(res.error())};
 			}
 		}
 	}
@@ -277,26 +274,25 @@ bool compare_trees(
 #endif
 
 		const auto& rec_child = received_node->get_child();
+		const bool rec_null = rec_child == nullptr;
 		const auto& exp_child = expected_node->get_child();
-		if ((rec_child == nullptr) != (exp_child == nullptr)) {
-			std::println(
-				"            In branch [{}], mismatch in existence of child.",
-				branch
-			);
-			std::println(
-				"            Received, nullptr? {}.", rec_child == nullptr
-			);
-			std::println(
-				"            Expected, nullptr? {}.", exp_child == nullptr
-			);
-			return false;
+		const bool exp_null = exp_child == nullptr;
+		if (rec_null != exp_null) {
+			return std::unexpected{
+				FORMAT(
+					"In branch [{}], mismatch in existence of child.\n",
+					branch
+				) +
+				FORMAT("{}    Received, nullptr? {}.\n", tab, rec_null) +
+				FORMAT("{}    Expected, nullptr? {}.\n", tab, exp_null)
+			};
 		}
 		if (rec_child != nullptr) {
 			branch.push_back(0);
-			const auto res = compare_trees(branch, rec_child, exp_child);
+			auto res = compare_trees(branch, rec_child, exp_child, tab);
 			branch.pop_back();
 			if (not res) {
-				return false;
+				return std::unexpected{std::move(res.error())};
 			}
 		}
 	}
@@ -304,11 +300,12 @@ bool compare_trees(
 	return true;
 }
 
-bool compare_trees(
+std::expected<bool, std::string> compare_trees(
 	const std::unique_ptr<ale::ast::Node>& received_tree,
-	const std::unique_ptr<ale::ast::Node>& expected_tree
+	const std::unique_ptr<ale::ast::Node>& expected_tree,
+	const std::string_view tab
 )
 {
-	return compare_trees({}, received_tree, expected_tree);
+	return compare_trees({}, received_tree, expected_tree, tab);
 }
 } // namespace tester

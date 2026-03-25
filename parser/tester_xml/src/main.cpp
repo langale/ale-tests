@@ -30,6 +30,7 @@
  ********************************************************************/
 
 #include <filesystem>
+#include <iostream>
 #include <regex>
 #include <print>
 
@@ -59,11 +60,14 @@ parse_fragment_file(const char *filename)
 }
 
 [[nodiscard]] bool run_test(
+	const std::string_view filename,
 	const pugi::xml_node& test_node,
 	const size_t current_test,
 	const size_t total_tests
 )
 {
+	static constexpr std::string_view tab = "            ";
+
 	const auto id = test_node.find_attribute(tester::find_id).as_string();
 	const auto rule = test_node.find_attribute(tester::find_rule).as_string();
 	const auto input = test_node.find_attribute(tester::find_input).as_string();
@@ -76,12 +80,13 @@ parse_fragment_file(const char *filename)
 
 	auto read_res_w = ale::lexer::read_chars(input);
 	if (not read_res_w) {
+		std::println("{}================================", tab);
+		std::println("{}In file '{}'.", tab, filename);
 		std::println(
-			"            In test {}/{} ({}): Could not read chars.",
-			current_test,
-			total_tests,
-			id
+			"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 		);
+		std::println("");
+		std::println("{}    Could not read chars.", tab);
 		return false;
 	}
 	const auto chars = std::move(*read_res_w);
@@ -90,12 +95,13 @@ parse_fragment_file(const char *filename)
 
 	auto tokenize_res_w = ale::lexer::tokenize(chars);
 	if (not tokenize_res_w) {
+		std::println("{}================================", tab);
+		std::println("{}In file '{}'.", tab, filename);
 		std::println(
-			"            In test {}/{} ({}): Could not tokenize input.",
-			current_test,
-			total_tests,
-			id
+			"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 		);
+		std::println("");
+		std::println("{}    Could not tokenize input.", tab);
 		return false;
 	}
 	auto token_vector = std::move(*tokenize_res_w);
@@ -106,14 +112,15 @@ parse_fragment_file(const char *filename)
 
 	const auto res_str = tester::parse_result_to_string(res);
 	if (res_str != result) {
+		std::println("{}================================", tab);
+		std::println("{}In file '{}'.", tab, filename);
 		std::println(
-			"            In test {}/{} ({}): Results do not coincide.",
-			current_test,
-			total_tests,
-			id
+			"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 		);
-		std::println("            Received: {}.", res_str);
-		std::println("            Expected: {}.", result);
+		std::println("");
+		std::println("{}Results do not coincide.", tab);
+		std::println("{}    Received: {}.", tab, res_str);
+		std::println("{}    Expected: {}.", tab, result);
 		return false;
 	}
 
@@ -124,23 +131,41 @@ parse_fragment_file(const char *filename)
 			std::move(std::get<ale::parser::MatchedRule>(res));
 
 		if (m.next_token != token_vector.size()) {
+			std::println("{}================================", tab);
+			std::println("{}In file '{}'.", tab, filename);
 			std::println(
-				"            In test {}/{} ({}): Some tokens were not consumed.",
-				current_test,
-				total_tests,
-				id
+				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 			);
+			std::println("");
+			std::println("{}    Some tokens were not consumed.", tab);
 			return false;
 		}
 
-		const auto comp_res = tester::compare_trees(m.node, expected_tree);
-		if (not comp_res) {
+		const auto comp_res = tester::compare_trees(
+			m.node, expected_tree, std::string{tab} + "    "
+		);
+		if (not comp_res.has_value()) {
+			std::println("{}================================", tab);
+			std::println("{}In file '{}'.", tab, filename);
 			std::println(
-				"            In test {}/{} ({}): Trees do not coincide.",
-				current_test,
-				total_tests,
-				id
+				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 			);
+			std::println("");
+			std::println("{}    Trees do not coincide.", tab);
+			std::println("");
+			std::print("{}    {}", tab, comp_res.error());
+			std::println("");
+			std::println("{}    Input string: '{}'.", tab, input);
+			std::println("");
+			std::println("{}    --------------", tab);
+			std::println("{}    Expected tree:", tab);
+			std::println("{}    --------------", tab);
+			expected_tree->print_tree_xml(std::cout, std::string{tab} + "    ");
+			std::println("{}    --------------", tab);
+			std::println("{}    Received tree:", tab);
+			std::println("{}    --------------", tab);
+			m.node->print_tree_xml(std::cout, std::string{tab} + "    ");
+			std::println("");
 			return false;
 		}
 	}
@@ -151,12 +176,12 @@ parse_fragment_file(const char *filename)
 		pugi::xml_node error_node = test_node.child("error_list");
 		const auto comp_res = tester::compare_errors(errs, error_node);
 		if (not comp_res) {
+			std::println("{}================================", tab);
+			std::println("{}In file '{}'.", tab, filename);
 			std::println(
-				"            In test {}/{} ({}): Errors do not coincide.",
-				current_test,
-				total_tests,
-				id
+				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 			);
+			std::println("{}    Errors do not coincide.", tab);
 			return false;
 		}
 	}
@@ -207,16 +232,8 @@ parse_fragment_file(const char *filename)
 			continue;
 		}
 
-		std::println("        Run test: '{}': ", id);
-		const auto res = run_test(node, current_test, total_tests);
+		const auto res = run_test(filename, node, current_test, total_tests);
 		passed_tests += res;
-
-		if (res) {
-			std::println("        Passed.");
-		}
-		else {
-			std::println("        Failed.");
-		}
 
 		++current_test;
 	}
@@ -287,7 +304,7 @@ parse_fragment_file(const char *filename)
 	}
 
 	std::println(
-		"    Inspect directories within base root path: {}.",
+		"Inspect directories within base root path: {}.",
 		ROOT_DIRECTORY_TESTS_PARSER
 	);
 

@@ -31,13 +31,16 @@
 
 #pragma once
 
+#include <expected>
+
 #include <ale/ast/Node.hpp>
 
 namespace tester {
 
-[[nodiscard]] bool compare_trees(
+[[nodiscard]] std::expected<bool, std::string> compare_trees(
 	const std::unique_ptr<ale::ast::Node>& ale_tree,
-	const std::unique_ptr<ale::ast::Node>& expected_tree
+	const std::unique_ptr<ale::ast::Node>& expected_tree,
+	const std::string_view tab
 );
 
 }
