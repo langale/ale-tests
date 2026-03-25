@@ -1,0 +1,205 @@
+<!--------------------------------------------------------------------
+
+ Tests for the ALE language
+ Copyright (C) 2024 - 2026 Lluís Alemany Puig
+
+ This file is part of the implementation of ALE. The full code is
+ available at:
+
+     https://github.com/langale/ale
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published
+ by the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ Contact:
+
+     Lluís Alemany Puig
+     lluis.alemany.puig@gmail.com
+     https://github.com/lluisalemanypuig
+
+-->
+
+
+<test
+    id="0"
+    rule="parse_boolean_expression"
+    input="77 or a_{1} < ... < b_{2}"
+    result="MatchedRule"
+>
+    <tree>
+        <node type="Logical_And">
+            <node type="Logical_Or">
+                <node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+            </node>
+            <node type="Sequence" m_operator="Comparison_Less_Than">
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+                <node type="Subscripted_Variable" m_name="b">
+                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+                </node>
+            </node>
+        </node>
+    </tree>
+</test>
+
+<!-------------------------------------------------------------------
+-------------------------------------------------------------------->
+
+<test
+    id="1"
+    rule="parse_boolean_expression"
+    input="77 or a_{1} <= ... <= b_{2}"
+    result="MatchedRule"
+>
+    <tree>
+        <node type="Logical_And">
+            <node type="Logical_Or">
+                <node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+            </node>
+            <node type="Sequence" m_operator="Comparison_Less_Equal">
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+                <node type="Subscripted_Variable" m_name="b">
+                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+                </node>
+            </node>
+        </node>
+    </tree>
+</test>
+
+<!-------------------------------------------------------------------
+-------------------------------------------------------------------->
+
+<test
+    id="2"
+    rule="parse_boolean_expression"
+    input="77 or a_{1} > ... > b_{2}"
+    result="MatchedRule"
+>
+    <tree>
+        <node type="Logical_And">
+            <node type="Logical_Or">
+                <node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+            </node>
+            <node type="Sequence" m_operator="Comparison_Greater_Than">
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+                <node type="Subscripted_Variable" m_name="b">
+                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+                </node>
+            </node>
+        </node>
+    </tree>
+</test>
+
+<!-------------------------------------------------------------------
+-------------------------------------------------------------------->
+
+<test
+    id="3"
+    rule="parse_boolean_expression"
+    input="77 or a_{1} >= ... >= b_{2}"
+    result="MatchedRule"
+>
+    <tree>
+        <node type="Logical_And">
+            <node type="Logical_Or">
+                <node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+            </node>
+            <node type="Sequence" m_operator="Comparison_Greater_Equal">
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+                <node type="Subscripted_Variable" m_name="b">
+                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+                </node>
+            </node>
+        </node>
+    </tree>
+</test>
+
+<!-------------------------------------------------------------------
+-------------------------------------------------------------------->
+
+<test
+    id="4"
+    rule="parse_boolean_expression"
+    input="77 or a_{1} == ... == b_{2}"
+    result="MatchedRule"
+>
+    <tree>
+        <node type="Logical_And">
+            <node type="Logical_Or">
+                <node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+            </node>
+            <node type="Sequence" m_operator="Comparison_Equal">
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+                <node type="Subscripted_Variable" m_name="b">
+                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+                </node>
+            </node>
+        </node>
+    </tree>
+</test>
+
+<!-------------------------------------------------------------------
+-------------------------------------------------------------------->
+
+<test
+    id="5"
+    rule="parse_boolean_expression"
+    input="77 or a_{1} != ... != b_{2}"
+    result="MatchedRule"
+>
+    <tree>
+        <node type="Logical_And">
+            <node type="Logical_Or">
+                <node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+            </node>
+            <node type="Sequence" m_operator="Comparison_Not_Equal">
+                <node type="Subscripted_Variable" m_name="a">
+                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+                </node>
+                <node type="Subscripted_Variable" m_name="b">
+                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+                </node>
+            </node>
+        </node>
+    </tree>
+</test>
+
+<!-------------------------------------------------------------------
+-------------------------------------------------------------------->
