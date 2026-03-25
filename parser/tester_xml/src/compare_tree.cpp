@@ -59,31 +59,37 @@ bool compare_trees(
 )
 {
 	if (received_tree == nullptr) {
-		std::println("    In received branch [{}], the node is null.", branch);
+		std::println(
+			"            In received branch [{}], the node is null.", branch
+		);
 		return false;
 	}
 	if (expected_tree == nullptr) {
-		std::println("    In expected branch [{}], the node is null.", branch);
+		std::println(
+			"            In expected branch [{}], the node is null.", branch
+		);
 		return false;
 	}
 
 	const auto received_type = received_tree->get_node_type();
-	const auto expected_type = received_tree->get_node_type();
+	const auto expected_type = expected_tree->get_node_type();
 	if (received_type != expected_type) {
 #if defined DEBUG
 		assert(branch == branch);
 #endif
 		std::println(
-			"    In branch [{}], the node types do not coincide.", branch
+			"            In branch [{}], the node types do not coincide.",
+			branch
 		);
-		std::println("        received type: {}.", received_type);
-		std::println("        expected type: {}.", expected_type);
+		std::println("                Received type: {}.", received_type);
+		std::println("                Expected type: {}.", expected_type);
 		return false;
 	}
 
 	if (not compare_attributes(branch, received_tree, expected_tree)) {
 		std::println(
-			"    In branch [{}], the attributes do not coincide.", branch
+			"            In branch [{}], the attributes do not coincide.",
+			branch
 		);
 		return false;
 	}
@@ -100,12 +106,13 @@ bool compare_trees(
 		const size_t n_children_expected = expected_node->get_num_children();
 		if (n_children_received != n_children_expected) {
 			std::println(
-				"    In branch [{}], the number of children do not coincide.",
+				"            n branch [{}], the number of children do not "
+				"coincide.",
 				branch
 			);
-			std::println("        Number of children:");
-			std::println("            Received: {}.", n_children_received);
-			std::println("            Expected: {}.", n_children_expected);
+			std::println("            Number of children:");
+			std::println("                Received: {}.", n_children_received);
+			std::println("                Expected: {}.", n_children_expected);
 			return false;
 		}
 
@@ -132,11 +139,16 @@ bool compare_trees(
 		const auto& exp_1st = expected_node->get_first_child();
 		if ((rec_1st == nullptr) != (exp_1st == nullptr)) {
 			std::println(
-				"    In branch [{}], mismatch in existence of first child.",
+				"            In branch [{}], mismatch in existence of first "
+				"child.",
 				branch
 			);
-			std::println("        Received, nullptr? {}.", rec_1st == nullptr);
-			std::println("        Expected, nullptr? {}.", exp_1st == nullptr);
+			std::println(
+				"                Received, nullptr? {}.", rec_1st == nullptr
+			);
+			std::println(
+				"                Expected, nullptr? {}.", exp_1st == nullptr
+			);
 			return false;
 		}
 		if (rec_1st != nullptr) {
@@ -152,11 +164,16 @@ bool compare_trees(
 		const auto& exp_2nd = expected_node->get_second_child();
 		if ((rec_2nd == nullptr) != (exp_2nd == nullptr)) {
 			std::println(
-				"    In branch [{}], mismatch in existence of second child.",
+				"            In branch [{}], mismatch in existence of second "
+				"child.",
 				branch
 			);
-			std::println("        Received, nullptr? {}.", rec_2nd == nullptr);
-			std::println("        Expected, nullptr? {}.", exp_2nd == nullptr);
+			std::println(
+				"            Received, nullptr? {}.", rec_2nd == nullptr
+			);
+			std::println(
+				"            Expected, nullptr? {}.", exp_2nd == nullptr
+			);
 			return false;
 		}
 		if (rec_2nd != nullptr) {
@@ -172,11 +189,16 @@ bool compare_trees(
 		const auto& exp_3rd = expected_node->get_third_child();
 		if ((rec_3rd == nullptr) != (exp_3rd == nullptr)) {
 			std::println(
-				"    In branch [{}], mismatch in existence of third child.",
+				"            In branch [{}], mismatch in existence of third "
+				"child.",
 				branch
 			);
-			std::println("        Received, nullptr? {}.", rec_3rd == nullptr);
-			std::println("        Expected, nullptr? {}.", exp_3rd == nullptr);
+			std::println(
+				"                Received, nullptr? {}.", rec_3rd == nullptr
+			);
+			std::println(
+				"                Expected, nullptr? {}.", exp_3rd == nullptr
+			);
 			return false;
 		}
 		if (rec_3rd != nullptr) {
@@ -200,11 +222,16 @@ bool compare_trees(
 		const auto& exp_left = expected_node->get_left_child();
 		if ((rec_left == nullptr) != (exp_left == nullptr)) {
 			std::println(
-				"    In branch [{}], mismatch in existence of left child.",
+				"            In branch [{}], mismatch in existence of left "
+				"child.",
 				branch
 			);
-			std::println("        Received, nullptr? {}.", rec_left == nullptr);
-			std::println("        Expected, nullptr? {}.", exp_left == nullptr);
+			std::println(
+				"            Received, nullptr? {}.", rec_left == nullptr
+			);
+			std::println(
+				"            Expected, nullptr? {}.", exp_left == nullptr
+			);
 			return false;
 		}
 		if (rec_left != nullptr) {
@@ -220,14 +247,15 @@ bool compare_trees(
 		const auto& exp_right = expected_node->get_right_child();
 		if ((rec_right == nullptr) != (exp_right == nullptr)) {
 			std::println(
-				"    In branch [{}], mismatch in existence of right child.",
+				"            In branch [{}], mismatch in existence of right "
+				"child.",
 				branch
 			);
 			std::println(
-				"        Received, nullptr? {}.", rec_right == nullptr
+				"            Received, nullptr? {}.", rec_right == nullptr
 			);
 			std::println(
-				"        Expected, nullptr? {}.", exp_right == nullptr
+				"            Expected, nullptr? {}.", exp_right == nullptr
 			);
 			return false;
 		}
@@ -252,13 +280,14 @@ bool compare_trees(
 		const auto& exp_child = expected_node->get_child();
 		if ((rec_child == nullptr) != (exp_child == nullptr)) {
 			std::println(
-				"    In branch [{}], mismatch in existence of child.", branch
+				"            In branch [{}], mismatch in existence of child.",
+				branch
 			);
 			std::println(
-				"        Received, nullptr? {}.", rec_child == nullptr
+				"            Received, nullptr? {}.", rec_child == nullptr
 			);
 			std::println(
-				"        Expected, nullptr? {}.", exp_child == nullptr
+				"            Expected, nullptr? {}.", exp_child == nullptr
 			);
 			return false;
 		}
