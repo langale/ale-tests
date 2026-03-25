@@ -30,38 +30,38 @@
 
 ## Combined operators
 
-- `200`: `and` or `or`
-- `201`: `and` or `not`
-- `202`: `and` or `<`
-- `203`: `and` or `<=`
-- `204`: `and` or `>`
-- `205`: `and` or `>=`
-- `206`: `and` or `==`
-- `207`: `and` or `!=`
+- `200`: `and` and `or`
+- `201`: `and` and `not`
+- `202`: `and` and `<`
+- `203`: `and` and `<=`
+- `204`: `and` and `>`
+- `205`: `and` and `>=`
+- `206`: `and` and `==`
+- `207`: `and` and `!=`
 
-- `211`: `or` or `not`
-- `212`: `or` or `<`
-- `213`: `or` or `<=`
-- `214`: `or` or `>`
-- `215`: `or` or `>=`
-- `216`: `or` or `==`
-- `217`: `or` or `!=`
+- `211`: `or` and `not`
+- `212`: `or` and `<`
+- `213`: `or` and `<=`
+- `214`: `or` and `>`
+- `215`: `or` and `>=`
+- `216`: `or` and `==`
+- `217`: `or` and `!=`
 
-## Boolean expressions or arithmetic expressions
+## Boolean expressions and arithmetic expressions
 
-- `300`: `and` or `<`
-- `301`: `and` or `<=`
-- `302`: `and` or `>`
-- `303`: `and` or `>=`
-- `304`: `and` or `==`
-- `305`: `and` or `!=`
+- `300`: `and` and `<`
+- `301`: `and` and `<=`
+- `302`: `and` and `>`
+- `303`: `and` and `>=`
+- `304`: `and` and `==`
+- `305`: `and` and `!=`
 
-- `310`: `or` or `<`
-- `311`: `or` or `<=`
-- `312`: `or` or `>`
-- `313`: `or` or `>=`
-- `314`: `or` or `==`
-- `315`: `or` or `!=`
+- `310`: `or` and `<`
+- `311`: `or` and `<=`
+- `312`: `or` and `>`
+- `313`: `or` and `>=`
+- `314`: `or` and `==`
+- `315`: `or` and `!=`
 
 ## Combination of comparison operators:
 
