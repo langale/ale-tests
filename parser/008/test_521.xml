@@ -37,7 +37,7 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
+        <node type="Logical_Or">
             <node type="Sequence" m_operator="Arithmetic_Addition">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -46,12 +46,7 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_Or">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-            </node>
+            <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
         </node>
     </tree>
 </test>
@@ -66,7 +61,7 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
+        <node type="Logical_Or">
             <node type="Sequence" m_operator="Arithmetic_Subtraction">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -75,12 +70,7 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_Or">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-            </node>
+            <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
         </node>
     </tree>
 </test>
@@ -95,7 +85,7 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
+        <node type="Logical_Or">
             <node type="Sequence" m_operator="Arithmetic_Multiplication">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -104,12 +94,7 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_Or">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-            </node>
+            <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
         </node>
     </tree>
 </test>
@@ -124,7 +109,7 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
+        <node type="Logical_Or">
             <node type="Sequence" m_operator="Arithmetic_Division">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -133,12 +118,7 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_Or">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-            </node>
+            <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
         </node>
     </tree>
 </test>
@@ -153,7 +133,7 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
+        <node type="Logical_Or">
             <node type="Sequence" m_operator="Arithmetic_Exponentiation">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -162,12 +142,7 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_Or">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-            </node>
+            <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
         </node>
     </tree>
 </test>
@@ -182,7 +157,7 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
+        <node type="Logical_Or">
             <node type="Sequence" m_operator="Arithmetic_Modulus">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -191,12 +166,7 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_Or">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-            </node>
+            <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
         </node>
     </tree>
 </test>

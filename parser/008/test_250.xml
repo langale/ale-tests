@@ -37,13 +37,8 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Than">
-                <node type="Variable" m_name="V"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
+        <node type="Comparison_Less_Than">
+            <node type="Variable" m_name="V"></node>
             <node type="Sequence" m_operator="Arithmetic_Addition">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -66,13 +61,8 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Than">
-                <node type="Variable" m_name="V"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
+        <node type="Comparison_Less_Than">
+            <node type="Variable" m_name="V"></node>
             <node type="Sequence" m_operator="Arithmetic_Subtraction">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -95,13 +85,8 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Than">
-                <node type="Variable" m_name="V"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
+        <node type="Comparison_Less_Than">
+            <node type="Variable" m_name="V"></node>
             <node type="Sequence" m_operator="Arithmetic_Multiplication">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -124,13 +109,8 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Than">
-                <node type="Variable" m_name="V"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
+        <node type="Comparison_Less_Than">
+            <node type="Variable" m_name="V"></node>
             <node type="Sequence" m_operator="Arithmetic_Division">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -153,13 +133,8 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Than">
-                <node type="Variable" m_name="V"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
+        <node type="Comparison_Less_Than">
+            <node type="Variable" m_name="V"></node>
             <node type="Sequence" m_operator="Arithmetic_Exponentiation">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -182,13 +157,8 @@
     result="MatchedRule"
 >
     <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Than">
-                <node type="Variable" m_name="V"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
+        <node type="Comparison_Less_Than">
+            <node type="Variable" m_name="V"></node>
             <node type="Sequence" m_operator="Arithmetic_Modulus">
                 <node type="Subscripted_Variable" m_name="a">
                     <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>

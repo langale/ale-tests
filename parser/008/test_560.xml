@@ -46,13 +46,8 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_And">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="W">
-                    <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-                </node>
+            <node type="Subscripted_Variable" m_name="W">
+                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
             </node>
         </node>
     </tree>
@@ -77,13 +72,8 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_And">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="W">
-                    <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-                </node>
+            <node type="Subscripted_Variable" m_name="W">
+                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
             </node>
         </node>
     </tree>
@@ -108,13 +98,8 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_And">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="W">
-                    <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-                </node>
+            <node type="Subscripted_Variable" m_name="W">
+                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
             </node>
         </node>
     </tree>
@@ -139,13 +124,8 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_And">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="W">
-                    <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-                </node>
+            <node type="Subscripted_Variable" m_name="W">
+                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
             </node>
         </node>
     </tree>
@@ -170,13 +150,8 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_And">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="W">
-                    <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-                </node>
+            <node type="Subscripted_Variable" m_name="W">
+                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
             </node>
         </node>
     </tree>
@@ -201,13 +176,8 @@
                     <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 </node>
             </node>
-            <node type="Logical_And">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="W">
-                    <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-                </node>
+            <node type="Subscripted_Variable" m_name="W">
+                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
             </node>
         </node>
     </tree>
