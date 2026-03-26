@@ -1,60 +1,4 @@
 
-class variable:
-	def __init__(self, name, indices):
-		self.name = name
-		self.indices = indices
-	
-	def __str__(self):
-		s = str(self.name)
-		for i in self.indices:
-			s += "_{" + str(i) + "}"
-		return s
-	
-	def __repr__(self):
-		return str(self)
-	
-	def get_name(self):
-		return self.name
-	
-	def get_indices(self):
-		return self.indices
-
-def writeln(f, l): f.write(f'{l}\n')
-
-def _prntval(f, base_tab, value):
-	if value < 0:
-		writeln(f, f'{base_tab}<node type="Literal_Signed_Integer" m_value="{value}" m_bits="64"></node>')
-	else:
-		writeln(f, f'{base_tab}<node type="Literal_Unsigned_Integer" m_value="{value}" m_bits="64"></node>')
-
-def prntval(f, base_tab, value):
-	if isinstance(value, list):
-		for i in value:
-			_prntval(f, base_tab, i)
-	else:
-		_prntval(f, base_tab, value)
-
-def _subsvar(f, base_tab, var, idxs):
-	writeln(f, f'{base_tab}<node type="Subscripted_Variable" m_name="{var}">')
-	for idx in idxs:
-		prntval(f, base_tab + '    ', idx)
-	writeln(f, f'{base_tab}</node>')
-
-def _prntvar(f, base_tab, var):
-	writeln(f, f'{base_tab}<node type="Variable" m_name="{var}"></node>')
-
-def prntvar(f, base_tab, var):
-	if len(var.get_indices()) > 0:
-		_subsvar(f, base_tab, var.get_name(), var.get_indices())
-	else:
-		_prntvar(f, base_tab, var.get_name())
-
-def sequenc(f, base_tab, operator_type, var1, var2):
-	writeln(f, f'{base_tab}<node type="Sequence" m_operator="{operator_type}">')
-	prntvar(f, base_tab + "    ", var1)
-	prntvar(f, base_tab + "    ", var2)
-	writeln(f, f'{base_tab}</node>')
-
 # ----------------------------------------------------------------------
 
 def COMPARISON(): return "comparison"
@@ -123,8 +67,20 @@ def arithmetic_node_name(op):
 	if op == '%': return "ArithmeticModulusNode"
 	return "??"
 
+def arithmetic_opposite_operator(op):
+	if op == '+': return "-"
+	if op == '-': return "+"
+	if op == '*': return "/"
+	if op == '/': return "*"
+	if op == '^': return "%" # totally arbitrary (should be the logarithm)
+	if op == '%': return "^" # totally arbitrary (should be ...?)
+	return "??"
+
 def include_arithmetic_name(op):
 	return f"arithmetic/{arithmetic_node_name(op)}"
+
+def is_arithmetic(op):
+	return op == "+" or op == "-" or op == "*" or op == "/" or op == "^" or op == "%"
 
 # ----------------------------------------------------------------------
 
@@ -167,6 +123,9 @@ def comparison_opposite_operator(op):
 def include_comparison_name(op):
 	return f"comparison/{comparison_node_name(op)}"
 
+def is_comparison(op):
+	return op == "<" or op == "<=" or op == ">" or op == ">=" or op == "==" or op == "!="
+
 # ----------------------------------------------------------------------
 
 def logical_node_type(op):
@@ -194,3 +153,112 @@ def logical_opposite_operator(op):
 
 def include_logical_name(op):
 	return f"logical/{logical_node_name(op)}"
+
+def is_logical(op):
+	return op == "and" or op == "or" or op == "not"
+
+# ----------------------------------------------------------------------
+
+class variable:
+	def __init__(self, name, indices):
+		self.name = name
+		self.indices = indices
+	
+	def __str__(self):
+		s = str(self.name)
+		for i in self.indices:
+			s += "_{" + str(i) + "}"
+		return s
+	
+	def __repr__(self):
+		return str(self)
+	
+	def get_name(self):
+		return self.name
+	
+	def get_indices(self):
+		return self.indices
+
+class sequence:
+	def __init__(self, value1, op, value2):
+		assert type(value1) == type(value2)
+		
+		self.value1 = value1
+		self.operator = op
+		self.value2 = value2
+	
+	def __str__(self):
+		op = self.operator
+		
+		if isinstance(self.value1, variable):
+			return f"{self.value1} {op} ... {op} {self.value2}"
+		
+		return f"[{self.value1}] {op} ... {op} [{self.value2}]"
+	
+	def __repr__(self): return str(self)
+	
+	def get_value1(self): return self.value1
+	def get_operator(self): return self.operator
+	def get_value2(self): return self.value2
+
+def writeln(f, l): f.write(f'{l}\n')
+
+def _prntval(f, base_tab, value):
+	assert isinstance(value, int)
+	
+	if value < 0:
+		writeln(f, f'{base_tab}<node type="Literal_Signed_Integer" m_value="{value}" m_bits="64"></node>')
+	else:
+		writeln(f, f'{base_tab}<node type="Literal_Unsigned_Integer" m_value="{value}" m_bits="64"></node>')
+
+def _prntvar(f, base_tab, var):
+	assert isinstance(var, variable)
+	
+	if len(var.get_indices()) > 0:
+		writeln(f, f'{base_tab}<node type="Subscripted_Variable" m_name="{var.get_name()}">')
+		for idx in var.get_indices():
+			_prntval(f, base_tab + '    ', idx)
+		writeln(f, f'{base_tab}</node>')
+		
+	else:
+		writeln(f, f'{base_tab}<node type="Variable" m_name="{var.get_name()}"></node>')
+
+def _prntseq(f, base_tab, seq):
+	assert isinstance(seq, sequence)
+	
+	op_type = ""
+	seq_op = seq.get_operator()
+	if is_logical(seq_op):
+		op_type = logical_node_type(seq_op)
+	if is_comparison(seq_op):
+		op_type = comparison_node_type(seq_op)
+	if is_arithmetic(seq_op):
+		op_type = arithmetic_node_type(seq_op)
+	
+	value1 = seq.get_value1()
+	value2 = seq.get_value2()
+	
+	writeln(f, f'{base_tab}<node type="Sequence" m_operator="{op_type}">')
+	if isinstance(value1, variable):
+		_prntvar(f, base_tab + "    ", value1)
+		_prntvar(f, base_tab + "    ", value2)
+	else:
+		_prntseq(f, base_tab + "    ", value1)
+		_prntseq(f, base_tab + "    ", value2)
+	writeln(f, f'{base_tab}</node>')
+
+def prntval(f, base_tab, value):
+	if isinstance(value, int):
+		_prntval(f, base_tab, value)
+		return
+	
+	if isinstance(value, list):
+		for i in value:
+			_prntval(f, base_tab, i)
+		return
+	
+	if isinstance(value, variable):
+		_prntvar(f, base_tab, value)
+		return
+	
+	_prntseq(f, base_tab, value)
