@@ -4,8 +4,8 @@
 |-----------|-------------|-----------|------|
 | x         |             |           | 0xy  |
 |           | x           |           | 1xy  |
-|           |             | x         | 3xy  |
 | x         | x           |           | 2xy  |
+|           |             | x         | 3xy  |
 | x         |             | x         | 4xy  |
 |           | x           | x         | 5xy  |
 | x         | x           | x         | 6xy  |
@@ -42,22 +42,6 @@ Only subscripted variables
 - `114`: parenthesized expressions of exponentiation of subscripted variables and literals
 - `115`: parenthesized expressions of modulus of subscripted variables and literals
 
-Only sequences
-
-- `300`: addition of sequences and literals
-- `301`: subtraction of sequences and literals
-- `302`: multiplication of sequences and literals
-- `303`: division of sequences and literals
-- `304`: exponentiation of sequences and literals
-- `305`: modulus of sequences and literals
-
-- `310`: parenthesized expressions of addition of sequences and literals
-- `311`: parenthesized expressions of subtraction of sequences and literals
-- `312`: parenthesized expressions of multiplication of sequences and literals
-- `313`: parenthesized expressions of division of sequences and literals
-- `314`: parenthesized expressions of exponentiation of sequences and literals
-- `315`: parenthesized expressions of modulus of sequences and literals
-
 Subscripted variables and variables
 
 - `200`: addition of subscripted variables, variables and literals
@@ -73,6 +57,22 @@ Subscripted variables and variables
 - `213`: parenthesized expressions of division of subscripted variables, variables and literals
 - `214`: parenthesized expressions of exponentiation of subscripted variables, variables and literals
 - `215`: parenthesized expressions of modulus of subscripted variables, variables and literals
+
+Only sequences
+
+- `300`: addition of sequences and literals
+- `301`: subtraction of sequences and literals
+- `302`: multiplication of sequences and literals
+- `303`: division of sequences and literals
+- `304`: exponentiation of sequences and literals
+- `305`: modulus of sequences and literals
+
+- `310`: parenthesized expressions of addition of sequences and literals
+- `311`: parenthesized expressions of subtraction of sequences and literals
+- `312`: parenthesized expressions of multiplication of sequences and literals
+- `313`: parenthesized expressions of division of sequences and literals
+- `314`: parenthesized expressions of exponentiation of sequences and literals
+- `315`: parenthesized expressions of modulus of sequences and literals
 
 Sequences and variables
 
@@ -122,7 +122,7 @@ Sequences, subscripted variables and subscripted variables
 - `614`: parenthesized expressions of exponentiation of sequences, subscripted variables, variables and literals
 - `615`: parenthesized expressions of modulus of sequences, subscripted variables, variables and literals
 
-Arithmetic operators with sequences
+Arithmetic operators with simple sequences
 
 - `700`: addition (`+`) of two sequences
 - `701`: subtraction (`-`) of two sequences
@@ -130,3 +130,30 @@ Arithmetic operators with sequences
 - `703`: division (`/`) of two sequences
 - `704`: exponentiation (`^`) of two sequences
 - `705`: modulus (`%`) of two sequences
+
+Arithmetic operators with simple sequences in parenthesized expressions
+
+- `710`: addition (`+`) of two sequences
+- `711`: subtraction (`-`) of two sequences
+- `712`: multiplication (`*`) of two sequences
+- `713`: division (`/`) of two sequences
+- `714`: exponentiation (`^`) of two sequences
+- `715`: modulus (`%`) of two sequences
+
+Arithmetic operators with double sequences
+
+- `720`: addition (`+`) of two sequences
+- `721`: subtraction (`-`) of two sequences
+- `722`: multiplication (`*`) of two sequences
+- `723`: division (`/`) of two sequences
+- `724`: exponentiation (`^`) of two sequences
+- `725`: modulus (`%`) of two sequences
+
+Arithmetic operators with double sequences in parenthesized expressions
+
+- `730`: addition (`+`) of two sequences
+- `731`: subtraction (`-`) of two sequences
+- `732`: multiplication (`*`) of two sequences
+- `733`: division (`/`) of two sequences
+- `734`: exponentiation (`^`) of two sequences
+- `735`: modulus (`%`) of two sequences
