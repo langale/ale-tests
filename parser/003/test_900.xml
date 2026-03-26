@@ -1,0 +1,102 @@
+<!--------------------------------------------------------------------
+
+ Tests for the ALE language
+ Copyright (C) 2024 - 2026 Lluís Alemany Puig
+
+ This file is part of the implementation of ALE. The full code is
+ available at:
+
+     https://github.com/langale/ale
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published
+ by the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ Contact:
+
+     Lluís Alemany Puig
+     lluis.alemany.puig@gmail.com
+     https://github.com/lluisalemanypuig
+
+-->
+
+<test
+	id="0.0"
+	rule="parse_sequence"
+	input="a_{1}, ... + a_{10}"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Sequence" type="Expected_Comma" token_number="7"></value>
+		<value rule="Parse_Sequence" type="Unexpected_Plus" token_number="7"></value>
+	</error_list>
+</test>
+
+<test
+	id="0.1"
+	rule="parse_sequence"
+	input="a_{1} - ... + a_{10}"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Sequence" type="Expected_Dash" token_number="7"></value>
+		<value rule="Parse_Sequence" type="Unexpected_Plus" token_number="7"></value>
+	</error_list>
+</test>
+
+<test
+	id="1.0"
+	rule="parse_sequence_nested"
+	input="[a_{1}_{2} + ... + a_{3}_{4}] * ... * [a_{5}_{6} + ... - a_{7}_{8}]"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Sequence" type="Expected_Plus" token_number="38"></value>
+		<value rule="Parse_Sequence" type="Unexpected_Dash" token_number="38"></value>
+	</error_list>
+</test>
+
+<test
+	id="1.1"
+	rule="parse_sequence_nested"
+	input="[a_{1}_{2} + ... + a_{3}_{4}] * ... % [a_{5}_{6} + ... - a_{7}_{8}]"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Sequence" type="Expected_Asterisk" token_number="25"></value>
+		<value rule="Parse_Sequence" type="Unexpected_Percentage" token_number="25"></value>
+	</error_list>
+</test>
+
+<test
+	id="1.2"
+	rule="parse_sequence_nested"
+	input="[a_{1}_{2} + ... + a_{3}_{4}] * ... % [a_{5}_{6} + ... + a_{7}_{8}]"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Sequence" type="Expected_Asterisk" token_number="25"></value>
+		<value rule="Parse_Sequence" type="Unexpected_Percentage" token_number="25"></value>
+	</error_list>
+</test>
+
+<test
+	id="1.3"
+	rule="parse_sequence_nested"
+	input="[a_{1}_{2} + ... + a_{3}_{4}] <= ... <= [a_{5}_{6} + ... + a_{7}_{8})]"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Sequence" type="Expected_Square_Bracket_Right" token_number="48"></value>
+		<value rule="Parse_Sequence" type="Unexpected_Parenthesis_Right" token_number="48"></value>
+	</error_list>
+</test>
