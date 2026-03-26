@@ -66,7 +66,7 @@ parse_fragment_file(const char *filename)
 	const size_t total_tests
 )
 {
-	static constexpr std::string_view tab = "            ";
+	static constexpr std::string_view tab = "        ";
 
 	const auto id = test_node.find_attribute(tester::find_id).as_string();
 	const auto rule = test_node.find_attribute(tester::find_rule).as_string();
