@@ -77,8 +77,8 @@ std::expected<bool, std::string> compare_errors(
 		if (exp_rule != rec_rule) {
 			return std::unexpected{
 				FORMAT("{}In error {}, mismatch in rule.\n", tab, i) +
-				FORMAT("{}    Received: {}.\n", tab, rec_rule) +
-				FORMAT("{}    Expected: {}.\n", tab, exp_rule)
+				FORMAT("{}    Received: '{}'.\n", tab, rec_rule) +
+				FORMAT("{}    Expected: '{}'.\n", tab, exp_rule)
 			};
 		}
 
@@ -88,8 +88,8 @@ std::expected<bool, std::string> compare_errors(
 		if (exp_type != rec_type) {
 			return std::unexpected{
 				FORMAT("{}In error {}, mismatch in error type.\n", tab, i) +
-				FORMAT("{}    Received: {}.\n", tab, rec_rule) +
-				FORMAT("{}    Expected: {}.\n", tab, exp_rule)
+				FORMAT("{}    Received: '{}'.\n", tab, rec_type) +
+				FORMAT("{}    Expected: '{}'.\n", tab, exp_type)
 			};
 		}
 
