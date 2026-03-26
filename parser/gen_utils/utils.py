@@ -201,7 +201,12 @@ class sequence:
 	def get_operator(self): return self.operator
 	def get_value2(self): return self.value2
 
-def writeln(f, l): f.write(f'{l}\n')
+def writeln(f, l):
+	# replace sequences of four spaces with tabs to save some space
+	while l.find("    ") != -1:
+		l = l.replace("    ", "	")
+	
+	f.write(f'{l}\n')
 
 def _prntval(f, base_tab, value):
 	assert isinstance(value, int)
@@ -230,10 +235,14 @@ def _prntseq(f, base_tab, seq):
 	seq_op = seq.get_operator()
 	if is_logical(seq_op):
 		op_type = logical_node_type(seq_op)
-	if is_comparison(seq_op):
+	elif is_comparison(seq_op):
 		op_type = comparison_node_type(seq_op)
-	if is_arithmetic(seq_op):
+	elif is_arithmetic(seq_op):
 		op_type = arithmetic_node_type(seq_op)
+	elif seq_op == ",":
+		op_type = "Comma_Separated_Group"
+	else:
+		op_type = "??"
 	
 	value1 = seq.get_value1()
 	value2 = seq.get_value2()
