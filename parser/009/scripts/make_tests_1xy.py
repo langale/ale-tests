@@ -1,11 +1,18 @@
-from sys import argv
+import sys
+sys.path.append("../..")
 
-from utils import *
+from gen_utils.utils import *
+from sys import argv
 
 # ----------------------------------------------------------------------
 
 # 10x
 def print_comparison_comparison_test(f, identifier, F, C, D, E):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	c = variable("c", [3])
+	d = variable("d", [4])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -16,14 +23,14 @@ def print_comparison_comparison_test(f, identifier, F, C, D, E):
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(F)}">')
 	prntval(f, f'                ', 77)
-	subsvar(f, f'                ', "a", [1])
+	prntvar(f, f'                ', a)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(C), "a", [1], "b", [2])
+	sequenc(f, f'            ', comparison_node_type(C), a, b)
 	writeln(f, f'            <node type="{comparison_node_type(D)}">')
-	subsvar(f, f'                ', "b", [2])
-	subsvar(f, f'                ', "c", [3])
+	prntvar(f, f'                ', b)
+	prntvar(f, f'                ', c)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(E), "c", [3], "d", [4])
+	sequenc(f, f'            ', comparison_node_type(E), c, d)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
@@ -33,6 +40,11 @@ def print_comparison_arithmetic_test(f, identifier, F, C, D, E):
 	# 77 + a_{1} < ... < b_{2} < c_{3} < ... < d_{4}
 	# ==
 	# (77 + a_{1} < ... < b_{2}) < c_{3} < ... < d_{4}
+	
+	a = variable("a", [1])
+	b = variable("b", [2])
+	c = variable("c", [3])
+	d = variable("d", [4])
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
@@ -44,9 +56,9 @@ def print_comparison_arithmetic_test(f, identifier, F, C, D, E):
 	writeln(f, f'        <node type="{comparison_node_type(D)}">')
 	writeln(f, f'            <node type="{arithmetic_node_type(F)}">')
 	prntval(f, f'                ', 77)
-	sequenc(f, f'                ', comparison_node_type(C), "a", [1], "b", [2])
+	sequenc(f, f'                ', comparison_node_type(C), a, b)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(E), "c", [3], "d", [4])
+	sequenc(f, f'            ', comparison_node_type(E), c, d)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
@@ -61,15 +73,20 @@ def print_comparison_arithmetic_test(f, identifier, F, C, D, E):
 	writeln(f, f'        <node type="{comparison_node_type(D)}">')
 	writeln(f, f'            <node type="{arithmetic_node_type(F)}">')
 	prntval(f, f'                ', 77)
-	sequenc(f, f'                ', comparison_node_type(C), "a", [1], "b", [2])
+	sequenc(f, f'                ', comparison_node_type(C), a, b)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(E), "c", [3], "d", [4])
+	sequenc(f, f'            ', comparison_node_type(E), c, d)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
 
 # 12x
 def print_comparison_logical_test(f, identifier, F, C, D, E):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	c = variable("c", [3])
+	d = variable("d", [4])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}.0"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -80,9 +97,9 @@ def print_comparison_logical_test(f, identifier, F, C, D, E):
 	writeln(f, f'        <node type="{comparison_node_type(D)}">')
 	writeln(f, f'            <node type="{logical_node_type(F)}">')
 	prntval(f, f'                ', 77)
-	sequenc(f, f'                ', comparison_node_type(C), "a", [1], "b", [2])
+	sequenc(f, f'                ', comparison_node_type(C), a, b)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(E), "c", [3], "d", [4])
+	sequenc(f, f'            ', comparison_node_type(E), c, d)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
@@ -97,9 +114,9 @@ def print_comparison_logical_test(f, identifier, F, C, D, E):
 	writeln(f, f'        <node type="{comparison_node_type(D)}">')
 	writeln(f, f'            <node type="{logical_node_type(F)}">')
 	prntval(f, f'                ', 77)
-	sequenc(f, f'                ', comparison_node_type(C), "a", [1], "b", [2])
+	sequenc(f, f'                ', comparison_node_type(C), a, b)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(E), "c", [3], "d", [4])
+	sequenc(f, f'            ', comparison_node_type(E), c, d)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
@@ -114,8 +131,8 @@ def print_comparison_logical_test(f, identifier, F, C, D, E):
 	writeln(f, f'        <node type="{logical_node_type(F)}">')
 	prntval(f, f'            ', 77)
 	writeln(f, f'            <node type="{comparison_node_type(D)}">')
-	sequenc(f, f'                ', comparison_node_type(C), "a", [1], "b", [2])
-	sequenc(f, f'                ', comparison_node_type(E), "c", [3], "d", [4])
+	sequenc(f, f'                ', comparison_node_type(C), a, b)
+	sequenc(f, f'                ', comparison_node_type(E), c, d)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
@@ -125,6 +142,11 @@ def print_comparison_logical_test(f, identifier, F, C, D, E):
 
 # 13x
 def print_arithmetic_comparison_test(f, identifier, F, C, D, E):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	c = variable("c", [3])
+	d = variable("d", [4])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -135,18 +157,18 @@ def print_arithmetic_comparison_test(f, identifier, F, C, D, E):
 	if F == D:
 		writeln(f, f'        <node type="{comparison_node_type(F)}">')
 		prntval(f, f'            ', 77)
-		sequenc(f, f'            ', arithmetic_node_type(C), "a", [1], "b", [2])
-		sequenc(f, f'            ', arithmetic_node_type(E), "c", [3], "d", [4])
+		sequenc(f, f'            ', arithmetic_node_type(C), a, b)
+		sequenc(f, f'            ', arithmetic_node_type(E), c, d)
 		writeln(f, f'        </node>')
 	else:
 		writeln(f, f'        <node type="Logical_And">')
 		writeln(f, f'            <node type="{comparison_node_type(F)}">')
 		prntval(f, f'                ', 77)
-		sequenc(f, f'                ', arithmetic_node_type(C), "a", [1], "b", [2])
+		sequenc(f, f'                ', arithmetic_node_type(C), a, b)
 		writeln(f, f'            </node>')
 		writeln(f, f'            <node type="{comparison_node_type(D)}">')
-		sequenc(f, f'                ', arithmetic_node_type(C), "a", [1], "b", [2])
-		sequenc(f, f'                ', arithmetic_node_type(E), "c", [3], "d", [4])
+		sequenc(f, f'                ', arithmetic_node_type(C), a, b)
+		sequenc(f, f'                ', arithmetic_node_type(E), c, d)
 		writeln(f, f'            </node>')
 		writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
@@ -154,6 +176,11 @@ def print_arithmetic_comparison_test(f, identifier, F, C, D, E):
 
 # 14x
 def print_arithmetic_arithmetic_test(f, identifier, F, C, D, E):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	c = variable("c", [3])
+	d = variable("d", [4])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -164,15 +191,20 @@ def print_arithmetic_arithmetic_test(f, identifier, F, C, D, E):
 	writeln(f, f'        <node type="{comparison_node_type(D)}">')
 	writeln(f, f'            <node type="{arithmetic_node_type(F)}">')
 	prntval(f, f'                ', 77)
-	sequenc(f, f'                ', arithmetic_node_type(C), "a", [1], "b", [2])
+	sequenc(f, f'                ', arithmetic_node_type(C), a, b)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', arithmetic_node_type(E), "c", [3], "d", [4])
+	sequenc(f, f'            ', arithmetic_node_type(E), c, d)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
 
 # 15x
 def print_arithmetic_logical_test(f, identifier, F, C, D, E):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	c = variable("c", [3])
+	d = variable("d", [4])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -183,8 +215,8 @@ def print_arithmetic_logical_test(f, identifier, F, C, D, E):
 	writeln(f, f'        <node type="Logical_And">')
 	prntval(f, f'            ', 77)
 	writeln(f, f'            <node type="{comparison_node_type(D)}">')
-	sequenc(f, f'                ', arithmetic_node_type(C), "a", [1], "b", [2])
-	sequenc(f, f'                ', arithmetic_node_type(E), "c", [3], "d", [4])
+	sequenc(f, f'                ', arithmetic_node_type(C), a, b)
+	sequenc(f, f'                ', arithmetic_node_type(E), c, d)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
@@ -194,6 +226,11 @@ def print_arithmetic_logical_test(f, identifier, F, C, D, E):
 
 # 16x
 def print_logical_comparison_test(f, identifier, F, C, D, E):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	c = variable("c", [3])
+	d = variable("d", [4])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -204,18 +241,18 @@ def print_logical_comparison_test(f, identifier, F, C, D, E):
 	if F == D:
 		writeln(f, f'        <node type="{comparison_node_type(F)}">')
 		prntval(f, f'            ', 77)
-		sequenc(f, f'            ', logical_node_type(C), "a", [1], "b", [2])
-		sequenc(f, f'            ', logical_node_type(E), "c", [3], "d", [4])
+		sequenc(f, f'            ', logical_node_type(C), a, b)
+		sequenc(f, f'            ', logical_node_type(E), c, d)
 		writeln(f, f'        </node>')
 	else:
 		writeln(f, f'        <node type="Logical_And">')
 		writeln(f, f'            <node type="{comparison_node_type(F)}">')
 		prntval(f, f'                ', 77)
-		sequenc(f, f'                ', logical_node_type(C), "a", [1], "b", [2])
+		sequenc(f, f'                ', logical_node_type(C), a, b)
 		writeln(f, f'            </node>')
 		writeln(f, f'            <node type="{comparison_node_type(D)}">')
-		sequenc(f, f'                ', logical_node_type(C), "a", [1], "b", [2])
-		sequenc(f, f'                ', logical_node_type(E), "c", [3], "d", [4])
+		sequenc(f, f'                ', logical_node_type(C), a, b)
+		sequenc(f, f'                ', logical_node_type(E), c, d)
 		writeln(f, f'            </node>')
 		writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
@@ -223,6 +260,11 @@ def print_logical_comparison_test(f, identifier, F, C, D, E):
 
 # 17x
 def print_logical_arithmetic_test(f, identifier, F, C, D, E):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	c = variable("c", [3])
+	d = variable("d", [4])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -233,15 +275,20 @@ def print_logical_arithmetic_test(f, identifier, F, C, D, E):
 	writeln(f, f'        <node type="{comparison_node_type(D)}">')
 	writeln(f, f'            <node type="{arithmetic_node_type(F)}">')
 	prntval(f, f'                ', 77)
-	sequenc(f, f'                ', logical_node_type(C), "a", [1], "b", [2])
+	sequenc(f, f'                ', logical_node_type(C), a, b)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', logical_node_type(E), "c", [3], "d", [4])
+	sequenc(f, f'            ', logical_node_type(E), c, d)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
 
 # 18x
 def print_logical_logical_test(f, identifier, F, C, D, E):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	c = variable("c", [3])
+	d = variable("d", [4])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -252,9 +299,9 @@ def print_logical_logical_test(f, identifier, F, C, D, E):
 	writeln(f, f'        <node type="{comparison_node_type(D)}">')
 	writeln(f, f'            <node type="{logical_node_type(F)}">')
 	prntval(f, f'                ', 77)
-	sequenc(f, f'                ', logical_node_type(C), "a", [1], "b", [2])
+	sequenc(f, f'                ', logical_node_type(C), a, b)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', logical_node_type(E), "c", [3], "d", [4])
+	sequenc(f, f'            ', logical_node_type(E), c, d)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
