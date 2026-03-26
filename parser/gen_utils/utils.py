@@ -49,10 +49,10 @@ def prntvar(f, base_tab, var):
 	else:
 		_prntvar(f, base_tab, var.get_name())
 
-def sequenc(f, base_tab, operator_type, var1, idxs1, var2, idxs2):
+def sequenc(f, base_tab, operator_type, var1, var2):
 	writeln(f, f'{base_tab}<node type="Sequence" m_operator="{operator_type}">')
-	subsvar(f, base_tab + "    ", var1, idxs1)
-	subsvar(f, base_tab + "    ", var2, idxs2)
+	prntvar(f, base_tab + "    ", var1)
+	prntvar(f, base_tab + "    ", var2)
 	writeln(f, f'{base_tab}</node>')
 
 # ----------------------------------------------------------------------
@@ -155,6 +155,15 @@ def comparison_node_name(op):
 	if op == '!=': return "ComparisonNotEqualNode"
 	return "??"
 
+def comparison_opposite_operator(op):
+	if op == '<': return ">"
+	if op == '<=': return ">="
+	if op == '>': return "<"
+	if op == '>=': return "<="
+	if op == '==': return "!="
+	if op == '!=': return "=="
+	return "??"
+
 def include_comparison_name(op):
 	return f"comparison/{comparison_node_name(op)}"
 
@@ -176,6 +185,11 @@ def logical_node_name(op):
 	if op == 'and': return "LogicalAndNode"
 	if op == 'or': return "LogicalOrNode"
 	if op == 'not': return "NegationNode"
+	return "??"
+
+def logical_opposite_operator(op):
+	if op == 'and': return "or"
+	if op == 'or': return "and"
 	return "??"
 
 def include_logical_name(op):
