@@ -1,9 +1,15 @@
-from utils import *
+import sys
+sys.path.append("../..")
+
+from gen_utils.utils import *
 
 # ----------------------------------------------------------------------
 
 # 00x
 def print_simple(f, identifier, D):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}.0"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -11,12 +17,15 @@ def print_simple(f, identifier, D):
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
 	writeln(f, f'    <tree>')
-	sequenc(f, f'        ', comparison_node_type(D), "a", [1], "b", [2])
+	sequenc(f, f'        ', comparison_node_type(D), a, b)
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
 
 # 01x
 def print_test_left(f, identifier, C, D):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -27,15 +36,18 @@ def print_test_left(f, identifier, C, D):
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(C)}">')
 	prntval(f, f'                ', 77)
-	subsvar(f, f'                ', "a", [1])
+	prntvar(f, f'                ', a)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(D), "a", [1], "b", [2])
+	sequenc(f, f'            ', comparison_node_type(D), a, b)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
 
 # 02x
 def print_test_right(f, identifier, C, D):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -44,9 +56,9 @@ def print_test_right(f, identifier, C, D):
 	writeln(f, f'>')
 	writeln(f, f'    <tree>')
 	writeln(f, f'        <node type="Logical_And">')
-	sequenc(f, f'            ', comparison_node_type(D), "a", [1], "b", [2])
+	sequenc(f, f'            ', comparison_node_type(D), a, b)
 	writeln(f, f'            <node type="{comparison_node_type(C)}">')
-	subsvar(f, f'                ', "b", [2])
+	prntvar(f, f'                ', b)
 	prntval(f, f'                ', 88)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
@@ -55,6 +67,9 @@ def print_test_right(f, identifier, C, D):
 
 # 03x
 def print_test_both(f, identifier, C, D):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -65,11 +80,11 @@ def print_test_both(f, identifier, C, D):
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(C)}">')
 	prntval(f, f'                ', 77)
-	subsvar(f, f'                ', "a", [1])
+	prntvar(f, f'                ', a)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(D), "a", [1], "b", [2])
+	sequenc(f, f'            ', comparison_node_type(D), a, b)
 	writeln(f, f'            <node type="{comparison_node_type(C)}">')
-	subsvar(f, f'                ', "b", [2])
+	prntvar(f, f'                ', b)
 	prntval(f, f'                ', 88)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
@@ -78,7 +93,10 @@ def print_test_both(f, identifier, C, D):
 
 # 04x
 def print_test_both_opposite(f, identifier, C, D):
-	C_opposite = opposite_comparison_operator(C)
+	C_opposite = comparison_opposite_operator(C)
+	
+	a = variable("a", [1])
+	b = variable("b", [2])
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
@@ -90,11 +108,11 @@ def print_test_both_opposite(f, identifier, C, D):
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(C)}">')
 	prntval(f, f'                ', 77)
-	subsvar(f, f'                ', "a", [1])
+	prntvar(f, f'                ', a)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(D), "a", [1], "b", [2])
+	sequenc(f, f'            ', comparison_node_type(D), a, b)
 	writeln(f, f'            <node type="{comparison_node_type(C_opposite)}">')
-	subsvar(f, f'                ', "b", [2])
+	prntvar(f, f'                ', b)
 	prntval(f, f'                ', 88)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
@@ -103,6 +121,10 @@ def print_test_both_opposite(f, identifier, C, D):
 
 # 05x
 def print_test_left_var(f, identifier, C, D):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	V = variable("V", [])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -112,16 +134,20 @@ def print_test_left_var(f, identifier, C, D):
 	writeln(f, f'    <tree>')
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(C)}">')
-	prntvar(f, f'                ', "V")
-	subsvar(f, f'                ', "a", [1])
+	prntvar(f, f'                ', V)
+	prntvar(f, f'                ', a)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(D), "a", [1], "b", [2])
+	sequenc(f, f'            ', comparison_node_type(D), a, b)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
 
 # 06x
 def print_test_right_var(f, identifier, C, D):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	W = variable("W", [88])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -130,10 +156,10 @@ def print_test_right_var(f, identifier, C, D):
 	writeln(f, f'>')
 	writeln(f, f'    <tree>')
 	writeln(f, f'        <node type="Logical_And">')
-	sequenc(f, f'            ', comparison_node_type(D), "a", [1], "b", [2])
+	sequenc(f, f'            ', comparison_node_type(D), a, b)
 	writeln(f, f'            <node type="{comparison_node_type(C)}">')
-	subsvar(f, f'                ', "b", [2])
-	subsvar(f, f'                ', "W", [88])
+	prntvar(f, f'                ', b)
+	prntvar(f, f'                ', W)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
@@ -141,6 +167,11 @@ def print_test_right_var(f, identifier, C, D):
 
 # 07x
 def print_test_both_var(f, identifier, C, D):
+	a = variable("a", [1])
+	b = variable("b", [2])
+	P = variable("P", [88, 99])
+	Q = variable("Q", [])
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
 	writeln(f, f'    rule="parse_boolean_expression"')
@@ -150,13 +181,13 @@ def print_test_both_var(f, identifier, C, D):
 	writeln(f, f'    <tree>')
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(C)}">')
-	prntvar(f, f'                ', "Q")
-	subsvar(f, f'                ', "a", [1])
+	prntvar(f, f'                ', Q)
+	prntvar(f, f'                ', a)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(D), "a", [1], "b", [2])
+	sequenc(f, f'            ', comparison_node_type(D), a, b)
 	writeln(f, f'            <node type="{comparison_node_type(C)}">')
-	subsvar(f, f'                ', "b", [2])
-	subsvar(f, f'                ', "P", [88, 99])
+	prntvar(f, f'                ', b)
+	prntvar(f, f'                ', P)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
@@ -164,7 +195,12 @@ def print_test_both_var(f, identifier, C, D):
 
 # 08x
 def print_test_both_opposite_var(f, identifier, C, D):
-	C_opposite = opposite_comparison_operator(C)
+	C_opposite = comparison_opposite_operator(C)
+	
+	a = variable("a", [1])
+	b = variable("b", [2])
+	S = variable("S", [])
+	A = variable("A", [])
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
@@ -175,13 +211,13 @@ def print_test_both_opposite_var(f, identifier, C, D):
 	writeln(f, f'    <tree>')
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(C)}">')
-	prntvar(f, f'                ', "S")
-	subsvar(f, f'                ', "a", [1])
+	prntvar(f, f'                ', S)
+	prntvar(f, f'                ', a)
 	writeln(f, f'            </node>')
-	sequenc(f, f'            ', comparison_node_type(D), "a", [1], "b", [2])
+	sequenc(f, f'            ', comparison_node_type(D), a, b)
 	writeln(f, f'            <node type="{comparison_node_type(C_opposite)}">')
-	subsvar(f, f'                ', "b", [2])
-	prntvar(f, f'                ', "A")
+	prntvar(f, f'                ', b)
+	prntvar(f, f'                ', A)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
