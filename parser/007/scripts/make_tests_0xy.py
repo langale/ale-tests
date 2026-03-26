@@ -79,6 +79,7 @@ def print_001(f, idstr, log, var):
 	writeln(f, f'    <tree>')
 	writeln(f, f'        <node type="{logical_node_type(log)}">')
 	prntvar(f, f'            ', var)
+	writeln(f, f'            <node type="Literal_False"></node>')
 	writeln(f, f'            <node type="Literal_True"></node>')
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
