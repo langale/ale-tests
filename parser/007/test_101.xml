@@ -96,6 +96,7 @@
     <tree>
         <node type="Logical_Or">
             <node type="Variable" m_name="a"></node>
+            <node type="Literal_False"></node>
             <node type="Literal_True"></node>
         </node>
     </tree>
@@ -110,6 +111,7 @@
     <tree>
         <node type="Logical_Or">
             <node type="Variable" m_name="a"></node>
+            <node type="Literal_False"></node>
             <node type="Literal_True"></node>
         </node>
     </tree>
@@ -280,6 +282,7 @@
             <node type="Subscripted_Variable" m_name="a">
                 <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
             </node>
+            <node type="Literal_False"></node>
             <node type="Literal_True"></node>
         </node>
     </tree>
@@ -296,6 +299,7 @@
             <node type="Subscripted_Variable" m_name="a">
                 <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
             </node>
+            <node type="Literal_False"></node>
             <node type="Literal_True"></node>
         </node>
     </tree>
@@ -483,6 +487,7 @@
                 <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
                 <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
             </node>
+            <node type="Literal_False"></node>
             <node type="Literal_True"></node>
         </node>
     </tree>
@@ -500,6 +505,7 @@
                 <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
                 <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
             </node>
+            <node type="Literal_False"></node>
             <node type="Literal_True"></node>
         </node>
     </tree>
@@ -698,6 +704,7 @@
                 <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
             </node>
+            <node type="Literal_False"></node>
             <node type="Literal_True"></node>
         </node>
     </tree>
@@ -716,6 +723,7 @@
                 <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
                 <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
             </node>
+            <node type="Literal_False"></node>
             <node type="Literal_True"></node>
         </node>
     </tree>
