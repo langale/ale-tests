@@ -285,6 +285,8 @@ parse_fragment_file(const char *filename)
 		total += total_file;
 	}
 
+	std::println("    Directory results: {}/{}.", passed, total);
+
 	return {passed, total};
 }
 
