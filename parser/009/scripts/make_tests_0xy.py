@@ -148,11 +148,11 @@ def print_test_file(filename, D, C_E_type, C_E_ops):
 				identifier = f"{j}.{k}"
 				
 				f.write('\n')
-				if C_E_type == "comparison":
+				if C_E_type == COMPARISON():
 					print_comparison_test(f, identifier, C, D, E)
-				elif C_E_type == "arithmetic":
+				elif C_E_type == ARITHMETIC():
 					print_arithmetic_test(f, identifier, C, D, E)
-				elif C_E_type == "logical":
+				elif C_E_type == LOGICAL():
 					print_logical_test(f, identifier, C, D, E)
 				
 				writeln(f, '')
@@ -173,15 +173,15 @@ for D in comparison_ops:
 	
 	# comparison operations
 	filename = f"test_00{i}.xml"
-	print_test_file(filename, D, "comparison", comparison_ops)
+	print_test_file(filename, D, COMPARISON(), comparison_ops)
 	
 	# arithmetic operations
 	filename = f"test_01{i}.xml"
-	print_test_file(filename, D, "arithmetic", arithmetic_ops)
+	print_test_file(filename, D, ARITHMETIC(), arithmetic_ops)
 	
 	# logical operations
 	filename = f"test_02{i}.xml"
-	print_test_file(filename, D, "logical", logical_ops)
+	print_test_file(filename, D, LOGICAL(), logical_ops)
 	
 	i += 1
 
