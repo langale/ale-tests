@@ -39,6 +39,7 @@
 #include <ale/parser/if_else_statement.hpp>
 #include <ale/parser/instruction_block.hpp>
 #include <ale/parser/program.hpp>
+#include <ale/parser/sequence.hpp>
 #include <ale/parser/variables.hpp>
 #include <ale/parser/while_loop_statement.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
@@ -69,6 +70,12 @@ ParsingFunction make_function(const std::string_view s)
 	}
 	if (s == "parse_program") {
 		return ale::parser::parse_program;
+	}
+	if (s == "parse_sequence") {
+		return ale::parser::parse_sequence;
+	}
+	if (s == "parse_sequence_nested") {
+		return ale::parser::parse_sequence_nested;
 	}
 	if (s == "parse_variable_literal_subscripted") {
 		return ale::parser::parse_variable_literal_subscripted;
