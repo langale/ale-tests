@@ -102,6 +102,7 @@ parse_fragment_file(const char *filename)
 		);
 		std::println("");
 		std::println("{}    Could not tokenize input.", tab);
+		std::println("");
 		return false;
 	}
 	auto token_vector = std::move(*tokenize_res_w);
@@ -122,6 +123,7 @@ parse_fragment_file(const char *filename)
 		std::println("{}Results do not coincide.", tab);
 		std::println("{}    Received: {}.", tab, res_str);
 		std::println("{}    Expected: {}.", tab, result);
+		std::println("");
 		return false;
 	}
 
@@ -139,6 +141,7 @@ parse_fragment_file(const char *filename)
 			);
 			std::println("");
 			std::println("{}    Some tokens were not consumed.", tab);
+			std::println("");
 			return false;
 		}
 
