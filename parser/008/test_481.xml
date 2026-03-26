@@ -31,54 +31,54 @@
 
 
 <test
-    id="0"
-    rule="parse_boolean_expression"
-    input="S or a_{1} and ... and b_{2} and A"
-    result="MatchedRule"
+	id="0"
+	rule="parse_boolean_expression"
+	input="S or a_{1} and ... and b_{2} and A"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_Or">
-            <node type="Variable" m_name="S"></node>
-            <node type="Logical_And">
-                <node type="Sequence" m_operator="Logical_And">
-                    <node type="Subscripted_Variable" m_name="a">
-                        <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    </node>
-                    <node type="Subscripted_Variable" m_name="b">
-                        <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                    </node>
-                </node>
-                <node type="Variable" m_name="A"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_Or">
+			<node type="Variable" m_name="S"></node>
+			<node type="Logical_And">
+				<node type="Sequence" m_operator="Logical_And">
+					<node type="Subscripted_Variable" m_name="a">
+						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Variable" m_name="A"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <!-------------------------------------------------------------------
 -------------------------------------------------------------------->
 
 <test
-    id="1"
-    rule="parse_boolean_expression"
-    input="S or a_{1} or ... or b_{2} and A"
-    result="MatchedRule"
+	id="1"
+	rule="parse_boolean_expression"
+	input="S or a_{1} or ... or b_{2} and A"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_Or">
-            <node type="Variable" m_name="S"></node>
-            <node type="Logical_And">
-                <node type="Sequence" m_operator="Logical_Or">
-                    <node type="Subscripted_Variable" m_name="a">
-                        <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    </node>
-                    <node type="Subscripted_Variable" m_name="b">
-                        <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                    </node>
-                </node>
-                <node type="Variable" m_name="A"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_Or">
+			<node type="Variable" m_name="S"></node>
+			<node type="Logical_And">
+				<node type="Sequence" m_operator="Logical_Or">
+					<node type="Subscripted_Variable" m_name="a">
+						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Variable" m_name="A"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <!-------------------------------------------------------------------

@@ -30,1010 +30,1010 @@
 -->
 
 <test
-    id="0.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} + ... + b_{51} + c_{52} + ... + d_{53}"
-    result="MatchedRule"
+	id="0.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} + ... + b_{51} + c_{52} + ... + d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} + ... + b_{51} + c_{52} - ... - d_{53}"
-    result="MatchedRule"
+	id="1.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} + ... + b_{51} + c_{52} - ... - d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} + ... + b_{51} + c_{52} * ... * d_{53}"
-    result="MatchedRule"
+	id="2.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} + ... + b_{51} + c_{52} * ... * d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="3.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} + ... + b_{51} + c_{52} / ... / d_{53}"
-    result="MatchedRule"
+	id="3.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} + ... + b_{51} + c_{52} / ... / d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="4.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} + ... + b_{51} + c_{52} ^ ... ^ d_{53}"
-    result="MatchedRule"
+	id="4.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} + ... + b_{51} + c_{52} ^ ... ^ d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="5.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} + ... + b_{51} + c_{52} % ... % d_{53}"
-    result="MatchedRule"
+	id="5.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} + ... + b_{51} + c_{52} % ... % d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="6.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} - ... - b_{51} + c_{52} + ... + d_{53}"
-    result="MatchedRule"
+	id="6.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} - ... - b_{51} + c_{52} + ... + d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="7.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} - ... - b_{51} + c_{52} - ... - d_{53}"
-    result="MatchedRule"
+	id="7.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} - ... - b_{51} + c_{52} - ... - d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="8.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} - ... - b_{51} + c_{52} * ... * d_{53}"
-    result="MatchedRule"
+	id="8.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} - ... - b_{51} + c_{52} * ... * d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="9.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} - ... - b_{51} + c_{52} / ... / d_{53}"
-    result="MatchedRule"
+	id="9.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} - ... - b_{51} + c_{52} / ... / d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="10.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} - ... - b_{51} + c_{52} ^ ... ^ d_{53}"
-    result="MatchedRule"
+	id="10.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} - ... - b_{51} + c_{52} ^ ... ^ d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="11.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} - ... - b_{51} + c_{52} % ... % d_{53}"
-    result="MatchedRule"
+	id="11.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} - ... - b_{51} + c_{52} % ... % d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="12.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} * ... * b_{51} + c_{52} + ... + d_{53}"
-    result="MatchedRule"
+	id="12.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} * ... * b_{51} + c_{52} + ... + d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="13.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} * ... * b_{51} + c_{52} - ... - d_{53}"
-    result="MatchedRule"
+	id="13.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} * ... * b_{51} + c_{52} - ... - d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="14.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} * ... * b_{51} + c_{52} * ... * d_{53}"
-    result="MatchedRule"
+	id="14.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} * ... * b_{51} + c_{52} * ... * d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="15.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} * ... * b_{51} + c_{52} / ... / d_{53}"
-    result="MatchedRule"
+	id="15.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} * ... * b_{51} + c_{52} / ... / d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="16.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} * ... * b_{51} + c_{52} ^ ... ^ d_{53}"
-    result="MatchedRule"
+	id="16.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} * ... * b_{51} + c_{52} ^ ... ^ d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="17.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} * ... * b_{51} + c_{52} % ... % d_{53}"
-    result="MatchedRule"
+	id="17.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} * ... * b_{51} + c_{52} % ... % d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="18.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} / ... / b_{51} + c_{52} + ... + d_{53}"
-    result="MatchedRule"
+	id="18.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} / ... / b_{51} + c_{52} + ... + d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="19.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} / ... / b_{51} + c_{52} - ... - d_{53}"
-    result="MatchedRule"
+	id="19.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} / ... / b_{51} + c_{52} - ... - d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="20.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} / ... / b_{51} + c_{52} * ... * d_{53}"
-    result="MatchedRule"
+	id="20.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} / ... / b_{51} + c_{52} * ... * d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="21.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} / ... / b_{51} + c_{52} / ... / d_{53}"
-    result="MatchedRule"
+	id="21.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} / ... / b_{51} + c_{52} / ... / d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="22.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} / ... / b_{51} + c_{52} ^ ... ^ d_{53}"
-    result="MatchedRule"
+	id="22.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} / ... / b_{51} + c_{52} ^ ... ^ d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="23.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} / ... / b_{51} + c_{52} % ... % d_{53}"
-    result="MatchedRule"
+	id="23.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} / ... / b_{51} + c_{52} % ... % d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="24.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} ^ ... ^ b_{51} + c_{52} + ... + d_{53}"
-    result="MatchedRule"
+	id="24.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} ^ ... ^ b_{51} + c_{52} + ... + d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="25.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} ^ ... ^ b_{51} + c_{52} - ... - d_{53}"
-    result="MatchedRule"
+	id="25.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} ^ ... ^ b_{51} + c_{52} - ... - d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="26.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} ^ ... ^ b_{51} + c_{52} * ... * d_{53}"
-    result="MatchedRule"
+	id="26.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} ^ ... ^ b_{51} + c_{52} * ... * d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="27.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} ^ ... ^ b_{51} + c_{52} / ... / d_{53}"
-    result="MatchedRule"
+	id="27.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} ^ ... ^ b_{51} + c_{52} / ... / d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="28.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} ^ ... ^ b_{51} + c_{52} ^ ... ^ d_{53}"
-    result="MatchedRule"
+	id="28.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} ^ ... ^ b_{51} + c_{52} ^ ... ^ d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="29.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} ^ ... ^ b_{51} + c_{52} % ... % d_{53}"
-    result="MatchedRule"
+	id="29.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} ^ ... ^ b_{51} + c_{52} % ... % d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="30.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} % ... % b_{51} + c_{52} + ... + d_{53}"
-    result="MatchedRule"
+	id="30.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} % ... % b_{51} + c_{52} + ... + d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Addition">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Addition">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="31.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} % ... % b_{51} + c_{52} - ... - d_{53}"
-    result="MatchedRule"
+	id="31.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} % ... % b_{51} + c_{52} - ... - d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Subtraction">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Subtraction">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="32.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} % ... % b_{51} + c_{52} * ... * d_{53}"
-    result="MatchedRule"
+	id="32.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} % ... % b_{51} + c_{52} * ... * d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Multiplication">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Multiplication">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="33.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} % ... % b_{51} + c_{52} / ... / d_{53}"
-    result="MatchedRule"
+	id="33.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} % ... % b_{51} + c_{52} / ... / d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Division">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Division">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="34.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} % ... % b_{51} + c_{52} ^ ... ^ d_{53}"
-    result="MatchedRule"
+	id="34.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} % ... % b_{51} + c_{52} ^ ... ^ d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Exponentiation">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="35.0"
-    rule="parse_arithmetic_expression"
-    input="a_{50} % ... % b_{51} + c_{52} % ... % d_{53}"
-    result="MatchedRule"
+	id="35.0"
+	rule="parse_arithmetic_expression"
+	input="a_{50} % ... % b_{51} + c_{52} % ... % d_{53}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Addition">
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Sequence" m_operator="Arithmetic_Modulus">
-                <node type="Subscripted_Variable" m_name="c">
-                    <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="d">
-                    <node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
-                </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Subscripted_Variable" m_name="c">
+					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="d">
+					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
 </test>
 

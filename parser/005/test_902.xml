@@ -30,45 +30,45 @@
 -->
 
 <test
-    id="0"
-    rule="parse_assignation"
-    input="a = 1"
-    result="MatchError"
+	id="0"
+	rule="parse_assignation"
+	input="a = 1"
+	result="MatchError"
 >
-    <error_list>
-       <value rule="Parse_Assignation" type="Unexpected_End_Of_Program" token_number="3"></value>
-    </error_list>
+	<error_list>
+	   <value rule="Parse_Assignation" type="Unexpected_End_Of_Program" token_number="3"></value>
+	</error_list>
 </test>
 
 <test
-    id="1"
-    rule="parse_assignation"
-    input="a, b = 1"
-    result="MatchError"
+	id="1"
+	rule="parse_assignation"
+	input="a, b = 1"
+	result="MatchError"
 >
-    <error_list>
-       <value rule="Parse_Assignation" type="Unexpected_End_Of_Program" token_number="5"></value>
-    </error_list>
+	<error_list>
+	   <value rule="Parse_Assignation" type="Unexpected_End_Of_Program" token_number="5"></value>
+	</error_list>
 </test>
 
 <test
-    id="2"
-    rule="parse_assignation"
-    input="a_{1} = 1"
-    result="MatchError"
+	id="2"
+	rule="parse_assignation"
+	input="a_{1} = 1"
+	result="MatchError"
 >
-    <error_list>
-       <value rule="Parse_Assignation" type="Unexpected_End_Of_Program" token_number="7"></value>
-    </error_list>
+	<error_list>
+	   <value rule="Parse_Assignation" type="Unexpected_End_Of_Program" token_number="7"></value>
+	</error_list>
 </test>
 
 <test
-    id="3"
-    rule="parse_assignation"
-    input="a_{1}, ..., a_{10} = 1"
-    result="MatchError"
+	id="3"
+	rule="parse_assignation"
+	input="a_{1}, ..., a_{10} = 1"
+	result="MatchError"
 >
-    <error_list>
-       <value rule="Parse_Assignation" type="Unexpected_End_Of_Program" token_number="15"></value>
-    </error_list>
+	<error_list>
+	   <value rule="Parse_Assignation" type="Unexpected_End_Of_Program" token_number="15"></value>
+	</error_list>
 </test>

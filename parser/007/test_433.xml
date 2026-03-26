@@ -30,682 +30,682 @@
 -->
 
 <test
-    id="0.0"
-    rule="parse_boolean_expression"
-    input="10 <= a == 150 <= 400"
-    result="MatchedRule"
+	id="0.0"
+	rule="parse_boolean_expression"
+	input="10 <= a == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Variable" m_name="a"></node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Variable" m_name="a"></node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Variable" m_name="a"></node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Variable" m_name="a"></node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.1"
-    rule="parse_boolean_expression"
-    input="10 <= a and b == 150 <= 400"
-    result="MatchedRule"
+	id="0.1"
+	rule="parse_boolean_expression"
+	input="10 <= a and b == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Variable" m_name="a"></node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Variable" m_name="b"></node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Variable" m_name="a"></node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Variable" m_name="b"></node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.0"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a == 150 <= 400"
-    result="MatchedRule"
+	id="1.0"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Variable" m_name="a"></node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Variable" m_name="a"></node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Variable" m_name="a"></node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Variable" m_name="a"></node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.1"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a and b == 150 <= 400"
-    result="MatchedRule"
+	id="1.1"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a and b == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Variable" m_name="a"></node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Variable" m_name="b"></node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Variable" m_name="a"></node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Variable" m_name="b"></node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.0"
-    rule="parse_boolean_expression"
-    input="10 <= a == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="2.0"
+	rule="parse_boolean_expression"
+	input="10 <= a == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Variable" m_name="a"></node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Variable" m_name="a"></node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Variable" m_name="a"></node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Variable" m_name="a"></node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.1"
-    rule="parse_boolean_expression"
-    input="10 <= a and b == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="2.1"
+	rule="parse_boolean_expression"
+	input="10 <= a and b == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Variable" m_name="a"></node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Variable" m_name="b"></node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Variable" m_name="a"></node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Variable" m_name="b"></node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="3.0"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="3.0"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Variable" m_name="a"></node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Variable" m_name="a"></node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Variable" m_name="a"></node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Variable" m_name="a"></node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="3.1"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a and b == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="3.1"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a and b == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Variable" m_name="a"></node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Variable" m_name="b"></node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Variable" m_name="a"></node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Variable" m_name="b"></node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="4.0"
-    rule="parse_boolean_expression"
-    input="10 <= a_{1} == 150 <= 400"
-    result="MatchedRule"
+	id="4.0"
+	rule="parse_boolean_expression"
+	input="10 <= a_{1} == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="4.1"
-    rule="parse_boolean_expression"
-    input="10 <= a_{1} and b_{2} == 150 <= 400"
-    result="MatchedRule"
+	id="4.1"
+	rule="parse_boolean_expression"
+	input="10 <= a_{1} and b_{2} == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="5.0"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a_{1} == 150 <= 400"
-    result="MatchedRule"
+	id="5.0"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a_{1} == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="5.1"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a_{1} and b_{2} == 150 <= 400"
-    result="MatchedRule"
+	id="5.1"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a_{1} and b_{2} == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="6.0"
-    rule="parse_boolean_expression"
-    input="10 <= a_{1} == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="6.0"
+	rule="parse_boolean_expression"
+	input="10 <= a_{1} == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="6.1"
-    rule="parse_boolean_expression"
-    input="10 <= a_{1} and b_{2} == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="6.1"
+	rule="parse_boolean_expression"
+	input="10 <= a_{1} and b_{2} == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="7.0"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a_{1} == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="7.0"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a_{1} == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="7.1"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a_{1} and b_{2} == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="7.1"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a_{1} and b_{2} == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="8.0"
-    rule="parse_boolean_expression"
-    input="10 <= a_{1}_{2} == 150 <= 400"
-    result="MatchedRule"
+	id="8.0"
+	rule="parse_boolean_expression"
+	input="10 <= a_{1}_{2} == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="8.1"
-    rule="parse_boolean_expression"
-    input="10 <= a_{1}_{2} and b_{3}_{4} == 150 <= 400"
-    result="MatchedRule"
+	id="8.1"
+	rule="parse_boolean_expression"
+	input="10 <= a_{1}_{2} and b_{3}_{4} == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="9.0"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a_{1}_{2} == 150 <= 400"
-    result="MatchedRule"
+	id="9.0"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a_{1}_{2} == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="9.1"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a_{1}_{2} and b_{3}_{4} == 150 <= 400"
-    result="MatchedRule"
+	id="9.1"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a_{1}_{2} and b_{3}_{4} == 150 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="10.0"
-    rule="parse_boolean_expression"
-    input="10 <= a_{1}_{2} == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="10.0"
+	rule="parse_boolean_expression"
+	input="10 <= a_{1}_{2} == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="10.1"
-    rule="parse_boolean_expression"
-    input="10 <= a_{1}_{2} and b_{3}_{4} == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="10.1"
+	rule="parse_boolean_expression"
+	input="10 <= a_{1}_{2} and b_{3}_{4} == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="11.0"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a_{1}_{2} == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="11.0"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a_{1}_{2} == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="11.1"
-    rule="parse_boolean_expression"
-    input="10 <= 50 <= a_{1}_{2} and b_{3}_{4} == 150 == 200 <= 400"
-    result="MatchedRule"
+	id="11.1"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= a_{1}_{2} and b_{3}_{4} == 150 == 200 <= 400"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Comparison_Equal">
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-                    <node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
-                </node>
-                <node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-            </node>
-            <node type="Comparison_Less_Equal">
-                <node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 

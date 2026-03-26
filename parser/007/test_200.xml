@@ -30,19 +30,19 @@
 -->
 
 <test
-    id="0"
-    rule="parse_boolean_expression"
-    input="true and false or true"
-    result="MatchedRule"
+	id="0"
+	rule="parse_boolean_expression"
+	input="true and false or true"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_Or">
-            <node type="Logical_And">
-                <node type="Literal_True"></node>
-                <node type="Literal_False"></node>
-            </node>
-            <node type="Literal_True"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_Or">
+			<node type="Logical_And">
+				<node type="Literal_True"></node>
+				<node type="Literal_False"></node>
+			</node>
+			<node type="Literal_True"></node>
+		</node>
+	</tree>
 </test>
 

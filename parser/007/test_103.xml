@@ -30,440 +30,440 @@
 -->
 
 <test
-    id="0.0"
-    rule="parse_boolean_expression"
-    input="not (a)"
-    result="MatchedRule"
+	id="0.0"
+	rule="parse_boolean_expression"
+	input="not (a)"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Variable" m_name="a"></node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Variable" m_name="a"></node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="0.1"
-    rule="parse_boolean_expression"
-    input="not (not a)"
-    result="MatchedRule"
+	id="0.1"
+	rule="parse_boolean_expression"
+	input="not (not a)"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-           <node type="Variable" m_name="a"></node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+		   <node type="Variable" m_name="a"></node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="0.2"
-    rule="parse_boolean_expression"
-    input="not not (not a)"
-    result="MatchedRule"
+	id="0.2"
+	rule="parse_boolean_expression"
+	input="not not (not a)"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Variable" m_name="a"></node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Variable" m_name="a"></node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="0.3"
-    rule="parse_boolean_expression"
-    input="not (not not a)"
-    result="MatchedRule"
+	id="0.3"
+	rule="parse_boolean_expression"
+	input="not (not not a)"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Variable" m_name="a"></node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Variable" m_name="a"></node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="0.4"
-    rule="parse_boolean_expression"
-    input="not (not (not a))"
-    result="MatchedRule"
+	id="0.4"
+	rule="parse_boolean_expression"
+	input="not (not (not a))"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Variable" m_name="a"></node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Variable" m_name="a"></node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="0.5"
-    rule="parse_boolean_expression"
-    input="(not not (not a))"
-    result="MatchedRule"
+	id="0.5"
+	rule="parse_boolean_expression"
+	input="(not not (not a))"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Variable" m_name="a"></node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Variable" m_name="a"></node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="1.0"
-    rule="parse_boolean_expression"
-    input="not (a_{1})"
-    result="MatchedRule"
+	id="1.0"
+	rule="parse_boolean_expression"
+	input="not (a_{1})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Subscripted_Variable" m_name="a">
-               <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Subscripted_Variable" m_name="a">
+			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="1.1"
-    rule="parse_boolean_expression"
-    input="not (not a_{1})"
-    result="MatchedRule"
+	id="1.1"
+	rule="parse_boolean_expression"
+	input="not (not a_{1})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-           <node type="Subscripted_Variable" m_name="a">
-               <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-           </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+		   <node type="Subscripted_Variable" m_name="a">
+			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="1.2"
-    rule="parse_boolean_expression"
-    input="not not (not a_{1})"
-    result="MatchedRule"
+	id="1.2"
+	rule="parse_boolean_expression"
+	input="not not (not a_{1})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="1.3"
-    rule="parse_boolean_expression"
-    input="not (not not a_{1})"
-    result="MatchedRule"
+	id="1.3"
+	rule="parse_boolean_expression"
+	input="not (not not a_{1})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="1.4"
-    rule="parse_boolean_expression"
-    input="not (not (not a_{1}))"
-    result="MatchedRule"
+	id="1.4"
+	rule="parse_boolean_expression"
+	input="not (not (not a_{1}))"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="1.5"
-    rule="parse_boolean_expression"
-    input="(not not (not a_{1}))"
-    result="MatchedRule"
+	id="1.5"
+	rule="parse_boolean_expression"
+	input="(not not (not a_{1}))"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="2.0"
-    rule="parse_boolean_expression"
-    input="not (a_{1}_{2})"
-    result="MatchedRule"
+	id="2.0"
+	rule="parse_boolean_expression"
+	input="not (a_{1}_{2})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Subscripted_Variable" m_name="a">
-               <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-               <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Subscripted_Variable" m_name="a">
+			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="2.1"
-    rule="parse_boolean_expression"
-    input="not (not a_{1}_{2})"
-    result="MatchedRule"
+	id="2.1"
+	rule="parse_boolean_expression"
+	input="not (not a_{1}_{2})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-           <node type="Subscripted_Variable" m_name="a">
-               <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-               <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-           </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+		   <node type="Subscripted_Variable" m_name="a">
+			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="2.2"
-    rule="parse_boolean_expression"
-    input="not not (not a_{1}_{2})"
-    result="MatchedRule"
+	id="2.2"
+	rule="parse_boolean_expression"
+	input="not not (not a_{1}_{2})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="2.3"
-    rule="parse_boolean_expression"
-    input="not (not not a_{1}_{2})"
-    result="MatchedRule"
+	id="2.3"
+	rule="parse_boolean_expression"
+	input="not (not not a_{1}_{2})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="2.4"
-    rule="parse_boolean_expression"
-    input="not (not (not a_{1}_{2}))"
-    result="MatchedRule"
+	id="2.4"
+	rule="parse_boolean_expression"
+	input="not (not (not a_{1}_{2}))"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="2.5"
-    rule="parse_boolean_expression"
-    input="(not not (not a_{1}_{2}))"
-    result="MatchedRule"
+	id="2.5"
+	rule="parse_boolean_expression"
+	input="(not not (not a_{1}_{2}))"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="3.0"
-    rule="parse_boolean_expression"
-    input="not (a_{1}_{2}_{3})"
-    result="MatchedRule"
+	id="3.0"
+	rule="parse_boolean_expression"
+	input="not (a_{1}_{2}_{3})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Subscripted_Variable" m_name="a">
-               <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-               <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-               <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Subscripted_Variable" m_name="a">
+			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="3.1"
-    rule="parse_boolean_expression"
-    input="not (not a_{1}_{2}_{3})"
-    result="MatchedRule"
+	id="3.1"
+	rule="parse_boolean_expression"
+	input="not (not a_{1}_{2}_{3})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-           <node type="Subscripted_Variable" m_name="a">
-               <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-               <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-               <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-           </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+		   <node type="Subscripted_Variable" m_name="a">
+			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+		   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="3.2"
-    rule="parse_boolean_expression"
-    input="not not (not a_{1}_{2}_{3})"
-    result="MatchedRule"
+	id="3.2"
+	rule="parse_boolean_expression"
+	input="not not (not a_{1}_{2}_{3})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="3.3"
-    rule="parse_boolean_expression"
-    input="not (not not a_{1}_{2}_{3})"
-    result="MatchedRule"
+	id="3.3"
+	rule="parse_boolean_expression"
+	input="not (not not a_{1}_{2}_{3})"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="3.4"
-    rule="parse_boolean_expression"
-    input="not (not (not a_{1}_{2}_{3}))"
-    result="MatchedRule"
+	id="3.4"
+	rule="parse_boolean_expression"
+	input="not (not (not a_{1}_{2}_{3}))"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 
 <test
-    id="3.5"
-    rule="parse_boolean_expression"
-    input="(not not (not a_{1}_{2}_{3}))"
-    result="MatchedRule"
+	id="3.5"
+	rule="parse_boolean_expression"
+	input="(not not (not a_{1}_{2}_{3}))"
+	result="MatchedRule"
 >
-    <tree>
-       <node type="Negation">
-           <node type="Negation">
-               <node type="Negation">
-               <node type="Subscripted_Variable" m_name="a">
-                   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-               </node>
-               </node>
-           </node>
-       </node>
-    </tree>
+	<tree>
+	   <node type="Negation">
+		   <node type="Negation">
+			   <node type="Negation">
+			   <node type="Subscripted_Variable" m_name="a">
+				   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			   </node>
+			   </node>
+		   </node>
+	   </node>
+	</tree>
 </test>
 

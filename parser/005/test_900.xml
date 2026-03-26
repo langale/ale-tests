@@ -30,45 +30,45 @@
 -->
 
 <test
-    id="0"
-    rule="parse_assignation"
-    input=" = 1;"
-    result="UnmatchedRule"
+	id="0"
+	rule="parse_assignation"
+	input=" = 1;"
+	result="UnmatchedRule"
 >
-    <error_list>
-        <value rule="Parse_Assignation"></value>
-    </error_list>
+	<error_list>
+		<value rule="Parse_Assignation"></value>
+	</error_list>
 </test>
 
 <test
-    id="1"
-    rule="parse_assignation"
-    input="a, = 1;"
-    result="MatchError"
+	id="1"
+	rule="parse_assignation"
+	input="a, = 1;"
+	result="MatchError"
 >
-    <error_list>
-        <value rule="Parse_Assignation" type="Expected_Identifier" token_number="2"></value>
-    </error_list>
+	<error_list>
+		<value rule="Parse_Assignation" type="Expected_Identifier" token_number="2"></value>
+	</error_list>
 </test>
 
 <test
-    id="2"
-    rule="parse_assignation"
-    input="a_{1}, = 1;"
-    result="MatchError"
+	id="2"
+	rule="parse_assignation"
+	input="a_{1}, = 1;"
+	result="MatchError"
 >
-    <error_list>
-        <value rule="Parse_Assignation" type="Expected_Identifier" token_number="6"></value>
-    </error_list>
+	<error_list>
+		<value rule="Parse_Assignation" type="Expected_Identifier" token_number="6"></value>
+	</error_list>
 </test>
 
 <test
-    id="3"
-    rule="parse_assignation"
-    input="a_{1}, ..., a_{10}, = 1;"
-    result="MatchError"
+	id="3"
+	rule="parse_assignation"
+	input="a_{1}, ..., a_{10}, = 1;"
+	result="MatchError"
 >
-    <error_list>
-        <value rule="Parse_Assignation" type="Expected_Identifier" token_number="14"></value>
-    </error_list>
+	<error_list>
+		<value rule="Parse_Assignation" type="Expected_Identifier" token_number="14"></value>
+	</error_list>
 </test>

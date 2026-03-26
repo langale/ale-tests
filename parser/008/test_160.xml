@@ -31,52 +31,52 @@
 
 
 <test
-    id="0"
-    rule="parse_boolean_expression"
-    input="a_{1} and ... and b_{2} < W_{88}"
-    result="MatchedRule"
+	id="0"
+	rule="parse_boolean_expression"
+	input="a_{1} and ... and b_{2} < W_{88}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Comparison_Less_Than">
-            <node type="Sequence" m_operator="Logical_And">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Subscripted_Variable" m_name="W">
-                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Sequence" m_operator="Logical_And">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" m_name="W">
+				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <!-------------------------------------------------------------------
 -------------------------------------------------------------------->
 
 <test
-    id="1"
-    rule="parse_boolean_expression"
-    input="a_{1} or ... or b_{2} < W_{88}"
-    result="MatchedRule"
+	id="1"
+	rule="parse_boolean_expression"
+	input="a_{1} or ... or b_{2} < W_{88}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Comparison_Less_Than">
-            <node type="Sequence" m_operator="Logical_Or">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Subscripted_Variable" m_name="W">
-                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Sequence" m_operator="Logical_Or">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" m_name="W">
+				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <!-------------------------------------------------------------------

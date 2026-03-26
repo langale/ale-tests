@@ -31,58 +31,58 @@
 
 
 <test
-    id="0"
-    rule="parse_boolean_expression"
-    input="Q and a_{1} and ... and b_{2} and P_{88}_{99}"
-    result="MatchedRule"
+	id="0"
+	rule="parse_boolean_expression"
+	input="Q and a_{1} and ... and b_{2} and P_{88}_{99}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Variable" m_name="Q"></node>
-            <node type="Sequence" m_operator="Logical_And">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Subscripted_Variable" m_name="P">
-                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="99" m_bits="64"></node>
-            </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Variable" m_name="Q"></node>
+			<node type="Sequence" m_operator="Logical_And">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" m_name="P">
+				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="99" m_bits="64"></node>
+			</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <!-------------------------------------------------------------------
 -------------------------------------------------------------------->
 
 <test
-    id="1"
-    rule="parse_boolean_expression"
-    input="Q and a_{1} or ... or b_{2} and P_{88}_{99}"
-    result="MatchedRule"
+	id="1"
+	rule="parse_boolean_expression"
+	input="Q and a_{1} or ... or b_{2} and P_{88}_{99}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Variable" m_name="Q"></node>
-            <node type="Sequence" m_operator="Logical_Or">
-                <node type="Subscripted_Variable" m_name="a">
-                    <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-                </node>
-                <node type="Subscripted_Variable" m_name="b">
-                    <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-                </node>
-            </node>
-            <node type="Subscripted_Variable" m_name="P">
-                <node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="99" m_bits="64"></node>
-            </node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Variable" m_name="Q"></node>
+			<node type="Sequence" m_operator="Logical_Or">
+				<node type="Subscripted_Variable" m_name="a">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" m_name="b">
+					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" m_name="P">
+				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="99" m_bits="64"></node>
+			</node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <!-------------------------------------------------------------------

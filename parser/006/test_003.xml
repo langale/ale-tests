@@ -30,118 +30,118 @@
 -->
 
 <test
-    id="0.0"
-    rule="parse_arithmetic_expression"
-    input="a"
-    result="MatchedRule"
+	id="0.0"
+	rule="parse_arithmetic_expression"
+	input="a"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Variable" m_name="a"></node>
-    </tree>
+	<tree>
+		<node type="Variable" m_name="a"></node>
+	</tree>
 </test>
 
 <test
-    id="0.1"
-    rule="parse_arithmetic_expression"
-    input="1 / a"
-    result="MatchedRule"
+	id="0.1"
+	rule="parse_arithmetic_expression"
+	input="1 / a"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Division">
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Variable" m_name="a"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Division">
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Variable" m_name="a"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.2"
-    rule="parse_arithmetic_expression"
-    input="a / 1"
-    result="MatchedRule"
+	id="0.2"
+	rule="parse_arithmetic_expression"
+	input="a / 1"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Division">
-            <node type="Variable" m_name="a"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Division">
+			<node type="Variable" m_name="a"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.3"
-    rule="parse_arithmetic_expression"
-    input="1 / a / 2"
-    result="MatchedRule"
+	id="0.3"
+	rule="parse_arithmetic_expression"
+	input="1 / a / 2"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Division">
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Variable" m_name="a"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Division">
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Variable" m_name="a"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.4"
-    rule="parse_arithmetic_expression"
-    input="1 / 2 / a"
-    result="MatchedRule"
+	id="0.4"
+	rule="parse_arithmetic_expression"
+	input="1 / 2 / a"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Division">
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="a"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Division">
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="a"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.5"
-    rule="parse_arithmetic_expression"
-    input="a / 1 / 2"
-    result="MatchedRule"
+	id="0.5"
+	rule="parse_arithmetic_expression"
+	input="a / 1 / 2"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Division">
-            <node type="Variable" m_name="a"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Division">
+			<node type="Variable" m_name="a"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.6"
-    rule="parse_arithmetic_expression"
-    input="3 / a / 1 / 2"
-    result="MatchedRule"
+	id="0.6"
+	rule="parse_arithmetic_expression"
+	input="3 / a / 1 / 2"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Division">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Variable" m_name="a"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Division">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Variable" m_name="a"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.7"
-    rule="parse_arithmetic_expression"
-    input="3 / 1 / 2 / a"
-    result="MatchedRule"
+	id="0.7"
+	rule="parse_arithmetic_expression"
+	input="3 / 1 / 2 / a"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Division">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="a"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Division">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="a"></node>
+		</node>
+	</tree>
 </test>
 

@@ -30,635 +30,635 @@
 -->
 
 <test
-    id="0.0"
-    rule="parse_arithmetic_expression"
-    input="(b)"
-    result="MatchedRule"
+	id="0.0"
+	rule="parse_arithmetic_expression"
+	input="(b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Variable" m_name="b"></node>
-    </tree>
+	<tree>
+		<node type="Variable" m_name="b"></node>
+	</tree>
 </test>
 
 <test
-    id="0.1"
-    rule="parse_arithmetic_expression"
-    input="a_{50} * (b)"
-    result="MatchedRule"
+	id="0.1"
+	rule="parse_arithmetic_expression"
+	input="a_{50} * (b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.2"
-    rule="parse_arithmetic_expression"
-    input="(b * a_{50})"
-    result="MatchedRule"
+	id="0.2"
+	rule="parse_arithmetic_expression"
+	input="(b * a_{50})"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Variable" m_name="b"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Variable" m_name="b"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.3"
-    rule="parse_arithmetic_expression"
-    input="(1 * b) * a_{50}"
-    result="MatchedRule"
+	id="0.3"
+	rule="parse_arithmetic_expression"
+	input="(1 * b) * a_{50}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.4"
-    rule="parse_arithmetic_expression"
-    input="a_{50} * (b * 2)"
-    result="MatchedRule"
+	id="0.4"
+	rule="parse_arithmetic_expression"
+	input="a_{50} * (b * 2)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.5"
-    rule="parse_arithmetic_expression"
-    input="(1 * a_{50}) * b"
-    result="MatchedRule"
+	id="0.5"
+	rule="parse_arithmetic_expression"
+	input="(1 * a_{50}) * b"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.6"
-    rule="parse_arithmetic_expression"
-    input="a_{50} * (2 * b)"
-    result="MatchedRule"
+	id="0.6"
+	rule="parse_arithmetic_expression"
+	input="a_{50} * (2 * b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.7"
-    rule="parse_arithmetic_expression"
-    input="(b * 1) * a_{50}"
-    result="MatchedRule"
+	id="0.7"
+	rule="parse_arithmetic_expression"
+	input="(b * 1) * a_{50}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.8"
-    rule="parse_arithmetic_expression"
-    input="(a_{50} * b * 1) * 2"
-    result="MatchedRule"
+	id="0.8"
+	rule="parse_arithmetic_expression"
+	input="(a_{50} * b * 1) * 2"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.9"
-    rule="parse_arithmetic_expression"
-    input="3 * (b * 1 * a_{50})"
-    result="MatchedRule"
+	id="0.9"
+	rule="parse_arithmetic_expression"
+	input="3 * (b * 1 * a_{50})"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.10"
-    rule="parse_arithmetic_expression"
-    input="(3 * a_{50} * 2) * b"
-    result="MatchedRule"
+	id="0.10"
+	rule="parse_arithmetic_expression"
+	input="(3 * a_{50} * 2) * b"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0.11"
-    rule="parse_arithmetic_expression"
-    input="3 * (a_{50} * 2 * b)"
-    result="MatchedRule"
+	id="0.11"
+	rule="parse_arithmetic_expression"
+	input="3 * (a_{50} * 2 * b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-            </node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.0"
-    rule="parse_arithmetic_expression"
-    input="(b)"
-    result="MatchedRule"
+	id="1.0"
+	rule="parse_arithmetic_expression"
+	input="(b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Variable" m_name="b"></node>
-    </tree>
+	<tree>
+		<node type="Variable" m_name="b"></node>
+	</tree>
 </test>
 
 <test
-    id="1.1"
-    rule="parse_arithmetic_expression"
-    input="a_{50}_{51} * (b)"
-    result="MatchedRule"
+	id="1.1"
+	rule="parse_arithmetic_expression"
+	input="a_{50}_{51} * (b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.2"
-    rule="parse_arithmetic_expression"
-    input="(b * a_{50}_{51})"
-    result="MatchedRule"
+	id="1.2"
+	rule="parse_arithmetic_expression"
+	input="(b * a_{50}_{51})"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Variable" m_name="b"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Variable" m_name="b"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.3"
-    rule="parse_arithmetic_expression"
-    input="(1 * b) * a_{50}_{51}"
-    result="MatchedRule"
+	id="1.3"
+	rule="parse_arithmetic_expression"
+	input="(1 * b) * a_{50}_{51}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.4"
-    rule="parse_arithmetic_expression"
-    input="a_{50}_{51} * (b * 2)"
-    result="MatchedRule"
+	id="1.4"
+	rule="parse_arithmetic_expression"
+	input="a_{50}_{51} * (b * 2)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.5"
-    rule="parse_arithmetic_expression"
-    input="(1 * a_{50}_{51}) * b"
-    result="MatchedRule"
+	id="1.5"
+	rule="parse_arithmetic_expression"
+	input="(1 * a_{50}_{51}) * b"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.6"
-    rule="parse_arithmetic_expression"
-    input="a_{50}_{51} * (2 * b)"
-    result="MatchedRule"
+	id="1.6"
+	rule="parse_arithmetic_expression"
+	input="a_{50}_{51} * (2 * b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.7"
-    rule="parse_arithmetic_expression"
-    input="(b * 1) * a_{50}_{51}"
-    result="MatchedRule"
+	id="1.7"
+	rule="parse_arithmetic_expression"
+	input="(b * 1) * a_{50}_{51}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.8"
-    rule="parse_arithmetic_expression"
-    input="(a_{50}_{51} * b * 1) * 2"
-    result="MatchedRule"
+	id="1.8"
+	rule="parse_arithmetic_expression"
+	input="(a_{50}_{51} * b * 1) * 2"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.9"
-    rule="parse_arithmetic_expression"
-    input="3 * (b * 1 * a_{50}_{51})"
-    result="MatchedRule"
+	id="1.9"
+	rule="parse_arithmetic_expression"
+	input="3 * (b * 1 * a_{50}_{51})"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.10"
-    rule="parse_arithmetic_expression"
-    input="(3 * a_{50}_{51} * 2) * b"
-    result="MatchedRule"
+	id="1.10"
+	rule="parse_arithmetic_expression"
+	input="(3 * a_{50}_{51} * 2) * b"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="1.11"
-    rule="parse_arithmetic_expression"
-    input="3 * (a_{50}_{51} * 2 * b)"
-    result="MatchedRule"
+	id="1.11"
+	rule="parse_arithmetic_expression"
+	input="3 * (a_{50}_{51} * 2 * b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-            </node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.0"
-    rule="parse_arithmetic_expression"
-    input="(b)"
-    result="MatchedRule"
+	id="2.0"
+	rule="parse_arithmetic_expression"
+	input="(b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Variable" m_name="b"></node>
-    </tree>
+	<tree>
+		<node type="Variable" m_name="b"></node>
+	</tree>
 </test>
 
 <test
-    id="2.1"
-    rule="parse_arithmetic_expression"
-    input="a_{50}_{51}_{52} * (b)"
-    result="MatchedRule"
+	id="2.1"
+	rule="parse_arithmetic_expression"
+	input="a_{50}_{51}_{52} * (b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.2"
-    rule="parse_arithmetic_expression"
-    input="(b * a_{50}_{51}_{52})"
-    result="MatchedRule"
+	id="2.2"
+	rule="parse_arithmetic_expression"
+	input="(b * a_{50}_{51}_{52})"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Variable" m_name="b"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Variable" m_name="b"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.3"
-    rule="parse_arithmetic_expression"
-    input="(1 * b) * a_{50}_{51}_{52}"
-    result="MatchedRule"
+	id="2.3"
+	rule="parse_arithmetic_expression"
+	input="(1 * b) * a_{50}_{51}_{52}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.4"
-    rule="parse_arithmetic_expression"
-    input="a_{50}_{51}_{52} * (b * 2)"
-    result="MatchedRule"
+	id="2.4"
+	rule="parse_arithmetic_expression"
+	input="a_{50}_{51}_{52} * (b * 2)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.5"
-    rule="parse_arithmetic_expression"
-    input="(1 * a_{50}_{51}_{52}) * b"
-    result="MatchedRule"
+	id="2.5"
+	rule="parse_arithmetic_expression"
+	input="(1 * a_{50}_{51}_{52}) * b"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.6"
-    rule="parse_arithmetic_expression"
-    input="a_{50}_{51}_{52} * (2 * b)"
-    result="MatchedRule"
+	id="2.6"
+	rule="parse_arithmetic_expression"
+	input="a_{50}_{51}_{52} * (2 * b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.7"
-    rule="parse_arithmetic_expression"
-    input="(b * 1) * a_{50}_{51}_{52}"
-    result="MatchedRule"
+	id="2.7"
+	rule="parse_arithmetic_expression"
+	input="(b * 1) * a_{50}_{51}_{52}"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.8"
-    rule="parse_arithmetic_expression"
-    input="(a_{50}_{51}_{52} * b * 1) * 2"
-    result="MatchedRule"
+	id="2.8"
+	rule="parse_arithmetic_expression"
+	input="(a_{50}_{51}_{52} * b * 1) * 2"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.9"
-    rule="parse_arithmetic_expression"
-    input="3 * (b * 1 * a_{50}_{51}_{52})"
-    result="MatchedRule"
+	id="2.9"
+	rule="parse_arithmetic_expression"
+	input="3 * (b * 1 * a_{50}_{51}_{52})"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-            <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.10"
-    rule="parse_arithmetic_expression"
-    input="(3 * a_{50}_{51}_{52} * 2) * b"
-    result="MatchedRule"
+	id="2.10"
+	rule="parse_arithmetic_expression"
+	input="(3 * a_{50}_{51}_{52} * 2) * b"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="2.11"
-    rule="parse_arithmetic_expression"
-    input="3 * (a_{50}_{51}_{52} * 2 * b)"
-    result="MatchedRule"
+	id="2.11"
+	rule="parse_arithmetic_expression"
+	input="3 * (a_{50}_{51}_{52} * 2 * b)"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Arithmetic_Multiplication">
-            <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-            <node type="Subscripted_Variable" m_name="a">
-                <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-                <node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
-            </node>
-            <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-            <node type="Variable" m_name="b"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Subscripted_Variable" m_name="a">
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Variable" m_name="b"></node>
+		</node>
+	</tree>
 </test>
 

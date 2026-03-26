@@ -30,34 +30,34 @@
 -->
 
 <test
-    id="0"
-    rule="parse_boolean_expression"
-    input="true and not true"
-    result="MatchedRule"
+	id="0"
+	rule="parse_boolean_expression"
+	input="true and not true"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Literal_True"></node>
-            <node type="Negation">
-                <node type="Literal_True"></node>
-            </node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Literal_True"></node>
+			<node type="Negation">
+				<node type="Literal_True"></node>
+			</node>
+		</node>
+	</tree>
 </test>
 
 <test
-    id="0"
-    rule="parse_boolean_expression"
-    input="not true and false"
-    result="MatchedRule"
+	id="0"
+	rule="parse_boolean_expression"
+	input="not true and false"
+	result="MatchedRule"
 >
-    <tree>
-        <node type="Logical_And">
-            <node type="Negation">
-                <node type="Literal_True"></node>
-            </node>
-            <node type="Literal_False"></node>
-        </node>
-    </tree>
+	<tree>
+		<node type="Logical_And">
+			<node type="Negation">
+				<node type="Literal_True"></node>
+			</node>
+			<node type="Literal_False"></node>
+		</node>
+	</tree>
 </test>
 
