@@ -1,4 +1,7 @@
-from utils import *
+import sys
+sys.path.append("../..")
+
+from gen_utils.utils import *
 
 # ----------------------------------------------------------------------
 
@@ -24,10 +27,10 @@ def print_double_test(f, identifier, op1, op2, left, var1, var2, right):
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(op1)}">')
 	prntval(f, f'                ', left)
-	prntvar(f, f'                ', var1)
+	prntval(f, f'                ', var1)
 	writeln(f, f'            </node>')
 	writeln(f, f'            <node type="{comparison_node_type(op2)}">')
-	prntvar(f, f'                ', var1)
+	prntval(f, f'                ', var1)
 	prntval(f, f'                ', right)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
@@ -46,10 +49,10 @@ def print_double_test(f, identifier, op1, op2, left, var1, var2, right):
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(op1)}">')
 	prntval(f, f'                ', left)
-	prntvar(f, f'                ', var1)
+	prntval(f, f'                ', var1)
 	writeln(f, f'            </node>')
 	writeln(f, f'            <node type="{comparison_node_type(op2)}">')
-	prntvar(f, f'                ', var2)
+	prntval(f, f'                ', var2)
 	prntval(f, f'                ', right)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
@@ -100,10 +103,10 @@ def print_triple_test(f, identifier, op1, op2, op3, left, var1, var2, right, thi
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(op1)}">')
 	prntval(f, f'                ', left)
-	prntvar(f, f'                ', var1)
+	prntval(f, f'                ', var1)
 	writeln(f, f'            </node>')
 	writeln(f, f'            <node type="{comparison_node_type(op2)}">')
-	prntvar(f, f'                ', var1)
+	prntval(f, f'                ', var1)
 	prntval(f, f'                ', right)
 	writeln(f, f'            </node>')
 	writeln(f, f'            <node type="{comparison_node_type(op3)}">')
@@ -126,10 +129,10 @@ def print_triple_test(f, identifier, op1, op2, op3, left, var1, var2, right, thi
 	writeln(f, f'        <node type="Logical_And">')
 	writeln(f, f'            <node type="{comparison_node_type(op1)}">')
 	prntval(f, f'                ', left)
-	prntvar(f, f'                ', var1)
+	prntval(f, f'                ', var1)
 	writeln(f, f'            </node>')
 	writeln(f, f'            <node type="{comparison_node_type(op2)}">')
-	prntvar(f, f'                ', var2)
+	prntval(f, f'                ', var2)
 	prntval(f, f'                ', right)
 	writeln(f, f'            </node>')
 	writeln(f, f'            <node type="{comparison_node_type(op3)}">')

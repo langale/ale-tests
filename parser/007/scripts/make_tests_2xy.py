@@ -1,4 +1,7 @@
-from utils import *
+import sys
+sys.path.append("../..")
+
+from gen_utils.utils import *
 
 # ----------------------------------------------------------------------
 
@@ -76,10 +79,10 @@ def print_test_comparison(f, idstr, log, comp, var1, var2):
 	writeln(f, f'        <node type="{logical_node_type(log)}">')
 	writeln(f, f'            <node type="{comparison_node_type(comp)}">')
 	prntval(f, f'                ', 9)
-	prntvar(f, f'                ', var1)
+	prntval(f, f'                ', var1)
 	writeln(f, f'            </node>')
 	writeln(f, f'            <node type="{comparison_node_type(comp)}">')
-	prntvar(f, f'                ', var2)
+	prntval(f, f'                ', var2)
 	prntval(f, f'                ', 7)
 	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')

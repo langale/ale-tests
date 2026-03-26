@@ -1,4 +1,7 @@
-from utils import *
+import sys
+sys.path.append("../..")
+
+from gen_utils.utils import *
 
 # ----------------------------------------------------------------------
 
@@ -16,12 +19,12 @@ def print_test(f, idstr, arithm1, var1, comp1, log, var2, comp2, arithm2):
 	writeln(f, f'            <node type="{comparison_node_type(comp1)}">')
 	writeln(f, f'                <node type="{arithmetic_node_type(arithm1)}">')
 	prntval(f, f'                    ', 1)
-	prntvar(f, f'                    ', var1)
+	prntval(f, f'                    ', var1)
 	writeln(f, f'                </node>')
 	prntval(f, f'                ', 100)
 	writeln(f, f'            </node>')
 	writeln(f, f'            <node type="{comparison_node_type(comp2)}">')
-	prntvar(f, f'                ', var2)
+	prntval(f, f'                ', var2)
 	writeln(f, f'                <node type="{arithmetic_node_type(arithm2)}">')
 	prntval(f, f'                    ', 5)
 	prntval(f, f'                    ', 6)
