@@ -66,7 +66,7 @@ parse_fragment_file(const char *filename)
 	const size_t total_tests
 )
 {
-	static constexpr std::string_view tab = "        ";
+	static const std::string tab = "        ";
 
 	const auto id = test_node.find_attribute(tester::find_id).as_string();
 	const auto rule = test_node.find_attribute(tester::find_rule).as_string();
@@ -111,6 +111,7 @@ parse_fragment_file(const char *filename)
 	auto res = func(token_vector, 0);
 
 	const auto res_str = tester::parse_result_to_string(res);
+
 	if (res_str != result) {
 		std::println("{}================================", tab);
 		std::println("{}In file '{}'.", tab, filename);
@@ -141,9 +142,8 @@ parse_fragment_file(const char *filename)
 			return false;
 		}
 
-		const auto comp_res = tester::compare_trees(
-			m.node, expected_tree, std::string{tab} + "    "
-		);
+		const auto comp_res =
+			tester::compare_trees(m.node, expected_tree, tab + "    ");
 		if (not comp_res.has_value()) {
 			std::println("{}================================", tab);
 			std::println("{}In file '{}'.", tab, filename);
@@ -160,11 +160,11 @@ parse_fragment_file(const char *filename)
 			std::println("{}    --------------", tab);
 			std::println("{}    Expected tree:", tab);
 			std::println("{}    --------------", tab);
-			expected_tree->print_tree_xml(std::cout, std::string{tab} + "    ");
+			expected_tree->print_tree_xml(std::cout, tab + "    ");
 			std::println("{}    --------------", tab);
 			std::println("{}    Received tree:", tab);
 			std::println("{}    --------------", tab);
-			m.node->print_tree_xml(std::cout, std::string{tab} + "    ");
+			m.node->print_tree_xml(std::cout, tab + "    ");
 			std::println("");
 			return false;
 		}
@@ -174,14 +174,40 @@ parse_fragment_file(const char *filename)
 			std::move(std::get<ale::parser::MatchError>(res));
 
 		pugi::xml_node error_node = test_node.child("error_list");
-		const auto comp_res = tester::compare_errors(errs, error_node);
+		const auto comp_res = tester::compare_errors(errs, error_node, tab + "    ");
 		if (not comp_res) {
 			std::println("{}================================", tab);
 			std::println("{}In file '{}'.", tab, filename);
 			std::println(
 				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 			);
+			std::println("");
 			std::println("{}    Errors do not coincide.", tab);
+			std::println("");
+			std::print("{}", comp_res.error());
+			std::println("");
+			return false;
+		}
+	}
+	else if (res_str == tester::UNMATCHED_RULE) {
+
+		const ale::parser::UnmatchedRule m =
+			std::move(std::get<ale::parser::UnmatchedRule>(res));
+
+		pugi::xml_node error_node = test_node.child("error_list");
+		const auto comp_res =
+			tester::compare_unmatched_errors(m, error_node, tab + "    ");
+		if (not comp_res) {
+			std::println("{}================================", tab);
+			std::println("{}In file '{}'.", tab, filename);
+			std::println(
+				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
+			);
+			std::println("");
+			std::println("{}    Errors do not coincide.", tab);
+			std::println("");
+			std::print("{}", comp_res.error());
+			std::println("");
 			return false;
 		}
 	}
@@ -210,6 +236,7 @@ parse_fragment_file(const char *filename)
 		parse_fragment_file(filename.data());
 
 	if (not doc_w) {
+		std::println("Failed to open document: {}.", filename.data());
 		return {0, 0};
 	}
 

@@ -29,12 +29,13 @@
  *
  ********************************************************************/
 
-#include "pugixml.hpp"
-
 #if defined DEBUG
 #include <cassert>
 #endif
+#include <expected>
 #include <print>
+
+#include "pugixml.hpp"
 
 #include <ale/parser/utils/ParseResult.hpp>
 #include <ale/parser/utils/error_enum.hpp>
@@ -45,57 +46,98 @@
 
 namespace tester {
 
-[[nodiscard]] static bool find_token_number(const pugi::xml_attribute& attr)
-{
-	return find_tag(attr, "token_number");
-}
+#define FORMAT(...)                                                            \
+	std::string                                                                \
+	{                                                                          \
+		std::format(__VA_ARGS__).c_str()                                       \
+	}
 
-[[nodiscard]] bool compare_errors(
-	const ale::parser::MatchError& received_errs, const pugi::xml_node& node
+std::expected<bool, std::string> compare_errors(
+	const ale::parser::MatchError& received_errs,
+	const pugi::xml_node& node,
+	const std::string_view tab
 ) noexcept
 {
 	size_t i = 0;
 	for (const pugi::xml_node& child : node.children()) {
-#if defined DEBUG
-		assert(i < received_errs.errors.size());
-		assert(i < received_errs.rules.size());
-		assert(i < received_errs.program_token_numbers.size());
-#endif
 
-		const auto exp_rule = *ale::parser::string_to_rule(
-			child.find_attribute(find_rule).as_string()
-		);
-		const auto rec_rule = received_errs.rules[i];
+		if (i >= received_errs.errors.size()) {
+			return std::unexpected{
+				FORMAT("{}Too many errors.\n", tab) +
+				FORMAT(
+					"{}    Received: {}.\n", tab, received_errs.errors.size()
+				) +
+				FORMAT("{}    Expected: {}.\n", tab, i + 1)
+			};
+		}
+
+		const auto rec_rule =
+			ale::parser::rule_to_string(received_errs.rules.at(i));
+		const auto exp_rule = child.find_attribute(find_rule).as_string();
 		if (exp_rule != rec_rule) {
-			std::println("In error {}, mismatch in rule.", i);
-			std::println("    Received: {}.", rec_rule);
-			std::println("    Expected: {}.", exp_rule);
-			return false;
+			return std::unexpected{
+				FORMAT("{}In error {}, mismatch in rule.\n", tab, i) +
+				FORMAT("{}    Received: {}.\n", tab, rec_rule) +
+				FORMAT("{}    Expected: {}.\n", tab, exp_rule)
+			};
 		}
 
-		const auto exp_type = *ale::parser::string_to_error(
-			child.find_attribute(find_type).as_string()
-		);
-		const auto rec_type = received_errs.errors[i];
+		const auto rec_type =
+			ale::parser::error_to_string(received_errs.errors.at(i));
+		const auto exp_type = child.find_attribute(find_type).as_string();
 		if (exp_type != rec_type) {
-			std::println("In error {}, mismatch in error type.", i);
-			std::println("    Received: {}.", rec_type);
-			std::println("    Expected: {}.", exp_type);
-			return false;
+			return std::unexpected{
+				FORMAT("{}In error {}, mismatch in error type.\n", tab, i) +
+				FORMAT("{}    Received: {}.\n", tab, rec_rule) +
+				FORMAT("{}    Expected: {}.\n", tab, exp_rule)
+			};
 		}
 
-		const auto exp_tn = *ale::utils::parse_value<size_t>(
-			child.find_attribute(find_token_number).as_string()
-		);
-		const auto rec_tn = received_errs.program_token_numbers[i];
+		const auto rec_tn =
+			std::to_string(received_errs.program_token_numbers.at(i));
+		const auto exp_tn = child.find_attribute(find_token_number).as_string();
 		if (exp_tn != rec_tn) {
-			std::println("In error {}, mismatch in program token number.", i);
-			std::println("    Received: {}.", rec_tn);
-			std::println("    Expected: {}.", exp_tn);
-			return false;
+			return std::unexpected{
+				FORMAT(
+					"{}In error {}, mismatch in program token number.\n", tab, i
+				) +
+				FORMAT("{}    Received: {}.\n", tab, rec_tn) +
+				FORMAT("{}    Expected: {}.\n", tab, exp_tn)
+			};
 		}
 
 		++i;
+	}
+
+	return true;
+}
+
+std::expected<bool, std::string> compare_unmatched_errors(
+	const ale::parser::UnmatchedRule& received_err,
+	const pugi::xml_node& node,
+	const std::string_view tab
+) noexcept
+{
+	size_t i = 0;
+	for (const pugi::xml_node& child : node.children()) {
+
+		const auto exp_rule = child.find_attribute(find_rule).as_string();
+		const auto rec_rule = ale::parser::rule_to_string(received_err.rule);
+		if (exp_rule != rec_rule) {
+			return std::unexpected{
+				FORMAT("{}In error {}, mismatch in rule.\n", tab, i) +
+				FORMAT("{}    Received: {}.\n", tab, rec_rule) +
+				FORMAT("{}    Expected: {}.\n", tab, exp_rule)
+			};
+		}
+
+		++i;
+	}
+
+	if (i > 1) {
+		return std::unexpected{
+			FORMAT("{}Too many values in test for UnmatchedRule error.\n", tab)
+		};
 	}
 
 	return true;

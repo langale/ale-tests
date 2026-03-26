@@ -34,7 +34,6 @@
 #endif
 #include <expected>
 #include <vector>
-#include <print>
 
 #include <ale/ast/Node.hpp>
 #include <ale/ast/NAryNode.hpp>
@@ -92,10 +91,10 @@ std::expected<bool, std::string> compare_trees(
 		};
 	}
 
-	if (not compare_attributes(branch, received_tree, expected_tree)) {
-		return std::unexpected{
-			FORMAT("In branch [{}], the attributes do not coincide.\n", branch)
-		};
+	auto comp_attrs =
+		compare_attributes(branch, received_tree, expected_tree, tab);
+	if (not comp_attrs.has_value()) {
+		return std::unexpected{std::move(comp_attrs.error())};
 	}
 
 	if (ale::ast::is_node_n_ary(received_type)) {
@@ -280,8 +279,7 @@ std::expected<bool, std::string> compare_trees(
 		if (rec_null != exp_null) {
 			return std::unexpected{
 				FORMAT(
-					"In branch [{}], mismatch in existence of child.\n",
-					branch
+					"In branch [{}], mismatch in existence of child.\n", branch
 				) +
 				FORMAT("{}    Received, nullptr? {}.\n", tab, rec_null) +
 				FORMAT("{}    Expected, nullptr? {}.\n", tab, exp_null)

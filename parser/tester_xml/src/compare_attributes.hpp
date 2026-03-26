@@ -31,16 +31,18 @@
 
 #pragma once
 
+#include <expected>
 #include <vector>
 
 #include <ale/ast/Node.hpp>
 
 namespace tester {
 
-[[nodiscard]] bool compare_attributes(
+[[nodiscard]] std::expected<bool, std::string> compare_attributes(
 	const std::vector<size_t>& branch,
 	const std::unique_ptr<ale::ast::Node>& received,
-	const std::unique_ptr<ale::ast::Node>& expected
+	const std::unique_ptr<ale::ast::Node>& expected,
+	const std::string_view tab
 ) noexcept;
 
 }

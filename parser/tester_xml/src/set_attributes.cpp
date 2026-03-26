@@ -77,31 +77,6 @@
 
 namespace tester {
 
-[[nodiscard]] static bool find_m_type(const pugi::xml_attribute& attr)
-{
-	return find_tag(attr, "m_type");
-}
-
-[[nodiscard]] static bool find_m_operator(const pugi::xml_attribute& attr)
-{
-	return find_tag(attr, "m_operator");
-}
-
-[[nodiscard]] static bool find_m_value(const pugi::xml_attribute& attr)
-{
-	return find_tag(attr, "m_value");
-}
-
-[[nodiscard]] static bool find_m_bits(const pugi::xml_attribute& attr)
-{
-	return find_tag(attr, "m_bits");
-}
-
-[[nodiscard]] static bool find_m_name(const pugi::xml_attribute& attr)
-{
-	return find_tag(attr, "m_name");
-}
-
 using xml = pugi::xml_node;
 
 // N-ary nodes

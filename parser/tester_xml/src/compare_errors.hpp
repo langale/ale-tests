@@ -31,15 +31,24 @@
 
 #pragma once
 
+#include <expected>
+
 #include "pugixml.hpp"
 
 #include <ale/parser/utils/ParseResult.hpp>
 
 namespace tester {
 
-[[nodiscard]] bool compare_errors(
+[[nodiscard]] std::expected<bool, std::string> compare_errors(
 	const ale::parser::MatchError& received_errs,
-	const pugi::xml_node& node
+	const pugi::xml_node& node,
+	const std::string_view tab
 ) noexcept;
 
-}
+[[nodiscard]] std::expected<bool, std::string> compare_unmatched_errors(
+	const ale::parser::UnmatchedRule& received_errs,
+	const pugi::xml_node& node,
+	const std::string_view tab
+) noexcept;
+
+} // namespace tester
