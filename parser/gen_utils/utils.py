@@ -159,6 +159,18 @@ def is_logical(op):
 
 # ----------------------------------------------------------------------
 
+def LET(): return "let"
+def CONST(): return "const"
+def DECLARE(): return "declare"
+
+def declaration_node_type(decl):
+	if decl == "const": return "Declaration_Const"
+	if decl == "let": return "Declaration_Let"
+	if decl == "declare": return "Declaration_Declare"
+	return "??"
+
+# ----------------------------------------------------------------------
+
 class variable:
 	def __init__(self, name, indices):
 		self.name = name
