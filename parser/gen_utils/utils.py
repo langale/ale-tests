@@ -218,9 +218,24 @@ def writeln(f, l):
 	while l.find("    ") != -1:
 		l = l.replace("    ", "	")
 	
+	# replace 'True' and 'False' with 'true' and 'false'
+	if l.find("input") != -1:
+		while l.find("True") != -1:
+			l = l.replace("True", "true")
+		while l.find("False") != -1:
+			l = l.replace("False", "false")
+	
 	f.write(f'{l}\n')
 
-def _prntval(f, base_tab, value):
+def _print_bool(f, base_tab, value):
+	assert isinstance(value, bool)
+	
+	if value:
+		writeln(f, f'{base_tab}<node type="Literal_True"></node>')
+	else:
+		writeln(f, f'{base_tab}<node type="Literal_False"></node>')
+
+def _print_int(f, base_tab, value):
 	assert isinstance(value, int)
 	
 	if value < 0:
@@ -228,19 +243,19 @@ def _prntval(f, base_tab, value):
 	else:
 		writeln(f, f'{base_tab}<node type="Literal_Unsigned_Integer" m_value="{value}" m_bits="64"></node>')
 
-def _prntvar(f, base_tab, var):
+def _print_var(f, base_tab, var):
 	assert isinstance(var, variable)
 	
 	if len(var.get_indices()) > 0:
 		writeln(f, f'{base_tab}<node type="Subscripted_Variable" m_name="{var.get_name()}">')
 		for idx in var.get_indices():
-			_prntval(f, base_tab + '    ', idx)
+			_print_int(f, base_tab + '    ', idx)
 		writeln(f, f'{base_tab}</node>')
 		
 	else:
 		writeln(f, f'{base_tab}<node type="Variable" m_name="{var.get_name()}"></node>')
 
-def _prntseq(f, base_tab, seq):
+def _print_sequence(f, base_tab, seq):
 	assert isinstance(seq, sequence)
 	
 	op_type = ""
@@ -261,25 +276,29 @@ def _prntseq(f, base_tab, seq):
 	
 	writeln(f, f'{base_tab}<node type="Sequence" m_operator="{op_type}">')
 	if isinstance(value1, variable):
-		_prntvar(f, base_tab + "    ", value1)
-		_prntvar(f, base_tab + "    ", value2)
+		_print_var(f, base_tab + "    ", value1)
+		_print_var(f, base_tab + "    ", value2)
 	else:
-		_prntseq(f, base_tab + "    ", value1)
-		_prntseq(f, base_tab + "    ", value2)
+		_print_sequence(f, base_tab + "    ", value1)
+		_print_sequence(f, base_tab + "    ", value2)
 	writeln(f, f'{base_tab}</node>')
 
 def prntval(f, base_tab, value):
+	if isinstance(value, bool):
+		_print_bool(f, base_tab, value)
+		return
+	
 	if isinstance(value, int):
-		_prntval(f, base_tab, value)
+		_print_int(f, base_tab, value)
 		return
 	
 	if isinstance(value, list):
 		for i in value:
-			_prntval(f, base_tab, i)
+			_print_int(f, base_tab, i)
 		return
 	
 	if isinstance(value, variable):
-		_prntvar(f, base_tab, value)
+		_print_var(f, base_tab, value)
 		return
 	
-	_prntseq(f, base_tab, value)
+	_print_sequence(f, base_tab, value)
