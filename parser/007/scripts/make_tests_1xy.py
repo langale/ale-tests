@@ -419,7 +419,7 @@ def print_11x(f, idstr, comp, var):
 	writeln(f, f'</test>')
 	writeln(f, f'')
 	writeln(f, f'<test')
-	writeln(f, f'    id="{idstr}.4"')
+	writeln(f, f'    id="{idstr}.5"')
 	writeln(f, f'    rule="parse_boolean_expression"')
 	writeln(f, f'    input="(50 {comp} (5 {comp} {var} {comp} 20))"')
 	writeln(f, f'    result="MatchedRule"')
