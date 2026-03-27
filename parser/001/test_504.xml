@@ -1,0 +1,595 @@
+<!--------------------------------------------------------------------
+
+ Tests for the ALE language
+ Copyright (C) 2024 - 2026 Lluís Alemany Puig
+
+ This file is part of the implementation of ALE. The full code is
+ available at:
+
+     https://github.com/langale/ale
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published
+ by the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ Contact:
+
+     Lluís Alemany Puig
+     lluis.alemany.puig@gmail.com
+     https://github.com/lluisalemanypuig
+
+-->
+
+<test
+	id="0.0"
+	rule="parse_boolean_expression"
+	input="(10 <= true) < 150 < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_True"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.1"
+	rule="parse_boolean_expression"
+	input="10 <= (true < 150) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_True"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Less_Than">
+				<node type="Comparison_Less_Than">
+					<node type="Literal_True"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.2"
+	rule="parse_boolean_expression"
+	input="(10 <= true and true < 150) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Logical_And">
+				<node type="Comparison_Less_Equal">
+					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_True"></node>
+				</node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_True"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.0"
+	rule="parse_boolean_expression"
+	input="(10 <= 50 <= true) < 150 < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_True"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.1"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= (true < 150) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_True"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Less_Than">
+				<node type="Comparison_Less_Than">
+					<node type="Literal_True"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.2"
+	rule="parse_boolean_expression"
+	input="(10 <= 50 <= true and false < 150) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Logical_And">
+				<node type="Comparison_Less_Equal">
+					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_True"></node>
+				</node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_False"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.0"
+	rule="parse_boolean_expression"
+	input="(10 <= false) < 150 < 200 < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_False"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.1"
+	rule="parse_boolean_expression"
+	input="10 <= (false < 150 < 200) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_False"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Less_Than">
+				<node type="Comparison_Less_Than">
+					<node type="Literal_False"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.2"
+	rule="parse_boolean_expression"
+	input="(10 <= false and true < 150 < 200) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Logical_And">
+				<node type="Comparison_Less_Equal">
+					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_False"></node>
+				</node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_True"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.0"
+	rule="parse_boolean_expression"
+	input="(10 <= 50 <= false) < 150 < 200 < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_False"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.1"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= (false < 150 < 200) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_False"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Less_Than">
+				<node type="Comparison_Less_Than">
+					<node type="Literal_False"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.2"
+	rule="parse_boolean_expression"
+	input="(10 <= 50 <= false and false < 150 < 200) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Logical_And">
+				<node type="Comparison_Less_Equal">
+					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_False"></node>
+				</node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_False"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.0"
+	rule="parse_boolean_expression"
+	input="(10 <= 1) < 150 < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.1"
+	rule="parse_boolean_expression"
+	input="10 <= (1 < 150) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Less_Than">
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.2"
+	rule="parse_boolean_expression"
+	input="(10 <= 1 and 100 < 150) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Logical_And">
+				<node type="Comparison_Less_Equal">
+					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				</node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Unsigned_Integer" m_value="100" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.0"
+	rule="parse_boolean_expression"
+	input="(10 <= 50 <= -5) < 150 < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.1"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= (-5 < 150) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Less_Than">
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.2"
+	rule="parse_boolean_expression"
+	input="(10 <= 50 <= -5 and -20 < 150) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Logical_And">
+				<node type="Comparison_Less_Equal">
+					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+				</node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Signed_Integer" m_value="-20" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.0"
+	rule="parse_boolean_expression"
+	input="(10 <= -80) < 150 < 200 < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Signed_Integer" m_value="-80" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.1"
+	rule="parse_boolean_expression"
+	input="10 <= (-80 < 150 < 200) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Signed_Integer" m_value="-80" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Less_Than">
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Signed_Integer" m_value="-80" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.2"
+	rule="parse_boolean_expression"
+	input="(10 <= -80 and 70 < 150 < 200) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Logical_And">
+				<node type="Comparison_Less_Equal">
+					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Signed_Integer" m_value="-80" m_bits="64"></node>
+				</node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Unsigned_Integer" m_value="70" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.0"
+	rule="parse_boolean_expression"
+	input="(10 <= 50 <= -80) < 150 < 200 < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Literal_Signed_Integer" m_value="-80" m_bits="64"></node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.1"
+	rule="parse_boolean_expression"
+	input="10 <= 50 <= (-80 < 150 < 200) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Less_Equal">
+				<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Signed_Integer" m_value="-80" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Less_Than">
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Signed_Integer" m_value="-80" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.2"
+	rule="parse_boolean_expression"
+	input="(10 <= 50 <= -80 and -100 < 150 < 200) < 400"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Logical_And">
+				<node type="Comparison_Less_Equal">
+					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_Signed_Integer" m_value="-80" m_bits="64"></node>
+				</node>
+				<node type="Comparison_Less_Than">
+					<node type="Literal_Signed_Integer" m_value="-100" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
