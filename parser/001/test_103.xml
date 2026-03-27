@@ -421,7 +421,9 @@
 >
 	<tree>
 	   <node type="Negation">
-		   <node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+		   <node type="Negative">
+			   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
+		   </node>
 	   </node>
 	</tree>
 </test>
@@ -435,7 +437,9 @@
 	<tree>
 	   <node type="Negation">
 		   <node type="Negation">
-		   <node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+		   <node type="Negative">
+			   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
+		   </node>
 		   </node>
 	   </node>
 	</tree>
@@ -451,7 +455,9 @@
 	   <node type="Negation">
 		   <node type="Negation">
 			   <node type="Negation">
-			   <node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+			   <node type="Negative">
+				   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
+			   </node>
 			   </node>
 		   </node>
 	   </node>
@@ -468,7 +474,9 @@
 	   <node type="Negation">
 		   <node type="Negation">
 			   <node type="Negation">
-			   <node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+			   <node type="Negative">
+				   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
+			   </node>
 			   </node>
 		   </node>
 	   </node>
@@ -485,7 +493,9 @@
 	   <node type="Negation">
 		   <node type="Negation">
 			   <node type="Negation">
-			   <node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+			   <node type="Negative">
+				   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
+			   </node>
 			   </node>
 		   </node>
 	   </node>
@@ -502,7 +512,9 @@
 	   <node type="Negation">
 		   <node type="Negation">
 			   <node type="Negation">
-			   <node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+			   <node type="Negative">
+				   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
+			   </node>
 			   </node>
 		   </node>
 	   </node>
@@ -517,7 +529,9 @@
 >
 	<tree>
 	   <node type="Negation">
-		   <node type="Literal_Signed_Integer" m_value="-50" m_bits="64"></node>
+		   <node type="Negative">
+			   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+		   </node>
 	   </node>
 	</tree>
 </test>
@@ -531,7 +545,9 @@
 	<tree>
 	   <node type="Negation">
 		   <node type="Negation">
-		   <node type="Literal_Signed_Integer" m_value="-50" m_bits="64"></node>
+		   <node type="Negative">
+			   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+		   </node>
 		   </node>
 	   </node>
 	</tree>
@@ -547,7 +563,9 @@
 	   <node type="Negation">
 		   <node type="Negation">
 			   <node type="Negation">
-			   <node type="Literal_Signed_Integer" m_value="-50" m_bits="64"></node>
+			   <node type="Negative">
+				   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			   </node>
 			   </node>
 		   </node>
 	   </node>
@@ -564,7 +582,9 @@
 	   <node type="Negation">
 		   <node type="Negation">
 			   <node type="Negation">
-			   <node type="Literal_Signed_Integer" m_value="-50" m_bits="64"></node>
+			   <node type="Negative">
+				   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			   </node>
 			   </node>
 		   </node>
 	   </node>
@@ -581,7 +601,9 @@
 	   <node type="Negation">
 		   <node type="Negation">
 			   <node type="Negation">
-			   <node type="Literal_Signed_Integer" m_value="-50" m_bits="64"></node>
+			   <node type="Negative">
+				   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			   </node>
 			   </node>
 		   </node>
 	   </node>
@@ -598,7 +620,9 @@
 	   <node type="Negation">
 		   <node type="Negation">
 			   <node type="Negation">
-			   <node type="Literal_Signed_Integer" m_value="-50" m_bits="64"></node>
+			   <node type="Negative">
+				   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			   </node>
 			   </node>
 		   </node>
 	   </node>

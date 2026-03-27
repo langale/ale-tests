@@ -298,7 +298,9 @@
 	<tree>
 		<node type="Declaration_Let" m_type="i8">
 			<node type="Variable" m_name="a"></node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -314,7 +316,9 @@
 			<node type="Subscripted_Variable" m_name="a">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -331,7 +335,9 @@
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -349,7 +355,9 @@
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -363,7 +371,9 @@
 	<tree>
 		<node type="Declaration_Let" m_type="i16">
 			<node type="Variable" m_name="a"></node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -379,7 +389,9 @@
 			<node type="Subscripted_Variable" m_name="a">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -396,7 +408,9 @@
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -414,7 +428,9 @@
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -428,7 +444,9 @@
 	<tree>
 		<node type="Declaration_Let" m_type="i32">
 			<node type="Variable" m_name="a"></node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -444,7 +462,9 @@
 			<node type="Subscripted_Variable" m_name="a">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -461,7 +481,9 @@
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -479,7 +501,9 @@
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -493,7 +517,9 @@
 	<tree>
 		<node type="Declaration_Let" m_type="i64">
 			<node type="Variable" m_name="a"></node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -509,7 +535,9 @@
 			<node type="Subscripted_Variable" m_name="a">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -526,7 +554,9 @@
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -544,7 +574,9 @@
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>

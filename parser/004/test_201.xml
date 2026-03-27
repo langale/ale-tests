@@ -253,7 +253,9 @@
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -284,7 +286,9 @@
 					</node>
 				</node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -305,7 +309,9 @@
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -336,7 +342,9 @@
 					</node>
 				</node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -357,7 +365,9 @@
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -388,7 +398,9 @@
 					</node>
 				</node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -409,7 +421,9 @@
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>
@@ -440,7 +454,9 @@
 					</node>
 				</node>
 			</node>
-			<node type="Literal_Signed_Integer" m_value="-1" m_bits="64"></node>
+			<node type="Negative">
+				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			</node>
 		</node>
 	</tree>
 </test>

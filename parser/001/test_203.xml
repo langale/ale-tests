@@ -139,7 +139,9 @@
 		<node type="Logical_And">
 			<node type="Comparison_Less_Equal">
 				<node type="Literal_Unsigned_Integer" m_value="9" m_bits="64"></node>
-				<node type="Literal_Signed_Integer" m_value="-5" m_bits="64"></node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
+				</node>
 			</node>
 			<node type="Comparison_Less_Equal">
 				<node type="Literal_Unsigned_Integer" m_value="100" m_bits="64"></node>
@@ -162,7 +164,9 @@
 				<node type="Literal_Unsigned_Integer" m_value="100" m_bits="64"></node>
 			</node>
 			<node type="Comparison_Less_Equal">
-				<node type="Literal_Signed_Integer" m_value="-50" m_bits="64"></node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
 				<node type="Literal_Unsigned_Integer" m_value="7" m_bits="64"></node>
 			</node>
 		</node>
@@ -179,10 +183,14 @@
 		<node type="Logical_And">
 			<node type="Comparison_Less_Equal">
 				<node type="Literal_Unsigned_Integer" m_value="9" m_bits="64"></node>
-				<node type="Literal_Signed_Integer" m_value="-100" m_bits="64"></node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" m_value="100" m_bits="64"></node>
+				</node>
 			</node>
 			<node type="Comparison_Less_Equal">
-				<node type="Literal_Signed_Integer" m_value="-50" m_bits="64"></node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+				</node>
 				<node type="Literal_Unsigned_Integer" m_value="7" m_bits="64"></node>
 			</node>
 		</node>
