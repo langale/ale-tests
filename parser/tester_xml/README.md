@@ -13,6 +13,7 @@ A test is described in XML, such as this one:
     rule="parse_arithmetic_expression"
     input="3 + 4 + 5"
     result="MatchedRule"
+    exceptions=""
 >
     <tree>
         <node name="ArithmeticAdditionNode" type="Arithmetic_Addition">
@@ -26,6 +27,10 @@ A test is described in XML, such as this one:
 
 This test tells the tester to parse the input `3 + 4 + 5` using the parsing function `parse_arithmetic_expression`. The
 result is expected to be `MatchedRule`. The description of the tree is within the tag `<tree>`. The rest is self-explanatory.
+
+The `exceptions` field is a comma-separated list of options that allow the program to allow exceptions on default behavior:
+
+- `short_input`: allows the parsing function to not parse the input string entirely. No minimum number of tokens is imposed.
 
 ## Failed tests
 

@@ -31,6 +31,7 @@
 
 #include <filesystem>
 #include <iostream>
+#include <ranges>
 #include <regex>
 #include <print>
 
@@ -73,6 +74,18 @@ parse_fragment_file(const char *filename)
 	const auto input = test_node.find_attribute(tester::find_input).as_string();
 	const auto result =
 		test_node.find_attribute(tester::find_result).as_string();
+	const auto exceptions_str_w =
+		test_node.find_attribute(tester::find_exceptions).as_string();
+
+	std::string_view exceptions_str{exceptions_str_w};
+
+	bool allow_incomplete_parse = false;
+	constexpr std::string_view delim{","};
+	for (const auto exception : std::views::split(exceptions_str, delim)) {
+		if (std::string_view{exception} == "short_input") {
+			allow_incomplete_parse = true;
+		}
+	}
 
 	tester::ParsingFunction func = tester::make_function(rule);
 
@@ -133,7 +146,9 @@ parse_fragment_file(const char *filename)
 		const ale::parser::MatchedRule m =
 			std::move(std::get<ale::parser::MatchedRule>(res));
 
-		if (m.next_token != token_vector.size()) {
+		if (not allow_incomplete_parse and
+			m.next_token != token_vector.size()) {
+
 			std::println("{}================================", tab);
 			std::println("{}In file '{}'.", tab, filename);
 			std::println(
@@ -148,6 +163,7 @@ parse_fragment_file(const char *filename)
 		const auto comp_res =
 			tester::compare_trees(m.node, expected_tree, tab + "    ");
 		if (not comp_res.has_value()) {
+
 			std::println("{}================================", tab);
 			std::println("{}In file '{}'.", tab, filename);
 			std::println(
@@ -177,7 +193,8 @@ parse_fragment_file(const char *filename)
 			std::move(std::get<ale::parser::MatchError>(res));
 
 		pugi::xml_node error_node = test_node.child("error_list");
-		const auto comp_res = tester::compare_errors(errs, error_node, tab + "    ");
+		const auto comp_res =
+			tester::compare_errors(errs, error_node, tab + "    ");
 		if (not comp_res) {
 			std::println("{}================================", tab);
 			std::println("{}In file '{}'.", tab, filename);

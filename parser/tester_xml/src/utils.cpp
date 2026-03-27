@@ -35,6 +35,7 @@
 #include <ale/parser/arithmetic_expression.hpp>
 #include <ale/parser/assignation.hpp>
 #include <ale/parser/boolean_expression.hpp>
+#include <ale/parser/compounds.hpp>
 #include <ale/parser/declaration.hpp>
 #include <ale/parser/if_else_statement.hpp>
 #include <ale/parser/instruction_block.hpp>
@@ -82,6 +83,9 @@ ParsingFunction make_function(const std::string_view s)
 	}
 	if (s == "parse_variable_literal") {
 		return ale::parser::parse_variable_literal;
+	}
+	if (s == "parse_variable_literal_types") {
+		return ale::parser::parse_variable_literal_types;
 	}
 	if (s == "parse_while_loop_statement") {
 		return ale::parser::parse_while_loop_statement;

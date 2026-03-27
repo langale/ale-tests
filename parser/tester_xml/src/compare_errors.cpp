@@ -126,8 +126,8 @@ std::expected<bool, std::string> compare_unmatched_errors(
 		if (exp_rule != rec_rule) {
 			return std::unexpected{
 				FORMAT("{}In error {}, mismatch in rule.\n", tab, i) +
-				FORMAT("{}    Received: {}.\n", tab, rec_rule) +
-				FORMAT("{}    Expected: {}.\n", tab, exp_rule)
+				FORMAT("{}    Received: '{}'.\n", tab, rec_rule) +
+				FORMAT("{}    Expected: '{}'.\n", tab, exp_rule)
 			};
 		}
 
