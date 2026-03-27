@@ -76,6 +76,15 @@ def arithmetic_opposite_operator(op):
 	if op == '%': return "^" # totally arbitrary (should be ...?)
 	return "??"
 
+def arithmetic_plain_name(op):
+	if op == "+": return "Plus"
+	if op == "-": return "Dash"
+	if op == "*": return "Asterisk"
+	if op == "/": return "Slash"
+	if op == "^": return "Caret"
+	if op == "%": return "Percentage"
+	return "??"
+
 def include_arithmetic_name(op):
 	return f"arithmetic/{arithmetic_node_name(op)}"
 
@@ -239,9 +248,21 @@ def _print_int(f, base_tab, value):
 	assert isinstance(value, int)
 	
 	if value < 0:
-		writeln(f, f'{base_tab}<node type="Literal_Signed_Integer" m_value="{value}" m_bits="64"></node>')
+		writeln(f, f'{base_tab}<node type="Negative">')
+		_print_int(f, base_tab + "    ", -value)
+		writeln(f, f'{base_tab}</node>')
 	else:
 		writeln(f, f'{base_tab}<node type="Literal_Unsigned_Integer" m_value="{value}" m_bits="64"></node>')
+
+def _print_float(f, base_tab, value):
+	assert isinstance(value, float)
+	
+	if value < 0:
+		writeln(f, f'{base_tab}<node type="Negative">')
+		_print_float(f, base_tab + "    ", -value)
+		writeln(f, f'{base_tab}</node>')
+	else:
+		writeln(f, f'{base_tab}<node type="Literal_Decimal" m_value="{value}" m_bits="64"></node>')
 
 def _print_var(f, base_tab, var):
 	assert isinstance(var, variable)
@@ -290,6 +311,10 @@ def prntval(f, base_tab, value):
 	
 	if isinstance(value, int):
 		_print_int(f, base_tab, value)
+		return
+	
+	if isinstance(value, float):
+		_print_float(f, base_tab, value)
 		return
 	
 	if isinstance(value, list):
