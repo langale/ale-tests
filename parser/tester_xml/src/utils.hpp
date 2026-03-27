@@ -54,17 +54,19 @@ static constexpr auto UNMATCHED_RULE = "UnmatchedRule";
 
 } // namespace tester
 
-template <typename type_t>
-struct std::formatter<std::vector<type_t>> : std::formatter<std::string> {
-	auto format(const std::vector<type_t>& v, std::format_context& ctx) const
+template <>
+struct std::formatter<std::vector<size_t>> : std::formatter<std::string> {
+	auto format(const std::vector<size_t>& v, std::format_context& ctx) const
 	{
 		auto out = ctx.out();
+		out = std::format_to(out, "[");
 		if (v.size() > 0) {
-			std::format_to(out, "{}", v[0]);
+			out = std::format_to(out, "{}", v[0]);
 			for (size_t i = 1; i < v.size(); ++i) {
-				std::format_to(out, ", {}", v[i]);
+				out = std::format_to(out, ", {}", v[i]);
 			}
 		}
+		out = std::format_to(out, "]");
 		return out;
 	}
 };

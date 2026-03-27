@@ -44,6 +44,7 @@
 #include <tests/parser/tester_xml/src/tag_functions.hpp>
 #include <tests/parser/tester_xml/src/compare_tree.hpp>
 #include <tests/parser/tester_xml/src/compare_errors.hpp>
+#include <tests/parser/tester_xml/src/configuration.hpp>
 
 [[nodiscard]] std::optional<pugi::xml_document>
 parse_fragment_file(const char *filename)
@@ -172,7 +173,7 @@ parse_fragment_file(const char *filename)
 			std::println("");
 			std::println("{}    Trees do not coincide.", tab);
 			std::println("");
-			std::print("{}    {}", tab, comp_res.error());
+			std::print("{}", comp_res.error());
 			std::println("");
 			std::println("{}    Input string: '{}'.", tab, input);
 			std::println("");
@@ -239,7 +240,7 @@ parse_fragment_file(const char *filename)
 	return true;
 }
 
-[[nodiscard]] std::pair<size_t, size_t> filter_test_ids(
+[[nodiscard]] std::tuple<size_t, size_t, bool> inspect_test_file(
 	const std::string_view filename, const std::string_view id_pattern
 )
 {
@@ -249,7 +250,7 @@ parse_fragment_file(const char *filename)
 	} catch (const std::regex_error& e) {
 		std::println("Error when creating id regular expression.");
 		std::println("Message: {}.", e.what());
-		return {0, 0};
+		return {0, 0, true};
 	}
 
 	std::optional<pugi::xml_document> doc_w =
@@ -257,7 +258,7 @@ parse_fragment_file(const char *filename)
 
 	if (not doc_w) {
 		std::println("Failed to open document: {}.", filename.data());
-		return {0, 0};
+		return {0, 0, true};
 	}
 
 	const pugi::xml_document doc = std::move(*doc_w);
@@ -273,6 +274,8 @@ parse_fragment_file(const char *filename)
 
 	size_t current_test = 0;
 	size_t passed_tests = 0;
+	bool should_quit_f = false;
+
 	for (pugi::xml_node node : doc.children()) {
 		const auto id = node.find_attribute(tester::find_id).as_string();
 		if (not std::regex_match(id, id_regexp)) {
@@ -283,12 +286,17 @@ parse_fragment_file(const char *filename)
 		passed_tests += res;
 
 		++current_test;
+
+		if (tester::get_configuration().quite_after_first_error() and not res) {
+			should_quit_f = true;
+			break;
+		}
 	}
 
-	return {passed_tests, total_tests};
+	return {passed_tests, total_tests, should_quit_f};
 }
 
-[[nodiscard]] std::pair<size_t, size_t> filter_files(
+[[nodiscard]] std::tuple<size_t, size_t, bool> inspect_test_directory(
 	const std::filesystem::directory_entry& dir,
 	const std::string_view file_pattern,
 	const std::string_view id_pattern
@@ -302,11 +310,12 @@ parse_fragment_file(const char *filename)
 	} catch (const std::regex_error& e) {
 		std::println("Error when creating file regular expression.");
 		std::println("Message: {}.", e.what());
-		return {0, 0};
+		return {0, 0, true};
 	}
 
 	size_t passed = 0;
 	size_t total = 0;
+	bool should_quit_d = false;
 
 	std::filesystem::directory_iterator dir_iter{dir.path()};
 	for (const std::filesystem::directory_entry& file : dir_iter) {
@@ -325,19 +334,24 @@ parse_fragment_file(const char *filename)
 		}
 
 		std::println("    Run over file: '{}'.", file_full_path);
-		const auto [passed_file, total_file] =
-			filter_test_ids(file_full_path, id_pattern);
+		const auto [passed_file, total_file, should_quit_f] =
+			inspect_test_file(file_full_path, id_pattern);
 
 		passed += passed_file;
 		total += total_file;
+
+		if (should_quit_f) {
+			should_quit_d = true;
+			break;
+		}
 	}
 
 	std::println("    Directory results: {}/{}.", passed, total);
 
-	return {passed, total};
+	return {passed, total, should_quit_d};
 }
 
-[[nodiscard]] std::pair<size_t, size_t> filter_directories(
+[[nodiscard]] std::pair<size_t, size_t> inspect_root_directory(
 	const std::string_view directory_pattern,
 	const std::string_view file_pattern,
 	const std::string_view id_pattern
@@ -372,11 +386,15 @@ parse_fragment_file(const char *filename)
 		}
 
 		std::println("Run over directory: '{}'.", dir.path().string());
-		const auto [passed_dir, total_dir] =
-			filter_files(dir, file_pattern, id_pattern);
+		const auto [passed_dir, total_dir, should_quit_d] =
+			inspect_test_directory(dir, file_pattern, id_pattern);
 
 		passed += passed_dir;
 		total += total_dir;
+
+		if (should_quit_d) {
+			break;
+		}
 	}
 
 	return {passed, total};
@@ -385,6 +403,8 @@ parse_fragment_file(const char *filename)
 int main(int argc, char *argv[])
 {
 	std::println("Root directory: {}.", ROOT_DIRECTORY_TESTS_PARSER);
+
+	tester::Configuration& config = tester::get_configuration();
 
 	std::string_view directory_pattern = ".*";
 	std::string_view file_pattern = ".*";
@@ -404,6 +424,12 @@ int main(int argc, char *argv[])
 			id_pattern = argv[i + 1];
 			++i;
 		}
+		else if (option == "--quit-after-fail") {
+			config.set_quit_after_first_error(true);
+		}
+		else {
+			std::println("Unhandled option '{}'.", option);
+		}
 	}
 
 	std::println("Find within directory: '{}'.", directory_pattern);
@@ -411,7 +437,7 @@ int main(int argc, char *argv[])
 	std::println("Find within id:        '{}'.", id_pattern);
 
 	const auto [passed, total] =
-		filter_directories(directory_pattern, file_pattern, id_pattern);
+		inspect_root_directory(directory_pattern, file_pattern, id_pattern);
 
 	std::println("Results: {}/{}.", passed, total);
 }

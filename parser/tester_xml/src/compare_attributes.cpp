@@ -237,10 +237,10 @@ namespace tester {
 	if (received.get_variable_name() != expected.get_variable_name()) {
 		return std::unexpected{
 			FORMAT(
-				"{}In branch [{}], mismatch in variable name.", tab, branch
+				"{}In branch {}, mismatch in variable name.\n", tab, branch
 			) +
-			FORMAT("{}    Received: {}.", tab, received.get_variable_name()) +
-			FORMAT("{}    Expected: {}.", tab, expected.get_variable_name())
+			FORMAT("{}    Received: {}.\n", tab, received.get_variable_name()) +
+			FORMAT("{}    Expected: {}.\n", tab, expected.get_variable_name())
 		};
 	}
 	return true;
@@ -288,10 +288,10 @@ namespace tester {
 	if (received.get_type() != expected.get_type()) {
 		return std::unexpected{
 			FORMAT(
-				"{}In branch [{}], mismatch in variable type.", tab, branch
+				"{}In branch {}, mismatch in variable type.\n", tab, branch
 			) +
-			FORMAT("{}    Received: {}.", tab, received.get_type()) +
-			FORMAT("{}    Expected: {}.", tab, expected.get_type())
+			FORMAT("{}    Received: {}.\n", tab, received.get_type()) +
+			FORMAT("{}    Expected: {}.\n", tab, expected.get_type())
 		};
 	}
 	return true;
@@ -309,14 +309,16 @@ namespace tester {
 	if (received_operator_w.has_value() != expected_operator_w.has_value()) {
 		return std::unexpected{
 			FORMAT(
-				"{}In branch [{}], mismatch in the existence of operator.",
+				"{}In branch {}, mismatch in the existence of operator.\n",
 				tab,
 				branch
 			) +
 			FORMAT(
-				"{}    Received: {}.", tab, received_operator_w.has_value()
+				"{}    Received: {}.\n", tab, received_operator_w.has_value()
 			) +
-			FORMAT("{}    Expected: {}.", tab, expected_operator_w.has_value())
+			FORMAT(
+				"{}    Expected: {}.\n", tab, expected_operator_w.has_value()
+			)
 		};
 	}
 	if (received_operator_w.has_value()) {
@@ -325,10 +327,12 @@ namespace tester {
 		if (received_operator != expected_operator) {
 			return std::unexpected{
 				FORMAT(
-					"{}In branch [{}], mismatch in operator type.", tab, branch
+					"{}In branch {}, mismatch in operator type.\n",
+					tab,
+					branch
 				) +
-				FORMAT("{}    Received: {}.", tab, received_operator) +
-				FORMAT("{}    Expected: {}.", tab, expected_operator)
+				FORMAT("{}    Received: {}.\n", tab, received_operator) +
+				FORMAT("{}    Expected: {}.\n", tab, expected_operator)
 			};
 		}
 	}
@@ -406,10 +410,10 @@ namespace tester {
 	if (received.get_value() != expected.get_value()) {
 		return std::unexpected{
 			FORMAT(
-				"{}In branch [{}], mismatch in operator type.", tab, branch
+				"{}In branch {}, mismatch in operator type.\n", tab, branch
 			) +
-			FORMAT("{}    Received: {}.", tab, received.get_value()) +
-			FORMAT("{}    Expected: {}.", tab, expected.get_value())
+			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
+			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
 		};
 	}
 	return true;
@@ -424,9 +428,9 @@ namespace tester {
 {
 	if (received.get_value() != expected.get_value()) {
 		return std::unexpected{
-			FORMAT("In branch [{}], mismatch in the value.", tab, branch) +
-			FORMAT("{}    Received: {}.", tab, received.get_value()) +
-			FORMAT("{}    Expected: {}.", tab, expected.get_value())
+			FORMAT("{}In branch {}, mismatch in the value.\n", tab, branch) +
+			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
+			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
 		};
 	}
 	return true;
@@ -441,9 +445,9 @@ namespace tester {
 {
 	if (received.get_value() != expected.get_value()) {
 		return std::unexpected{
-			FORMAT("In branch [{}], mismatch in the value.", tab, branch) +
-			FORMAT("{}    Received: {}.", tab, received.get_value()) +
-			FORMAT("{}    Expected: {}.", tab, expected.get_value())
+			FORMAT("{}In branch {}, mismatch in the value.\n", tab, branch) +
+			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
+			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
 		};
 	}
 	return true;
@@ -458,9 +462,9 @@ namespace tester {
 {
 	if (received.get_value() != expected.get_value()) {
 		return std::unexpected{
-			FORMAT("In branch [{}], mismatch in the value.", tab, branch) +
-			FORMAT("{}    Received: {}.", tab, received.get_value()) +
-			FORMAT("{}    Expected: {}.", tab, expected.get_value())
+			FORMAT("{}In branch {}, mismatch in the value.\n", tab, branch) +
+			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
+			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
 		};
 	}
 	return true;
@@ -476,10 +480,10 @@ namespace tester {
 	if (received.get_variable_name() != expected.get_variable_name()) {
 		return std::unexpected{
 			FORMAT(
-				"In branch [{}], mismatch in the variable names.", tab, branch
+				"{}In branch {}, mismatch in the variable names.\n", tab, branch
 			) +
-			FORMAT("{}    Received: {}.", tab, received.get_variable_name()) +
-			FORMAT("{}    Expected: {}.", tab, expected.get_variable_name())
+			FORMAT("{}    Received: {}.\n", tab, received.get_variable_name()) +
+			FORMAT("{}    Expected: {}.\n", tab, expected.get_variable_name())
 		};
 	}
 	return true;
