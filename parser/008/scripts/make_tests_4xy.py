@@ -155,7 +155,6 @@ def print_test_both_var(f, identifier, C, D):
 	prntval(f, f'            ', Q)
 	prntval(f, f'            ', sequence(a, D, b))
 	prntval(f, f'            ', P)
-	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
