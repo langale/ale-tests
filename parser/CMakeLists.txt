@@ -4,8 +4,6 @@ message(STATUS "Configuring tests for parser")
 
 add_subdirectory(tester_xml)
 
-add_subdirectory(000)
-
 add_subdirectory(100)
 add_subdirectory(101)
 

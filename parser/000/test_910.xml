@@ -1,0 +1,295 @@
+<!--------------------------------------------------------------------
+
+ Tests for the ALE language
+ Copyright (C) 2024 - 2026 Lluís Alemany Puig
+
+ This file is part of the implementation of ALE. The full code is
+ available at:
+
+     https://github.com/langale/ale
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published
+ by the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ Contact:
+
+     Lluís Alemany Puig
+     lluis.alemany.puig@gmail.com
+     https://github.com/lluisalemanypuig
+
+-->
+
+<test
+	id="0"
+	rule="parse_arithmetic_expression"
+	input="1 + ( * 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="1"
+	rule="parse_arithmetic_expression"
+	input="1 + ( / 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="2"
+	rule="parse_arithmetic_expression"
+	input="1 + ( ^ 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="3"
+	rule="parse_arithmetic_expression"
+	input="1 + ( % 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="4"
+	rule="parse_arithmetic_expression"
+	input="1 - ( * 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="5"
+	rule="parse_arithmetic_expression"
+	input="1 - ( / 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="6"
+	rule="parse_arithmetic_expression"
+	input="1 - ( ^ 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="7"
+	rule="parse_arithmetic_expression"
+	input="1 - ( % 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="8"
+	rule="parse_arithmetic_expression"
+	input="1 * ( * 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="9"
+	rule="parse_arithmetic_expression"
+	input="1 * ( / 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="10"
+	rule="parse_arithmetic_expression"
+	input="1 * ( ^ 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="11"
+	rule="parse_arithmetic_expression"
+	input="1 * ( % 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="12"
+	rule="parse_arithmetic_expression"
+	input="1 / ( * 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="13"
+	rule="parse_arithmetic_expression"
+	input="1 / ( / 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="14"
+	rule="parse_arithmetic_expression"
+	input="1 / ( ^ 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="15"
+	rule="parse_arithmetic_expression"
+	input="1 / ( % 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="16"
+	rule="parse_arithmetic_expression"
+	input="1 ^ ( * 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="17"
+	rule="parse_arithmetic_expression"
+	input="1 ^ ( / 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="18"
+	rule="parse_arithmetic_expression"
+	input="1 ^ ( ^ 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="19"
+	rule="parse_arithmetic_expression"
+	input="1 ^ ( % 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="20"
+	rule="parse_arithmetic_expression"
+	input="1 % ( * 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="21"
+	rule="parse_arithmetic_expression"
+	input="1 % ( / 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="22"
+	rule="parse_arithmetic_expression"
+	input="1 % ( ^ 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="3"></value>
+	</error_list>
+</test>
+
+<test
+	id="23"
+	rule="parse_arithmetic_expression"
+	input="1 % ( % 2 )"
+	result="MatchError"
+>
+	<error_list>
+		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="3"></value>
+	</error_list>
+</test>
+

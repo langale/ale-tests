@@ -21,21 +21,21 @@ Parenthesized expressions
 
 Combined operators expressions
 
-- `100`: `+` and `-`
-- `101`: `+` and `*`
-- `102`: `+` and `/`
-- `103`: `+` and `^`
-- `104`: `+` and `%`
-- `110`: `-` and `*`
-- `111`: `-` and `/`
-- `112`: `-` and `^`
-- `113`: `-` and `%`
-- `120`: `*` and `/`
-- `121`: `*` and `^`
-- `122`: `*` and `%`
-- `130`: `/` and `^`
-- `131`: `/` and `%`
-- `140`: `^` and `%`
+- `101`: `+` and `-`
+- `102`: `+` and `*`
+- `103`: `+` and `/`
+- `104`: `+` and `^`
+- `105`: `+` and `%`
+- `112`: `-` and `*`
+- `113`: `-` and `/`
+- `114`: `-` and `^`
+- `115`: `-` and `%`
+- `123`: `*` and `/`
+- `124`: `*` and `^`
+- `125`: `*` and `%`
+- `134`: `/` and `^`
+- `135`: `/` and `%`
+- `145`: `^` and `%`
 
 Unary operators
 
@@ -45,6 +45,17 @@ Unary operators
 - `203`: division
 - `204`: exponentiation
 - `205`: modulus
+
+Combined triple operators expressions
+
+- `300`: `+` and `*` and `^`
+- `301`: `+` and `*` and `%`
+- `302`: `+` and `/` and `^`
+- `303`: `+` and `/` and `%`
+- `304`: `-` and `*` and `^`
+- `305`: `-` and `*` and `%`
+- `306`: `-` and `/` and `^`
+- `307`: `-` and `/` and `%`
 
 Errors
 
