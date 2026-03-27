@@ -366,7 +366,6 @@ comparison_ops = ['<', '<=', '>', '>=', '==', '!=']
 logical_ops = ['and', 'or']
 
 which_tests = argv[1]
-print(f"{which_tests=}")
 
 i = 0
 for D in comparison_ops:
