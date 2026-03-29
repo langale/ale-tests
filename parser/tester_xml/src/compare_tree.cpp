@@ -65,14 +65,14 @@ std::expected<bool, std::string> compare_trees(
 )
 {
 	if (received_tree == nullptr) {
-		return std::unexpected{
-			FORMAT("In received branch [{}], the node is null.\n", branch)
-		};
+		return std::unexpected{FORMAT(
+			"{}In received branch [{}], the node is null.\n", tab, branch
+		)};
 	}
 	if (expected_tree == nullptr) {
-		return std::unexpected{
-			FORMAT("In expected branch [{}], the node is null.\n", branch)
-		};
+		return std::unexpected{FORMAT(
+			"{}In expected branch [{}], the node is null.\n", tab, branch
+		)};
 	}
 
 	const auto received_type = received_tree->get_node_type();
@@ -84,7 +84,7 @@ std::expected<bool, std::string> compare_trees(
 
 		return std::unexpected{
 			FORMAT(
-				"In branch [{}], the node types do not coincide.\n", branch
+				"{}In branch {}, the node types do not coincide.\n", tab, branch
 			) +
 			FORMAT("{}    Received type: {}.\n", tab, received_type) +
 			FORMAT("{}    Expected type: {}.\n", tab, expected_type)
@@ -110,8 +110,9 @@ std::expected<bool, std::string> compare_trees(
 		if (n_children_received != n_children_expected) {
 			return std::unexpected{
 				FORMAT(
-					"In branch [{}], the number of children do not "
+					"{}In branch {}, the number of children do not "
 					"coincide.\n",
+					tab,
 					branch
 				) +
 				FORMAT("{}Number of children:\n", tab) +
@@ -148,7 +149,8 @@ std::expected<bool, std::string> compare_trees(
 		if (rec1_null != exp1_null) {
 			return std::unexpected{
 				FORMAT(
-					"In branch [{}], mismatch in existence of first child.\n",
+					"{}In branch {}, mismatch in existence of first child.\n",
+					tab,
 					branch
 				) +
 				FORMAT("{}    Received, nullptr? {}.\n", tab, exp1_null) +
@@ -171,7 +173,9 @@ std::expected<bool, std::string> compare_trees(
 		if (rec2_null != exp2_null) {
 			return std::unexpected{
 				FORMAT(
-					"In branch [{}], mismatch in existence of second child.\n",
+					"{}In branch {}, mismatch in existence of second "
+					"child.\n",
+					tab,
 					branch
 				) +
 				FORMAT("{}    Received, nullptr? {}.\n", tab, rec2_null) +
@@ -194,7 +198,8 @@ std::expected<bool, std::string> compare_trees(
 		if (rec3_null != exp3_null) {
 			return std::unexpected{
 				FORMAT(
-					"In branch [{}], mismatch in existence of third child.\n",
+					"{}In branch {}, mismatch in existence of third child.\n",
+					tab,
 					branch
 				) +
 				FORMAT("{}    Received, nullptr? {}.\n", tab, rec3_null) +
@@ -225,7 +230,8 @@ std::expected<bool, std::string> compare_trees(
 		if (recl_null != expl_null) {
 			return std::unexpected{
 				FORMAT(
-					"In branch [{}], mismatch in existence of left child.\n",
+					"{}In branch {}, mismatch in existence of left child.\n",
+					tab,
 					branch
 				) +
 				FORMAT("{}    Received, nullptr? {}.\n", tab, recl_null) +
@@ -248,7 +254,8 @@ std::expected<bool, std::string> compare_trees(
 		if (recr_null != expr_null) {
 			return std::unexpected{
 				FORMAT(
-					"In branch [{}], mismatch in existence of right child.\n",
+					"{}In branch {}, mismatch in existence of right child.\n",
+					tab,
 					branch
 				) +
 				FORMAT("{}    Received, nullptr? {}.\n", tab, recr_null) +
@@ -279,7 +286,9 @@ std::expected<bool, std::string> compare_trees(
 		if (rec_null != exp_null) {
 			return std::unexpected{
 				FORMAT(
-					"In branch [{}], mismatch in existence of child.\n", branch
+					"{}In branch {}, mismatch in existence of child.\n",
+					tab,
+					branch
 				) +
 				FORMAT("{}    Received, nullptr? {}.\n", tab, rec_null) +
 				FORMAT("{}    Expected, nullptr? {}.\n", tab, exp_null)
