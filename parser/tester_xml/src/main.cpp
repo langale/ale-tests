@@ -38,6 +38,7 @@
 #include "pugixml.hpp"
 
 #include <ale/lexer/lexer.hpp>
+#include <ale/utils/string_to_numeric.hpp>
 
 #include <tests/parser/tester_xml/src/utils.hpp>
 #include <tests/parser/tester_xml/src/build_tree.hpp>
@@ -68,7 +69,8 @@ parse_fragment_file(const char *filename)
 	const size_t total_tests
 )
 {
-	static const std::string tab = "        ";
+	const tester::Configuration& config = tester::get_configuration();
+	static const std::string tab = "            ";
 
 	const auto id = test_node.find_attribute(tester::find_id).as_string();
 	const auto rule = test_node.find_attribute(tester::find_rule).as_string();
@@ -77,6 +79,10 @@ parse_fragment_file(const char *filename)
 		test_node.find_attribute(tester::find_result).as_string();
 	const auto exceptions_str_w =
 		test_node.find_attribute(tester::find_exceptions).as_string();
+
+	if (config.verbosity() >= config.display_test_id_progress) {
+		std::println("{}Running test: {}.", tab, id);
+	}
 
 	std::string_view exceptions_str{exceptions_str_w};
 
@@ -244,12 +250,15 @@ parse_fragment_file(const char *filename)
 	const std::string_view filename, const std::string_view id_pattern
 )
 {
+	const tester::Configuration& config = tester::get_configuration();
+	static const std::string tab = "        ";
+
 	std::regex id_regexp(std::string{id_pattern});
 	try {
 		id_regexp = std::regex(std::string{id_pattern});
 	} catch (const std::regex_error& e) {
-		std::println("Error when creating id regular expression.");
-		std::println("Message: {}.", e.what());
+		std::println("{}Error when creating id regular expression.", tab);
+		std::println("{}Message: {}.", tab, e.what());
 		return {0, 0, true};
 	}
 
@@ -257,8 +266,12 @@ parse_fragment_file(const char *filename)
 		parse_fragment_file(filename.data());
 
 	if (not doc_w) {
-		std::println("Failed to open document: {}.", filename.data());
+		std::println("{}Failed to open document: {}.", tab, filename);
 		return {0, 0, true};
+	}
+
+	if (config.verbosity() >= config.display_file_progress) {
+		std::println("{}Run over file: '{}'.", tab, filename);
 	}
 
 	const pugi::xml_document doc = std::move(*doc_w);
@@ -285,12 +298,22 @@ parse_fragment_file(const char *filename)
 		const auto res = run_test(filename, node, current_test, total_tests);
 		passed_tests += res;
 
+		if (config.verbosity() >= config.display_test_id_results) {
+			std::println(
+				"{}        Test {}: {}.", tab, id, res ? "Passed" : "Failed"
+			);
+		}
+
 		++current_test;
 
-		if (tester::get_configuration().quite_after_first_error() and not res) {
+		if (config.quit_after_first_error() and not res) {
 			should_quit_f = true;
 			break;
 		}
+	}
+
+	if (config.verbosity() >= config.display_file_results) {
+		std::println("{}File results: {}/{}.", tab, passed_tests, total_tests);
 	}
 
 	return {passed_tests, total_tests, should_quit_f};
@@ -302,15 +325,21 @@ parse_fragment_file(const char *filename)
 	const std::string_view id_pattern
 )
 {
+	const tester::Configuration& config = tester::get_configuration();
+	static const std::string tab = "    ";
 	static const std::regex is_test_xml(R"(^test_.*\.xml$)");
 
 	std::regex file_regexp;
 	try {
 		file_regexp = std::regex(std::string{file_pattern});
 	} catch (const std::regex_error& e) {
-		std::println("Error when creating file regular expression.");
-		std::println("Message: {}.", e.what());
+		std::println("{}Error when creating file regular expression.", tab);
+		std::println("{}Message: {}.", tab, e.what());
 		return {0, 0, true};
+	}
+
+	if (config.verbosity() >= config.display_directory_progress) {
+		std::println("{}Run over directory: '{}'.", tab, dir.path().string());
 	}
 
 	size_t passed = 0;
@@ -333,7 +362,6 @@ parse_fragment_file(const char *filename)
 			continue;
 		}
 
-		std::println("    Run over file: '{}'.", file_full_path);
 		const auto [passed_file, total_file, should_quit_f] =
 			inspect_test_file(file_full_path, id_pattern);
 
@@ -346,7 +374,9 @@ parse_fragment_file(const char *filename)
 		}
 	}
 
-	std::println("    Directory results: {}/{}.", passed, total);
+	if (config.verbosity() >= config.display_directory_results) {
+		std::println("{}Directory results: {}/{}.", tab, passed, total);
+	}
 
 	return {passed, total, should_quit_d};
 }
@@ -357,12 +387,17 @@ parse_fragment_file(const char *filename)
 	const std::string_view id_pattern
 )
 {
+	const tester::Configuration& config = tester::get_configuration();
+	static const std::string tab = "";
+
 	std::regex dir_regexp;
 	try {
 		dir_regexp = std::regex(std::string{directory_pattern});
 	} catch (const std::regex_error& e) {
-		std::println("Error when creating directory regular expression.");
-		std::println("Message: {}.", e.what());
+		std::println(
+			"{}Error when creating directory regular expression.", tab
+		);
+		std::println("{}Message: {}.", tab, e.what());
 		return {0, 0};
 	}
 
@@ -385,7 +420,6 @@ parse_fragment_file(const char *filename)
 			continue;
 		}
 
-		std::println("Run over directory: '{}'.", dir.path().string());
 		const auto [passed_dir, total_dir, should_quit_d] =
 			inspect_test_directory(dir, file_pattern, id_pattern);
 
@@ -397,6 +431,9 @@ parse_fragment_file(const char *filename)
 		}
 	}
 
+	if (config.verbosity() >= config.display_full_results) {
+		std::println("{}Total results: {}/{}.", tab, passed, total);
+	}
 	return {passed, total};
 }
 
@@ -427,6 +464,19 @@ int main(int argc, char *argv[])
 		else if (option == "--quit-after-fail") {
 			config.set_quit_after_first_error(true);
 		}
+		else if (option == "--verbosity") {
+			std::string_view value{argv[i + 1]};
+
+			std::optional<int> v = ale::utils::parse_value<int>(value);
+			if (not v.has_value()) {
+				std::println("Error");
+				std::println("    Value for verbosity parameter '{}'", value);
+				std::println("    could not be converted to int.");
+				return 1;
+			}
+			config.set_verbosity(*v);
+			++i;
+		}
 		else {
 			std::println("Unhandled option '{}'.", option);
 		}
@@ -435,9 +485,8 @@ int main(int argc, char *argv[])
 	std::println("Find within directory: '{}'.", directory_pattern);
 	std::println("Find within file:      '{}'.", file_pattern);
 	std::println("Find within id:        '{}'.", id_pattern);
+	std::println("verbosity level:       '{}'.", config.verbosity());
 
 	const auto [passed, total] =
 		inspect_root_directory(directory_pattern, file_pattern, id_pattern);
-
-	std::println("Results: {}/{}.", passed, total);
 }
