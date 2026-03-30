@@ -29,7 +29,6 @@
 
 -->
 
-
 <test
 	id="0.0.0"
 	rule="parse_boolean_expression"
@@ -63,7 +62,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="0.0.1"
@@ -99,7 +97,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="0.0.2"
 	rule="parse_boolean_expression"
@@ -133,7 +130,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="0.0.3"
@@ -169,7 +165,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="0.0.4"
 	rule="parse_boolean_expression"
@@ -203,7 +198,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="0.0.5"
@@ -239,7 +233,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="0.1.0"
 	rule="parse_boolean_expression"
@@ -273,7 +266,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="0.1.1"
@@ -309,7 +301,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="0.1.2"
 	rule="parse_boolean_expression"
@@ -343,7 +334,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="0.1.3"
@@ -379,7 +369,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="0.1.4"
 	rule="parse_boolean_expression"
@@ -413,7 +402,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="0.1.5"
@@ -449,7 +437,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="1.0.0"
 	rule="parse_boolean_expression"
@@ -483,7 +470,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="1.0.1"
@@ -519,7 +505,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="1.0.2"
 	rule="parse_boolean_expression"
@@ -553,7 +538,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="1.0.3"
@@ -589,7 +573,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="1.0.4"
 	rule="parse_boolean_expression"
@@ -623,7 +606,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="1.0.5"
@@ -659,7 +641,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="1.1.0"
 	rule="parse_boolean_expression"
@@ -693,7 +674,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="1.1.1"
@@ -729,7 +709,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="1.1.2"
 	rule="parse_boolean_expression"
@@ -763,7 +742,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="1.1.3"
@@ -799,7 +777,6 @@
 	</tree>
 </test>
 
-
 <test
 	id="1.1.4"
 	rule="parse_boolean_expression"
@@ -833,7 +810,6 @@
 		</node>
 	</tree>
 </test>
-
 
 <test
 	id="1.1.5"

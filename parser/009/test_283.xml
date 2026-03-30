@@ -29,9 +29,8 @@
 
 -->
 
-
 <test
-	id="0.0.0"
+	id="0.0.0.0"
 	rule="parse_boolean_expression"
 	input="a_{1} and ... and b_{2} >= c_{3} and ... and d_{4} and 88"
 	result="MatchedRule"
@@ -61,9 +60,39 @@
 	</tree>
 </test>
 
+<test
+	id="0.0.0.1"
+	rule="parse_boolean_expression"
+	input="(a_{1} and ... and b_{2} >= c_{3} and ... and d_{4}) and 88"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Greater_Equal">
+				<node type="Sequence" m_operator="Logical_And">
+					<node type="Subscripted_Variable" m_name="a">
+						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Sequence" m_operator="Logical_And">
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="d">
+						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					</node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
 
 <test
-	id="0.0.1"
+	id="0.0.1.0"
 	rule="parse_boolean_expression"
 	input="a_{1} and ... and b_{2} >= c_{3} and ... and d_{4} or 88"
 	result="MatchedRule"
@@ -93,9 +122,39 @@
 	</tree>
 </test>
 
+<test
+	id="0.0.1.1"
+	rule="parse_boolean_expression"
+	input="(a_{1} and ... and b_{2} >= c_{3} and ... and d_{4}) or 88"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_Or">
+			<node type="Comparison_Greater_Equal">
+				<node type="Sequence" m_operator="Logical_And">
+					<node type="Subscripted_Variable" m_name="a">
+						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Sequence" m_operator="Logical_And">
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="d">
+						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					</node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
 
 <test
-	id="0.1.0"
+	id="0.1.0.0"
 	rule="parse_boolean_expression"
 	input="a_{1} and ... and b_{2} >= c_{3} or ... or d_{4} and 88"
 	result="MatchedRule"
@@ -125,9 +184,39 @@
 	</tree>
 </test>
 
+<test
+	id="0.1.0.1"
+	rule="parse_boolean_expression"
+	input="(a_{1} and ... and b_{2} >= c_{3} or ... or d_{4}) and 88"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Greater_Equal">
+				<node type="Sequence" m_operator="Logical_And">
+					<node type="Subscripted_Variable" m_name="a">
+						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Sequence" m_operator="Logical_Or">
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="d">
+						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					</node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
 
 <test
-	id="0.1.1"
+	id="0.1.1.0"
 	rule="parse_boolean_expression"
 	input="a_{1} and ... and b_{2} >= c_{3} or ... or d_{4} or 88"
 	result="MatchedRule"
@@ -157,9 +246,39 @@
 	</tree>
 </test>
 
+<test
+	id="0.1.1.1"
+	rule="parse_boolean_expression"
+	input="(a_{1} and ... and b_{2} >= c_{3} or ... or d_{4}) or 88"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_Or">
+			<node type="Comparison_Greater_Equal">
+				<node type="Sequence" m_operator="Logical_And">
+					<node type="Subscripted_Variable" m_name="a">
+						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Sequence" m_operator="Logical_Or">
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="d">
+						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					</node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
 
 <test
-	id="1.0.0"
+	id="1.0.0.0"
 	rule="parse_boolean_expression"
 	input="a_{1} or ... or b_{2} >= c_{3} and ... and d_{4} and 88"
 	result="MatchedRule"
@@ -189,9 +308,39 @@
 	</tree>
 </test>
 
+<test
+	id="1.0.0.1"
+	rule="parse_boolean_expression"
+	input="(a_{1} or ... or b_{2} >= c_{3} and ... and d_{4}) and 88"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Greater_Equal">
+				<node type="Sequence" m_operator="Logical_Or">
+					<node type="Subscripted_Variable" m_name="a">
+						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Sequence" m_operator="Logical_And">
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="d">
+						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					</node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
 
 <test
-	id="1.0.1"
+	id="1.0.1.0"
 	rule="parse_boolean_expression"
 	input="a_{1} or ... or b_{2} >= c_{3} and ... and d_{4} or 88"
 	result="MatchedRule"
@@ -221,9 +370,39 @@
 	</tree>
 </test>
 
+<test
+	id="1.0.1.1"
+	rule="parse_boolean_expression"
+	input="(a_{1} or ... or b_{2} >= c_{3} and ... and d_{4}) or 88"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_Or">
+			<node type="Comparison_Greater_Equal">
+				<node type="Sequence" m_operator="Logical_Or">
+					<node type="Subscripted_Variable" m_name="a">
+						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Sequence" m_operator="Logical_And">
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="d">
+						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					</node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
 
 <test
-	id="1.1.0"
+	id="1.1.0.0"
 	rule="parse_boolean_expression"
 	input="a_{1} or ... or b_{2} >= c_{3} or ... or d_{4} and 88"
 	result="MatchedRule"
@@ -253,11 +432,72 @@
 	</tree>
 </test>
 
+<test
+	id="1.1.0.1"
+	rule="parse_boolean_expression"
+	input="(a_{1} or ... or b_{2} >= c_{3} or ... or d_{4}) and 88"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_And">
+			<node type="Comparison_Greater_Equal">
+				<node type="Sequence" m_operator="Logical_Or">
+					<node type="Subscripted_Variable" m_name="a">
+						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Sequence" m_operator="Logical_Or">
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="d">
+						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					</node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
 
 <test
-	id="1.1.1"
+	id="1.1.1.0"
 	rule="parse_boolean_expression"
 	input="a_{1} or ... or b_{2} >= c_{3} or ... or d_{4} or 88"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Logical_Or">
+			<node type="Comparison_Greater_Equal">
+				<node type="Sequence" m_operator="Logical_Or">
+					<node type="Subscripted_Variable" m_name="a">
+						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Sequence" m_operator="Logical_Or">
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="d">
+						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					</node>
+				</node>
+			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.1.1.1"
+	rule="parse_boolean_expression"
+	input="(a_{1} or ... or b_{2} >= c_{3} or ... or d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
