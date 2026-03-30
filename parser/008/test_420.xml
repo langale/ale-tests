@@ -47,7 +47,6 @@
 				</node>
 			</node>
 			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-			</node>
 		</node>
 	</tree>
 </test>
@@ -72,7 +71,6 @@
 				</node>
 			</node>
 			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
-			</node>
 		</node>
 	</tree>
 </test>
