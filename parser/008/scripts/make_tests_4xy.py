@@ -39,7 +39,6 @@ def print_test_right(f, identifier, C, D):
 	writeln(f, f'        <node type="{logical_node_type(C)}">')
 	prntval(f, f'            ', sequence(a, D, b))
 	prntval(f, f'            ', 88)
-	writeln(f, f'            </node>')
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
