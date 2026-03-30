@@ -9,7 +9,7 @@ def print_test_logical(f, idstr, op1, op2):
 	
 	if op2 == "not":
 		writeln(f, f'<test')
-		writeln(f, f'    id="{idstr}"')
+		writeln(f, f'    id="{idstr}.0"')
 		writeln(f, f'    rule="parse_boolean_expression"')
 		writeln(f, f'    input="true {op1} {op2} true"')
 		writeln(f, f'    result="MatchedRule"')
@@ -25,7 +25,7 @@ def print_test_logical(f, idstr, op1, op2):
 		writeln(f, f'</test>')
 		writeln(f, f'')
 		writeln(f, f'<test')
-		writeln(f, f'    id="{idstr}"')
+		writeln(f, f'    id="{idstr}.1"')
 		writeln(f, f'    rule="parse_boolean_expression"')
 		writeln(f, f'    input="{op2} true {op1} false"')
 		writeln(f, f'    result="MatchedRule"')
@@ -43,7 +43,7 @@ def print_test_logical(f, idstr, op1, op2):
 		
 	else:
 		writeln(f, f'<test')
-		writeln(f, f'    id="{idstr}"')
+		writeln(f, f'    id="{idstr}.0"')
 		writeln(f, f'    rule="parse_boolean_expression"')
 		writeln(f, f'    input="true {op1} false {op2} true"')
 		writeln(f, f'    result="MatchedRule"')
@@ -100,10 +100,10 @@ def write_test_file(filename, op1, op2, op2_type):
 			print_test_logical(f, "0", op1, op2)
 		
 		elif op2_type == COMPARISON():
-			print_test_comparison(f, "1", op1, op2, variable("a", []       ), variable("b", []       ))
-			print_test_comparison(f, "2", op1, op2, variable("a", [1]      ), variable("b", [1]      ))
-			print_test_comparison(f, "3", op1, op2, variable("a", [1, 2]   ), variable("b", [1, 2]   ))
-			print_test_comparison(f, "4", op1, op2, variable("a", [1, 2, 3]), variable("b", [1, 2, 3]))
+			print_test_comparison(f, "0", op1, op2, variable("a", []       ), variable("b", []       ))
+			print_test_comparison(f, "1", op1, op2, variable("a", [1]      ), variable("b", [1]      ))
+			print_test_comparison(f, "2", op1, op2, variable("a", [1, 2]   ), variable("b", [1, 2]   ))
+			print_test_comparison(f, "3", op1, op2, variable("a", [1, 2, 3]), variable("b", [1, 2, 3]))
 
 # ----------------------------------------------------------------------
 

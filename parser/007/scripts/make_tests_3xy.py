@@ -51,11 +51,11 @@ def write_test_file(filename, log, comp1):
 				k = 0
 				for comp2 in comparison_ops:
 					
-					idstr = f"{i}.{j}.{k}"
+					idstr0 = f"{i}.{j}.{k}.0"
+					idstr1 = f"{i}.{j}.{k}.1"
 					
-					print_test(f, idstr, arithm1, variable("a", []      ), comp1, log, variable("b", []      ), comp2, arithm2)
-					# ~ print_test(f, idstr, arithm1, variable("a", [50]    ), comp1, log, variable("b", [51]    ), comp2, arithm2)
-					print_test(f, idstr, arithm1, variable("a", [50, 51]), comp1, log, variable("b", [51, 52]), comp2, arithm2)
+					print_test(f, idstr0, arithm1, variable("a", []      ), comp1, log, variable("b", []      ), comp2, arithm2)
+					print_test(f, idstr1, arithm1, variable("a", [50, 51]), comp1, log, variable("b", [51, 52]), comp2, arithm2)
 					
 					k += 1
 				

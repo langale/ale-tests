@@ -30,7 +30,7 @@
 -->
 
 <test
-	id="1.0"
+	id="0.0"
 	rule="parse_boolean_expression"
 	input="9 > a or b > 7"
 	result="MatchedRule"
@@ -50,7 +50,7 @@
 </test>
 
 <test
-	id="2.0"
+	id="1.0"
 	rule="parse_boolean_expression"
 	input="9 > a_{1} or b_{1} > 7"
 	result="MatchedRule"
@@ -74,7 +74,7 @@
 </test>
 
 <test
-	id="3.0"
+	id="2.0"
 	rule="parse_boolean_expression"
 	input="9 > a_{1}_{2} or b_{1}_{2} > 7"
 	result="MatchedRule"
@@ -100,7 +100,7 @@
 </test>
 
 <test
-	id="4.0"
+	id="3.0"
 	rule="parse_boolean_expression"
 	input="9 > a_{1}_{2}_{3} or b_{1}_{2}_{3} > 7"
 	result="MatchedRule"
