@@ -428,7 +428,7 @@ namespace tester {
 {
 	if (received.get_value() != expected.get_value()) {
 		return std::unexpected{
-			FORMAT("{}In branch {}, mismatch in the value.\n", tab, branch) +
+			FORMAT("{}In branch {}, mismatch in value.\n", tab, branch) +
 			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
 		};
@@ -445,7 +445,7 @@ namespace tester {
 {
 	if (received.get_value() != expected.get_value()) {
 		return std::unexpected{
-			FORMAT("{}In branch {}, mismatch in the value.\n", tab, branch) +
+			FORMAT("{}In branch {}, mismatch in value.\n", tab, branch) +
 			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
 		};
@@ -462,7 +462,7 @@ namespace tester {
 {
 	if (received.get_value() != expected.get_value()) {
 		return std::unexpected{
-			FORMAT("{}In branch {}, mismatch in the value.\n", tab, branch) +
+			FORMAT("{}In branch {}, mismatch in value.\n", tab, branch) +
 			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
 		};
