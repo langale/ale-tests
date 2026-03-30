@@ -291,7 +291,7 @@ parse_fragment_file(const char *filename)
 			unique_ids.insert(std::move(id));
 		}
 		else {
-			std::println("{}Warning: id '{}' is repeated.", tab, id);
+			std::println("{}    Warning: id '{}' is repeated.", tab, id);
 		}
 
 		++total_tests;
