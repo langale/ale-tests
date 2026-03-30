@@ -104,10 +104,10 @@ def print_double_file(filename, op1, op2):
 		print_double_test(f, "1",  op1, op2, [10, 50], True,  False, [150     ])
 		print_double_test(f, "2",  op1, op2, [10],     False, True,  [150, 200])
 		print_double_test(f, "3",  op1, op2, [10, 50], False, False, [150, 200])
-		print_double_test(f, "0",  op1, op2, [10],     1,     100,   [150     ])
-		print_double_test(f, "1",  op1, op2, [10, 50], -5,    -20,   [150     ])
-		print_double_test(f, "2",  op1, op2, [10],     -80,   70,    [150, 200])
-		print_double_test(f, "3",  op1, op2, [10, 50], -80,   -100 , [150, 200])
+		print_double_test(f, "4",  op1, op2, [10],     1,     100,   [150     ])
+		print_double_test(f, "5",  op1, op2, [10, 50], -5,    -20,   [150     ])
+		print_double_test(f, "6",  op1, op2, [10],     -80,   70,    [150, 200])
+		print_double_test(f, "7",  op1, op2, [10, 50], -80,   -100 , [150, 200])
 
 
 def print_triple_test(f, identifier, op1, op2, op3, left, value1, value2, middle, right):
@@ -229,10 +229,10 @@ def print_triple_file(filename, op1, op2, op3):
 		print_triple_test(f, "1",  op1, op2, op3, [10, 50], True,  False, [150     ], [400])
 		print_triple_test(f, "2",  op1, op2, op3, [10],     False, True,  [150, 200], [400])
 		print_triple_test(f, "3",  op1, op2, op3, [10, 50], False, False, [150, 200], [400])
-		print_triple_test(f, "0",  op1, op2, op3, [10],     1,     100,   [150     ], [400])
-		print_triple_test(f, "1",  op1, op2, op3, [10, 50], -5,    -20,   [150     ], [400])
-		print_triple_test(f, "2",  op1, op2, op3, [10],     -80,   70,    [150, 200], [400])
-		print_triple_test(f, "3",  op1, op2, op3, [10, 50], -80,   -100 , [150, 200], [400])
+		print_triple_test(f, "4",  op1, op2, op3, [10],     1,     100,   [150     ], [400])
+		print_triple_test(f, "5",  op1, op2, op3, [10, 50], -5,    -20,   [150     ], [400])
+		print_triple_test(f, "6",  op1, op2, op3, [10],     -80,   70,    [150, 200], [400])
+		print_triple_test(f, "7",  op1, op2, op3, [10, 50], -80,   -100 , [150, 200], [400])
 
 # ----------------------------------------------------------------------
 

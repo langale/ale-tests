@@ -30,7 +30,7 @@
 -->
 
 <test
-	id="0"
+	id="0.0"
 	rule="parse_boolean_expression"
 	input="true and not true"
 	result="MatchedRule"
@@ -46,7 +46,7 @@
 </test>
 
 <test
-	id="0"
+	id="0.1"
 	rule="parse_boolean_expression"
 	input="not true and false"
 	result="MatchedRule"
