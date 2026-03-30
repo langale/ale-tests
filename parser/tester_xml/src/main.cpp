@@ -30,10 +30,12 @@
  ********************************************************************/
 
 #include <filesystem>
+#include <algorithm>
 #include <iostream>
 #include <ranges>
 #include <regex>
 #include <print>
+#include <set>
 
 #include "pugixml.hpp"
 
@@ -140,7 +142,7 @@ parse_fragment_file(const char *filename)
 			"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 		);
 		std::println("");
-		std::println("{}Results do not coincide.", tab);
+		std::println("{}Results differ.", tab);
 		std::println("{}    Received: {}.", tab, res_str);
 		std::println("{}    Expected: {}.", tab, result);
 		std::println("");
@@ -177,7 +179,7 @@ parse_fragment_file(const char *filename)
 				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 			);
 			std::println("");
-			std::println("{}    Trees do not coincide.", tab);
+			std::println("{}    Trees differ.", tab);
 			std::println("");
 			std::print("{}", comp_res.error());
 			std::println("");
@@ -209,7 +211,7 @@ parse_fragment_file(const char *filename)
 				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 			);
 			std::println("");
-			std::println("{}    Errors do not coincide.", tab);
+			std::println("{}    Errors differ.", tab);
 			std::println("");
 			std::print("{}", comp_res.error());
 			std::println("");
@@ -231,7 +233,7 @@ parse_fragment_file(const char *filename)
 				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
 			);
 			std::println("");
-			std::println("{}    Errors do not coincide.", tab);
+			std::println("{}    Errors differ.", tab);
 			std::println("");
 			std::print("{}", comp_res.error());
 			std::println("");
@@ -276,12 +278,22 @@ parse_fragment_file(const char *filename)
 
 	const pugi::xml_document doc = std::move(*doc_w);
 
+	std::set<std::string> unique_ids;
+
 	size_t total_tests = 0;
 	for (pugi::xml_node node : doc.children()) {
-		const auto id = node.find_attribute(tester::find_id).as_string();
+		auto id = std::string{node.find_attribute(tester::find_id).as_string()};
 		if (not std::regex_match(id, id_regexp)) {
 			continue;
 		}
+
+		if (not unique_ids.contains(id)) {
+			unique_ids.insert(std::move(id));
+		}
+		else {
+			std::println("{}Warning: id '{}' is repeated.", tab, id);
+		}
+
 		++total_tests;
 	}
 
@@ -346,6 +358,8 @@ parse_fragment_file(const char *filename)
 	size_t total = 0;
 	bool should_quit_d = false;
 
+	std::vector<std::string> files_within_directory;
+
 	std::filesystem::directory_iterator dir_iter{dir.path()};
 	for (const std::filesystem::directory_entry& file : dir_iter) {
 		if (not file.is_regular_file()) {
@@ -357,13 +371,19 @@ parse_fragment_file(const char *filename)
 			continue;
 		}
 
-		const std::string file_full_path = file.path().string();
+		std::string file_full_path = file.path().string();
 		if (not std::regex_match(filename, file_regexp)) {
 			continue;
 		}
 
+		files_within_directory.push_back(std::move(file_full_path));
+	}
+
+	std::ranges::sort(files_within_directory);
+
+	for (const std::string& file : files_within_directory) {
 		const auto [passed_file, total_file, should_quit_f] =
-			inspect_test_file(file_full_path, id_pattern);
+			inspect_test_file(file, id_pattern);
 
 		passed += passed_file;
 		total += total_file;
