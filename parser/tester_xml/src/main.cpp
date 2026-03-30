@@ -507,6 +507,6 @@ int main(int argc, char *argv[])
 	std::println("Find within id:        '{}'.", id_pattern);
 	std::println("verbosity level:       '{}'.", config.verbosity());
 
-	const auto [passed, total] =
+	[[maybe_unused]] const auto [passed, total] =
 		inspect_root_directory(directory_pattern, file_pattern, id_pattern);
 }
