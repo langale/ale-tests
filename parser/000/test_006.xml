@@ -30,7 +30,7 @@
 -->
 
 <test
-	id="0"
+	id="0.1"
 	rule="parse_arithmetic_expression"
 	input="1 % 2"
 	result="MatchedRule"
@@ -42,8 +42,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="1"
+	id="1.1"
 	rule="parse_arithmetic_expression"
 	input="1 % 2"
 	result="MatchedRule"
@@ -55,8 +56,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="1"
+	id="1.2"
 	rule="parse_arithmetic_expression"
 	input="1 % 2 % 3"
 	result="MatchedRule"
@@ -69,8 +71,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="2"
+	id="2.1"
 	rule="parse_arithmetic_expression"
 	input="1 % 2"
 	result="MatchedRule"
@@ -82,8 +85,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="2"
+	id="2.2"
 	rule="parse_arithmetic_expression"
 	input="1 % 2 % 3"
 	result="MatchedRule"
@@ -96,8 +100,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="2"
+	id="2.3"
 	rule="parse_arithmetic_expression"
 	input="1 % 2 % 3 % 4"
 	result="MatchedRule"
@@ -111,8 +116,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="3"
+	id="3.1"
 	rule="parse_arithmetic_expression"
 	input="1 % -2"
 	result="MatchedRule"
@@ -126,8 +132,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="4"
+	id="4.1"
 	rule="parse_arithmetic_expression"
 	input="1 % -2"
 	result="MatchedRule"
@@ -141,8 +148,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="4"
+	id="4.2"
 	rule="parse_arithmetic_expression"
 	input="1 % -2 % 3"
 	result="MatchedRule"
@@ -157,8 +165,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="5"
+	id="5.1"
 	rule="parse_arithmetic_expression"
 	input="1 % -2"
 	result="MatchedRule"
@@ -172,8 +181,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="5"
+	id="5.2"
 	rule="parse_arithmetic_expression"
 	input="1 % -2 % 3"
 	result="MatchedRule"
@@ -188,8 +198,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="5"
+	id="5.3"
 	rule="parse_arithmetic_expression"
 	input="1 % -2 % 3 % -4"
 	result="MatchedRule"
@@ -207,8 +218,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="6"
+	id="6.1"
 	rule="parse_arithmetic_expression"
 	input="1.2 % 4.4"
 	result="MatchedRule"
@@ -220,8 +232,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="7"
+	id="7.1"
 	rule="parse_arithmetic_expression"
 	input="1.6 % 4.4"
 	result="MatchedRule"
@@ -233,8 +246,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="7"
+	id="7.2"
 	rule="parse_arithmetic_expression"
 	input="1.6 % 4.4 % 5.5"
 	result="MatchedRule"
@@ -247,8 +261,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="8"
+	id="8.1"
 	rule="parse_arithmetic_expression"
 	input="1.6 % 4.4"
 	result="MatchedRule"
@@ -260,8 +275,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="8"
+	id="8.2"
 	rule="parse_arithmetic_expression"
 	input="1.6 % 4.4 % 5.5"
 	result="MatchedRule"
@@ -274,8 +290,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="8"
+	id="8.3"
 	rule="parse_arithmetic_expression"
 	input="1.6 % 4.4 % 5.5 % 9.9"
 	result="MatchedRule"
@@ -289,8 +306,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="9"
+	id="9.1"
 	rule="parse_arithmetic_expression"
 	input="1.2 % -4.4"
 	result="MatchedRule"
@@ -304,8 +322,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="10"
+	id="10.1"
 	rule="parse_arithmetic_expression"
 	input="1.6 % -4.4"
 	result="MatchedRule"
@@ -319,8 +338,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="10"
+	id="10.2"
 	rule="parse_arithmetic_expression"
 	input="1.6 % -4.4 % 5.5"
 	result="MatchedRule"
@@ -335,8 +355,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="11"
+	id="11.1"
 	rule="parse_arithmetic_expression"
 	input="1.6 % -4.4"
 	result="MatchedRule"
@@ -350,8 +371,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="11"
+	id="11.2"
 	rule="parse_arithmetic_expression"
 	input="1.6 % -4.4 % 5.5"
 	result="MatchedRule"
@@ -366,8 +388,9 @@
 		</node>
 	</tree>
 </test>
+
 <test
-	id="11"
+	id="11.3"
 	rule="parse_arithmetic_expression"
 	input="1.6 % -4.4 % 5.5 % -9.9"
 	result="MatchedRule"
@@ -385,3 +408,4 @@
 		</node>
 	</tree>
 </test>
+

@@ -43,7 +43,7 @@ def print_00x(f, idstr, values, op):
 			input_str += f" {op} {values[j]}"
 		
 		writeln(f, f'<test')
-		writeln(f, f'    id="{idstr}"')
+		writeln(f, f'    id="{idstr}.{i}"')
 		writeln(f, f'    rule="parse_arithmetic_expression"')
 		writeln(f, f'    input="{input_str}"')
 		writeln(f, f'    result="MatchedRule"')
@@ -55,6 +55,7 @@ def print_00x(f, idstr, values, op):
 		writeln(f, f'        </node>')
 		writeln(f, f'    </tree>')
 		writeln(f, f'</test>')
+		writeln(f, f'')
 
 def write_00x_file(filename, op):
 	
