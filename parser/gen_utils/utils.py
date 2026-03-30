@@ -168,6 +168,14 @@ def is_logical(op):
 
 # ----------------------------------------------------------------------
 
+def node_type(op):
+	if op in ["and", "or", "not"]: return logical_node_type(op)
+	if op in ["+", "-", "*", "/", "^", "%"]: return arithmetic_node_type(op)
+	if op in ["<", "<=", ">", ">=", "==", "!="]: return comparison_node_type(op)
+	return "??"
+
+# ----------------------------------------------------------------------
+
 def LET(): return "let"
 def CONST(): return "const"
 def DECLARE(): return "declare"

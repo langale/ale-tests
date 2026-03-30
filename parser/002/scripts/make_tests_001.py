@@ -36,7 +36,7 @@ def print_test(f, idstr, exprs_):
 		writeln(f, f'        <node type="Subscripted_Variable" m_name="a">')
 		for k_str, op in exprs:
 			k = int(k_str)
-			writeln(f, f'            <node type="{arithmetic_node_type(op)}">')
+			writeln(f, f'            <node type="{node_type(op)}">')
 			prntval(f, f'                ', 2*k + 1)
 			prntval(f, f'                ', 2*k + 2)
 			writeln(f, f'            </node>')
