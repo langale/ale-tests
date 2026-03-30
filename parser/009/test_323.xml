@@ -37,9 +37,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -48,8 +48,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -58,8 +64,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -107,13 +113,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -130,8 +144,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.0.1.0"
@@ -140,9 +152,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -151,8 +163,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -161,8 +179,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -210,13 +228,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -233,8 +259,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.1.0.0"
@@ -243,9 +267,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -254,8 +278,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -264,8 +294,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -313,13 +343,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -336,8 +374,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.1.1.0"
@@ -346,9 +382,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -357,8 +393,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -367,8 +409,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -416,13 +458,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -439,8 +489,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.2.0.0"
@@ -449,9 +497,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -460,8 +508,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -470,8 +524,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -519,13 +573,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -542,8 +604,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.2.1.0"
@@ -552,9 +612,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -563,8 +623,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -573,8 +639,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -622,13 +688,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -645,8 +719,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.3.0.0"
@@ -655,9 +727,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -666,8 +738,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -676,8 +754,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -725,13 +803,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -748,8 +834,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.3.1.0"
@@ -758,9 +842,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -769,8 +853,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -779,8 +869,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -828,13 +918,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -851,8 +949,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.4.0.0"
@@ -861,9 +957,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -872,8 +968,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -882,8 +984,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -931,13 +1033,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -954,8 +1064,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.4.1.0"
@@ -964,9 +1072,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -975,8 +1083,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -985,8 +1099,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1034,13 +1148,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -1057,8 +1179,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.5.0.0"
@@ -1067,9 +1187,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -1078,8 +1198,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -1088,8 +1214,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1137,13 +1263,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -1160,8 +1294,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="0.5.1.0"
@@ -1170,9 +1302,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -1181,8 +1313,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -1191,8 +1329,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1240,13 +1378,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -1263,8 +1409,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.0.0.0"
@@ -1273,9 +1417,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -1284,8 +1428,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -1294,8 +1444,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1343,13 +1493,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -1366,8 +1524,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.0.1.0"
@@ -1376,9 +1532,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -1387,8 +1543,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -1397,8 +1559,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1446,13 +1608,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -1469,8 +1639,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.1.0.0"
@@ -1479,9 +1647,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -1490,8 +1658,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -1500,8 +1674,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1549,13 +1723,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -1572,8 +1754,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.1.1.0"
@@ -1582,9 +1762,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -1593,8 +1773,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -1603,8 +1789,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1652,13 +1838,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -1675,8 +1869,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.2.0.0"
@@ -1685,9 +1877,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -1696,8 +1888,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -1706,8 +1904,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1755,13 +1953,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -1778,8 +1984,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.2.1.0"
@@ -1788,9 +1992,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -1799,8 +2003,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -1809,8 +2019,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1858,13 +2068,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -1881,8 +2099,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.3.0.0"
@@ -1891,9 +2107,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -1902,8 +2118,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -1912,8 +2134,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1961,13 +2183,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -1984,8 +2214,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.3.1.0"
@@ -1994,9 +2222,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -2005,8 +2233,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -2015,8 +2249,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2064,13 +2298,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -2087,8 +2329,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.4.0.0"
@@ -2097,9 +2337,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -2108,8 +2348,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -2118,8 +2364,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2167,13 +2413,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -2190,8 +2444,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.4.1.0"
@@ -2200,9 +2452,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -2211,8 +2463,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -2221,8 +2479,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2270,13 +2528,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -2293,8 +2559,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.5.0.0"
@@ -2303,9 +2567,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -2314,8 +2578,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -2324,8 +2594,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2373,13 +2643,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -2396,8 +2674,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="1.5.1.0"
@@ -2406,9 +2682,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -2417,8 +2693,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -2427,8 +2709,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2476,13 +2758,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -2499,8 +2789,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.0.0.0"
@@ -2509,9 +2797,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -2520,8 +2808,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -2530,8 +2824,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2579,13 +2873,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -2602,8 +2904,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.0.1.0"
@@ -2612,9 +2912,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -2623,8 +2923,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -2633,8 +2939,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2682,13 +2988,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -2705,8 +3019,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.1.0.0"
@@ -2715,9 +3027,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -2726,8 +3038,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -2736,8 +3054,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2785,13 +3103,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -2808,8 +3134,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.1.1.0"
@@ -2818,9 +3142,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -2829,8 +3153,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -2839,8 +3169,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2888,13 +3218,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -2911,8 +3249,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.2.0.0"
@@ -2921,9 +3257,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -2932,8 +3268,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -2942,8 +3284,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2991,13 +3333,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -3014,8 +3364,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.2.1.0"
@@ -3024,9 +3372,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -3035,8 +3383,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -3045,8 +3399,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -3094,13 +3448,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -3117,8 +3479,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.3.0.0"
@@ -3127,9 +3487,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -3138,8 +3498,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -3148,8 +3514,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -3197,13 +3563,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -3220,8 +3594,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.3.1.0"
@@ -3230,9 +3602,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -3241,8 +3613,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -3251,8 +3629,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -3300,13 +3678,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -3323,8 +3709,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.4.0.0"
@@ -3333,9 +3717,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -3344,8 +3728,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -3354,8 +3744,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -3403,13 +3793,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -3426,8 +3824,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.4.1.0"
@@ -3436,9 +3832,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -3447,8 +3843,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -3457,8 +3859,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -3506,13 +3908,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -3529,8 +3939,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.5.0.0"
@@ -3539,9 +3947,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -3550,8 +3958,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -3560,8 +3974,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -3609,13 +4023,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -3632,8 +4054,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="2.5.1.0"
@@ -3642,9 +4062,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -3653,8 +4073,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -3663,8 +4089,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -3712,13 +4138,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -3735,8 +4169,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.0.0.0"
@@ -3745,9 +4177,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -3756,8 +4188,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -3766,8 +4204,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -3815,13 +4253,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -3838,8 +4284,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.0.1.0"
@@ -3848,9 +4292,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -3859,8 +4303,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -3869,8 +4319,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -3918,13 +4368,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -3941,8 +4399,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.1.0.0"
@@ -3951,9 +4407,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -3962,8 +4418,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -3972,8 +4434,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -4021,13 +4483,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -4044,8 +4514,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.1.1.0"
@@ -4054,9 +4522,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -4065,8 +4533,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -4075,8 +4549,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -4124,13 +4598,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -4147,8 +4629,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.2.0.0"
@@ -4157,9 +4637,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -4168,8 +4648,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -4178,8 +4664,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -4227,13 +4713,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -4250,8 +4744,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.2.1.0"
@@ -4260,9 +4752,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -4271,8 +4763,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -4281,8 +4779,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -4330,13 +4828,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -4353,8 +4859,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.3.0.0"
@@ -4363,9 +4867,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -4374,8 +4878,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -4384,8 +4894,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -4433,13 +4943,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -4456,8 +4974,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.3.1.0"
@@ -4466,9 +4982,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -4477,8 +4993,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -4487,8 +5009,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -4536,13 +5058,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -4559,8 +5089,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.4.0.0"
@@ -4569,9 +5097,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -4580,8 +5108,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -4590,8 +5124,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -4639,13 +5173,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -4662,8 +5204,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.4.1.0"
@@ -4672,9 +5212,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -4683,8 +5223,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -4693,8 +5239,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -4742,13 +5288,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -4765,8 +5319,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.5.0.0"
@@ -4775,9 +5327,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -4786,8 +5338,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -4796,8 +5354,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -4845,13 +5403,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -4868,8 +5434,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="3.5.1.0"
@@ -4878,9 +5442,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -4889,8 +5453,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -4899,8 +5469,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -4948,13 +5518,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -4971,8 +5549,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.0.0.0"
@@ -4981,9 +5557,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -4992,8 +5568,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -5002,8 +5584,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -5051,13 +5633,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -5074,8 +5664,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.0.1.0"
@@ -5084,9 +5672,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -5095,8 +5683,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -5105,8 +5699,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -5154,13 +5748,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -5177,8 +5779,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.1.0.0"
@@ -5187,9 +5787,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -5198,8 +5798,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -5208,8 +5814,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -5257,13 +5863,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -5280,8 +5894,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.1.1.0"
@@ -5290,9 +5902,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -5301,8 +5913,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -5311,8 +5929,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -5360,13 +5978,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -5383,8 +6009,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.2.0.0"
@@ -5393,9 +6017,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -5404,8 +6028,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -5414,8 +6044,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -5463,13 +6093,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -5486,8 +6124,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.2.1.0"
@@ -5496,9 +6132,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -5507,8 +6143,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -5517,8 +6159,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -5566,13 +6208,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -5589,8 +6239,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.3.0.0"
@@ -5599,9 +6247,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -5610,8 +6258,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -5620,8 +6274,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -5669,13 +6323,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -5692,8 +6354,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.3.1.0"
@@ -5702,9 +6362,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -5713,8 +6373,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -5723,8 +6389,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -5772,13 +6438,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -5795,8 +6469,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.4.0.0"
@@ -5805,9 +6477,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -5816,8 +6488,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -5826,8 +6504,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -5875,13 +6553,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -5898,8 +6584,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.4.1.0"
@@ -5908,9 +6592,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -5919,8 +6603,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -5929,8 +6619,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -5978,13 +6668,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -6001,8 +6699,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.5.0.0"
@@ -6011,9 +6707,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -6022,8 +6718,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -6032,8 +6734,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -6081,13 +6783,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -6104,8 +6814,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="4.5.1.0"
@@ -6114,9 +6822,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -6125,8 +6833,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -6135,8 +6849,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -6184,13 +6898,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -6207,8 +6929,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.0.0.0"
@@ -6217,9 +6937,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -6228,8 +6948,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -6238,8 +6964,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -6287,13 +7013,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -6310,8 +7044,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.0.1.0"
@@ -6320,9 +7052,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -6331,8 +7063,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -6341,8 +7079,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -6390,13 +7128,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Than">
@@ -6413,8 +7159,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.1.0.0"
@@ -6423,9 +7167,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -6434,8 +7178,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -6444,8 +7194,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -6493,13 +7243,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -6516,8 +7274,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.1.1.0"
@@ -6526,9 +7282,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -6537,8 +7293,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -6547,8 +7309,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -6596,13 +7358,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Less_Equal">
@@ -6619,8 +7389,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.2.0.0"
@@ -6629,9 +7397,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -6640,8 +7408,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -6650,8 +7424,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -6699,13 +7473,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -6722,8 +7504,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.2.1.0"
@@ -6732,9 +7512,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -6743,8 +7523,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -6753,8 +7539,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -6802,13 +7588,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Than">
@@ -6825,8 +7619,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.3.0.0"
@@ -6835,9 +7627,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -6846,8 +7638,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -6856,8 +7654,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -6905,13 +7703,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -6928,8 +7734,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.3.1.0"
@@ -6938,9 +7742,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -6949,8 +7753,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -6959,8 +7769,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -7008,13 +7818,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Greater_Equal">
@@ -7031,8 +7849,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.4.0.0"
@@ -7041,9 +7857,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -7052,8 +7868,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -7062,8 +7884,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -7111,13 +7933,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -7134,8 +7964,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.4.1.0"
@@ -7144,9 +7972,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -7155,8 +7983,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -7165,8 +7999,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -7214,13 +8048,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Equal">
@@ -7237,8 +8079,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.5.0.0"
@@ -7247,9 +8087,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
+		<node type="Logical_And">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Logical_And">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -7258,8 +8098,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_And">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -7268,8 +8114,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -7317,13 +8163,21 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -7340,8 +8194,6 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
 
 <test
 	id="5.5.1.0"
@@ -7350,9 +8202,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Comparison_Greater_Equal">
-			<node type="Logical_Or">
-				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+		<node type="Logical_Or">
+			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -7361,8 +8213,14 @@
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 					</node>
 				</node>
-			</node>
-			<node type="Logical_Or">
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					</node>
+				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="c">
 						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -7371,8 +8229,8 @@
 						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 			</node>
+			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -7420,13 +8278,21 @@
 	<tree>
 		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Comparison_Greater_Equal">
+			<node type="Logical_And">
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
 					<node type="Subscripted_Variable" m_name="a">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
 					<node type="Subscripted_Variable" m_name="b">
 						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+				</node>
+				<node type="Comparison_Greater_Equal">
+					<node type="Subscripted_Variable" m_name="b">
+						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" m_name="c">
+						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comparison_Not_Equal">
@@ -7443,5 +8309,3 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->

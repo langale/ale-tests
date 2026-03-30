@@ -29,9 +29,8 @@
 
 -->
 
-
 <test
-	id="0.0.0"
+	id="0.0.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} + ... + b_{2} < c_{3} + ... + d_{4} and 88"
 	result="MatchedRule"
@@ -63,7 +62,7 @@
 </test>
 
 <test
-	id="0.0.0"
+	id="0.0.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} + ... + b_{2} < c_{3} + ... + d_{4}) and 88"
 	result="MatchedRule"
@@ -95,7 +94,7 @@
 </test>
 
 <test
-	id="0.0.0"
+	id="0.0.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} + ... + b_{2}) < (c_{3} + ... + d_{4} and 88)"
 	result="MatchedRule"
@@ -128,17 +127,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.0.1"
+	id="0.0.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} + ... + b_{2} < c_{3} + ... + d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -164,13 +160,13 @@
 </test>
 
 <test
-	id="0.0.1"
+	id="0.0.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} + ... + b_{2} < c_{3} + ... + d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -196,7 +192,7 @@
 </test>
 
 <test
-	id="0.0.1"
+	id="0.0.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} + ... + b_{2}) < (c_{3} + ... + d_{4} or 88)"
 	result="MatchedRule"
@@ -229,11 +225,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.1.0"
+	id="0.1.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} + ... + b_{2} < c_{3} - ... - d_{4} and 88"
 	result="MatchedRule"
@@ -265,7 +258,7 @@
 </test>
 
 <test
-	id="0.1.0"
+	id="0.1.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} + ... + b_{2} < c_{3} - ... - d_{4}) and 88"
 	result="MatchedRule"
@@ -297,7 +290,7 @@
 </test>
 
 <test
-	id="0.1.0"
+	id="0.1.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} + ... + b_{2}) < (c_{3} - ... - d_{4} and 88)"
 	result="MatchedRule"
@@ -330,17 +323,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.1.1"
+	id="0.1.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} + ... + b_{2} < c_{3} - ... - d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -366,13 +356,13 @@
 </test>
 
 <test
-	id="0.1.1"
+	id="0.1.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} + ... + b_{2} < c_{3} - ... - d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -398,7 +388,7 @@
 </test>
 
 <test
-	id="0.1.1"
+	id="0.1.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} + ... + b_{2}) < (c_{3} - ... - d_{4} or 88)"
 	result="MatchedRule"
@@ -431,11 +421,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.2.0"
+	id="0.2.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} + ... + b_{2} < c_{3} * ... * d_{4} and 88"
 	result="MatchedRule"
@@ -467,7 +454,7 @@
 </test>
 
 <test
-	id="0.2.0"
+	id="0.2.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} + ... + b_{2} < c_{3} * ... * d_{4}) and 88"
 	result="MatchedRule"
@@ -499,7 +486,7 @@
 </test>
 
 <test
-	id="0.2.0"
+	id="0.2.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} + ... + b_{2}) < (c_{3} * ... * d_{4} and 88)"
 	result="MatchedRule"
@@ -532,17 +519,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.2.1"
+	id="0.2.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} + ... + b_{2} < c_{3} * ... * d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -568,13 +552,13 @@
 </test>
 
 <test
-	id="0.2.1"
+	id="0.2.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} + ... + b_{2} < c_{3} * ... * d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -600,7 +584,7 @@
 </test>
 
 <test
-	id="0.2.1"
+	id="0.2.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} + ... + b_{2}) < (c_{3} * ... * d_{4} or 88)"
 	result="MatchedRule"
@@ -633,11 +617,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.3.0"
+	id="0.3.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} + ... + b_{2} < c_{3} / ... / d_{4} and 88"
 	result="MatchedRule"
@@ -669,7 +650,7 @@
 </test>
 
 <test
-	id="0.3.0"
+	id="0.3.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} + ... + b_{2} < c_{3} / ... / d_{4}) and 88"
 	result="MatchedRule"
@@ -701,7 +682,7 @@
 </test>
 
 <test
-	id="0.3.0"
+	id="0.3.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} + ... + b_{2}) < (c_{3} / ... / d_{4} and 88)"
 	result="MatchedRule"
@@ -734,17 +715,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.3.1"
+	id="0.3.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} + ... + b_{2} < c_{3} / ... / d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -770,13 +748,13 @@
 </test>
 
 <test
-	id="0.3.1"
+	id="0.3.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} + ... + b_{2} < c_{3} / ... / d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -802,7 +780,7 @@
 </test>
 
 <test
-	id="0.3.1"
+	id="0.3.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} + ... + b_{2}) < (c_{3} / ... / d_{4} or 88)"
 	result="MatchedRule"
@@ -835,11 +813,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.4.0"
+	id="0.4.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} + ... + b_{2} < c_{3} ^ ... ^ d_{4} and 88"
 	result="MatchedRule"
@@ -871,7 +846,7 @@
 </test>
 
 <test
-	id="0.4.0"
+	id="0.4.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} + ... + b_{2} < c_{3} ^ ... ^ d_{4}) and 88"
 	result="MatchedRule"
@@ -903,7 +878,7 @@
 </test>
 
 <test
-	id="0.4.0"
+	id="0.4.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} + ... + b_{2}) < (c_{3} ^ ... ^ d_{4} and 88)"
 	result="MatchedRule"
@@ -936,17 +911,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.4.1"
+	id="0.4.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} + ... + b_{2} < c_{3} ^ ... ^ d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -972,13 +944,13 @@
 </test>
 
 <test
-	id="0.4.1"
+	id="0.4.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} + ... + b_{2} < c_{3} ^ ... ^ d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -1004,7 +976,7 @@
 </test>
 
 <test
-	id="0.4.1"
+	id="0.4.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} + ... + b_{2}) < (c_{3} ^ ... ^ d_{4} or 88)"
 	result="MatchedRule"
@@ -1037,11 +1009,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.5.0"
+	id="0.5.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} + ... + b_{2} < c_{3} % ... % d_{4} and 88"
 	result="MatchedRule"
@@ -1073,7 +1042,7 @@
 </test>
 
 <test
-	id="0.5.0"
+	id="0.5.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} + ... + b_{2} < c_{3} % ... % d_{4}) and 88"
 	result="MatchedRule"
@@ -1105,7 +1074,7 @@
 </test>
 
 <test
-	id="0.5.0"
+	id="0.5.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} + ... + b_{2}) < (c_{3} % ... % d_{4} and 88)"
 	result="MatchedRule"
@@ -1138,17 +1107,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="0.5.1"
+	id="0.5.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} + ... + b_{2} < c_{3} % ... % d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -1174,13 +1140,13 @@
 </test>
 
 <test
-	id="0.5.1"
+	id="0.5.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} + ... + b_{2} < c_{3} % ... % d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Addition">
@@ -1206,7 +1172,7 @@
 </test>
 
 <test
-	id="0.5.1"
+	id="0.5.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} + ... + b_{2}) < (c_{3} % ... % d_{4} or 88)"
 	result="MatchedRule"
@@ -1239,11 +1205,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.0.0"
+	id="1.0.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} - ... - b_{2} < c_{3} + ... + d_{4} and 88"
 	result="MatchedRule"
@@ -1275,7 +1238,7 @@
 </test>
 
 <test
-	id="1.0.0"
+	id="1.0.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} - ... - b_{2} < c_{3} + ... + d_{4}) and 88"
 	result="MatchedRule"
@@ -1307,7 +1270,7 @@
 </test>
 
 <test
-	id="1.0.0"
+	id="1.0.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} - ... - b_{2}) < (c_{3} + ... + d_{4} and 88)"
 	result="MatchedRule"
@@ -1340,17 +1303,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.0.1"
+	id="1.0.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} - ... - b_{2} < c_{3} + ... + d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -1376,13 +1336,13 @@
 </test>
 
 <test
-	id="1.0.1"
+	id="1.0.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} - ... - b_{2} < c_{3} + ... + d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -1408,7 +1368,7 @@
 </test>
 
 <test
-	id="1.0.1"
+	id="1.0.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} - ... - b_{2}) < (c_{3} + ... + d_{4} or 88)"
 	result="MatchedRule"
@@ -1441,11 +1401,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.1.0"
+	id="1.1.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} - ... - b_{2} < c_{3} - ... - d_{4} and 88"
 	result="MatchedRule"
@@ -1477,7 +1434,7 @@
 </test>
 
 <test
-	id="1.1.0"
+	id="1.1.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} - ... - b_{2} < c_{3} - ... - d_{4}) and 88"
 	result="MatchedRule"
@@ -1509,7 +1466,7 @@
 </test>
 
 <test
-	id="1.1.0"
+	id="1.1.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} - ... - b_{2}) < (c_{3} - ... - d_{4} and 88)"
 	result="MatchedRule"
@@ -1542,17 +1499,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.1.1"
+	id="1.1.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} - ... - b_{2} < c_{3} - ... - d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -1578,13 +1532,13 @@
 </test>
 
 <test
-	id="1.1.1"
+	id="1.1.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} - ... - b_{2} < c_{3} - ... - d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -1610,7 +1564,7 @@
 </test>
 
 <test
-	id="1.1.1"
+	id="1.1.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} - ... - b_{2}) < (c_{3} - ... - d_{4} or 88)"
 	result="MatchedRule"
@@ -1643,11 +1597,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.2.0"
+	id="1.2.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} - ... - b_{2} < c_{3} * ... * d_{4} and 88"
 	result="MatchedRule"
@@ -1679,7 +1630,7 @@
 </test>
 
 <test
-	id="1.2.0"
+	id="1.2.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} - ... - b_{2} < c_{3} * ... * d_{4}) and 88"
 	result="MatchedRule"
@@ -1711,7 +1662,7 @@
 </test>
 
 <test
-	id="1.2.0"
+	id="1.2.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} - ... - b_{2}) < (c_{3} * ... * d_{4} and 88)"
 	result="MatchedRule"
@@ -1744,17 +1695,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.2.1"
+	id="1.2.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} - ... - b_{2} < c_{3} * ... * d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -1780,13 +1728,13 @@
 </test>
 
 <test
-	id="1.2.1"
+	id="1.2.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} - ... - b_{2} < c_{3} * ... * d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -1812,7 +1760,7 @@
 </test>
 
 <test
-	id="1.2.1"
+	id="1.2.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} - ... - b_{2}) < (c_{3} * ... * d_{4} or 88)"
 	result="MatchedRule"
@@ -1845,11 +1793,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.3.0"
+	id="1.3.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} - ... - b_{2} < c_{3} / ... / d_{4} and 88"
 	result="MatchedRule"
@@ -1881,7 +1826,7 @@
 </test>
 
 <test
-	id="1.3.0"
+	id="1.3.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} - ... - b_{2} < c_{3} / ... / d_{4}) and 88"
 	result="MatchedRule"
@@ -1913,7 +1858,7 @@
 </test>
 
 <test
-	id="1.3.0"
+	id="1.3.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} - ... - b_{2}) < (c_{3} / ... / d_{4} and 88)"
 	result="MatchedRule"
@@ -1946,17 +1891,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.3.1"
+	id="1.3.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} - ... - b_{2} < c_{3} / ... / d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -1982,13 +1924,13 @@
 </test>
 
 <test
-	id="1.3.1"
+	id="1.3.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} - ... - b_{2} < c_{3} / ... / d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -2014,7 +1956,7 @@
 </test>
 
 <test
-	id="1.3.1"
+	id="1.3.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} - ... - b_{2}) < (c_{3} / ... / d_{4} or 88)"
 	result="MatchedRule"
@@ -2047,11 +1989,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.4.0"
+	id="1.4.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} - ... - b_{2} < c_{3} ^ ... ^ d_{4} and 88"
 	result="MatchedRule"
@@ -2083,7 +2022,7 @@
 </test>
 
 <test
-	id="1.4.0"
+	id="1.4.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} - ... - b_{2} < c_{3} ^ ... ^ d_{4}) and 88"
 	result="MatchedRule"
@@ -2115,7 +2054,7 @@
 </test>
 
 <test
-	id="1.4.0"
+	id="1.4.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} - ... - b_{2}) < (c_{3} ^ ... ^ d_{4} and 88)"
 	result="MatchedRule"
@@ -2148,17 +2087,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.4.1"
+	id="1.4.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} - ... - b_{2} < c_{3} ^ ... ^ d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -2184,13 +2120,13 @@
 </test>
 
 <test
-	id="1.4.1"
+	id="1.4.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} - ... - b_{2} < c_{3} ^ ... ^ d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -2216,7 +2152,7 @@
 </test>
 
 <test
-	id="1.4.1"
+	id="1.4.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} - ... - b_{2}) < (c_{3} ^ ... ^ d_{4} or 88)"
 	result="MatchedRule"
@@ -2249,11 +2185,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.5.0"
+	id="1.5.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} - ... - b_{2} < c_{3} % ... % d_{4} and 88"
 	result="MatchedRule"
@@ -2285,7 +2218,7 @@
 </test>
 
 <test
-	id="1.5.0"
+	id="1.5.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} - ... - b_{2} < c_{3} % ... % d_{4}) and 88"
 	result="MatchedRule"
@@ -2317,7 +2250,7 @@
 </test>
 
 <test
-	id="1.5.0"
+	id="1.5.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} - ... - b_{2}) < (c_{3} % ... % d_{4} and 88)"
 	result="MatchedRule"
@@ -2350,17 +2283,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="1.5.1"
+	id="1.5.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} - ... - b_{2} < c_{3} % ... % d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -2386,13 +2316,13 @@
 </test>
 
 <test
-	id="1.5.1"
+	id="1.5.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} - ... - b_{2} < c_{3} % ... % d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Subtraction">
@@ -2418,7 +2348,7 @@
 </test>
 
 <test
-	id="1.5.1"
+	id="1.5.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} - ... - b_{2}) < (c_{3} % ... % d_{4} or 88)"
 	result="MatchedRule"
@@ -2451,11 +2381,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.0.0"
+	id="2.0.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} * ... * b_{2} < c_{3} + ... + d_{4} and 88"
 	result="MatchedRule"
@@ -2487,7 +2414,7 @@
 </test>
 
 <test
-	id="2.0.0"
+	id="2.0.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} * ... * b_{2} < c_{3} + ... + d_{4}) and 88"
 	result="MatchedRule"
@@ -2519,7 +2446,7 @@
 </test>
 
 <test
-	id="2.0.0"
+	id="2.0.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} * ... * b_{2}) < (c_{3} + ... + d_{4} and 88)"
 	result="MatchedRule"
@@ -2552,17 +2479,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.0.1"
+	id="2.0.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} * ... * b_{2} < c_{3} + ... + d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -2588,13 +2512,13 @@
 </test>
 
 <test
-	id="2.0.1"
+	id="2.0.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} * ... * b_{2} < c_{3} + ... + d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -2620,7 +2544,7 @@
 </test>
 
 <test
-	id="2.0.1"
+	id="2.0.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} * ... * b_{2}) < (c_{3} + ... + d_{4} or 88)"
 	result="MatchedRule"
@@ -2653,11 +2577,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.1.0"
+	id="2.1.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} * ... * b_{2} < c_{3} - ... - d_{4} and 88"
 	result="MatchedRule"
@@ -2689,7 +2610,7 @@
 </test>
 
 <test
-	id="2.1.0"
+	id="2.1.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} * ... * b_{2} < c_{3} - ... - d_{4}) and 88"
 	result="MatchedRule"
@@ -2721,7 +2642,7 @@
 </test>
 
 <test
-	id="2.1.0"
+	id="2.1.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} * ... * b_{2}) < (c_{3} - ... - d_{4} and 88)"
 	result="MatchedRule"
@@ -2754,17 +2675,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.1.1"
+	id="2.1.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} * ... * b_{2} < c_{3} - ... - d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -2790,13 +2708,13 @@
 </test>
 
 <test
-	id="2.1.1"
+	id="2.1.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} * ... * b_{2} < c_{3} - ... - d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -2822,7 +2740,7 @@
 </test>
 
 <test
-	id="2.1.1"
+	id="2.1.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} * ... * b_{2}) < (c_{3} - ... - d_{4} or 88)"
 	result="MatchedRule"
@@ -2855,11 +2773,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.2.0"
+	id="2.2.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} * ... * b_{2} < c_{3} * ... * d_{4} and 88"
 	result="MatchedRule"
@@ -2891,7 +2806,7 @@
 </test>
 
 <test
-	id="2.2.0"
+	id="2.2.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} * ... * b_{2} < c_{3} * ... * d_{4}) and 88"
 	result="MatchedRule"
@@ -2923,7 +2838,7 @@
 </test>
 
 <test
-	id="2.2.0"
+	id="2.2.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} * ... * b_{2}) < (c_{3} * ... * d_{4} and 88)"
 	result="MatchedRule"
@@ -2956,17 +2871,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.2.1"
+	id="2.2.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} * ... * b_{2} < c_{3} * ... * d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -2992,13 +2904,13 @@
 </test>
 
 <test
-	id="2.2.1"
+	id="2.2.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} * ... * b_{2} < c_{3} * ... * d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -3024,7 +2936,7 @@
 </test>
 
 <test
-	id="2.2.1"
+	id="2.2.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} * ... * b_{2}) < (c_{3} * ... * d_{4} or 88)"
 	result="MatchedRule"
@@ -3057,11 +2969,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.3.0"
+	id="2.3.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} * ... * b_{2} < c_{3} / ... / d_{4} and 88"
 	result="MatchedRule"
@@ -3093,7 +3002,7 @@
 </test>
 
 <test
-	id="2.3.0"
+	id="2.3.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} * ... * b_{2} < c_{3} / ... / d_{4}) and 88"
 	result="MatchedRule"
@@ -3125,7 +3034,7 @@
 </test>
 
 <test
-	id="2.3.0"
+	id="2.3.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} * ... * b_{2}) < (c_{3} / ... / d_{4} and 88)"
 	result="MatchedRule"
@@ -3158,17 +3067,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.3.1"
+	id="2.3.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} * ... * b_{2} < c_{3} / ... / d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -3194,13 +3100,13 @@
 </test>
 
 <test
-	id="2.3.1"
+	id="2.3.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} * ... * b_{2} < c_{3} / ... / d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -3226,7 +3132,7 @@
 </test>
 
 <test
-	id="2.3.1"
+	id="2.3.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} * ... * b_{2}) < (c_{3} / ... / d_{4} or 88)"
 	result="MatchedRule"
@@ -3259,11 +3165,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.4.0"
+	id="2.4.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} * ... * b_{2} < c_{3} ^ ... ^ d_{4} and 88"
 	result="MatchedRule"
@@ -3295,7 +3198,7 @@
 </test>
 
 <test
-	id="2.4.0"
+	id="2.4.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} * ... * b_{2} < c_{3} ^ ... ^ d_{4}) and 88"
 	result="MatchedRule"
@@ -3327,7 +3230,7 @@
 </test>
 
 <test
-	id="2.4.0"
+	id="2.4.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} * ... * b_{2}) < (c_{3} ^ ... ^ d_{4} and 88)"
 	result="MatchedRule"
@@ -3360,17 +3263,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.4.1"
+	id="2.4.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} * ... * b_{2} < c_{3} ^ ... ^ d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -3396,13 +3296,13 @@
 </test>
 
 <test
-	id="2.4.1"
+	id="2.4.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} * ... * b_{2} < c_{3} ^ ... ^ d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -3428,7 +3328,7 @@
 </test>
 
 <test
-	id="2.4.1"
+	id="2.4.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} * ... * b_{2}) < (c_{3} ^ ... ^ d_{4} or 88)"
 	result="MatchedRule"
@@ -3461,11 +3361,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.5.0"
+	id="2.5.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} * ... * b_{2} < c_{3} % ... % d_{4} and 88"
 	result="MatchedRule"
@@ -3497,7 +3394,7 @@
 </test>
 
 <test
-	id="2.5.0"
+	id="2.5.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} * ... * b_{2} < c_{3} % ... % d_{4}) and 88"
 	result="MatchedRule"
@@ -3529,7 +3426,7 @@
 </test>
 
 <test
-	id="2.5.0"
+	id="2.5.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} * ... * b_{2}) < (c_{3} % ... % d_{4} and 88)"
 	result="MatchedRule"
@@ -3562,17 +3459,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="2.5.1"
+	id="2.5.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} * ... * b_{2} < c_{3} % ... % d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -3598,13 +3492,13 @@
 </test>
 
 <test
-	id="2.5.1"
+	id="2.5.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} * ... * b_{2} < c_{3} % ... % d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Multiplication">
@@ -3630,7 +3524,7 @@
 </test>
 
 <test
-	id="2.5.1"
+	id="2.5.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} * ... * b_{2}) < (c_{3} % ... % d_{4} or 88)"
 	result="MatchedRule"
@@ -3663,11 +3557,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.0.0"
+	id="3.0.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} / ... / b_{2} < c_{3} + ... + d_{4} and 88"
 	result="MatchedRule"
@@ -3699,7 +3590,7 @@
 </test>
 
 <test
-	id="3.0.0"
+	id="3.0.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} / ... / b_{2} < c_{3} + ... + d_{4}) and 88"
 	result="MatchedRule"
@@ -3731,7 +3622,7 @@
 </test>
 
 <test
-	id="3.0.0"
+	id="3.0.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} / ... / b_{2}) < (c_{3} + ... + d_{4} and 88)"
 	result="MatchedRule"
@@ -3764,17 +3655,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.0.1"
+	id="3.0.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} / ... / b_{2} < c_{3} + ... + d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -3800,13 +3688,13 @@
 </test>
 
 <test
-	id="3.0.1"
+	id="3.0.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} / ... / b_{2} < c_{3} + ... + d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -3832,7 +3720,7 @@
 </test>
 
 <test
-	id="3.0.1"
+	id="3.0.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} / ... / b_{2}) < (c_{3} + ... + d_{4} or 88)"
 	result="MatchedRule"
@@ -3865,11 +3753,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.1.0"
+	id="3.1.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} / ... / b_{2} < c_{3} - ... - d_{4} and 88"
 	result="MatchedRule"
@@ -3901,7 +3786,7 @@
 </test>
 
 <test
-	id="3.1.0"
+	id="3.1.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} / ... / b_{2} < c_{3} - ... - d_{4}) and 88"
 	result="MatchedRule"
@@ -3933,7 +3818,7 @@
 </test>
 
 <test
-	id="3.1.0"
+	id="3.1.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} / ... / b_{2}) < (c_{3} - ... - d_{4} and 88)"
 	result="MatchedRule"
@@ -3966,17 +3851,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.1.1"
+	id="3.1.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} / ... / b_{2} < c_{3} - ... - d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -4002,13 +3884,13 @@
 </test>
 
 <test
-	id="3.1.1"
+	id="3.1.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} / ... / b_{2} < c_{3} - ... - d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -4034,7 +3916,7 @@
 </test>
 
 <test
-	id="3.1.1"
+	id="3.1.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} / ... / b_{2}) < (c_{3} - ... - d_{4} or 88)"
 	result="MatchedRule"
@@ -4067,11 +3949,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.2.0"
+	id="3.2.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} / ... / b_{2} < c_{3} * ... * d_{4} and 88"
 	result="MatchedRule"
@@ -4103,7 +3982,7 @@
 </test>
 
 <test
-	id="3.2.0"
+	id="3.2.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} / ... / b_{2} < c_{3} * ... * d_{4}) and 88"
 	result="MatchedRule"
@@ -4135,7 +4014,7 @@
 </test>
 
 <test
-	id="3.2.0"
+	id="3.2.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} / ... / b_{2}) < (c_{3} * ... * d_{4} and 88)"
 	result="MatchedRule"
@@ -4168,17 +4047,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.2.1"
+	id="3.2.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} / ... / b_{2} < c_{3} * ... * d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -4204,13 +4080,13 @@
 </test>
 
 <test
-	id="3.2.1"
+	id="3.2.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} / ... / b_{2} < c_{3} * ... * d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -4236,7 +4112,7 @@
 </test>
 
 <test
-	id="3.2.1"
+	id="3.2.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} / ... / b_{2}) < (c_{3} * ... * d_{4} or 88)"
 	result="MatchedRule"
@@ -4269,11 +4145,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.3.0"
+	id="3.3.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} / ... / b_{2} < c_{3} / ... / d_{4} and 88"
 	result="MatchedRule"
@@ -4305,7 +4178,7 @@
 </test>
 
 <test
-	id="3.3.0"
+	id="3.3.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} / ... / b_{2} < c_{3} / ... / d_{4}) and 88"
 	result="MatchedRule"
@@ -4337,7 +4210,7 @@
 </test>
 
 <test
-	id="3.3.0"
+	id="3.3.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} / ... / b_{2}) < (c_{3} / ... / d_{4} and 88)"
 	result="MatchedRule"
@@ -4370,17 +4243,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.3.1"
+	id="3.3.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} / ... / b_{2} < c_{3} / ... / d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -4406,13 +4276,13 @@
 </test>
 
 <test
-	id="3.3.1"
+	id="3.3.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} / ... / b_{2} < c_{3} / ... / d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -4438,7 +4308,7 @@
 </test>
 
 <test
-	id="3.3.1"
+	id="3.3.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} / ... / b_{2}) < (c_{3} / ... / d_{4} or 88)"
 	result="MatchedRule"
@@ -4471,11 +4341,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.4.0"
+	id="3.4.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} / ... / b_{2} < c_{3} ^ ... ^ d_{4} and 88"
 	result="MatchedRule"
@@ -4507,7 +4374,7 @@
 </test>
 
 <test
-	id="3.4.0"
+	id="3.4.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} / ... / b_{2} < c_{3} ^ ... ^ d_{4}) and 88"
 	result="MatchedRule"
@@ -4539,7 +4406,7 @@
 </test>
 
 <test
-	id="3.4.0"
+	id="3.4.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} / ... / b_{2}) < (c_{3} ^ ... ^ d_{4} and 88)"
 	result="MatchedRule"
@@ -4572,17 +4439,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.4.1"
+	id="3.4.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} / ... / b_{2} < c_{3} ^ ... ^ d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -4608,13 +4472,13 @@
 </test>
 
 <test
-	id="3.4.1"
+	id="3.4.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} / ... / b_{2} < c_{3} ^ ... ^ d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -4640,7 +4504,7 @@
 </test>
 
 <test
-	id="3.4.1"
+	id="3.4.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} / ... / b_{2}) < (c_{3} ^ ... ^ d_{4} or 88)"
 	result="MatchedRule"
@@ -4673,11 +4537,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.5.0"
+	id="3.5.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} / ... / b_{2} < c_{3} % ... % d_{4} and 88"
 	result="MatchedRule"
@@ -4709,7 +4570,7 @@
 </test>
 
 <test
-	id="3.5.0"
+	id="3.5.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} / ... / b_{2} < c_{3} % ... % d_{4}) and 88"
 	result="MatchedRule"
@@ -4741,7 +4602,7 @@
 </test>
 
 <test
-	id="3.5.0"
+	id="3.5.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} / ... / b_{2}) < (c_{3} % ... % d_{4} and 88)"
 	result="MatchedRule"
@@ -4774,17 +4635,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="3.5.1"
+	id="3.5.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} / ... / b_{2} < c_{3} % ... % d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -4810,13 +4668,13 @@
 </test>
 
 <test
-	id="3.5.1"
+	id="3.5.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} / ... / b_{2} < c_{3} % ... % d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Division">
@@ -4842,7 +4700,7 @@
 </test>
 
 <test
-	id="3.5.1"
+	id="3.5.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} / ... / b_{2}) < (c_{3} % ... % d_{4} or 88)"
 	result="MatchedRule"
@@ -4875,11 +4733,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.0.0"
+	id="4.0.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} ^ ... ^ b_{2} < c_{3} + ... + d_{4} and 88"
 	result="MatchedRule"
@@ -4911,7 +4766,7 @@
 </test>
 
 <test
-	id="4.0.0"
+	id="4.0.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} ^ ... ^ b_{2} < c_{3} + ... + d_{4}) and 88"
 	result="MatchedRule"
@@ -4943,7 +4798,7 @@
 </test>
 
 <test
-	id="4.0.0"
+	id="4.0.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} ^ ... ^ b_{2}) < (c_{3} + ... + d_{4} and 88)"
 	result="MatchedRule"
@@ -4976,17 +4831,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.0.1"
+	id="4.0.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} ^ ... ^ b_{2} < c_{3} + ... + d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -5012,13 +4864,13 @@
 </test>
 
 <test
-	id="4.0.1"
+	id="4.0.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} ^ ... ^ b_{2} < c_{3} + ... + d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -5044,7 +4896,7 @@
 </test>
 
 <test
-	id="4.0.1"
+	id="4.0.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} ^ ... ^ b_{2}) < (c_{3} + ... + d_{4} or 88)"
 	result="MatchedRule"
@@ -5077,11 +4929,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.1.0"
+	id="4.1.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} ^ ... ^ b_{2} < c_{3} - ... - d_{4} and 88"
 	result="MatchedRule"
@@ -5113,7 +4962,7 @@
 </test>
 
 <test
-	id="4.1.0"
+	id="4.1.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} ^ ... ^ b_{2} < c_{3} - ... - d_{4}) and 88"
 	result="MatchedRule"
@@ -5145,7 +4994,7 @@
 </test>
 
 <test
-	id="4.1.0"
+	id="4.1.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} ^ ... ^ b_{2}) < (c_{3} - ... - d_{4} and 88)"
 	result="MatchedRule"
@@ -5178,17 +5027,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.1.1"
+	id="4.1.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} ^ ... ^ b_{2} < c_{3} - ... - d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -5214,13 +5060,13 @@
 </test>
 
 <test
-	id="4.1.1"
+	id="4.1.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} ^ ... ^ b_{2} < c_{3} - ... - d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -5246,7 +5092,7 @@
 </test>
 
 <test
-	id="4.1.1"
+	id="4.1.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} ^ ... ^ b_{2}) < (c_{3} - ... - d_{4} or 88)"
 	result="MatchedRule"
@@ -5279,11 +5125,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.2.0"
+	id="4.2.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} ^ ... ^ b_{2} < c_{3} * ... * d_{4} and 88"
 	result="MatchedRule"
@@ -5315,7 +5158,7 @@
 </test>
 
 <test
-	id="4.2.0"
+	id="4.2.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} ^ ... ^ b_{2} < c_{3} * ... * d_{4}) and 88"
 	result="MatchedRule"
@@ -5347,7 +5190,7 @@
 </test>
 
 <test
-	id="4.2.0"
+	id="4.2.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} ^ ... ^ b_{2}) < (c_{3} * ... * d_{4} and 88)"
 	result="MatchedRule"
@@ -5380,17 +5223,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.2.1"
+	id="4.2.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} ^ ... ^ b_{2} < c_{3} * ... * d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -5416,13 +5256,13 @@
 </test>
 
 <test
-	id="4.2.1"
+	id="4.2.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} ^ ... ^ b_{2} < c_{3} * ... * d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -5448,7 +5288,7 @@
 </test>
 
 <test
-	id="4.2.1"
+	id="4.2.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} ^ ... ^ b_{2}) < (c_{3} * ... * d_{4} or 88)"
 	result="MatchedRule"
@@ -5481,11 +5321,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.3.0"
+	id="4.3.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} ^ ... ^ b_{2} < c_{3} / ... / d_{4} and 88"
 	result="MatchedRule"
@@ -5517,7 +5354,7 @@
 </test>
 
 <test
-	id="4.3.0"
+	id="4.3.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} ^ ... ^ b_{2} < c_{3} / ... / d_{4}) and 88"
 	result="MatchedRule"
@@ -5549,7 +5386,7 @@
 </test>
 
 <test
-	id="4.3.0"
+	id="4.3.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} ^ ... ^ b_{2}) < (c_{3} / ... / d_{4} and 88)"
 	result="MatchedRule"
@@ -5582,17 +5419,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.3.1"
+	id="4.3.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} ^ ... ^ b_{2} < c_{3} / ... / d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -5618,13 +5452,13 @@
 </test>
 
 <test
-	id="4.3.1"
+	id="4.3.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} ^ ... ^ b_{2} < c_{3} / ... / d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -5650,7 +5484,7 @@
 </test>
 
 <test
-	id="4.3.1"
+	id="4.3.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} ^ ... ^ b_{2}) < (c_{3} / ... / d_{4} or 88)"
 	result="MatchedRule"
@@ -5683,11 +5517,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.4.0"
+	id="4.4.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} ^ ... ^ b_{2} < c_{3} ^ ... ^ d_{4} and 88"
 	result="MatchedRule"
@@ -5719,7 +5550,7 @@
 </test>
 
 <test
-	id="4.4.0"
+	id="4.4.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} ^ ... ^ b_{2} < c_{3} ^ ... ^ d_{4}) and 88"
 	result="MatchedRule"
@@ -5751,7 +5582,7 @@
 </test>
 
 <test
-	id="4.4.0"
+	id="4.4.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} ^ ... ^ b_{2}) < (c_{3} ^ ... ^ d_{4} and 88)"
 	result="MatchedRule"
@@ -5784,17 +5615,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.4.1"
+	id="4.4.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} ^ ... ^ b_{2} < c_{3} ^ ... ^ d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -5820,13 +5648,13 @@
 </test>
 
 <test
-	id="4.4.1"
+	id="4.4.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} ^ ... ^ b_{2} < c_{3} ^ ... ^ d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -5852,7 +5680,7 @@
 </test>
 
 <test
-	id="4.4.1"
+	id="4.4.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} ^ ... ^ b_{2}) < (c_{3} ^ ... ^ d_{4} or 88)"
 	result="MatchedRule"
@@ -5885,11 +5713,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.5.0"
+	id="4.5.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} ^ ... ^ b_{2} < c_{3} % ... % d_{4} and 88"
 	result="MatchedRule"
@@ -5921,7 +5746,7 @@
 </test>
 
 <test
-	id="4.5.0"
+	id="4.5.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} ^ ... ^ b_{2} < c_{3} % ... % d_{4}) and 88"
 	result="MatchedRule"
@@ -5953,7 +5778,7 @@
 </test>
 
 <test
-	id="4.5.0"
+	id="4.5.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} ^ ... ^ b_{2}) < (c_{3} % ... % d_{4} and 88)"
 	result="MatchedRule"
@@ -5986,17 +5811,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="4.5.1"
+	id="4.5.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} ^ ... ^ b_{2} < c_{3} % ... % d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -6022,13 +5844,13 @@
 </test>
 
 <test
-	id="4.5.1"
+	id="4.5.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} ^ ... ^ b_{2} < c_{3} % ... % d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
@@ -6054,7 +5876,7 @@
 </test>
 
 <test
-	id="4.5.1"
+	id="4.5.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} ^ ... ^ b_{2}) < (c_{3} % ... % d_{4} or 88)"
 	result="MatchedRule"
@@ -6087,11 +5909,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.0.0"
+	id="5.0.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} % ... % b_{2} < c_{3} + ... + d_{4} and 88"
 	result="MatchedRule"
@@ -6123,7 +5942,7 @@
 </test>
 
 <test
-	id="5.0.0"
+	id="5.0.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} % ... % b_{2} < c_{3} + ... + d_{4}) and 88"
 	result="MatchedRule"
@@ -6155,7 +5974,7 @@
 </test>
 
 <test
-	id="5.0.0"
+	id="5.0.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} % ... % b_{2}) < (c_{3} + ... + d_{4} and 88)"
 	result="MatchedRule"
@@ -6188,17 +6007,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.0.1"
+	id="5.0.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} % ... % b_{2} < c_{3} + ... + d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -6224,13 +6040,13 @@
 </test>
 
 <test
-	id="5.0.1"
+	id="5.0.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} % ... % b_{2} < c_{3} + ... + d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -6256,7 +6072,7 @@
 </test>
 
 <test
-	id="5.0.1"
+	id="5.0.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} % ... % b_{2}) < (c_{3} + ... + d_{4} or 88)"
 	result="MatchedRule"
@@ -6289,11 +6105,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.1.0"
+	id="5.1.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} % ... % b_{2} < c_{3} - ... - d_{4} and 88"
 	result="MatchedRule"
@@ -6325,7 +6138,7 @@
 </test>
 
 <test
-	id="5.1.0"
+	id="5.1.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} % ... % b_{2} < c_{3} - ... - d_{4}) and 88"
 	result="MatchedRule"
@@ -6357,7 +6170,7 @@
 </test>
 
 <test
-	id="5.1.0"
+	id="5.1.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} % ... % b_{2}) < (c_{3} - ... - d_{4} and 88)"
 	result="MatchedRule"
@@ -6390,17 +6203,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.1.1"
+	id="5.1.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} % ... % b_{2} < c_{3} - ... - d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -6426,13 +6236,13 @@
 </test>
 
 <test
-	id="5.1.1"
+	id="5.1.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} % ... % b_{2} < c_{3} - ... - d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -6458,7 +6268,7 @@
 </test>
 
 <test
-	id="5.1.1"
+	id="5.1.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} % ... % b_{2}) < (c_{3} - ... - d_{4} or 88)"
 	result="MatchedRule"
@@ -6491,11 +6301,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.2.0"
+	id="5.2.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} % ... % b_{2} < c_{3} * ... * d_{4} and 88"
 	result="MatchedRule"
@@ -6527,7 +6334,7 @@
 </test>
 
 <test
-	id="5.2.0"
+	id="5.2.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} % ... % b_{2} < c_{3} * ... * d_{4}) and 88"
 	result="MatchedRule"
@@ -6559,7 +6366,7 @@
 </test>
 
 <test
-	id="5.2.0"
+	id="5.2.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} % ... % b_{2}) < (c_{3} * ... * d_{4} and 88)"
 	result="MatchedRule"
@@ -6592,17 +6399,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.2.1"
+	id="5.2.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} % ... % b_{2} < c_{3} * ... * d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -6628,13 +6432,13 @@
 </test>
 
 <test
-	id="5.2.1"
+	id="5.2.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} % ... % b_{2} < c_{3} * ... * d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -6660,7 +6464,7 @@
 </test>
 
 <test
-	id="5.2.1"
+	id="5.2.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} % ... % b_{2}) < (c_{3} * ... * d_{4} or 88)"
 	result="MatchedRule"
@@ -6693,11 +6497,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.3.0"
+	id="5.3.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} % ... % b_{2} < c_{3} / ... / d_{4} and 88"
 	result="MatchedRule"
@@ -6729,7 +6530,7 @@
 </test>
 
 <test
-	id="5.3.0"
+	id="5.3.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} % ... % b_{2} < c_{3} / ... / d_{4}) and 88"
 	result="MatchedRule"
@@ -6761,7 +6562,7 @@
 </test>
 
 <test
-	id="5.3.0"
+	id="5.3.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} % ... % b_{2}) < (c_{3} / ... / d_{4} and 88)"
 	result="MatchedRule"
@@ -6794,17 +6595,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.3.1"
+	id="5.3.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} % ... % b_{2} < c_{3} / ... / d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -6830,13 +6628,13 @@
 </test>
 
 <test
-	id="5.3.1"
+	id="5.3.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} % ... % b_{2} < c_{3} / ... / d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -6862,7 +6660,7 @@
 </test>
 
 <test
-	id="5.3.1"
+	id="5.3.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} % ... % b_{2}) < (c_{3} / ... / d_{4} or 88)"
 	result="MatchedRule"
@@ -6895,11 +6693,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.4.0"
+	id="5.4.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} % ... % b_{2} < c_{3} ^ ... ^ d_{4} and 88"
 	result="MatchedRule"
@@ -6931,7 +6726,7 @@
 </test>
 
 <test
-	id="5.4.0"
+	id="5.4.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} % ... % b_{2} < c_{3} ^ ... ^ d_{4}) and 88"
 	result="MatchedRule"
@@ -6963,7 +6758,7 @@
 </test>
 
 <test
-	id="5.4.0"
+	id="5.4.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} % ... % b_{2}) < (c_{3} ^ ... ^ d_{4} and 88)"
 	result="MatchedRule"
@@ -6996,17 +6791,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.4.1"
+	id="5.4.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} % ... % b_{2} < c_{3} ^ ... ^ d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -7032,13 +6824,13 @@
 </test>
 
 <test
-	id="5.4.1"
+	id="5.4.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} % ... % b_{2} < c_{3} ^ ... ^ d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -7064,7 +6856,7 @@
 </test>
 
 <test
-	id="5.4.1"
+	id="5.4.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} % ... % b_{2}) < (c_{3} ^ ... ^ d_{4} or 88)"
 	result="MatchedRule"
@@ -7097,11 +6889,8 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.5.0"
+	id="5.5.0.0"
 	rule="parse_boolean_expression"
 	input="77 and a_{1} % ... % b_{2} < c_{3} % ... % d_{4} and 88"
 	result="MatchedRule"
@@ -7133,7 +6922,7 @@
 </test>
 
 <test
-	id="5.5.0"
+	id="5.5.0.1"
 	rule="parse_boolean_expression"
 	input="77 and (a_{1} % ... % b_{2} < c_{3} % ... % d_{4}) and 88"
 	result="MatchedRule"
@@ -7165,7 +6954,7 @@
 </test>
 
 <test
-	id="5.5.0"
+	id="5.5.0.2"
 	rule="parse_boolean_expression"
 	input="(77 and a_{1} % ... % b_{2}) < (c_{3} % ... % d_{4} and 88)"
 	result="MatchedRule"
@@ -7198,17 +6987,14 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
-
 <test
-	id="5.5.1"
+	id="5.5.1.0"
 	rule="parse_boolean_expression"
 	input="77 or a_{1} % ... % b_{2} < c_{3} % ... % d_{4} or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -7234,13 +7020,13 @@
 </test>
 
 <test
-	id="5.5.1"
+	id="5.5.1.1"
 	rule="parse_boolean_expression"
 	input="77 or (a_{1} % ... % b_{2} < c_{3} % ... % d_{4}) or 88"
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Logical_And">
+		<node type="Logical_Or">
 			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
 			<node type="Comparison_Less_Than">
 				<node type="Sequence" m_operator="Arithmetic_Modulus">
@@ -7266,7 +7052,7 @@
 </test>
 
 <test
-	id="5.5.1"
+	id="5.5.1.2"
 	rule="parse_boolean_expression"
 	input="(77 or a_{1} % ... % b_{2}) < (c_{3} % ... % d_{4} or 88)"
 	result="MatchedRule"
@@ -7299,5 +7085,3 @@
 	</tree>
 </test>
 
-<!-------------------------------------------------------------------
--------------------------------------------------------------------->
