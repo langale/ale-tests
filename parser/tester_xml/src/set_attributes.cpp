@@ -71,11 +71,10 @@
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+#include <ale/ast/utils/bits_to_string.hpp>
 #include <ale/utils/string_to_numeric.hpp>
 
 #include <ale/ast/utils/node_type_to_string.hpp>
-#include <ale/parser/utils/rule_to_string.hpp>
-#include <ale/parser/utils/error_to_string.hpp>
 
 #include <tests/parser/tester_xml/src/tag_functions.hpp>
 
@@ -104,7 +103,7 @@ void set_attrs(const xml&, ale::ast::CommaSeparatedGroupNode&) { }
 void set_attrs(const xml& node, ale::ast::SubscriptedVariableNode& n)
 {
 	auto value_str = node.find_attribute(find_m_name).as_string();
-	n.set_variable_name(std::move(value_str));
+	n.set_variable_name(value_str);
 }
 void set_attrs(const xml&, ale::ast::ProgramNode&) { }
 
@@ -118,7 +117,7 @@ void set_attrs(const xml&, ale::ast::AssignationNode&) { }
 void set_attrs(const xml& node, ale::ast::DeclarationNode& n)
 {
 	const auto s = node.find_attribute(find_m_type).as_string();
-	n.set_type(std::move(s));
+	n.set_type(s);
 }
 void set_attrs(const xml& node, ale::ast::SequenceNode& n)
 {
@@ -140,23 +139,6 @@ void set_attrs(const xml&, ale::ast::PositiveNode&) { }
 
 // Zero ary nodes
 
-std::optional<ale::ast::bits_e> string_to_bits(const std::string& s)
-{
-	if (s == "64") {
-		return ale::ast::bits_e::b64;
-	}
-	if (s == "32") {
-		return ale::ast::bits_e::b32;
-	}
-	if (s == "16") {
-		return ale::ast::bits_e::b16;
-	}
-	if (s == "8") {
-		return ale::ast::bits_e::b8;
-	}
-	return {};
-}
-
 void set_attrs(const xml&, ale::ast::TrueNode&) { }
 void set_attrs(const xml&, ale::ast::FalseNode&) { }
 void set_attrs(const xml& node, ale::ast::LiteralSignedIntegerNode& n)
@@ -169,7 +151,7 @@ void set_attrs(const xml& node, ale::ast::LiteralSignedIntegerNode& n)
 #endif
 
 	const auto bits_str = node.find_attribute(find_m_bits).as_string();
-	const std::optional<ale::ast::bits_e> bits = string_to_bits(bits_str);
+	const auto bits = ale::ast::string_to_bits(bits_str);
 #if defined DEBUG
 	assert(bits.has_value());
 #endif
@@ -187,7 +169,7 @@ void set_attrs(const xml& node, ale::ast::LiteralUnsignedIntegerNode& n)
 #endif
 
 	const auto bits_str = node.find_attribute(find_m_bits).as_string();
-	const std::optional<ale::ast::bits_e> bits = string_to_bits(bits_str);
+	const auto bits = ale::ast::string_to_bits(bits_str);
 #if defined DEBUG
 	assert(bits.has_value());
 #endif
@@ -205,7 +187,7 @@ void set_attrs(const xml& node, ale::ast::LiteralDecimalNode& n)
 #endif
 
 	const auto bits_str = node.find_attribute(find_m_bits).as_string();
-	const std::optional<ale::ast::bits_e> bits = string_to_bits(bits_str);
+	const auto bits = ale::ast::string_to_bits(bits_str);
 #if defined DEBUG
 	assert(bits.has_value());
 #endif
@@ -216,12 +198,12 @@ void set_attrs(const xml& node, ale::ast::LiteralDecimalNode& n)
 void set_attrs(const xml& node, ale::ast::LiteralStringNode& n)
 {
 	auto value_str = node.find_attribute(find_m_value).as_string();
-	n.set_value(std::move(value_str));
+	n.set_value(value_str);
 }
 void set_attrs(const xml& node, ale::ast::VariableNode& n)
 {
 	auto value_str = node.find_attribute(find_m_name).as_string();
-	n.set_variable_name(std::move(value_str));
+	n.set_variable_name(value_str);
 }
 
 #define DYNAMIC_CAST(type, n) dynamic_cast<ale::ast::type *>(n.get())
@@ -300,11 +282,7 @@ void set_attributes(
 		set_attrs(node, *DYNAMIC_CAST(AssignationNode, n));
 		break;
 	case ale::ast::node_type_e::Declaration_Declare:
-		set_attrs(node, *DYNAMIC_CAST(DeclarationNode, n));
-		break;
 	case ale::ast::node_type_e::Declaration_Const:
-		set_attrs(node, *DYNAMIC_CAST(DeclarationNode, n));
-		break;
 	case ale::ast::node_type_e::Declaration_Let:
 		set_attrs(node, *DYNAMIC_CAST(DeclarationNode, n));
 		break;
