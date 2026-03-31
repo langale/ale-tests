@@ -55,24 +55,26 @@ namespace tester {
 #define DYNAMIC_CAST(var, type, N)                                             \
 	auto var = dynamic_cast<ale::ast::type *>(N.get());
 
-std::unique_ptr<ale::ast::Node> make_root(const pugi::xml_node& node)
+[[nodiscard]] std::unique_ptr<ale::ast::Node>
+make_root(const pugi::xml_node& node)
 {
 	const auto node_type = node.find_attribute(find_type).as_string();
 
-	const std::optional<ale::ast::node_type_e> t =
+	const std::optional<ale::ast::node_type_e> type_w =
 		ale::ast::string_to_node_type(node_type);
 
-	if (not t.has_value()) {
+	if (not type_w.has_value()) {
 		std::println("    Error: node type '{}' is invalid.", node_type);
 		return nullptr;
 	}
 
-	auto n = ale::ast::make_node_from_type(*t);
+	auto n = ale::ast::make_node_from_type(*type_w);
 	set_attributes(node, n);
 	return n;
 }
 
-std::unique_ptr<ale::ast::Node> construct_tree(const pugi::xml_node& node)
+[[nodiscard]] std::unique_ptr<ale::ast::Node>
+construct_tree(const pugi::xml_node& node)
 {
 	auto n = make_root(node);
 	if (n == nullptr) {

@@ -131,9 +131,9 @@ parse_fragment_file(const char *filename)
 
 	// Parse input
 
-	auto res = func(token_vector, 0);
+	auto res_w = func(token_vector, 0);
 
-	const auto res_str = tester::parse_result_to_string(res);
+	const auto res_str = tester::parse_result_to_string(res_w);
 
 	if (res_str != result) {
 		std::println("{}********************************", tab);
@@ -153,7 +153,7 @@ parse_fragment_file(const char *filename)
 		pugi::xml_node tree_node = test_node.child("tree").first_child();
 		const auto expected_tree = tester::construct_tree(tree_node);
 		const ale::parser::MatchedRule m =
-			std::move(std::get<ale::parser::MatchedRule>(res));
+			std::move(std::get<ale::parser::MatchedRule>(res_w));
 
 		if (not allow_incomplete_parse and
 			m.next_token != token_vector.size()) {
@@ -199,7 +199,7 @@ parse_fragment_file(const char *filename)
 	}
 	else if (res_str == tester::MATCH_ERROR) {
 		const ale::parser::MatchError errs =
-			std::move(std::get<ale::parser::MatchError>(res));
+			std::move(std::get<ale::parser::MatchError>(res_w));
 
 		pugi::xml_node error_node = test_node.child("error_list");
 		const auto comp_res =
@@ -221,7 +221,7 @@ parse_fragment_file(const char *filename)
 	else if (res_str == tester::UNMATCHED_RULE) {
 
 		const ale::parser::UnmatchedRule m =
-			std::move(std::get<ale::parser::UnmatchedRule>(res));
+			std::move(std::get<ale::parser::UnmatchedRule>(res_w));
 
 		pugi::xml_node error_node = test_node.child("error_list");
 		const auto comp_res =
