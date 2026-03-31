@@ -43,6 +43,8 @@
 #include <ale/ast/ZeroAryNode.hpp>
 #include <ale/ast/utils/node_is_type.hpp>
 
+#include <ale/ast/utils/node_type_to_string.hpp>
+
 #include <tests/parser/tester_xml/src/utils.hpp>
 #include <tests/parser/tester_xml/src/compare_attributes.hpp>
 

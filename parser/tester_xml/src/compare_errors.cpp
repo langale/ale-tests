@@ -29,11 +29,7 @@
  *
  ********************************************************************/
 
-#if defined DEBUG
-#include <cassert>
-#endif
 #include <expected>
-#include <print>
 
 #include "pugixml.hpp"
 
@@ -41,6 +37,8 @@
 #include <ale/parser/utils/error_enum.hpp>
 #include <ale/parser/utils/rule_enum.hpp>
 #include <ale/utils/string_to_numeric.hpp>
+#include <ale/parser/utils/rule_to_string.hpp>
+#include <ale/parser/utils/error_to_string.hpp>
 
 #include <tests/parser/tester_xml/src/tag_functions.hpp>
 

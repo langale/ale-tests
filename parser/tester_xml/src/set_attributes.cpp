@@ -73,6 +73,10 @@
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/utils/string_to_numeric.hpp>
 
+#include <ale/ast/utils/node_type_to_string.hpp>
+#include <ale/parser/utils/rule_to_string.hpp>
+#include <ale/parser/utils/error_to_string.hpp>
+
 #include <tests/parser/tester_xml/src/tag_functions.hpp>
 
 namespace tester {

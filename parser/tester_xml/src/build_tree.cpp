@@ -45,6 +45,8 @@
 #include <ale/ast/BinaryNode.hpp>
 #include <ale/ast/UnaryNode.hpp>
 
+#include <ale/ast/utils/node_type_to_string.hpp>
+
 #include <tests/parser/tester_xml/src/tag_functions.hpp>
 #include <tests/parser/tester_xml/src/set_attributes.hpp>
 

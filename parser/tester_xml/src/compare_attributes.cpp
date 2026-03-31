@@ -71,6 +71,9 @@
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 
+#include <ale/lexer/utils/token_type_to_string.hpp>
+#include <ale/ast/utils/node_type_to_string.hpp>
+
 #include <tests/parser/tester_xml/src/utils.hpp>
 
 namespace tester {
