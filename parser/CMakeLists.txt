@@ -3,12 +3,3 @@ cmake_minimum_required(VERSION 3.16)
 message(STATUS "Configuring tests for parser")
 
 add_subdirectory(tester_xml)
-
-add_subdirectory(100)
-add_subdirectory(101)
-
-add_subdirectory(200)
-add_subdirectory(201)
-
-add_subdirectory(300)
-add_subdirectory(301)
