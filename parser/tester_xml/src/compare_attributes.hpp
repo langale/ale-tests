@@ -36,9 +36,11 @@
 
 #include <ale/ast/Node.hpp>
 
+#include <tests/parser/tester_xml/src/CompareResult.hpp>
+
 namespace tester {
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
 	const std::unique_ptr<ale::ast::Node>& received,
 	const std::unique_ptr<ale::ast::Node>& expected,

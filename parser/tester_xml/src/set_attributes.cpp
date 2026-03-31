@@ -144,10 +144,10 @@ void set_attrs(const xml&, ale::ast::FalseNode&) { }
 void set_attrs(const xml& node, ale::ast::LiteralSignedIntegerNode& n)
 {
 	const auto value_str = node.find_attribute(find_m_value).as_string();
-	const std::optional<int64_t> value =
+	const std::optional<int64_t> value_w =
 		ale::utils::parse_value<int64_t>(value_str);
 #if defined DEBUG
-	assert(value.has_value());
+	assert(value_w.has_value());
 #endif
 
 	const auto bits_str = node.find_attribute(find_m_bits).as_string();
@@ -156,16 +156,16 @@ void set_attrs(const xml& node, ale::ast::LiteralSignedIntegerNode& n)
 	assert(bits.has_value());
 #endif
 
-	n.set_value(*value);
+	n.set_value(*value_w);
 	n.set_num_bits(*bits);
 }
 void set_attrs(const xml& node, ale::ast::LiteralUnsignedIntegerNode& n)
 {
 	const auto value_str = node.find_attribute(find_m_value).as_string();
-	const std::optional<uint64_t> value =
+	const std::optional<uint64_t> value_w =
 		ale::utils::parse_value<uint64_t>(value_str);
 #if defined DEBUG
-	assert(value.has_value());
+	assert(value_w.has_value());
 #endif
 
 	const auto bits_str = node.find_attribute(find_m_bits).as_string();
@@ -174,16 +174,16 @@ void set_attrs(const xml& node, ale::ast::LiteralUnsignedIntegerNode& n)
 	assert(bits.has_value());
 #endif
 
-	n.set_value(*value);
+	n.set_value(*value_w);
 	n.set_num_bits(*bits);
 }
 void set_attrs(const xml& node, ale::ast::LiteralDecimalNode& n)
 {
 	const auto value_str = node.find_attribute(find_m_value).as_string();
-	const std::optional<double> value =
+	const std::optional<double> value_w =
 		ale::utils::parse_value<double>(value_str);
 #if defined DEBUG
-	assert(value.has_value());
+	assert(value_w.has_value());
 #endif
 
 	const auto bits_str = node.find_attribute(find_m_bits).as_string();
@@ -192,7 +192,7 @@ void set_attrs(const xml& node, ale::ast::LiteralDecimalNode& n)
 	assert(bits.has_value());
 #endif
 
-	n.set_value(*value);
+	n.set_value(*value_w);
 	n.set_num_bits(*bits);
 }
 void set_attrs(const xml& node, ale::ast::LiteralStringNode& n)

@@ -41,6 +41,7 @@
 #include <ale/parser/utils/error_to_string.hpp>
 
 #include <tests/parser/tester_xml/src/tag_functions.hpp>
+#include <tests/parser/tester_xml/src/CompareResult.hpp>
 
 namespace tester {
 
@@ -50,7 +51,7 @@ namespace tester {
 		std::format(__VA_ARGS__).c_str()                                       \
 	}
 
-std::expected<bool, std::string> compare_errors(
+CompareResult compare_errors(
 	const ale::parser::MatchError& received_errs,
 	const pugi::xml_node& node,
 	const std::string_view tab
@@ -59,58 +60,57 @@ std::expected<bool, std::string> compare_errors(
 	size_t i = 0;
 	for (const pugi::xml_node& child : node.children()) {
 
-		if (i >= received_errs.errors.size()) {
-			return std::unexpected{
+		const size_t num_errs = received_errs.errors.size();
+		if (i >= num_errs) {
+			return make_bad_compare_result(
 				FORMAT("{}Too many errors.\n", tab) +
-				FORMAT(
-					"{}    Received: {}.\n", tab, received_errs.errors.size()
-				) +
+				FORMAT("{}    Received: {}.\n", tab, num_errs) +
 				FORMAT("{}    Expected: {}.\n", tab, i + 1)
-			};
+			);
 		}
 
 		const auto rec_rule =
 			ale::parser::rule_to_string(received_errs.rules.at(i));
 		const auto exp_rule = child.find_attribute(find_rule).as_string();
 		if (exp_rule != rec_rule) {
-			return std::unexpected{
+			return make_bad_compare_result(
 				FORMAT("{}In error {}, mismatch in rule.\n", tab, i) +
 				FORMAT("{}    Received: '{}'.\n", tab, rec_rule) +
 				FORMAT("{}    Expected: '{}'.\n", tab, exp_rule)
-			};
+			);
 		}
 
 		const auto rec_type =
 			ale::parser::error_to_string(received_errs.errors.at(i));
 		const auto exp_type = child.find_attribute(find_type).as_string();
 		if (exp_type != rec_type) {
-			return std::unexpected{
+			return make_bad_compare_result(
 				FORMAT("{}In error {}, mismatch in error type.\n", tab, i) +
 				FORMAT("{}    Received: '{}'.\n", tab, rec_type) +
 				FORMAT("{}    Expected: '{}'.\n", tab, exp_type)
-			};
+			);
 		}
 
 		const auto rec_tn =
 			std::to_string(received_errs.program_token_numbers.at(i));
 		const auto exp_tn = child.find_attribute(find_token_number).as_string();
 		if (exp_tn != rec_tn) {
-			return std::unexpected{
+			return make_bad_compare_result(
 				FORMAT(
 					"{}In error {}, mismatch in program token number.\n", tab, i
 				) +
 				FORMAT("{}    Received: {}.\n", tab, rec_tn) +
 				FORMAT("{}    Expected: {}.\n", tab, exp_tn)
-			};
+			);
 		}
 
 		++i;
 	}
 
-	return true;
+	return make_good_compare_result(true);
 }
 
-std::expected<bool, std::string> compare_unmatched_errors(
+CompareResult compare_unmatched_errors(
 	const ale::parser::UnmatchedRule& received_err,
 	const pugi::xml_node& node,
 	const std::string_view tab
@@ -122,23 +122,23 @@ std::expected<bool, std::string> compare_unmatched_errors(
 		const auto exp_rule = child.find_attribute(find_rule).as_string();
 		const auto rec_rule = ale::parser::rule_to_string(received_err.rule);
 		if (exp_rule != rec_rule) {
-			return std::unexpected{
+			return make_bad_compare_result(
 				FORMAT("{}In error {}, mismatch in rule.\n", tab, i) +
 				FORMAT("{}    Received: '{}'.\n", tab, rec_rule) +
 				FORMAT("{}    Expected: '{}'.\n", tab, exp_rule)
-			};
+			);
 		}
 
 		++i;
 	}
 
 	if (i > 1) {
-		return std::unexpected{
+		return make_bad_compare_result(
 			FORMAT("{}Too many values in test for UnmatchedRule error.\n", tab)
-		};
+		);
 	}
 
-	return true;
+	return make_good_compare_result(true);
 }
 
 } // namespace tester

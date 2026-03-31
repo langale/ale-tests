@@ -35,12 +35,14 @@
 
 #include <ale/ast/Node.hpp>
 
+#include <tests/parser/tester_xml/src/CompareResult.hpp>
+
 namespace tester {
 
-[[nodiscard]] std::expected<bool, std::string> compare_trees(
+[[nodiscard]] CompareResult compare_trees(
 	const std::unique_ptr<ale::ast::Node>& ale_tree,
 	const std::unique_ptr<ale::ast::Node>& expected_tree,
 	const std::string_view tab
 );
 
-}
+} // namespace tester

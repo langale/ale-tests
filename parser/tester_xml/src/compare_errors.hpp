@@ -37,15 +37,17 @@
 
 #include <ale/parser/utils/ParseResult.hpp>
 
+#include <tests/parser/tester_xml/src/CompareResult.hpp>
+
 namespace tester {
 
-[[nodiscard]] std::expected<bool, std::string> compare_errors(
+[[nodiscard]] CompareResult compare_errors(
 	const ale::parser::MatchError& received_errs,
 	const pugi::xml_node& node,
 	const std::string_view tab
 ) noexcept;
 
-[[nodiscard]] std::expected<bool, std::string> compare_unmatched_errors(
+[[nodiscard]] CompareResult compare_unmatched_errors(
 	const ale::parser::UnmatchedRule& received_errs,
 	const pugi::xml_node& node,
 	const std::string_view tab

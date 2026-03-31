@@ -74,6 +74,7 @@
 #include <ale/lexer/utils/token_type_to_string.hpp>
 #include <ale/ast/utils/node_type_to_string.hpp>
 
+#include <tests/parser/tester_xml/src/CompareResult.hpp>
 #include <tests/parser/tester_xml/src/utils.hpp>
 
 namespace tester {
@@ -86,151 +87,151 @@ namespace tester {
 
 // N-ary nodes
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ArithmeticAdditionNode&,
 	const ale::ast::ArithmeticAdditionNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ArithmeticSubtractionNode&,
 	const ale::ast::ArithmeticSubtractionNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ArithmeticMultiplicationNode&,
 	const ale::ast::ArithmeticMultiplicationNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ArithmeticDivisionNode&,
 	const ale::ast::ArithmeticDivisionNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ArithmeticExponentiationNode&,
 	const ale::ast::ArithmeticExponentiationNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ArithmeticModulusNode&,
 	const ale::ast::ArithmeticModulusNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ComparisonEqualNode&,
 	const ale::ast::ComparisonEqualNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ComparisonNotEqualNode&,
 	const ale::ast::ComparisonNotEqualNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ComparisonLessEqualNode&,
 	const ale::ast::ComparisonLessEqualNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ComparisonLessThanNode&,
 	const ale::ast::ComparisonLessThanNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ComparisonGreaterEqualNode&,
 	const ale::ast::ComparisonGreaterEqualNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ComparisonGreaterThanNode&,
 	const ale::ast::ComparisonGreaterThanNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::LogicalAndNode&,
 	const ale::ast::LogicalAndNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::LogicalOrNode&,
 	const ale::ast::LogicalOrNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::SubscopeModifierNode&,
 	const ale::ast::SubscopeModifierNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::CommaSeparatedGroupNode&,
 	const ale::ast::CommaSeparatedGroupNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
 	const ale::ast::SubscriptedVariableNode& received,
 	const ale::ast::SubscriptedVariableNode& expected,
@@ -238,50 +239,50 @@ namespace tester {
 )
 {
 	if (received.get_variable_name() != expected.get_variable_name()) {
-		return std::unexpected{
+		return make_bad_compare_result(
 			FORMAT(
 				"{}In branch {}, mismatch in variable name.\n", tab, branch
 			) +
 			FORMAT("{}    Received: {}.\n", tab, received.get_variable_name()) +
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_variable_name())
-		};
+		);
 	}
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::ProgramNode&,
 	const ale::ast::ProgramNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
 
 // Ternary nodes
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::IfElseNode&,
 	const ale::ast::IfElseNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
 
 // Binary nodes
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::AssignationNode&,
 	const ale::ast::AssignationNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
 	const ale::ast::DeclarationNode& received,
 	const ale::ast::DeclarationNode& expected,
@@ -289,18 +290,18 @@ namespace tester {
 )
 {
 	if (received.get_type() != expected.get_type()) {
-		return std::unexpected{
+		return make_bad_compare_result(
 			FORMAT(
 				"{}In branch {}, mismatch in variable type.\n", tab, branch
 			) +
 			FORMAT("{}    Received: {}.\n", tab, received.get_type()) +
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_type())
-		};
+		);
 	}
-	return true;
+	return make_good_compare_result(true);
 }
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
 	const ale::ast::SequenceNode& received,
 	const ale::ast::SequenceNode& expected,
@@ -310,7 +311,7 @@ namespace tester {
 	const auto received_operator_w = received.get_operator_type();
 	const auto expected_operator_w = expected.get_operator_type();
 	if (received_operator_w.has_value() != expected_operator_w.has_value()) {
-		return std::unexpected{
+		return make_bad_compare_result(
 			FORMAT(
 				"{}In branch {}, mismatch in the existence of operator.\n",
 				tab,
@@ -322,88 +323,86 @@ namespace tester {
 			FORMAT(
 				"{}    Expected: {}.\n", tab, expected_operator_w.has_value()
 			)
-		};
+		);
 	}
 	if (received_operator_w.has_value()) {
 		const auto received_operator = *received_operator_w;
 		const auto expected_operator = *expected_operator_w;
 		if (received_operator != expected_operator) {
-			return std::unexpected{
+			return make_bad_compare_result(
 				FORMAT(
-					"{}In branch {}, mismatch in operator type.\n",
-					tab,
-					branch
+					"{}In branch {}, mismatch in operator type.\n", tab, branch
 				) +
 				FORMAT("{}    Received: {}.\n", tab, received_operator) +
 				FORMAT("{}    Expected: {}.\n", tab, expected_operator)
-			};
+			);
 		}
 	}
-	return true;
+	return make_good_compare_result(true);
 }
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::WhileLoopNode&,
 	const ale::ast::WhileLoopNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
 
 // Unary nodes
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::NegationNode&,
 	const ale::ast::NegationNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::NegativeNode&,
 	const ale::ast::NegativeNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::PositiveNode&,
 	const ale::ast::PositiveNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
 
 // Zero ary nodes
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::TrueNode&,
 	const ale::ast::TrueNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
 	const ale::ast::FalseNode&,
 	const ale::ast::FalseNode&,
 	const std::string_view
 )
 {
-	return true;
+	return make_good_compare_result(true);
 }
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
 	const ale::ast::LiteralSignedIntegerNode& received,
 	const ale::ast::LiteralSignedIntegerNode& expected,
@@ -411,18 +410,18 @@ namespace tester {
 )
 {
 	if (received.get_value() != expected.get_value()) {
-		return std::unexpected{
+		return make_bad_compare_result(
 			FORMAT(
 				"{}In branch {}, mismatch in operator type.\n", tab, branch
 			) +
 			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
-		};
+		);
 	}
-	return true;
+	return make_good_compare_result(true);
 }
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
 	const ale::ast::LiteralUnsignedIntegerNode& received,
 	const ale::ast::LiteralUnsignedIntegerNode& expected,
@@ -430,16 +429,16 @@ namespace tester {
 )
 {
 	if (received.get_value() != expected.get_value()) {
-		return std::unexpected{
+		return make_bad_compare_result(
 			FORMAT("{}In branch {}, mismatch in value.\n", tab, branch) +
 			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
-		};
+		);
 	}
-	return true;
+	return make_good_compare_result(true);
 }
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
 	const ale::ast::LiteralDecimalNode& received,
 	const ale::ast::LiteralDecimalNode& expected,
@@ -447,16 +446,16 @@ namespace tester {
 )
 {
 	if (received.get_value() != expected.get_value()) {
-		return std::unexpected{
+		return make_bad_compare_result(
 			FORMAT("{}In branch {}, mismatch in value.\n", tab, branch) +
 			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
-		};
+		);
 	}
-	return true;
+	return make_good_compare_result(true);
 }
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
 	const ale::ast::LiteralStringNode& received,
 	const ale::ast::LiteralStringNode& expected,
@@ -464,16 +463,16 @@ namespace tester {
 )
 {
 	if (received.get_value() != expected.get_value()) {
-		return std::unexpected{
+		return make_bad_compare_result(
 			FORMAT("{}In branch {}, mismatch in value.\n", tab, branch) +
 			FORMAT("{}    Received: {}.\n", tab, received.get_value()) +
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_value())
-		};
+		);
 	}
-	return true;
+	return make_good_compare_result(true);
 }
 
-[[nodiscard]] std::expected<bool, std::string> compare_attributes(
+[[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
 	const ale::ast::VariableNode& received,
 	const ale::ast::VariableNode& expected,
@@ -481,20 +480,20 @@ namespace tester {
 )
 {
 	if (received.get_variable_name() != expected.get_variable_name()) {
-		return std::unexpected{
+		return make_bad_compare_result(
 			FORMAT(
 				"{}In branch {}, mismatch in the variable names.\n", tab, branch
 			) +
 			FORMAT("{}    Received: {}.\n", tab, received.get_variable_name()) +
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_variable_name())
-		};
+		);
 	}
-	return true;
+	return make_good_compare_result(true);
 }
 
 #define DYNAMIC_CAST(type, n) dynamic_cast<const ale::ast::type *>(n.get())
 
-std::expected<bool, std::string> compare_attributes(
+CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
 	const std::unique_ptr<ale::ast::Node>& received,
 	const std::unique_ptr<ale::ast::Node>& expected,
@@ -765,8 +764,11 @@ std::expected<bool, std::string> compare_attributes(
 
 		// others
 
-	default: return std::unexpected{FORMAT("Unhandled type {}.", t)};
+	case ale::ast::node_type_e::None:
+		return make_bad_compare_result(FORMAT("Invalid '{}' node type.", t));
 	}
+
+	return make_bad_compare_result(FORMAT("Unhandled type {}.", t));
 }
 
 } // namespace tester
