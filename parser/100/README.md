@@ -4,9 +4,11 @@ Declarations:
 
 - `000`: `let`
 - `001`: `let` with assignations
-- `00x`: errors
+- `009`: errors
+
 - `010`: `const`
-- `01x`: errors
+- `019`: errors
+
 - `020`: `declare`
 - `021`: `declare` with assignations
-- `02x`: errors
+- `029`: errors
