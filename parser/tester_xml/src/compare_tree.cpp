@@ -155,7 +155,7 @@ std::expected<bool, std::string> compare_trees(
 					tab,
 					branch
 				) +
-				FORMAT("{}    Received, nullptr? {}.\n", tab, exp1_null) +
+				FORMAT("{}    Received, nullptr? {}.\n", tab, rec1_null) +
 				FORMAT("{}    Expected, nullptr? {}.\n", tab, exp1_null)
 			};
 		}
