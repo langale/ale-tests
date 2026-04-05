@@ -115,7 +115,7 @@
 	<tree>
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 		   </node>
 	   </node>
@@ -131,7 +131,7 @@
 	<tree>
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 		   </node>
 		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
@@ -148,7 +148,7 @@
 	<tree>
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 		   </node>
 		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
@@ -165,7 +165,7 @@
 >
 	<tree>
 	   <node type="Comparison_Not_Equal">
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 		   </node>
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
@@ -185,7 +185,7 @@
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 		   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 		   </node>
 		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
@@ -202,7 +202,7 @@
 	<tree>
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 		   </node>
@@ -219,7 +219,7 @@
 	<tree>
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 		   </node>
@@ -237,7 +237,7 @@
 	<tree>
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 		   </node>
@@ -255,7 +255,7 @@
 >
 	<tree>
 	   <node type="Comparison_Not_Equal">
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 		   </node>
@@ -276,7 +276,7 @@
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 		   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 		   </node>
@@ -294,7 +294,7 @@
 	<tree>
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -312,7 +312,7 @@
 	<tree>
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -331,7 +331,7 @@
 	<tree>
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -350,7 +350,7 @@
 >
 	<tree>
 	   <node type="Comparison_Not_Equal">
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
@@ -372,7 +372,7 @@
 	   <node type="Comparison_Not_Equal">
 		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 		   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a">
+		   <node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>

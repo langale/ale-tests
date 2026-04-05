@@ -39,10 +39,10 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Sequence" m_operator="Comparison_Less_Than">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b">
+				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 				</node>
 			</node>
@@ -63,10 +63,10 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Sequence" m_operator="Comparison_Less_Equal">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b">
+				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 				</node>
 			</node>
@@ -87,10 +87,10 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Sequence" m_operator="Comparison_Greater_Than">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b">
+				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 				</node>
 			</node>
@@ -111,10 +111,10 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Sequence" m_operator="Comparison_Greater_Equal">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b">
+				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 				</node>
 			</node>
@@ -135,10 +135,10 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Sequence" m_operator="Comparison_Equal">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b">
+				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 				</node>
 			</node>
@@ -159,10 +159,10 @@
 	<tree>
 		<node type="Logical_And">
 			<node type="Sequence" m_operator="Comparison_Not_Equal">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b">
+				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 				</node>
 			</node>

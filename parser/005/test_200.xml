@@ -38,10 +38,10 @@
 	<tree>
 		<node type="Assignation">
 			<node type="Sequence" m_operator="Comma_Separated_Group">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b">
+				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
 			</node>
@@ -59,10 +59,10 @@
 	<tree>
 		<node type="Assignation">
 			<node type="Sequence" m_operator="Comma_Separated_Group">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b">
+				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
 			</node>
@@ -81,18 +81,18 @@
 		<node type="Assignation">
 			<node type="Comma_Separated_Group">
 				<node type="Sequence" m_operator="Comma_Separated_Group">
-					<node type="Subscripted_Variable" m_name="a">
+					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					</node>
-					<node type="Subscripted_Variable" m_name="b">
+					<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comma_Separated_Group">
-					<node type="Subscripted_Variable" m_name="c">
+					<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
 					</node>
-					<node type="Subscripted_Variable" m_name="d">
+					<node type="Subscripted_Variable" m_name="d" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
@@ -112,18 +112,18 @@
 		<node type="Assignation">
 			<node type="Comma_Separated_Group">
 				<node type="Sequence" m_operator="Comma_Separated_Group">
-					<node type="Subscripted_Variable" m_name="a">
+					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					</node>
-					<node type="Subscripted_Variable" m_name="b">
+					<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 					</node>
 				</node>
 				<node type="Sequence" m_operator="Comma_Separated_Group">
-					<node type="Subscripted_Variable" m_name="c">
+					<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
 					</node>
-					<node type="Subscripted_Variable" m_name="d">
+					<node type="Subscripted_Variable" m_name="d" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>

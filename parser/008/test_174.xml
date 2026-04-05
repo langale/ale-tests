@@ -40,14 +40,14 @@
 		<node type="Comparison_Equal">
 			<node type="Variable" m_name="Q"></node>
 			<node type="Sequence" m_operator="Logical_And">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b">
+				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 				</node>
 			</node>
-			<node type="Subscripted_Variable" m_name="P">
+			<node type="Subscripted_Variable" m_name="P" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="99" m_bits="64"></node>
 			</node>
@@ -68,14 +68,14 @@
 		<node type="Comparison_Equal">
 			<node type="Variable" m_name="Q"></node>
 			<node type="Sequence" m_operator="Logical_Or">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b">
+				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 				</node>
 			</node>
-			<node type="Subscripted_Variable" m_name="P">
+			<node type="Subscripted_Variable" m_name="P" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="99" m_bits="64"></node>
 			</node>

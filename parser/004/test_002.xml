@@ -50,7 +50,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u8">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -65,7 +65,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u8">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -81,7 +81,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u8">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -111,7 +111,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u16">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -126,7 +126,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u16">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -142,7 +142,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u16">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -172,7 +172,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u32">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -187,7 +187,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u32">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -203,7 +203,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u32">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -233,7 +233,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u64">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -248,7 +248,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u64">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -264,7 +264,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="u64">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -294,7 +294,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i8">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -309,7 +309,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i8">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -325,7 +325,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i8">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -355,7 +355,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i16">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -370,7 +370,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i16">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -386,7 +386,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i16">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -416,7 +416,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i32">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -431,7 +431,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i32">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -447,7 +447,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i32">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -477,7 +477,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i64">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -492,7 +492,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i64">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -508,7 +508,7 @@
 >
 	<tree>
 		<node type="Declaration_Declare" m_type="i64">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>

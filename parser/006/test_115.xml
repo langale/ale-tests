@@ -36,7 +36,7 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Subscripted_Variable" m_name="a">
+		<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 			<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 		</node>
 	</tree>
@@ -51,7 +51,7 @@
 	<tree>
 		<node type="Arithmetic_Modulus">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -66,7 +66,7 @@
 >
 	<tree>
 		<node type="Arithmetic_Modulus">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -84,7 +84,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
 			</node>
@@ -103,7 +103,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Arithmetic_Modulus">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
@@ -124,7 +124,7 @@
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			</node>
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -142,7 +142,7 @@
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
 			</node>
@@ -159,7 +159,7 @@
 	<tree>
 		<node type="Arithmetic_Modulus">
 			<node type="Arithmetic_Modulus">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -179,7 +179,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -199,7 +199,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 			<node type="Arithmetic_Modulus">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
@@ -222,7 +222,7 @@
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			</node>
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
 		</node>
@@ -241,7 +241,7 @@
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
 			</node>
@@ -256,7 +256,7 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Subscripted_Variable" m_name="a">
+		<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 			<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 		</node>
@@ -272,7 +272,7 @@
 	<tree>
 		<node type="Arithmetic_Modulus">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -288,7 +288,7 @@
 >
 	<tree>
 		<node type="Arithmetic_Modulus">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -307,7 +307,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
@@ -327,7 +327,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Arithmetic_Modulus">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
@@ -349,7 +349,7 @@
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			</node>
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -368,7 +368,7 @@
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
@@ -386,7 +386,7 @@
 	<tree>
 		<node type="Arithmetic_Modulus">
 			<node type="Arithmetic_Modulus">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
@@ -407,7 +407,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
@@ -428,7 +428,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 			<node type="Arithmetic_Modulus">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
@@ -452,7 +452,7 @@
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			</node>
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			</node>
@@ -472,7 +472,7 @@
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				</node>
@@ -488,7 +488,7 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Subscripted_Variable" m_name="a">
+		<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 			<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -505,7 +505,7 @@
 	<tree>
 		<node type="Arithmetic_Modulus">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -522,7 +522,7 @@
 >
 	<tree>
 		<node type="Arithmetic_Modulus">
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -542,7 +542,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -563,7 +563,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Arithmetic_Modulus">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -586,7 +586,7 @@
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			</node>
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -606,7 +606,7 @@
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -625,7 +625,7 @@
 	<tree>
 		<node type="Arithmetic_Modulus">
 			<node type="Arithmetic_Modulus">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -647,7 +647,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -669,7 +669,7 @@
 		<node type="Arithmetic_Modulus">
 			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 			<node type="Arithmetic_Modulus">
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -694,7 +694,7 @@
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
 			</node>
-			<node type="Subscripted_Variable" m_name="a">
+			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
@@ -715,7 +715,7 @@
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-				<node type="Subscripted_Variable" m_name="a">
+				<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
