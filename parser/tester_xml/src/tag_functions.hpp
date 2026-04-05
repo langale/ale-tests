@@ -111,4 +111,9 @@ find_tag(const pugi::xml_attribute& attr, const std::string_view t)
 	return find_tag(attr, "m_name");
 }
 
+[[nodiscard]] inline bool find_m_indices_order(const pugi::xml_attribute& attr)
+{
+	return find_tag(attr, "m_indices_order");
+}
+
 } // namespace tester

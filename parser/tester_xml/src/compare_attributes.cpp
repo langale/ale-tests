@@ -247,6 +247,15 @@ namespace tester {
 			FORMAT("{}    Expected: {}.\n", tab, expected.get_variable_name())
 		);
 	}
+	if (received.get_indices_order() != expected.get_indices_order()) {
+		return make_bad_compare_result(
+			FORMAT(
+				"{}In branch {}, mismatch in indices order.\n", tab, branch
+			) +
+			FORMAT("{}    Received: {}.\n", tab, received.get_indices_order()) +
+			FORMAT("{}    Expected: {}.\n", tab, expected.get_indices_order())
+		);
+	}
 	return make_good_compare_result(true);
 }
 [[nodiscard]] CompareResult compare_attributes(

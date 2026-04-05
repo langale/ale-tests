@@ -29,6 +29,7 @@
  *
  ********************************************************************/
 
+#include <ranges>
 #include <print>
 
 #include "pugixml.hpp"
@@ -104,6 +105,20 @@ void set_attrs(const xml& node, ale::ast::SubscriptedVariableNode& n)
 {
 	auto value_str = node.find_attribute(find_m_name).as_string();
 	n.set_variable_name(value_str);
+
+	const std::string_view indices_order_str =
+		node.find_attribute(find_m_indices_order).as_string();
+
+	std::vector<size_t> idxs_order;
+	static constexpr std::string_view delim{","};
+	for (const auto exception : std::views::split(indices_order_str, delim)) {
+		const auto res =
+			ale::utils::parse_value<size_t>(std::string_view{exception});
+		if (res) {
+			idxs_order.push_back(*res);
+		}
+	}
+	n.set_indices_order(std::move(idxs_order));
 }
 void set_attrs(const xml&, ale::ast::ProgramNode&) { }
 
