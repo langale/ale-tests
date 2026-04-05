@@ -79,17 +79,15 @@ parse_fragment_file(const char *filename)
 	const auto input = test_node.find_attribute(tester::find_input).as_string();
 	const auto result =
 		test_node.find_attribute(tester::find_result).as_string();
-	const auto exceptions_str_w =
+	const std::string_view exceptions_str =
 		test_node.find_attribute(tester::find_exceptions).as_string();
 
 	if (config.verbosity() >= config.display_test_id_progress) {
 		std::println("{}Running test: {}.", tab, id);
 	}
 
-	std::string_view exceptions_str{exceptions_str_w};
-
 	bool allow_incomplete_parse = false;
-	constexpr std::string_view delim{","};
+	static constexpr std::string_view delim{","};
 	for (const auto exception : std::views::split(exceptions_str, delim)) {
 		if (std::string_view{exception} == "short_input") {
 			allow_incomplete_parse = true;
@@ -522,7 +520,9 @@ int main(int argc, char *argv[])
 			id_pattern = argv[i + 1];
 			++i;
 		}
-		else if (option == "--quit-after-fail") {
+		else if (option == "--quit-after-fail" or
+				 option == "--quit-after-first-fail") {
+
 			config.set_quit_after_first_error(true);
 		}
 		else if (option == "--verbosity") {
