@@ -189,9 +189,13 @@ def declaration_node_type(decl):
 # ----------------------------------------------------------------------
 
 class variable:
-	def __init__(self, name, indices):
+	def __init__(self, name, indices, indices_order = None):
 		self.name = name
 		self.indices = indices
+		self.indices_order = indices_order
+		N = len(self.indices)
+		if N > 0:
+			self.indices_order = list(range(N - 1, -1, -1))
 	
 	def __str__(self):
 		s = str(self.name)
@@ -207,6 +211,9 @@ class variable:
 	
 	def get_indices(self):
 		return self.indices
+
+	def get_indices_order(self):
+		return self.indices_order
 
 class sequence:
 	def __init__(self, value1, op, value2):
@@ -272,11 +279,19 @@ def _print_float(f, base_tab, value):
 	else:
 		writeln(f, f'{base_tab}<node type="Literal_Decimal" m_value="{value}" m_bits="64"></node>')
 
+def idxs_order_list_to_string(l):
+	idxs_str = str(l).replace('[', '').replace(']', '')
+	while idxs_str.find(' ') != -1:
+		idxs_str = idxs_str.replace(' ', '')
+	return idxs_str
+
 def _print_var(f, base_tab, var):
 	assert isinstance(var, variable)
 	
 	if len(var.get_indices()) > 0:
-		writeln(f, f'{base_tab}<node type="Subscripted_Variable" m_name="{var.get_name()}">')
+		idxs_str = idxs_order_list_to_string(var.get_indices_order())
+		
+		writeln(f, f'{base_tab}<node type="Subscripted_Variable" m_name="{var.get_name()}" m_indices_order="{idxs_str}">')
 		for idx in var.get_indices():
 			_print_int(f, base_tab + '    ', idx)
 		writeln(f, f'{base_tab}</node>')

@@ -26,6 +26,10 @@ def print_test(f, idstr, exprs_):
 			k = int(k_str)
 			expr_str += "_" + expr_func(k, op)
 		
+		N = len(exprs)
+		idxs_order = list(range(N - 1, -1, -1))
+		idxs_str = idxs_order_list_to_string(idxs_order)
+		
 		writeln(f, f'<test')
 		writeln(f, f'    id="{idstr}.{i}"')
 		writeln(f, f'    rule="parse_variable_literal_subscripted"')
@@ -33,7 +37,7 @@ def print_test(f, idstr, exprs_):
 		writeln(f, f'    result="MatchedRule"')
 		writeln(f, f'>')
 		writeln(f, f'    <tree>')
-		writeln(f, f'        <node type="Subscripted_Variable" m_name="a">')
+		writeln(f, f'        <node type="Subscripted_Variable" m_name="a" m_indices_order="{idxs_str}">')
 		for k_str, op in exprs:
 			k = int(k_str)
 			writeln(f, f'            <node type="{node_type(op)}">')
