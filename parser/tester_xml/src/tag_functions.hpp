@@ -86,39 +86,29 @@ find_tag(const pugi::xml_attribute& attr, const std::string_view t)
 	return find_tag(attr, "token_number");
 }
 
-[[nodiscard]] inline bool find_m_type(const pugi::xml_attribute& attr)
+[[nodiscard]] inline bool find_operator(const pugi::xml_attribute& attr)
 {
-	return find_tag(attr, "m_type");
+	return find_tag(attr, "operator");
 }
 
-[[nodiscard]] inline bool find_m_operator(const pugi::xml_attribute& attr)
+[[nodiscard]] inline bool find_depth(const pugi::xml_attribute& attr)
 {
-	return find_tag(attr, "m_operator");
+	return find_tag(attr, "depth");
 }
 
-[[nodiscard]] inline bool find_m_depth(const pugi::xml_attribute& attr)
+[[nodiscard]] inline bool find_bits(const pugi::xml_attribute& attr)
 {
-	return find_tag(attr, "m_depth");
+	return find_tag(attr, "bits");
 }
 
-[[nodiscard]] inline bool find_m_value(const pugi::xml_attribute& attr)
+[[nodiscard]] inline bool find_indices_order(const pugi::xml_attribute& attr)
 {
-	return find_tag(attr, "m_value");
+	return find_tag(attr, "indices_order");
 }
 
-[[nodiscard]] inline bool find_m_bits(const pugi::xml_attribute& attr)
+[[nodiscard]] inline bool find_variable_type(const pugi::xml_attribute& attr)
 {
-	return find_tag(attr, "m_bits");
-}
-
-[[nodiscard]] inline bool find_m_name(const pugi::xml_attribute& attr)
-{
-	return find_tag(attr, "m_name");
-}
-
-[[nodiscard]] inline bool find_m_indices_order(const pugi::xml_attribute& attr)
-{
-	return find_tag(attr, "m_indices_order");
+	return find_tag(attr, "variable_type");
 }
 
 } // namespace tester

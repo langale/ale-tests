@@ -298,13 +298,13 @@ namespace tester {
 	const std::string_view tab
 )
 {
-	if (received.get_type() != expected.get_type()) {
+	if (received.get_variable_type() != expected.get_variable_type()) {
 		return make_bad_compare_result(
 			FORMAT(
 				"{}In branch {}, mismatch in variable type.\n", tab, branch
 			) +
-			FORMAT("{}    Received: {}.\n", tab, received.get_type()) +
-			FORMAT("{}    Expected: {}.\n", tab, expected.get_type())
+			FORMAT("{}    Received: {}.\n", tab, received.get_variable_type()) +
+			FORMAT("{}    Expected: {}.\n", tab, expected.get_variable_type())
 		);
 	}
 	return make_good_compare_result(true);

@@ -103,11 +103,11 @@ void set_attrs(const xml&, ale::ast::SubscopeModifierNode&) { }
 void set_attrs(const xml&, ale::ast::CommaSeparatedGroupNode&) { }
 void set_attrs(const xml& node, ale::ast::SubscriptedVariableNode& n)
 {
-	auto value_str = node.find_attribute(find_m_name).as_string();
+	auto value_str = node.find_attribute(find_name).as_string();
 	n.set_variable_name(value_str);
 
 	const std::string_view indices_order_str =
-		node.find_attribute(find_m_indices_order).as_string();
+		node.find_attribute(find_indices_order).as_string();
 
 	std::vector<size_t> idxs_order;
 	static constexpr std::string_view delim{","};
@@ -131,19 +131,19 @@ void set_attrs(const xml&, ale::ast::IfElseNode&) { }
 void set_attrs(const xml&, ale::ast::AssignationNode&) { }
 void set_attrs(const xml& node, ale::ast::DeclarationNode& n)
 {
-	const auto s = node.find_attribute(find_m_type).as_string();
-	n.set_type(s);
+	const auto var_type_str = node.find_attribute(find_variable_type).as_string();
+	n.set_variable_type(var_type_str);
 }
 void set_attrs(const xml& node, ale::ast::SequenceNode& n)
 {
-	const auto op_str = node.find_attribute(find_m_operator).as_string();
+	const auto op_str = node.find_attribute(find_operator).as_string();
 	const auto t = ale::ast::string_to_node_type(op_str);
 #if defined DEBUG
 	assert(t.has_value());
 #endif
 	n.set_operator_type(*t);
 
-	const auto depth_str = node.find_attribute(find_m_depth).as_string();
+	const auto depth_str = node.find_attribute(find_depth).as_string();
 	const auto res =
 		ale::utils::parse_value<size_t>(std::string_view{depth_str});
 	if (res) {
@@ -164,14 +164,14 @@ void set_attrs(const xml&, ale::ast::TrueNode&) { }
 void set_attrs(const xml&, ale::ast::FalseNode&) { }
 void set_attrs(const xml& node, ale::ast::LiteralSignedIntegerNode& n)
 {
-	const auto value_str = node.find_attribute(find_m_value).as_string();
+	const auto value_str = node.find_attribute(find_value).as_string();
 	const std::optional<int64_t> value_w =
 		ale::utils::parse_value<int64_t>(value_str);
 #if defined DEBUG
 	assert(value_w.has_value());
 #endif
 
-	const auto bits_str = node.find_attribute(find_m_bits).as_string();
+	const auto bits_str = node.find_attribute(find_bits).as_string();
 	const auto bits = ale::ast::string_to_bits(bits_str);
 #if defined DEBUG
 	assert(bits.has_value());
@@ -182,14 +182,14 @@ void set_attrs(const xml& node, ale::ast::LiteralSignedIntegerNode& n)
 }
 void set_attrs(const xml& node, ale::ast::LiteralUnsignedIntegerNode& n)
 {
-	const auto value_str = node.find_attribute(find_m_value).as_string();
+	const auto value_str = node.find_attribute(find_value).as_string();
 	const std::optional<uint64_t> value_w =
 		ale::utils::parse_value<uint64_t>(value_str);
 #if defined DEBUG
 	assert(value_w.has_value());
 #endif
 
-	const auto bits_str = node.find_attribute(find_m_bits).as_string();
+	const auto bits_str = node.find_attribute(find_bits).as_string();
 	const auto bits = ale::ast::string_to_bits(bits_str);
 #if defined DEBUG
 	assert(bits.has_value());
@@ -200,14 +200,14 @@ void set_attrs(const xml& node, ale::ast::LiteralUnsignedIntegerNode& n)
 }
 void set_attrs(const xml& node, ale::ast::LiteralDecimalNode& n)
 {
-	const auto value_str = node.find_attribute(find_m_value).as_string();
+	const auto value_str = node.find_attribute(find_value).as_string();
 	const std::optional<double> value_w =
 		ale::utils::parse_value<double>(value_str);
 #if defined DEBUG
 	assert(value_w.has_value());
 #endif
 
-	const auto bits_str = node.find_attribute(find_m_bits).as_string();
+	const auto bits_str = node.find_attribute(find_bits).as_string();
 	const auto bits = ale::ast::string_to_bits(bits_str);
 #if defined DEBUG
 	assert(bits.has_value());
@@ -218,12 +218,12 @@ void set_attrs(const xml& node, ale::ast::LiteralDecimalNode& n)
 }
 void set_attrs(const xml& node, ale::ast::LiteralStringNode& n)
 {
-	auto value_str = node.find_attribute(find_m_value).as_string();
+	auto value_str = node.find_attribute(find_value).as_string();
 	n.set_value(value_str);
 }
 void set_attrs(const xml& node, ale::ast::VariableNode& n)
 {
-	auto value_str = node.find_attribute(find_m_name).as_string();
+	auto value_str = node.find_attribute(find_name).as_string();
 	n.set_variable_name(value_str);
 }
 
