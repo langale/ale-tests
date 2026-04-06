@@ -347,6 +347,13 @@ namespace tester {
 			);
 		}
 	}
+	if (received.get_depth() != expected.get_depth()) {
+		return make_bad_compare_result(
+			FORMAT("{}In branch {}, mismatch in depth.\n", tab, branch) +
+			FORMAT("{}    Received: {}.\n", tab, received.get_depth()) +
+			FORMAT("{}    Expected: {}.\n", tab, expected.get_depth())
+		);
+	}
 	return make_good_compare_result(true);
 }
 

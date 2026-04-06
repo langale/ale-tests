@@ -96,6 +96,11 @@ find_tag(const pugi::xml_attribute& attr, const std::string_view t)
 	return find_tag(attr, "m_operator");
 }
 
+[[nodiscard]] inline bool find_m_depth(const pugi::xml_attribute& attr)
+{
+	return find_tag(attr, "m_depth");
+}
+
 [[nodiscard]] inline bool find_m_value(const pugi::xml_attribute& attr)
 {
 	return find_tag(attr, "m_value");

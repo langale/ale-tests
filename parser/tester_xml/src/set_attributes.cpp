@@ -136,13 +136,19 @@ void set_attrs(const xml& node, ale::ast::DeclarationNode& n)
 }
 void set_attrs(const xml& node, ale::ast::SequenceNode& n)
 {
-	const auto s = node.find_attribute(find_m_operator).as_string();
-	const auto t = ale::ast::string_to_node_type(s);
+	const auto op_str = node.find_attribute(find_m_operator).as_string();
+	const auto t = ale::ast::string_to_node_type(op_str);
 #if defined DEBUG
 	assert(t.has_value());
 #endif
-
 	n.set_operator_type(*t);
+
+	const auto depth_str = node.find_attribute(find_m_depth).as_string();
+	const auto res =
+		ale::utils::parse_value<size_t>(std::string_view{depth_str});
+	if (res) {
+		n.set_depth(*res);
+	}
 }
 void set_attrs(const xml&, ale::ast::WhileLoopNode&) { }
 
