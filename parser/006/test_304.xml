@@ -36,7 +36,7 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+		<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
 			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 			</node>
@@ -56,7 +56,7 @@
 	<tree>
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
 				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
@@ -76,7 +76,7 @@
 >
 	<tree>
 		<node type="Arithmetic_Exponentiation">
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
 				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
@@ -98,7 +98,7 @@
 	<tree>
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
 				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
@@ -121,7 +121,7 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
 				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
@@ -141,7 +141,7 @@
 >
 	<tree>
 		<node type="Arithmetic_Exponentiation">
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
 				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
@@ -164,7 +164,7 @@
 	<tree>
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
 				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
@@ -189,7 +189,7 @@
 			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
 				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 				</node>
@@ -208,8 +208,8 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+		<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -219,7 +219,7 @@
 					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 				<node type="Subscripted_Variable" m_name="e" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -242,8 +242,8 @@
 	<tree>
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="c" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -253,7 +253,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="e" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -276,8 +276,8 @@
 >
 	<tree>
 		<node type="Arithmetic_Exponentiation">
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="c" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -287,7 +287,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="e" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -312,8 +312,8 @@
 	<tree>
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="c" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -323,7 +323,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="e" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -349,8 +349,8 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="c" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -360,7 +360,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="e" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -383,8 +383,8 @@
 >
 	<tree>
 		<node type="Arithmetic_Exponentiation">
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="c" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -394,7 +394,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="e" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -420,8 +420,8 @@
 	<tree>
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="c" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -431,7 +431,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="e" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -459,8 +459,8 @@
 			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="c" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -470,7 +470,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Exponentiation">
+				<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="1">
 					<node type="Subscripted_Variable" m_name="e" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -492,8 +492,8 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-			<node type="Sequence" m_operator="Arithmetic_Modulus">
+		<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+			<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 				<node type="Subscripted_Variable" m_name="g" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -503,7 +503,7 @@
 					<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Arithmetic_Modulus">
+			<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 				<node type="Subscripted_Variable" m_name="i" m_indices_order="1,0">
 					<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 					<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -526,8 +526,8 @@
 	<tree>
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="g" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -537,7 +537,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="i" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -560,8 +560,8 @@
 >
 	<tree>
 		<node type="Arithmetic_Exponentiation">
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="g" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -571,7 +571,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="i" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -596,8 +596,8 @@
 	<tree>
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="g" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -607,7 +607,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="i" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -633,8 +633,8 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="g" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -644,7 +644,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="i" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -667,8 +667,8 @@
 >
 	<tree>
 		<node type="Arithmetic_Exponentiation">
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="g" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -678,7 +678,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="i" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -704,8 +704,8 @@
 	<tree>
 		<node type="Arithmetic_Exponentiation">
 			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="g" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -715,7 +715,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="i" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>
@@ -743,8 +743,8 @@
 			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation">
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="g" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
@@ -754,7 +754,7 @@
 						<node type="Literal_Unsigned_Integer" m_value="53" m_bits="64"></node>
 					</node>
 				</node>
-				<node type="Sequence" m_operator="Arithmetic_Modulus">
+				<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="1">
 					<node type="Subscripted_Variable" m_name="i" m_indices_order="1,0">
 						<node type="Literal_Unsigned_Integer" m_value="54" m_bits="64"></node>
 						<node type="Literal_Unsigned_Integer" m_value="55" m_bits="64"></node>

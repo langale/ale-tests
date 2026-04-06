@@ -39,7 +39,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Addition">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -48,7 +48,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -70,7 +70,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Subtraction">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -79,7 +79,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -101,7 +101,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Multiplication">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -110,7 +110,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -132,7 +132,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Division">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -141,7 +141,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -163,7 +163,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Exponentiation">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -172,7 +172,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -194,7 +194,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -203,7 +203,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -225,7 +225,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Addition">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -234,7 +234,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -256,7 +256,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Subtraction">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -265,7 +265,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -287,7 +287,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Multiplication">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -296,7 +296,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -318,7 +318,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Division">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -327,7 +327,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -349,7 +349,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Exponentiation">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -358,7 +358,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -380,7 +380,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -389,7 +389,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -411,7 +411,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Addition">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -420,7 +420,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -442,7 +442,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Subtraction">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -451,7 +451,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -473,7 +473,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Multiplication">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -482,7 +482,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -504,7 +504,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Division">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -513,7 +513,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -535,7 +535,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Exponentiation">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -544,7 +544,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -566,7 +566,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -575,7 +575,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_And">
+			<node type="Sequence" m_operator="Logical_And" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -597,7 +597,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Addition">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -606,7 +606,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -628,7 +628,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Subtraction">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -637,7 +637,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -659,7 +659,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Multiplication">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -668,7 +668,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -690,7 +690,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Division">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -699,7 +699,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -721,7 +721,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Exponentiation">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -730,7 +730,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>
@@ -752,7 +752,7 @@
 		<node type="Comparison_Equal">
 			<node type="Arithmetic_Modulus">
 				<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -761,7 +761,7 @@
 					</node>
 				</node>
 			</node>
-			<node type="Sequence" m_operator="Logical_Or">
+			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 				<node type="Subscripted_Variable" m_name="c" m_indices_order="0">
 					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
 				</node>

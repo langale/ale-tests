@@ -40,7 +40,7 @@
 		<node type="Logical_Or">
 			<node type="Logical_And">
 				<node type="Variable" m_name="S"></node>
-				<node type="Sequence" m_operator="Logical_And">
+				<node type="Sequence" m_operator="Logical_And" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>
@@ -67,7 +67,7 @@
 		<node type="Logical_Or">
 			<node type="Logical_And">
 				<node type="Variable" m_name="S"></node>
-				<node type="Sequence" m_operator="Logical_Or">
+				<node type="Sequence" m_operator="Logical_Or" m_depth="0">
 					<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
 						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
 					</node>

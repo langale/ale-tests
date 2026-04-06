@@ -222,6 +222,14 @@ class sequence:
 		self.value1 = value1
 		self.operator = op
 		self.value2 = value2
+		self.calculate_depth(0)
+	
+	def calculate_depth(self, d):
+		self.depth = d
+		if isinstance(self.value1, sequence):
+			self.value1.calculate_depth(d + 1)
+		if isinstance(self.value2, sequence):
+			self.value2.calculate_depth(d + 1)
 	
 	def __str__(self):
 		op = self.operator
@@ -236,6 +244,7 @@ class sequence:
 	def get_value1(self): return self.value1
 	def get_operator(self): return self.operator
 	def get_value2(self): return self.value2
+	def get_depth(self): return self.depth
 
 def writeln(f, l):
 	# replace sequences of four spaces with tabs to save some space
@@ -317,8 +326,9 @@ def _print_sequence(f, base_tab, seq):
 	
 	value1 = seq.get_value1()
 	value2 = seq.get_value2()
+	d = seq.get_depth()
 	
-	writeln(f, f'{base_tab}<node type="Sequence" m_operator="{op_type}">')
+	writeln(f, f'{base_tab}<node type="Sequence" m_operator="{op_type}" m_depth="{d}">')
 	if isinstance(value1, variable):
 		_print_var(f, base_tab + "    ", value1)
 		_print_var(f, base_tab + "    ", value2)
