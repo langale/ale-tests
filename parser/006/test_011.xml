@@ -36,7 +36,7 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Variable" m_name="a"></node>
+		<node type="Variable" name="a"></node>
 	</tree>
 </test>
 
@@ -48,8 +48,8 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			<node type="Variable" m_name="a"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			<node type="Variable" name="a"></node>
 		</node>
 	</tree>
 </test>
@@ -62,8 +62,8 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Variable" m_name="a"></node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Variable" name="a"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -77,10 +77,10 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Variable" m_name="a"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Variable" name="a"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -93,10 +93,10 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Subtraction">
-				<node type="Variable" m_name="a"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Variable" name="a"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -111,10 +111,10 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
-			<node type="Variable" m_name="a"></node>
+			<node type="Variable" name="a"></node>
 		</node>
 	</tree>
 </test>
@@ -127,10 +127,10 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-				<node type="Variable" m_name="a"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Variable" name="a"></node>
 			</node>
 		</node>
 	</tree>
@@ -145,10 +145,10 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Arithmetic_Subtraction">
-				<node type="Variable" m_name="a"></node>
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Variable" name="a"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -162,11 +162,11 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Variable" m_name="a"></node>
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Variable" name="a"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -179,11 +179,11 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			<node type="Arithmetic_Subtraction">
-				<node type="Variable" m_name="a"></node>
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Variable" name="a"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -198,11 +198,11 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
-			<node type="Variable" m_name="a"></node>
+			<node type="Variable" name="a"></node>
 		</node>
 	</tree>
 </test>
@@ -215,11 +215,11 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-				<node type="Variable" m_name="a"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Variable" name="a"></node>
 			</node>
 		</node>
 	</tree>

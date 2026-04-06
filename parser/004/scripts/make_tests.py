@@ -23,7 +23,7 @@ def print_let_const(f, idstr, decl, t, variables):
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
 	writeln(f, f'    <tree>')
-	writeln(f, f'        <node type="{declaration_node_type(decl)}" m_type="{t}">')
+	writeln(f, f'        <node type="{declaration_node_type(decl)}" variable_type="{t}">')
 	if len(variables) > 1:
 		writeln(f, f'            <node type="Comma_Separated_Group">')
 		for var in variables:
@@ -50,7 +50,7 @@ def print_declare(f, idstr, t, variables):
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
 	writeln(f, f'    <tree>')
-	writeln(f, f'        <node type="Declaration_Declare" m_type="{t}">')
+	writeln(f, f'        <node type="Declaration_Declare" variable_type="{t}">')
 	if len(variables) > 1:
 		writeln(f, f'            <node type="Comma_Separated_Group">')
 		for var in variables:

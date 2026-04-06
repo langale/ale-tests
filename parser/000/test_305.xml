@@ -37,12 +37,12 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -57,12 +57,12 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -77,12 +77,12 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -97,12 +97,12 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -118,12 +118,12 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -138,12 +138,12 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -159,12 +159,12 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -179,12 +179,12 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -197,13 +197,13 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -219,13 +219,13 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -241,13 +241,13 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -263,13 +263,13 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -286,13 +286,13 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -308,13 +308,13 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -331,13 +331,13 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -353,13 +353,13 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -373,14 +373,14 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -395,14 +395,14 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -417,14 +417,14 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -439,14 +439,14 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -462,14 +462,14 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -484,14 +484,14 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -507,14 +507,14 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -529,14 +529,14 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -549,15 +549,15 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -573,15 +573,15 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -597,15 +597,15 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -621,15 +621,15 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -646,15 +646,15 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -670,15 +670,15 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -695,15 +695,15 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -719,15 +719,15 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -741,14 +741,14 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -763,14 +763,14 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -785,14 +785,14 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -807,14 +807,14 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -830,14 +830,14 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -852,14 +852,14 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -875,14 +875,14 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -897,14 +897,14 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -917,15 +917,15 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -941,15 +941,15 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -965,15 +965,15 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -989,15 +989,15 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -1014,15 +1014,15 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1038,15 +1038,15 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1063,15 +1063,15 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1087,15 +1087,15 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1109,16 +1109,16 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1133,16 +1133,16 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1157,16 +1157,16 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1181,16 +1181,16 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1206,16 +1206,16 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1230,16 +1230,16 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1255,16 +1255,16 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1279,16 +1279,16 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1301,17 +1301,17 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -1327,17 +1327,17 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -1353,17 +1353,17 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -1379,17 +1379,17 @@
 >
 	<tree>
 		<node type="Arithmetic_Subtraction">
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -1406,17 +1406,17 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1432,17 +1432,17 @@
 	<tree>
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1459,17 +1459,17 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1485,17 +1485,17 @@
 		<node type="Arithmetic_Exponentiation">
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1510,13 +1510,13 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1532,13 +1532,13 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1554,13 +1554,13 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1576,13 +1576,13 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1599,13 +1599,13 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1621,13 +1621,13 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1644,13 +1644,13 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1666,13 +1666,13 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -1686,14 +1686,14 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -1710,14 +1710,14 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -1734,14 +1734,14 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -1758,14 +1758,14 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -1783,14 +1783,14 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1807,14 +1807,14 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1832,14 +1832,14 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1856,14 +1856,14 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1878,15 +1878,15 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1902,15 +1902,15 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1926,15 +1926,15 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1950,15 +1950,15 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -1975,15 +1975,15 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -1999,15 +1999,15 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -2024,15 +2024,15 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2048,15 +2048,15 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2070,16 +2070,16 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2096,16 +2096,16 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2122,16 +2122,16 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2148,16 +2148,16 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2175,16 +2175,16 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2201,16 +2201,16 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2228,16 +2228,16 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -2254,16 +2254,16 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -2278,15 +2278,15 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2302,15 +2302,15 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2326,15 +2326,15 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2350,15 +2350,15 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2375,15 +2375,15 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -2399,15 +2399,15 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -2424,15 +2424,15 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2448,15 +2448,15 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2470,16 +2470,16 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2496,16 +2496,16 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2522,16 +2522,16 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2548,16 +2548,16 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2575,16 +2575,16 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2601,16 +2601,16 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2628,16 +2628,16 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -2654,16 +2654,16 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -2678,17 +2678,17 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2704,17 +2704,17 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2730,17 +2730,17 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2756,17 +2756,17 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -2783,17 +2783,17 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -2809,17 +2809,17 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -2836,17 +2836,17 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2862,17 +2862,17 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -2886,18 +2886,18 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2914,18 +2914,18 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2942,18 +2942,18 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2970,18 +2970,18 @@
 	<tree>
 		<node type="Arithmetic_Subtraction">
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 			<node type="Arithmetic_Multiplication">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 				<node type="Arithmetic_Exponentiation">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 					</node>
 				</node>
 			</node>
@@ -2999,18 +2999,18 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -3027,18 +3027,18 @@
 		<node type="Arithmetic_Multiplication">
 			<node type="Arithmetic_Subtraction">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 			<node type="Arithmetic_Exponentiation">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -3056,18 +3056,18 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -3084,18 +3084,18 @@
 			<node type="Arithmetic_Multiplication">
 				<node type="Arithmetic_Subtraction">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 					</node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 					</node>
 				</node>
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 				</node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="4" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
 			</node>
 		</node>
 	</tree>

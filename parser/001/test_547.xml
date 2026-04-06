@@ -39,14 +39,14 @@
 		<node type="Logical_And">
 			<node type="Comparison_Not_Equal">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 					<node type="Literal_True"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 			</node>
 			<node type="Comparison_Greater_Equal">
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -60,12 +60,12 @@
 >
 	<tree>
 		<node type="Comparison_Greater_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 			<node type="Comparison_Not_Equal">
 				<node type="Literal_True"></node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -80,15 +80,15 @@
 		<node type="Comparison_Greater_Equal">
 			<node type="Logical_And">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 					<node type="Literal_True"></node>
 				</node>
 				<node type="Comparison_Not_Equal">
 					<node type="Literal_True"></node>
-					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -103,15 +103,15 @@
 		<node type="Logical_And">
 			<node type="Comparison_Not_Equal">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 					<node type="Literal_True"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 			</node>
 			<node type="Comparison_Greater_Equal">
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -125,13 +125,13 @@
 >
 	<tree>
 		<node type="Comparison_Greater_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-			<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			<node type="Comparison_Not_Equal">
 				<node type="Literal_True"></node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -146,16 +146,16 @@
 		<node type="Comparison_Greater_Equal">
 			<node type="Logical_And">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 					<node type="Literal_True"></node>
 				</node>
 				<node type="Comparison_Not_Equal">
 					<node type="Literal_False"></node>
-					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -170,15 +170,15 @@
 		<node type="Logical_And">
 			<node type="Comparison_Not_Equal">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 					<node type="Literal_False"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 			</node>
 			<node type="Comparison_Greater_Equal">
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -192,13 +192,13 @@
 >
 	<tree>
 		<node type="Comparison_Greater_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 			<node type="Comparison_Not_Equal">
 				<node type="Literal_False"></node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -213,16 +213,16 @@
 		<node type="Comparison_Greater_Equal">
 			<node type="Logical_And">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 					<node type="Literal_False"></node>
 				</node>
 				<node type="Comparison_Not_Equal">
 					<node type="Literal_True"></node>
-					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -237,16 +237,16 @@
 		<node type="Logical_And">
 			<node type="Comparison_Not_Equal">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 					<node type="Literal_False"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 			</node>
 			<node type="Comparison_Greater_Equal">
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -260,14 +260,14 @@
 >
 	<tree>
 		<node type="Comparison_Greater_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-			<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			<node type="Comparison_Not_Equal">
 				<node type="Literal_False"></node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -282,17 +282,17 @@
 		<node type="Comparison_Greater_Equal">
 			<node type="Logical_And">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 					<node type="Literal_False"></node>
 				</node>
 				<node type="Comparison_Not_Equal">
 					<node type="Literal_False"></node>
-					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -307,14 +307,14 @@
 		<node type="Logical_And">
 			<node type="Comparison_Not_Equal">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 			</node>
 			<node type="Comparison_Greater_Equal">
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -328,12 +328,12 @@
 >
 	<tree>
 		<node type="Comparison_Greater_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 			<node type="Comparison_Not_Equal">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -348,15 +348,15 @@
 		<node type="Comparison_Greater_Equal">
 			<node type="Logical_And">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
 				<node type="Comparison_Not_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="100" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="100" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -371,17 +371,17 @@
 		<node type="Logical_And">
 			<node type="Comparison_Not_Equal">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 			</node>
 			<node type="Comparison_Greater_Equal">
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -395,15 +395,15 @@
 >
 	<tree>
 		<node type="Comparison_Greater_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-			<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			<node type="Comparison_Not_Equal">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -418,20 +418,20 @@
 		<node type="Comparison_Greater_Equal">
 			<node type="Logical_And">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
 					</node>
 				</node>
 				<node type="Comparison_Not_Equal">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -446,17 +446,17 @@
 		<node type="Logical_And">
 			<node type="Comparison_Not_Equal">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="80" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="80" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 			</node>
 			<node type="Comparison_Greater_Equal">
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -470,15 +470,15 @@
 >
 	<tree>
 		<node type="Comparison_Greater_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 			<node type="Comparison_Not_Equal">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="80" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="80" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -493,18 +493,18 @@
 		<node type="Comparison_Greater_Equal">
 			<node type="Logical_And">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="80" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="80" bits="64"></node>
 					</node>
 				</node>
 				<node type="Comparison_Not_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="70" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="70" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -519,18 +519,18 @@
 		<node type="Logical_And">
 			<node type="Comparison_Not_Equal">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="80" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="80" bits="64"></node>
 					</node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 			</node>
 			<node type="Comparison_Greater_Equal">
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -544,16 +544,16 @@
 >
 	<tree>
 		<node type="Comparison_Greater_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-			<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			<node type="Comparison_Not_Equal">
 				<node type="Negative">
-					<node type="Literal_Unsigned_Integer" m_value="80" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="80" bits="64"></node>
 				</node>
-				<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -568,21 +568,21 @@
 		<node type="Comparison_Greater_Equal">
 			<node type="Logical_And">
 				<node type="Comparison_Greater_Equal">
-					<node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="80" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="80" bits="64"></node>
 					</node>
 				</node>
 				<node type="Comparison_Not_Equal">
 					<node type="Negative">
-						<node type="Literal_Unsigned_Integer" m_value="100" m_bits="64"></node>
+						<node type="Literal_Unsigned_Integer" value="100" bits="64"></node>
 					</node>
-					<node type="Literal_Unsigned_Integer" m_value="150" m_bits="64"></node>
-					<node type="Literal_Unsigned_Integer" m_value="200" m_bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="150" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="200" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="400" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="400" bits="64"></node>
 		</node>
 	</tree>
 </test>

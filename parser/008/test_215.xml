@@ -38,13 +38,13 @@
 >
 	<tree>
 		<node type="Comparison_Not_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Addition" m_depth="0">
-				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="77" bits="64"></node>
+			<node type="Sequence" operator="Arithmetic_Addition" depth="0">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -62,13 +62,13 @@
 >
 	<tree>
 		<node type="Comparison_Not_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Subtraction" m_depth="0">
-				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="77" bits="64"></node>
+			<node type="Sequence" operator="Arithmetic_Subtraction" depth="0">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -86,13 +86,13 @@
 >
 	<tree>
 		<node type="Comparison_Not_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Multiplication" m_depth="0">
-				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="77" bits="64"></node>
+			<node type="Sequence" operator="Arithmetic_Multiplication" depth="0">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -110,13 +110,13 @@
 >
 	<tree>
 		<node type="Comparison_Not_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Division" m_depth="0">
-				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="77" bits="64"></node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -134,13 +134,13 @@
 >
 	<tree>
 		<node type="Comparison_Not_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Exponentiation" m_depth="0">
-				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="77" bits="64"></node>
+			<node type="Sequence" operator="Arithmetic_Exponentiation" depth="0">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 		</node>
@@ -158,13 +158,13 @@
 >
 	<tree>
 		<node type="Comparison_Not_Equal">
-			<node type="Literal_Unsigned_Integer" m_value="77" m_bits="64"></node>
-			<node type="Sequence" m_operator="Arithmetic_Modulus" m_depth="0">
-				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="77" bits="64"></node>
+			<node type="Sequence" operator="Arithmetic_Modulus" depth="0">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
 		</node>

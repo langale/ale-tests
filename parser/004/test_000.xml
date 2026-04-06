@@ -36,9 +36,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u8">
-			<node type="Variable" m_name="a"></node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Variable" name="a"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -50,11 +50,11 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u8">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Subscripted_Variable" name="a" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -66,12 +66,12 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u8">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Subscripted_Variable" name="a" indices_order="1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -83,13 +83,13 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u8">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -101,9 +101,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u16">
-			<node type="Variable" m_name="a"></node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Variable" name="a"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -115,11 +115,11 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u16">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Subscripted_Variable" name="a" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -131,12 +131,12 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u16">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Subscripted_Variable" name="a" indices_order="1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -148,13 +148,13 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u16">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -166,9 +166,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u32">
-			<node type="Variable" m_name="a"></node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Variable" name="a"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -180,11 +180,11 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u32">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Subscripted_Variable" name="a" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -196,12 +196,12 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u32">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Subscripted_Variable" name="a" indices_order="1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -213,13 +213,13 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u32">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -231,9 +231,9 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u64">
-			<node type="Variable" m_name="a"></node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Variable" name="a"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -245,11 +245,11 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u64">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Subscripted_Variable" name="a" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -261,12 +261,12 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u64">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Subscripted_Variable" name="a" indices_order="1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -278,13 +278,13 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="u64">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -296,10 +296,10 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i8">
-			<node type="Variable" m_name="a"></node>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Variable" name="a"></node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -312,12 +312,12 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i8">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Subscripted_Variable" name="a" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -330,13 +330,13 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i8">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Subscripted_Variable" name="a" indices_order="1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -349,14 +349,14 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i8">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -369,10 +369,10 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i16">
-			<node type="Variable" m_name="a"></node>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Variable" name="a"></node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -385,12 +385,12 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i16">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Subscripted_Variable" name="a" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -403,13 +403,13 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i16">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Subscripted_Variable" name="a" indices_order="1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -422,14 +422,14 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i16">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -442,10 +442,10 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i32">
-			<node type="Variable" m_name="a"></node>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Variable" name="a"></node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -458,12 +458,12 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i32">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Subscripted_Variable" name="a" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -476,13 +476,13 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i32">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Subscripted_Variable" name="a" indices_order="1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -495,14 +495,14 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i32">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -515,10 +515,10 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i64">
-			<node type="Variable" m_name="a"></node>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Variable" name="a"></node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -531,12 +531,12 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i64">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Subscripted_Variable" name="a" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -549,13 +549,13 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i64">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Subscripted_Variable" name="a" indices_order="1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>
@@ -568,14 +568,14 @@
 	result="MatchedRule"
 >
 	<tree>
-		<node type="Declaration_Let" m_type="i64">
-			<node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-				<node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="51" m_bits="64"></node>
-				<node type="Literal_Unsigned_Integer" m_value="52" m_bits="64"></node>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+				<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
 			</node>
 			<node type="Negative">
-				<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 			</node>
 		</node>
 	</tree>

@@ -37,8 +37,8 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Variable" m_name="a"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Variable" name="a"></node>
 	   </node>
 	</tree>
 </test>
@@ -51,9 +51,9 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Variable" m_name="a"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Variable" name="a"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -66,10 +66,10 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Variable" m_name="a"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Variable" name="a"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -82,10 +82,10 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Variable" m_name="a"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Variable" name="a"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -98,10 +98,10 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
-		   <node type="Variable" m_name="a"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+		   <node type="Variable" name="a"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -114,9 +114,9 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		   </node>
 	   </node>
 	</tree>
@@ -130,11 +130,11 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -147,12 +147,12 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -165,12 +165,12 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -183,12 +183,12 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -201,10 +201,10 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="1,0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 		   </node>
 	   </node>
 	</tree>
@@ -218,12 +218,12 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="1,0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -236,13 +236,13 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="1,0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -255,13 +255,13 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="1,0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -274,13 +274,13 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="1,0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="1,0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -293,11 +293,11 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 		   </node>
 	   </node>
 	</tree>
@@ -311,13 +311,13 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -330,14 +330,14 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -350,14 +350,14 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="10" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="10" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>
@@ -370,14 +370,14 @@
 >
 	<tree>
 	   <node type="Comparison_Less_Equal">
-		   <node type="Literal_Unsigned_Integer" m_value="50" m_bits="64"></node>
-		   <node type="Literal_Unsigned_Integer" m_value="5" m_bits="64"></node>
-		   <node type="Subscripted_Variable" m_name="a" m_indices_order="2,1,0">
-			   <node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
-			   <node type="Literal_Unsigned_Integer" m_value="3" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+		   <node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+			   <node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			   <node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
 		   </node>
-		   <node type="Literal_Unsigned_Integer" m_value="20" m_bits="64"></node>
+		   <node type="Literal_Unsigned_Integer" value="20" bits="64"></node>
 	   </node>
 	</tree>
 </test>

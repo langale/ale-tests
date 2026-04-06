@@ -276,7 +276,7 @@ def _print_int(f, base_tab, value):
 		_print_int(f, base_tab + "    ", -value)
 		writeln(f, f'{base_tab}</node>')
 	else:
-		writeln(f, f'{base_tab}<node type="Literal_Unsigned_Integer" m_value="{value}" m_bits="64"></node>')
+		writeln(f, f'{base_tab}<node type="Literal_Unsigned_Integer" value="{value}" bits="64"></node>')
 
 def _print_float(f, base_tab, value):
 	assert isinstance(value, float)
@@ -286,7 +286,7 @@ def _print_float(f, base_tab, value):
 		_print_float(f, base_tab + "    ", -value)
 		writeln(f, f'{base_tab}</node>')
 	else:
-		writeln(f, f'{base_tab}<node type="Literal_Decimal" m_value="{value}" m_bits="64"></node>')
+		writeln(f, f'{base_tab}<node type="Literal_Decimal" value="{value}" bits="64"></node>')
 
 def idxs_order_list_to_string(l):
 	idxs_str = str(l).replace('[', '').replace(']', '')
@@ -300,13 +300,13 @@ def _print_var(f, base_tab, var):
 	if len(var.get_indices()) > 0:
 		idxs_str = idxs_order_list_to_string(var.get_indices_order())
 		
-		writeln(f, f'{base_tab}<node type="Subscripted_Variable" m_name="{var.get_name()}" m_indices_order="{idxs_str}">')
+		writeln(f, f'{base_tab}<node type="Subscripted_Variable" name="{var.get_name()}" indices_order="{idxs_str}">')
 		for idx in var.get_indices():
 			_print_int(f, base_tab + '    ', idx)
 		writeln(f, f'{base_tab}</node>')
 		
 	else:
-		writeln(f, f'{base_tab}<node type="Variable" m_name="{var.get_name()}"></node>')
+		writeln(f, f'{base_tab}<node type="Variable" name="{var.get_name()}"></node>')
 
 def _print_sequence(f, base_tab, seq):
 	assert isinstance(seq, sequence)
@@ -328,7 +328,7 @@ def _print_sequence(f, base_tab, seq):
 	value2 = seq.get_value2()
 	d = seq.get_depth()
 	
-	writeln(f, f'{base_tab}<node type="Sequence" m_operator="{op_type}" m_depth="{d}">')
+	writeln(f, f'{base_tab}<node type="Sequence" operator="{op_type}" depth="{d}">')
 	if isinstance(value1, variable):
 		_print_var(f, base_tab + "    ", value1)
 		_print_var(f, base_tab + "    ", value2)

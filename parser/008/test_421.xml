@@ -38,15 +38,15 @@
 >
 	<tree>
 		<node type="Logical_Or">
-			<node type="Sequence" m_operator="Logical_And" m_depth="0">
-				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Sequence" operator="Logical_And" depth="0">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="88" bits="64"></node>
 		</node>
 	</tree>
 </test>
@@ -62,15 +62,15 @@
 >
 	<tree>
 		<node type="Logical_Or">
-			<node type="Sequence" m_operator="Logical_Or" m_depth="0">
-				<node type="Subscripted_Variable" m_name="a" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="1" m_bits="64"></node>
+			<node type="Sequence" operator="Logical_Or" depth="0">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
 				</node>
-				<node type="Subscripted_Variable" m_name="b" m_indices_order="0">
-					<node type="Literal_Unsigned_Integer" m_value="2" m_bits="64"></node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
 				</node>
 			</node>
-			<node type="Literal_Unsigned_Integer" m_value="88" m_bits="64"></node>
+			<node type="Literal_Unsigned_Integer" value="88" bits="64"></node>
 		</node>
 	</tree>
 </test>

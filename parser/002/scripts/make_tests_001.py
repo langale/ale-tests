@@ -37,7 +37,7 @@ def print_test(f, idstr, exprs_):
 		writeln(f, f'    result="MatchedRule"')
 		writeln(f, f'>')
 		writeln(f, f'    <tree>')
-		writeln(f, f'        <node type="Subscripted_Variable" m_name="a" m_indices_order="{idxs_str}">')
+		writeln(f, f'        <node type="Subscripted_Variable" name="a" indices_order="{idxs_str}">')
 		for k_str, op in exprs:
 			k = int(k_str)
 			writeln(f, f'            <node type="{node_type(op)}">')

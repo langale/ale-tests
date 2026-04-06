@@ -37,8 +37,8 @@
 >
 	<tree>
 		<node type="Subscope_Modifier">
-			<node type="Declaration_Declare" m_type="u64">
-				<node type="Variable" m_name="a"></node>
+			<node type="Declaration_Declare" variable_type="u64">
+				<node type="Variable" name="a"></node>
 			</node>
 		</node>
 	</tree>
@@ -52,11 +52,11 @@
 >
 	<tree>
 		<node type="Subscope_Modifier">
-			<node type="Declaration_Declare" m_type="u64">
-				<node type="Variable" m_name="a"></node>
+			<node type="Declaration_Declare" variable_type="u64">
+				<node type="Variable" name="a"></node>
 			</node>
-			<node type="Declaration_Declare" m_type="u32">
-				<node type="Variable" m_name="b"></node>
+			<node type="Declaration_Declare" variable_type="u32">
+				<node type="Variable" name="b"></node>
 			</node>
 		</node>
 	</tree>
@@ -70,14 +70,14 @@
 >
 	<tree>
 		<node type="Subscope_Modifier">
-			<node type="Declaration_Declare" m_type="u64">
-				<node type="Variable" m_name="a"></node>
+			<node type="Declaration_Declare" variable_type="u64">
+				<node type="Variable" name="a"></node>
 			</node>
-			<node type="Declaration_Declare" m_type="u32">
-				<node type="Variable" m_name="b"></node>
+			<node type="Declaration_Declare" variable_type="u32">
+				<node type="Variable" name="b"></node>
 			</node>
-			<node type="Declaration_Declare" m_type="u16">
-				<node type="Variable" m_name="c"></node>
+			<node type="Declaration_Declare" variable_type="u16">
+				<node type="Variable" name="c"></node>
 			</node>
 		</node>
 	</tree>

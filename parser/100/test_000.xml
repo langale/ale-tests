@@ -37,9 +37,9 @@
 >
 	<tree>
 		<node type="Subscope_Modifier">
-			<node type="Declaration_Let" m_type="u64">
-				<node type="Variable" m_name="a"></node>
-				<node type="Literal_Unsigned_Integer" m_bits="64" m_value="1"></node>
+			<node type="Declaration_Let" variable_type="u64">
+				<node type="Variable" name="a"></node>
+				<node type="Literal_Unsigned_Integer" bits="64" value="1"></node>
 			</node>
 		</node>
 	</tree>
@@ -53,13 +53,13 @@
 >
 	<tree>
 		<node type="Subscope_Modifier">
-			<node type="Declaration_Let" m_type="u64">
-				<node type="Variable" m_name="a"></node>
-				<node type="Literal_Unsigned_Integer" m_bits="64" m_value="1"></node>
+			<node type="Declaration_Let" variable_type="u64">
+				<node type="Variable" name="a"></node>
+				<node type="Literal_Unsigned_Integer" bits="64" value="1"></node>
 			</node>
-			<node type="Declaration_Let" m_type="u32">
-				<node type="Variable" m_name="b"></node>
-				<node type="Literal_Unsigned_Integer" m_bits="64" m_value="2"></node>
+			<node type="Declaration_Let" variable_type="u32">
+				<node type="Variable" name="b"></node>
+				<node type="Literal_Unsigned_Integer" bits="64" value="2"></node>
 			</node>
 		</node>
 	</tree>
@@ -73,17 +73,17 @@
 >
 	<tree>
 		<node type="Subscope_Modifier">
-			<node type="Declaration_Let" m_type="u64">
-				<node type="Variable" m_name="a"></node>
-				<node type="Literal_Unsigned_Integer" m_bits="64" m_value="1"></node>
+			<node type="Declaration_Let" variable_type="u64">
+				<node type="Variable" name="a"></node>
+				<node type="Literal_Unsigned_Integer" bits="64" value="1"></node>
 			</node>
-			<node type="Declaration_Let" m_type="u32">
-				<node type="Variable" m_name="b"></node>
-				<node type="Literal_Unsigned_Integer" m_bits="64" m_value="2"></node>
+			<node type="Declaration_Let" variable_type="u32">
+				<node type="Variable" name="b"></node>
+				<node type="Literal_Unsigned_Integer" bits="64" value="2"></node>
 			</node>
-			<node type="Declaration_Let" m_type="u16">
-				<node type="Variable" m_name="c"></node>
-				<node type="Literal_Unsigned_Integer" m_bits="64" m_value="3"></node>
+			<node type="Declaration_Let" variable_type="u16">
+				<node type="Variable" name="c"></node>
+				<node type="Literal_Unsigned_Integer" bits="64" value="3"></node>
 			</node>
 		</node>
 	</tree>
