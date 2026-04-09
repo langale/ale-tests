@@ -84,6 +84,32 @@
 </test>
 
 <test
+	id="0.2"
+	rule="parse_arithmetic_expression"
+	input="u_{1} + (v_{2} ^ ... ^ w_{n}) + x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Arithmetic_Addition">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Exponentiation" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
 	id="1.0"
 	rule="parse_arithmetic_expression"
 	input="(u_{1} - v_{2}) ^ ... ^ (w_{n} - x_{m})"
@@ -115,6 +141,32 @@
 	id="1.1"
 	rule="parse_arithmetic_expression"
 	input="u_{1} - v_{2} ^ ... ^ w_{n} - x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Arithmetic_Subtraction">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Exponentiation" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.2"
+	rule="parse_arithmetic_expression"
+	input="u_{1} - (v_{2} ^ ... ^ w_{n}) - x_{m}"
 	result="MatchedRule"
 >
 	<tree>
@@ -192,6 +244,32 @@
 </test>
 
 <test
+	id="2.2"
+	rule="parse_arithmetic_expression"
+	input="u_{1} * (v_{2} ^ ... ^ w_{n}) * x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Arithmetic_Multiplication">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Exponentiation" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
 	id="3.0"
 	rule="parse_arithmetic_expression"
 	input="(u_{1} / v_{2}) ^ ... ^ (w_{n} / x_{m})"
@@ -223,6 +301,32 @@
 	id="3.1"
 	rule="parse_arithmetic_expression"
 	input="u_{1} / v_{2} ^ ... ^ w_{n} / x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Arithmetic_Division">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Exponentiation" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.2"
+	rule="parse_arithmetic_expression"
+	input="u_{1} / (v_{2} ^ ... ^ w_{n}) / x_{m}"
 	result="MatchedRule"
 >
 	<tree>
@@ -300,6 +404,32 @@
 </test>
 
 <test
+	id="4.2"
+	rule="parse_arithmetic_expression"
+	input="u_{1} ^ (v_{2} ^ ... ^ w_{n}) ^ x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Arithmetic_Exponentiation">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Exponentiation" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
 	id="5.0"
 	rule="parse_arithmetic_expression"
 	input="(u_{1} % v_{2}) ^ ... ^ (w_{n} % x_{m})"
@@ -331,6 +461,32 @@
 	id="5.1"
 	rule="parse_arithmetic_expression"
 	input="u_{1} % v_{2} ^ ... ^ w_{n} % x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Arithmetic_Modulus">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Exponentiation" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.2"
+	rule="parse_arithmetic_expression"
+	input="u_{1} % (v_{2} ^ ... ^ w_{n}) % x_{m}"
 	result="MatchedRule"
 >
 	<tree>

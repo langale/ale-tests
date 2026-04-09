@@ -7,8 +7,6 @@ from gen_utils.utils import *
 
 def print_test(f, idstring, main_op, op):
 	
-	print(main_op, op)
-	
 	u1 = variable("u", [1])
 	v1 = variable("v", [2])
 	
@@ -54,6 +52,25 @@ def print_test(f, idstring, main_op, op):
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
 	writeln(f, f'')
+	
+	writeln(f, f'<test')
+	writeln(f, f'    id="{idstring}.2"')
+	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    input="{u1} {op} ({v1} {main_op} ... {main_op} {un}) {op} {vn}"')
+	writeln(f, f'    result="MatchedRule"')
+	writeln(f, f'>')
+	writeln(f, f'    <tree>')
+	writeln(f, f'        <node type="{node_type(op)}">')
+	prntval(f, f'            ', u1)
+	writeln(f, f'            <node type="Sequence" operator="{node_type(main_op)}" depth="0">')
+	prntval(f, f'                ', v1)
+	prntval(f, f'                ', un)
+	writeln(f, f'            </node>')
+	prntval(f, f'            ', vn)
+	writeln(f, f'        </node>')
+	writeln(f, f'    </tree>')
+	writeln(f, f'</test>')
+	writeln(f, f'')
 
 def write_test(f, main_op):
 	global arithmetic_operators
@@ -71,7 +88,7 @@ def write_test(f, main_op):
 arithmetic_operators = ['+', '-', '*', '/', '^', '%']
 
 i = 0
-for gmain_op in arithmetic_operators:
+for main_op in arithmetic_operators:
 	filename = f"test_00{i}.xml"
-	write_test(filename, gmain_op)
+	write_test(filename, main_op)
 	i += 1
