@@ -103,7 +103,7 @@ parse_fragment_file(const char *filename)
 		std::println("{}********************************", tab);
 		std::println("{}In file '{}'.", tab, filename);
 		std::println(
-			"{}In test {}/{} ({}).", tab, current_test, total_tests, id
+			"{}In test {}/{}: {}.", tab, current_test, total_tests, id
 		);
 		std::println("");
 		std::println("{}    Could not read chars.", tab);
