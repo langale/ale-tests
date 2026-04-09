@@ -1,0 +1,511 @@
+<!--------------------------------------------------------------------
+
+ Tests for the ALE language
+ Copyright (C) 2024 - 2026 Lluís Alemany Puig
+
+ This file is part of the implementation of ALE. The full code is
+ available at:
+
+     https://github.com/langale/ale
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published
+ by the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ Contact:
+
+     Lluís Alemany Puig
+     lluis.alemany.puig@gmail.com
+     https://github.com/lluisalemanypuig
+
+-->
+
+<test
+	id="0.0"
+	rule="parse_arithmetic_expression"
+	input="(u_{1} < v_{2}) / ... / (w_{n} < x_{m})"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Sequence" operator="Arithmetic_Division" depth="0">
+			<node type="Comparison_Less_Than">
+				<node type="Subscripted_Variable" name="u" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Less_Than">
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+				<node type="Subscripted_Variable" name="x" indices_order="0">
+					<node type="Variable" name="m"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.1"
+	rule="parse_boolean_expression"
+	input="u_{1} < v_{2} / ... / w_{n} < x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.2"
+	rule="parse_boolean_expression"
+	input="u_{1} < (v_{2} / ... / w_{n}) < x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Than">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.0"
+	rule="parse_arithmetic_expression"
+	input="(u_{1} <= v_{2}) / ... / (w_{n} <= x_{m})"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Sequence" operator="Arithmetic_Division" depth="0">
+			<node type="Comparison_Less_Equal">
+				<node type="Subscripted_Variable" name="u" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Less_Equal">
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+				<node type="Subscripted_Variable" name="x" indices_order="0">
+					<node type="Variable" name="m"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.1"
+	rule="parse_boolean_expression"
+	input="u_{1} <= v_{2} / ... / w_{n} <= x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Equal">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.2"
+	rule="parse_boolean_expression"
+	input="u_{1} <= (v_{2} / ... / w_{n}) <= x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Less_Equal">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.0"
+	rule="parse_arithmetic_expression"
+	input="(u_{1} > v_{2}) / ... / (w_{n} > x_{m})"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Sequence" operator="Arithmetic_Division" depth="0">
+			<node type="Comparison_Greater_Than">
+				<node type="Subscripted_Variable" name="u" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Greater_Than">
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+				<node type="Subscripted_Variable" name="x" indices_order="0">
+					<node type="Variable" name="m"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.1"
+	rule="parse_boolean_expression"
+	input="u_{1} > v_{2} / ... / w_{n} > x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Greater_Than">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.2"
+	rule="parse_boolean_expression"
+	input="u_{1} > (v_{2} / ... / w_{n}) > x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Greater_Than">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.0"
+	rule="parse_arithmetic_expression"
+	input="(u_{1} >= v_{2}) / ... / (w_{n} >= x_{m})"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Sequence" operator="Arithmetic_Division" depth="0">
+			<node type="Comparison_Greater_Equal">
+				<node type="Subscripted_Variable" name="u" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Greater_Equal">
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+				<node type="Subscripted_Variable" name="x" indices_order="0">
+					<node type="Variable" name="m"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.1"
+	rule="parse_boolean_expression"
+	input="u_{1} >= v_{2} / ... / w_{n} >= x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Greater_Equal">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.2"
+	rule="parse_boolean_expression"
+	input="u_{1} >= (v_{2} / ... / w_{n}) >= x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Greater_Equal">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.0"
+	rule="parse_arithmetic_expression"
+	input="(u_{1} == v_{2}) / ... / (w_{n} == x_{m})"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Sequence" operator="Arithmetic_Division" depth="0">
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" name="u" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Equal">
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+				<node type="Subscripted_Variable" name="x" indices_order="0">
+					<node type="Variable" name="m"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.1"
+	rule="parse_boolean_expression"
+	input="u_{1} == v_{2} / ... / w_{n} == x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Equal">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.2"
+	rule="parse_boolean_expression"
+	input="u_{1} == (v_{2} / ... / w_{n}) == x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Equal">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.0"
+	rule="parse_arithmetic_expression"
+	input="(u_{1} != v_{2}) / ... / (w_{n} != x_{m})"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Sequence" operator="Arithmetic_Division" depth="0">
+			<node type="Comparison_Not_Equal">
+				<node type="Subscripted_Variable" name="u" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comparison_Not_Equal">
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+				<node type="Subscripted_Variable" name="x" indices_order="0">
+					<node type="Variable" name="m"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.1"
+	rule="parse_boolean_expression"
+	input="u_{1} != v_{2} / ... / w_{n} != x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Not_Equal">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.2"
+	rule="parse_boolean_expression"
+	input="u_{1} != (v_{2} / ... / w_{n}) != x_{m}"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Comparison_Not_Equal">
+			<node type="Subscripted_Variable" name="u" indices_order="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+			</node>
+			<node type="Sequence" operator="Arithmetic_Division" depth="0">
+				<node type="Subscripted_Variable" name="v" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="w" indices_order="0">
+					<node type="Variable" name="n"></node>
+				</node>
+			</node>
+			<node type="Subscripted_Variable" name="x" indices_order="0">
+				<node type="Variable" name="m"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
