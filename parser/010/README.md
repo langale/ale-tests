@@ -1,7 +1,11 @@
 # Tests for variable sequences with arithmetic expressions
 
-Simple sequences
+## Simple sequences
 
-- `00x`: arithmetic operators with dot product variants
-- `01x`: arithmetic operators with element-wise comparison variants
+(Variants of the dot product)
+
+- `00x`: arithmetic operators (main) with element-wise arithmetic operators
+- `01x`: arithmetic operators (main) with element-wise comparison operators
+- `02x`: comparison operators (main) with element-wise arithmetic operators
+- `03x`: comparison operators (main) with element-wise comparison operators
 
