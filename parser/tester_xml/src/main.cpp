@@ -100,13 +100,15 @@ parse_fragment_file(const char *filename)
 
 	auto read_res_w = ale::lexer::read_chars(input);
 	if (not read_res_w) {
-		std::println("{}********************************", tab);
-		std::println("{}In file '{}'.", tab, filename);
-		std::println(
-			"{}In test {}/{}: {}.", tab, current_test, total_tests, id
-		);
-		std::println("");
-		std::println("{}    Could not read chars.", tab);
+		if (config.display_errors()) {
+			std::println("{}********************************", tab);
+			std::println("{}In file '{}'.", tab, filename);
+			std::println(
+				"{}In test {}/{}: {}.", tab, current_test, total_tests, id
+			);
+			std::println("");
+			std::println("{}    Could not read chars.", tab);
+		}
 		return false;
 	}
 	const auto chars = std::move(*read_res_w);
@@ -115,14 +117,16 @@ parse_fragment_file(const char *filename)
 
 	auto tokenize_res_w = ale::lexer::tokenize(chars);
 	if (not tokenize_res_w) {
-		std::println("{}********************************", tab);
-		std::println("{}In file '{}'.", tab, filename);
-		std::println(
-			"{}In test {}/{} ({}).", tab, current_test, total_tests, id
-		);
-		std::println("");
-		std::println("{}    Could not tokenize input.", tab);
-		std::println("");
+		if (config.display_errors()) {
+			std::println("{}********************************", tab);
+			std::println("{}In file '{}'.", tab, filename);
+			std::println(
+				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
+			);
+			std::println("");
+			std::println("{}    Could not tokenize input.", tab);
+			std::println("");
+		}
 		return false;
 	}
 	auto token_vector = std::move(*tokenize_res_w);
@@ -134,16 +138,18 @@ parse_fragment_file(const char *filename)
 	const auto res_str = tester::parse_result_to_string(res_w);
 
 	if (res_str != result) {
-		std::println("{}********************************", tab);
-		std::println("{}In file '{}'.", tab, filename);
-		std::println(
-			"{}In test {}/{} ({}).", tab, current_test, total_tests, id
-		);
-		std::println("");
-		std::println("{}Results differ.", tab);
-		std::println("{}    Received: {}.", tab, res_str);
-		std::println("{}    Expected: {}.", tab, result);
-		std::println("");
+		if (config.display_errors()) {
+			std::println("{}********************************", tab);
+			std::println("{}In file '{}'.", tab, filename);
+			std::println(
+				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
+			);
+			std::println("");
+			std::println("{}Results differ.", tab);
+			std::println("{}    Received: {}.", tab, res_str);
+			std::println("{}    Expected: {}.", tab, result);
+			std::println("");
+		}
 		return false;
 	}
 
@@ -153,45 +159,49 @@ parse_fragment_file(const char *filename)
 		const ale::parser::MatchedRule m =
 			std::move(std::get<ale::parser::MatchedRule>(res_w));
 
-		if (not allow_incomplete_parse and
-			m.next_token != token_vector.size()) {
+		const auto s = token_vector.size();
+		if (not allow_incomplete_parse and m.next_token != s) {
 
-			std::println("{}********************************", tab);
-			std::println("{}In file '{}'.", tab, filename);
-			std::println(
-				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
-			);
-			std::println("");
-			std::println("{}    Some tokens were not consumed.", tab);
-			std::println("");
+			if (config.display_errors()) {
+				std::println("{}********************************", tab);
+				std::println("{}In file '{}'.", tab, filename);
+				std::println(
+					"{}In test {}/{} ({}).", tab, current_test, total_tests, id
+				);
+				std::println("");
+				std::println("{}    Some tokens were not consumed.", tab);
+				std::println("");
+			}
 			return false;
 		}
 
 		const auto comp_res =
 			tester::compare_trees(m.node, expected_tree, tab + "    ");
-		if (not comp_res.has_value()) {
 
-			std::println("{}********************************", tab);
-			std::println("{}In file '{}'.", tab, filename);
-			std::println(
-				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
-			);
-			std::println("");
-			std::println("{}    Trees differ.", tab);
-			std::println("");
-			std::print("{}", comp_res.error());
-			std::println("");
-			std::println("{}    Input string: '{}'.", tab, input);
-			std::println("");
-			std::println("{}    --------------", tab);
-			std::println("{}    Expected tree:", tab);
-			std::println("{}    --------------", tab);
-			expected_tree->print_tree_xml(std::cout, tab + "    ");
-			std::println("{}    --------------", tab);
-			std::println("{}    Received tree:", tab);
-			std::println("{}    --------------", tab);
-			m.node->print_tree_xml(std::cout, tab + "    ");
-			std::println("");
+		if (not comp_res.has_value()) {
+			if (config.display_errors()) {
+				std::println("{}********************************", tab);
+				std::println("{}In file '{}'.", tab, filename);
+				std::println(
+					"{}In test {}/{} ({}).", tab, current_test, total_tests, id
+				);
+				std::println("");
+				std::println("{}    Trees differ.", tab);
+				std::println("");
+				std::print("{}", comp_res.error());
+				std::println("");
+				std::println("{}    Input string: '{}'.", tab, input);
+				std::println("");
+				std::println("{}    --------------", tab);
+				std::println("{}    Expected tree:", tab);
+				std::println("{}    --------------", tab);
+				expected_tree->print_tree_xml(std::cout, tab + "    ");
+				std::println("{}    --------------", tab);
+				std::println("{}    Received tree:", tab);
+				std::println("{}    --------------", tab);
+				m.node->print_tree_xml(std::cout, tab + "    ");
+				std::println("");
+			}
 			return false;
 		}
 	}
@@ -202,44 +212,51 @@ parse_fragment_file(const char *filename)
 		pugi::xml_node error_node = test_node.child("error_list");
 		const auto comp_res =
 			tester::compare_errors(errs, error_node, tab + "    ");
+
 		if (not comp_res) {
-			std::println("{}********************************", tab);
-			std::println("{}In file '{}'.", tab, filename);
-			std::println(
-				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
-			);
-			std::println("");
-			std::println("{}    Errors differ.", tab);
-			std::println("");
-			std::print("{}", comp_res.error());
-			std::println("");
+			if (config.display_errors()) {
+				std::println("{}********************************", tab);
+				std::println("{}In file '{}'.", tab, filename);
+				std::println(
+					"{}In test {}/{} ({}).", tab, current_test, total_tests, id
+				);
+				std::println("");
+				std::println("{}    Errors differ.", tab);
+				std::println("");
+				std::print("{}", comp_res.error());
+				std::println("");
+			}
 			return false;
 		}
 	}
 	else if (res_str == tester::UNMATCHED_RULE) {
 
 		const ale::parser::UnmatchedRule m =
-			std::move(std::get<ale::parser::UnmatchedRule>(res_w));
+			std::get<ale::parser::UnmatchedRule>(res_w);
 
 		pugi::xml_node error_node = test_node.child("error_list");
 		const auto comp_res =
 			tester::compare_unmatched_errors(m, error_node, tab + "    ");
+
 		if (not comp_res) {
-			std::println("{}********************************", tab);
-			std::println("{}In file '{}'.", tab, filename);
-			std::println(
-				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
-			);
-			std::println("");
-			std::println("{}    Errors differ.", tab);
-			std::println("");
-			std::print("{}", comp_res.error());
-			std::println("");
+
+			if (config.display_errors()) {
+				std::println("{}********************************", tab);
+				std::println("{}In file '{}'.", tab, filename);
+				std::println(
+					"{}In test {}/{} ({}).", tab, current_test, total_tests, id
+				);
+				std::println("");
+				std::println("{}    Errors differ.", tab);
+				std::println("");
+				std::print("{}", comp_res.error());
+				std::println("");
+			}
 			return false;
 		}
 	}
 	else {
-		std::println("Unhandled result type {}.", res_str);
+		std::println("{}Unhandled result type {}.", tab, res_str);
 		return false;
 	}
 
@@ -508,11 +525,11 @@ int main(int argc, char *argv[])
 
 	for (int i = 1; i < argc; ++i) {
 		const std::string_view option{argv[i]};
-		if (option == "--directory") {
+		if (option == "--directory" or option == "-d") {
 			directory_pattern = argv[i + 1];
 			++i;
 		}
-		else if (option == "--file") {
+		else if (option == "--file" or option == "-f") {
 			file_pattern = argv[i + 1];
 			++i;
 		}
@@ -520,12 +537,15 @@ int main(int argc, char *argv[])
 			id_pattern = argv[i + 1];
 			++i;
 		}
+		else if (option == "--quiet-errors" or option == "-qe") {
+			config.set_display_errors(false);
+		}
 		else if (option == "--quit-after-fail" or
 				 option == "--quit-after-first-fail") {
 
 			config.set_quit_after_first_error(true);
 		}
-		else if (option == "--verbosity") {
+		else if (option == "--verbosity" or option == "-v") {
 			std::string_view value{argv[i + 1]};
 
 			std::optional<int> v = ale::utils::parse_value<int>(value);

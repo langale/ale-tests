@@ -52,7 +52,6 @@ public:
 	{
 		m_verbosity = v;
 	}
-
 	[[nodiscard]] int verbosity() const noexcept
 	{
 		return m_verbosity;
@@ -62,10 +61,18 @@ public:
 	{
 		m_quit_after_first_error = quit_after_first_error;
 	}
-
 	[[nodiscard]] bool quit_after_first_error() const noexcept
 	{
 		return m_quit_after_first_error;
+	}
+
+	void set_display_errors(const bool hide) noexcept
+	{
+		m_display_errors = hide;
+	}
+	[[nodiscard]] bool display_errors() const noexcept
+	{
+		return m_display_errors;
 	}
 
 private:
@@ -95,6 +102,9 @@ private:
 
 	// quit program after first test/file/directory error/failure
 	bool m_quit_after_first_error = false;
+
+	// hide errors
+	bool m_display_errors = false;
 };
 
 [[nodiscard]] inline Configuration& get_configuration() noexcept
