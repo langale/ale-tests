@@ -41,6 +41,7 @@
 
 #include <ale/lexer/lexer.hpp>
 #include <ale/utils/string_to_numeric.hpp>
+#include <ale/logger/colors.hpp>
 
 #include <tests/parser/tester_xml/src/utils.hpp>
 #include <tests/parser/tester_xml/src/build_tree.hpp>
@@ -101,7 +102,9 @@ parse_fragment_file(const char *filename)
 	auto read_res_w = ale::lexer::read_chars(input);
 	if (not read_res_w) {
 		if (config.display_errors()) {
-			std::println("{}********************************", tab);
+			std::println(
+				COLOR(RED) "{}********************************" END_COLOR, tab
+			);
 			std::println("{}In file '{}'.", tab, filename);
 			std::println(
 				"{}In test {}/{}: {}.", tab, current_test, total_tests, id
@@ -118,7 +121,9 @@ parse_fragment_file(const char *filename)
 	auto tokenize_res_w = ale::lexer::tokenize(chars);
 	if (not tokenize_res_w) {
 		if (config.display_errors()) {
-			std::println("{}********************************", tab);
+			std::println(
+				COLOR(RED) "{}********************************" END_COLOR, tab
+			);
 			std::println("{}In file '{}'.", tab, filename);
 			std::println(
 				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
@@ -139,7 +144,9 @@ parse_fragment_file(const char *filename)
 
 	if (res_str != result) {
 		if (config.display_errors()) {
-			std::println("{}********************************", tab);
+			std::println(
+				COLOR(RED) "{}********************************" END_COLOR, tab
+			);
 			std::println("{}In file '{}'.", tab, filename);
 			std::println(
 				"{}In test {}/{} ({}).", tab, current_test, total_tests, id
@@ -163,7 +170,10 @@ parse_fragment_file(const char *filename)
 		if (not allow_incomplete_parse and m.next_token != s) {
 
 			if (config.display_errors()) {
-				std::println("{}********************************", tab);
+				std::println(
+					COLOR(RED) "{}********************************" END_COLOR,
+					tab
+				);
 				std::println("{}In file '{}'.", tab, filename);
 				std::println(
 					"{}In test {}/{} ({}).", tab, current_test, total_tests, id
@@ -180,7 +190,10 @@ parse_fragment_file(const char *filename)
 
 		if (not comp_res.has_value()) {
 			if (config.display_errors()) {
-				std::println("{}********************************", tab);
+				std::println(
+					COLOR(RED) "{}********************************" END_COLOR,
+					tab
+				);
 				std::println("{}In file '{}'.", tab, filename);
 				std::println(
 					"{}In test {}/{} ({}).", tab, current_test, total_tests, id
@@ -215,7 +228,10 @@ parse_fragment_file(const char *filename)
 
 		if (not comp_res) {
 			if (config.display_errors()) {
-				std::println("{}********************************", tab);
+				std::println(
+					COLOR(RED) "{}********************************" END_COLOR,
+					tab
+				);
 				std::println("{}In file '{}'.", tab, filename);
 				std::println(
 					"{}In test {}/{} ({}).", tab, current_test, total_tests, id
@@ -241,7 +257,10 @@ parse_fragment_file(const char *filename)
 		if (not comp_res) {
 
 			if (config.display_errors()) {
-				std::println("{}********************************", tab);
+				std::println(
+					COLOR(RED) "{}********************************" END_COLOR,
+					tab
+				);
 				std::println("{}In file '{}'.", tab, filename);
 				std::println(
 					"{}In test {}/{} ({}).", tab, current_test, total_tests, id
@@ -263,6 +282,54 @@ parse_fragment_file(const char *filename)
 	return true;
 }
 
+void display_message(
+	const size_t subtotal,
+	const size_t total,
+	const std::string_view tab,
+	const std::string_view msg
+)
+{
+	if (total > 0) {
+		const double perc =
+			(static_cast<double>(subtotal) / static_cast<double>(total)) *
+			100.0;
+
+		if (subtotal == total) {
+			std::println(
+				COLOR(GREEN) "{}{}: {}/{} ({:.4}%)." END_COLOR,
+				tab,
+				msg,
+				subtotal,
+				total,
+				perc
+			);
+		}
+		else if (perc >= 50) {
+			std::println(
+				COLOR(YELLOW) "{}{}: {}/{} ({:.4}%)." END_COLOR,
+				tab,
+				msg,
+				subtotal,
+				total,
+				perc
+			);
+		}
+		else {
+			std::println(
+				COLOR(RED) "{}{}: {}/{} ({:.4}%)." END_COLOR,
+				tab,
+				msg,
+				subtotal,
+				total,
+				perc
+			);
+		}
+	}
+	else {
+		std::println("{}{}: {}/{}.", tab, msg, subtotal, total);
+	}
+}
+
 [[nodiscard]] std::tuple<size_t, size_t, bool> inspect_test_file(
 	const std::string_view filename, const std::string_view id_pattern
 )
@@ -274,7 +341,10 @@ parse_fragment_file(const char *filename)
 	try {
 		id_regexp = std::regex(std::string{id_pattern});
 	} catch (const std::regex_error& e) {
-		std::println("{}Error when creating id regular expression.", tab);
+		std::println(
+			COLOR(RED) "{}Error when creating id regular expression." END_COLOR,
+			tab
+		);
 		std::println("{}Message: {}.", tab, e.what());
 		return {0, 0, true};
 	}
@@ -283,12 +353,16 @@ parse_fragment_file(const char *filename)
 		parse_fragment_file(filename.data());
 
 	if (not doc_w) {
-		std::println("{}Failed to open document: {}.", tab, filename);
+		std::println(
+			COLOR(RED) "{}Failed to open document: {}." END_COLOR, tab, filename
+		);
 		return {0, 0, true};
 	}
 
 	if (config.verbosity() >= config.display_file_progress) {
-		std::println("{}----------------------------", tab);
+		std::println(
+			ITALICS(GRAY) "{}----------------------------" END_COLOR, tab
+		);
 		std::println("{}Run over file: '{}'.", tab, filename);
 	}
 
@@ -341,7 +415,7 @@ parse_fragment_file(const char *filename)
 	}
 
 	if (config.verbosity() >= config.display_file_results) {
-		std::println("{}File results: {}/{}.", tab, passed_tests, total_tests);
+		display_message(passed_tests, total_tests, tab, "File results");
 	}
 
 	return {passed_tests, total_tests, should_quit_f};
@@ -368,7 +442,9 @@ inspect_test_directory(
 	}
 
 	if (config.verbosity() >= config.display_directory_progress) {
-		std::println("{}++++++++++++++++++++++++++++", tab);
+		std::println(
+			ITALICS(GRAY) "{}++++++++++++++++++++++++++++" END_COLOR, tab
+		);
 		std::println("{}Run over directory: '{}'.", tab, directory_fullpath);
 	}
 
@@ -416,13 +492,10 @@ inspect_test_directory(
 	}
 
 	if (config.verbosity() >= config.display_directory_results) {
-		std::println("{}Tests: {}/{}.", tab, passed, total);
-		std::println(
-			"{}Files: {}/{}.",
-			tab,
-			files_inspected,
-			files_within_directory.size()
-		);
+		display_message(passed, total, tab, "Tests");
+
+		const size_t total_files = files_within_directory.size();
+		display_message(files_inspected, total_files, tab, "Files");
 	}
 
 	return {
@@ -455,7 +528,7 @@ void inspect_root_directory(
 		return;
 	}
 
-	std::println("============================");
+	std::println(ITALICS(GRAY) "============================" END_COLOR);
 	std::println(
 		"Inspect directories within base root path: {}.",
 		ROOT_DIRECTORY_TESTS_PARSER
@@ -508,8 +581,8 @@ void inspect_root_directory(
 	}
 
 	if (config.verbosity() >= config.display_full_results) {
-		std::println("{}Tests: {}/{}.", tab, passed, total);
-		std::println("{}Files: {}/{}.", tab, files_inspected, total_files);
+		display_message(passed, total, tab, "Tests");
+		display_message(files_inspected, total_files, tab, "Files");
 	}
 }
 
