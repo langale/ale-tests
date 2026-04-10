@@ -174,6 +174,26 @@ def node_type(op):
 	if op in ["<", "<=", ">", ">=", "==", "!="]: return comparison_node_type(op)
 	return "??"
 
+def node_priority(op):
+	if op == 'or': return 1
+	if op == 'and': return 2
+	
+	if op == '<': return 3
+	if op == '<=': return 3
+	if op == '>': return 3
+	if op == '>=': return 3
+	if op == '==': return 3
+	if op == '!=': return 3
+	
+	if op == '+': return 4
+	if op == '-': return 4
+	
+	if op == '*': return 5
+	if op == '/': return 5
+	
+	if op == '^': return 6
+	if op == '%': return 6
+
 # ----------------------------------------------------------------------
 
 def LET(): return "let"
