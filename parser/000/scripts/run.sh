@@ -8,3 +8,6 @@ for i in `seq 0 9`; do
 	fi
 done
 
+python3 make_tests_900.py
+python3 make_tests_901.py
+python3 make_tests_910.py

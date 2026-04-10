@@ -16,7 +16,7 @@ def print_901(f, idstr, val1, op, val2):
 	writeln(f, f'    result="MatchError"')
 	writeln(f, f'>')
 	writeln(f, f'    <error_list>')
-	writeln(f, f'        <value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Parenthesis_Right" token_number="2"></value>')
+	writeln(f, f'        <value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Parenthesis_Right" token_number="2"></value>')
 	writeln(f, f'    </error_list>')
 	writeln(f, f'</test>')
 	writeln(f, f'')

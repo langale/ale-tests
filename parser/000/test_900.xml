@@ -36,7 +36,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Asterisk" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -47,7 +47,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Slash" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -58,7 +58,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Caret" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -69,7 +69,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Percentage" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -80,7 +80,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Asterisk" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -91,7 +91,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Slash" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -102,7 +102,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Caret" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -113,7 +113,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Percentage" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -124,7 +124,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Asterisk" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -135,7 +135,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Slash" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -146,7 +146,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Caret" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -157,7 +157,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Percentage" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -168,7 +168,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Asterisk" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -179,7 +179,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Slash" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -190,7 +190,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Caret" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -201,7 +201,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Percentage" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -212,7 +212,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Asterisk" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -223,7 +223,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Slash" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -234,7 +234,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Caret" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -245,7 +245,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Percentage" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -256,7 +256,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Asterisk" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Asterisk" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -267,7 +267,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Slash" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Slash" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -278,7 +278,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Caret" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Caret" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -289,7 +289,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Percentage" token_number="2"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Percentage" token_number="2"></value>
 	</error_list>
 </test>
 

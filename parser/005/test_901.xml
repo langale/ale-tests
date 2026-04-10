@@ -36,7 +36,7 @@
 	result="MatchError"
 >
 	<error_list>
-	   <value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Semicolon" token_number="2"></value>
+	   <value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Semicolon" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -47,7 +47,7 @@
 	result="MatchError"
 >
 	<error_list>
-	   <value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Semicolon" token_number="4"></value>
+	   <value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Semicolon" token_number="4"></value>
 	</error_list>
 </test>
 
@@ -58,7 +58,7 @@
 	result="MatchError"
 >
 	<error_list>
-	   <value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Semicolon" token_number="6"></value>
+	   <value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Semicolon" token_number="6"></value>
 	</error_list>
 </test>
 
@@ -69,6 +69,6 @@
 	result="MatchError"
 >
 	<error_list>
-	   <value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Semicolon" token_number="14"></value>
+	   <value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Semicolon" token_number="14"></value>
 	</error_list>
 </test>
