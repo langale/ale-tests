@@ -16,7 +16,12 @@ def print_test(f, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="0"')
-	writeln(f, f'    rule="parse_sequence"')
+	if is_arithmetic(op):
+		writeln(f, f'    rule="parse_arithmetic_expression"')
+	elif is_logical(op) or is_comparison(op):
+		writeln(f, f'    rule="parse_boolean_expression"')
+	else:
+		writeln(f, f'    rule="parse_sequence"')
 	writeln(f, f'    input="{seqA}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -25,9 +30,15 @@ def print_test(f, op):
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
 	writeln(f, f'')
+	
 	writeln(f, f'<test')
 	writeln(f, f'    id="1"')
-	writeln(f, f'    rule="parse_sequence"')
+	if is_arithmetic(op):
+		writeln(f, f'    rule="parse_arithmetic_expression"')
+	elif is_logical(op) or is_comparison(op):
+		writeln(f, f'    rule="parse_boolean_expression"')
+	else:
+		writeln(f, f'    rule="parse_sequence"')
 	writeln(f, f'    input="{seqB}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

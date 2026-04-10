@@ -18,7 +18,12 @@ def print_test(f, idstr, op1, op2, op3):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}"')
-	writeln(f, f'    rule="parse_sequence_nested"')
+	if is_arithmetic(op):
+		writeln(f, f'    rule="parse_arithmetic_expression"')
+	elif is_logical(op) or is_comparison(op):
+		writeln(f, f'    rule="parse_boolean_expression"')
+	else:
+		writeln(f, f'    rule="parse_sequence"')
 	writeln(f, f'    input="{seq}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

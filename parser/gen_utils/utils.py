@@ -237,7 +237,7 @@ class sequence:
 		if isinstance(self.value1, variable):
 			return f"{self.value1} {op} ... {op} {self.value2}"
 		
-		return f"[{self.value1}] {op} ... {op} [{self.value2}]"
+		return f"({self.value1}) {op} ... {op} ({self.value2})"
 	
 	def __repr__(self): return str(self)
 	
