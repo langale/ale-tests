@@ -72,7 +72,7 @@ def print_test(f, idstring, main_op, op):
 	writeln(f, f'</test>')
 	writeln(f, f'')
 
-def write_test(f, main_op):
+def write_test(filename, main_op):
 	global arithmetic_operators
 	
 	with open(filename, 'w') as f:
