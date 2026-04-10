@@ -14,7 +14,7 @@ Arithmetic, Boolean expressions, and declarations and assignments of variables.
 - `007`: boolean expressions with variable identifiers
 - `008`: boolean expressions with single variable sequences with arithmetic operators
 - `009`: boolean expressions with double variable sequences
-- `010`: variable sequences with arithmetic expressions
+- `010`: variable sequences with arithmetic and boolean expressions as children
 
 Blocks of codes:
 
