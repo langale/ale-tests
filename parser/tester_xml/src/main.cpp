@@ -68,20 +68,27 @@ parse_fragment_file(const char *filename)
 }
 
 void print_error_list(
+	const ale::parser::MatchError& errs, const std::string_view tab
+)
+{
+	const auto n = errs.errors.size();
+	for (size_t i = 0; i < n; ++i) {
+		std::println("{}{})", tab, i);
+		std::println("{}    Message:      {}.", tab, errs.messages.at(i));
+		std::println("{}    Error:        {}.", tab, errs.errors.at(i));
+		std::println("{}    Rule:         {}.", tab, errs.rules.at(i));
+		std::println(
+			"{}    Token number: {}.", tab, errs.program_token_numbers.at(i)
+		);
+	}
+}
+
+void print_error_list(
 	const ale::parser::ParseResult& res_w, const std::string_view tab
 )
 {
-	const auto& err = std::get<ale::parser::MatchError>(res_w);
-	const auto n = err.errors.size();
-	for (size_t i = 0; i < n; ++i) {
-		std::println("{}{})", tab, i);
-		std::println("{}    Message:      {}.", tab, err.messages.at(i));
-		std::println("{}    Error:        {}.", tab, err.errors.at(i));
-		std::println("{}    Rule:         {}.", tab, err.rules.at(i));
-		std::println(
-			"{}    Token number: {}.", tab, err.program_token_numbers.at(i)
-		);
-	}
+	const auto& errs = std::get<ale::parser::MatchError>(res_w);
+	print_error_list(errs, tab);
 }
 
 [[nodiscard]] bool run_test(
@@ -270,6 +277,9 @@ void print_error_list(
 				std::println("");
 				std::println("{}    Input string: '{}'.", tab, input);
 				std::println("");
+
+				std::println("{}Errors received:", tab);
+				print_error_list(errs, tab);
 			}
 			return false;
 		}
@@ -610,6 +620,7 @@ void inspect_root_directory(
 	}
 
 	if (config.verbosity() >= config.display_full_results) {
+		std::println(ITALICS(GRAY) "============================" END_COLOR);
 		display_message(passed, total, tab, "Tests");
 		display_message(files_inspected, total_files, tab, "Files");
 	}
