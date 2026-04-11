@@ -42,13 +42,15 @@
 #include <ale/lexer/lexer.hpp>
 #include <ale/utils/string_to_numeric.hpp>
 #include <ale/logger/colors.hpp>
+#include <ale/parser/utils/error_to_string.hpp>
+#include <ale/parser/utils/rule_to_string.hpp>
 
 #include <tests/parser/tester_xml/src/utils.hpp>
 #include <tests/parser/tester_xml/src/build_tree.hpp>
 #include <tests/parser/tester_xml/src/tag_functions.hpp>
 #include <tests/parser/tester_xml/src/compare_tree.hpp>
 #include <tests/parser/tester_xml/src/compare_errors.hpp>
-#include <tests/parser/tester_xml/src/configuration.hpp>
+#include <tests/parser/tester_xml/src/Configuration.hpp>
 
 [[nodiscard]] std::optional<pugi::xml_document>
 parse_fragment_file(const char *filename)
@@ -63,6 +65,23 @@ parse_fragment_file(const char *filename)
 	}
 
 	return std::optional<pugi::xml_document>{std::in_place, std::move(doc)};
+}
+
+void print_error_list(
+	const ale::parser::ParseResult& res_w, const std::string_view tab
+)
+{
+	const auto& err = std::get<ale::parser::MatchError>(res_w);
+	const auto n = err.errors.size();
+	for (size_t i = 0; i < n; ++i) {
+		std::println("{}{})", tab, i);
+		std::println("{}    Message:      {}.", tab, err.messages.at(i));
+		std::println("{}    Error:        {}.", tab, err.errors.at(i));
+		std::println("{}    Rule:         {}.", tab, err.rules.at(i));
+		std::println(
+			"{}    Token number: {}.", tab, err.program_token_numbers.at(i)
+		);
+	}
 }
 
 [[nodiscard]] bool run_test(
@@ -156,6 +175,12 @@ parse_fragment_file(const char *filename)
 			std::println("{}    Received: {}.", tab, res_str);
 			std::println("{}    Expected: {}.", tab, result);
 			std::println("");
+			std::println("{}    Input string: '{}'.", tab, input);
+			std::println("");
+
+			if (ale::parser::result_is_match_error(res_w)) {
+				print_error_list(res_w, tab);
+			}
 		}
 		return false;
 	}
@@ -180,6 +205,8 @@ parse_fragment_file(const char *filename)
 				);
 				std::println("");
 				std::println("{}    Some tokens were not consumed.", tab);
+				std::println("");
+				std::println("{}    Input string: '{}'.", tab, input);
 				std::println("");
 			}
 			return false;
@@ -240,6 +267,8 @@ parse_fragment_file(const char *filename)
 				std::println("{}    Errors differ.", tab);
 				std::println("");
 				std::print("{}", comp_res.error());
+				std::println("");
+				std::println("{}    Input string: '{}'.", tab, input);
 				std::println("");
 			}
 			return false;

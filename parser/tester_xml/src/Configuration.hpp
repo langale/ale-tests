@@ -104,7 +104,7 @@ private:
 	bool m_quit_after_first_error = false;
 
 	// hide errors
-	bool m_display_errors = false;
+	bool m_display_errors = true;
 };
 
 [[nodiscard]] inline Configuration& get_configuration() noexcept
