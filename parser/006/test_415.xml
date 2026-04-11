@@ -366,7 +366,7 @@
 <test
 	id="1.0"
 	rule="parse_arithmetic_expression"
-	input="([c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}]) % y"
+	input="((c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57})) % y"
 	result="MatchedRule"
 >
 	<tree>
@@ -401,7 +401,7 @@
 <test
 	id="1.1"
 	rule="parse_arithmetic_expression"
-	input="y % ([c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}])"
+	input="y % ((c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57}))"
 	result="MatchedRule"
 >
 	<tree>
@@ -436,7 +436,7 @@
 <test
 	id="1.2"
 	rule="parse_arithmetic_expression"
-	input="([c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}] % y)"
+	input="((c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57}) % y)"
 	result="MatchedRule"
 >
 	<tree>
@@ -471,7 +471,7 @@
 <test
 	id="1.3"
 	rule="parse_arithmetic_expression"
-	input="(1 % [c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}]) % y"
+	input="(1 % (c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57})) % y"
 	result="MatchedRule"
 >
 	<tree>
@@ -509,7 +509,7 @@
 <test
 	id="1.4"
 	rule="parse_arithmetic_expression"
-	input="1 % ([c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}] % y)"
+	input="1 % ((c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57}) % y)"
 	result="MatchedRule"
 >
 	<tree>
@@ -547,7 +547,7 @@
 <test
 	id="1.5"
 	rule="parse_arithmetic_expression"
-	input="(y % 2) % [c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}]"
+	input="(y % 2) % (c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57})"
 	result="MatchedRule"
 >
 	<tree>
@@ -585,7 +585,7 @@
 <test
 	id="1.6"
 	rule="parse_arithmetic_expression"
-	input="y % (2 % [c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}])"
+	input="y % (2 % (c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57}))"
 	result="MatchedRule"
 >
 	<tree>
@@ -623,7 +623,7 @@
 <test
 	id="1.7"
 	rule="parse_arithmetic_expression"
-	input="([c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}] % 1) % y"
+	input="((c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57}) % 1) % y"
 	result="MatchedRule"
 >
 	<tree>
@@ -661,7 +661,7 @@
 <test
 	id="1.8"
 	rule="parse_arithmetic_expression"
-	input="(3 % [c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}] % 1) % y"
+	input="(3 % (c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57}) % 1) % y"
 	result="MatchedRule"
 >
 	<tree>
@@ -700,7 +700,7 @@
 <test
 	id="1.9"
 	rule="parse_arithmetic_expression"
-	input="3 % ([c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}] % 1 % y)"
+	input="3 % ((c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57}) % 1 % y)"
 	result="MatchedRule"
 >
 	<tree>
@@ -739,7 +739,7 @@
 <test
 	id="1.10"
 	rule="parse_arithmetic_expression"
-	input="(y % 1 % 2) % [c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}]"
+	input="(y % 1 % 2) % (c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57})"
 	result="MatchedRule"
 >
 	<tree>
@@ -778,7 +778,7 @@
 <test
 	id="1.11"
 	rule="parse_arithmetic_expression"
-	input="3 % (y % 2 % [c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}])"
+	input="3 % (y % 2 % (c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57}))"
 	result="MatchedRule"
 >
 	<tree>
@@ -817,7 +817,7 @@
 <test
 	id="1.12"
 	rule="parse_arithmetic_expression"
-	input="y % 1 % (2 % [c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}])"
+	input="y % 1 % (2 % (c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57}))"
 	result="MatchedRule"
 >
 	<tree>
@@ -856,7 +856,7 @@
 <test
 	id="1.13"
 	rule="parse_arithmetic_expression"
-	input="3 % y % (2 % [c_{50}_{51} % ... % d_{52}_{53}] % ... % [e_{54}_{55} % ... % f_{56}_{57}]) % 4"
+	input="3 % y % (2 % (c_{50}_{51} % ... % d_{52}_{53}) % ... % (e_{54}_{55} % ... % f_{56}_{57})) % 4"
 	result="MatchedRule"
 >
 	<tree>
@@ -896,7 +896,7 @@
 <test
 	id="2.0"
 	rule="parse_arithmetic_expression"
-	input="([g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}]) % z"
+	input="((g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57})) % z"
 	result="MatchedRule"
 >
 	<tree>
@@ -931,7 +931,7 @@
 <test
 	id="2.1"
 	rule="parse_arithmetic_expression"
-	input="z % ([g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}])"
+	input="z % ((g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57}))"
 	result="MatchedRule"
 >
 	<tree>
@@ -966,7 +966,7 @@
 <test
 	id="2.2"
 	rule="parse_arithmetic_expression"
-	input="([g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}] % z)"
+	input="((g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57}) % z)"
 	result="MatchedRule"
 >
 	<tree>
@@ -1001,7 +1001,7 @@
 <test
 	id="2.3"
 	rule="parse_arithmetic_expression"
-	input="(1 % [g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}]) % z"
+	input="(1 % (g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57})) % z"
 	result="MatchedRule"
 >
 	<tree>
@@ -1039,7 +1039,7 @@
 <test
 	id="2.4"
 	rule="parse_arithmetic_expression"
-	input="1 % ([g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}] % z)"
+	input="1 % ((g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57}) % z)"
 	result="MatchedRule"
 >
 	<tree>
@@ -1077,7 +1077,7 @@
 <test
 	id="2.5"
 	rule="parse_arithmetic_expression"
-	input="(z % 2) % [g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}]"
+	input="(z % 2) % (g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57})"
 	result="MatchedRule"
 >
 	<tree>
@@ -1115,7 +1115,7 @@
 <test
 	id="2.6"
 	rule="parse_arithmetic_expression"
-	input="z % (2 % [g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}])"
+	input="z % (2 % (g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57}))"
 	result="MatchedRule"
 >
 	<tree>
@@ -1153,7 +1153,7 @@
 <test
 	id="2.7"
 	rule="parse_arithmetic_expression"
-	input="([g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}] % 1) % z"
+	input="((g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57}) % 1) % z"
 	result="MatchedRule"
 >
 	<tree>
@@ -1191,7 +1191,7 @@
 <test
 	id="2.8"
 	rule="parse_arithmetic_expression"
-	input="(3 % [g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}] % 1) % z"
+	input="(3 % (g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57}) % 1) % z"
 	result="MatchedRule"
 >
 	<tree>
@@ -1230,7 +1230,7 @@
 <test
 	id="2.9"
 	rule="parse_arithmetic_expression"
-	input="3 % ([g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}] % 1 % z)"
+	input="3 % ((g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57}) % 1 % z)"
 	result="MatchedRule"
 >
 	<tree>
@@ -1269,7 +1269,7 @@
 <test
 	id="2.10"
 	rule="parse_arithmetic_expression"
-	input="(z % 1 % 2) % [g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}]"
+	input="(z % 1 % 2) % (g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57})"
 	result="MatchedRule"
 >
 	<tree>
@@ -1308,7 +1308,7 @@
 <test
 	id="2.11"
 	rule="parse_arithmetic_expression"
-	input="3 % (z % 2 % [g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}])"
+	input="3 % (z % 2 % (g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57}))"
 	result="MatchedRule"
 >
 	<tree>
@@ -1347,7 +1347,7 @@
 <test
 	id="2.12"
 	rule="parse_arithmetic_expression"
-	input="z % 1 % (2 % [g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}])"
+	input="z % 1 % (2 % (g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57}))"
 	result="MatchedRule"
 >
 	<tree>
@@ -1386,7 +1386,7 @@
 <test
 	id="2.13"
 	rule="parse_arithmetic_expression"
-	input="3 % z % (2 % [g_{50}_{51} ^ ... ^ h_{52}_{53}] % ... % [i_{54}_{55} ^ ... ^ j_{56}_{57}]) % 4"
+	input="3 % z % (2 % (g_{50}_{51} ^ ... ^ h_{52}_{53}) % ... % (i_{54}_{55} ^ ... ^ j_{56}_{57})) % 4"
 	result="MatchedRule"
 >
 	<tree>
