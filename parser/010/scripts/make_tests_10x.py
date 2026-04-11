@@ -127,7 +127,7 @@ def print_test(f, rule, idstring, main_op, op, subop):
 	writeln(f, f'                </node>')
 	prntval(f, f'                ', 4)
 	writeln(f, f'            </node>')
-	if (subop == '+' or subop == '*') and subop == op:
+	if (subop == '+' or subop == '*' or is_comparison(subop)) and subop == op:
 		prntval(f, f'            ', un)
 		prntval(f, f'            ', vn)
 	else:
@@ -221,32 +221,34 @@ def print_test(f, rule, idstring, main_op, op, subop):
 	writeln(f, f'</test>')
 	writeln(f, f'')
 
-def write_test(filename, rule, class_main_op, class_op, class_subop):
+def write_test(rule, class_main_op, class_op, class_subop):
 	global arithmetic_operators
 	
-	with open(filename, 'w') as f:
-		print_header(f)
+	i = 0
+	for main_op in class_main_op:
 		
-		i = 0
-		for main_op in class_main_op:
+		filename = f"test_10{i}.xml"
+		
+		with open(filename, 'w') as f:
+			print_header(f)
+			
 			j = 0
 			for op in class_op:
 				k = 0
 				for subop in class_subop:
 					
-					print_test(f, rule, f"{i}.{j}.{k}", main_op, op, subop)
+					print_test(f, rule, f"{j}.{k}", main_op, op, subop)
 					k += 1
 				
 				j += 1
-			
-			i += 1
+		
+		i += 1
 
 
 arithmetic_operators = ['+', '-', '*', '/', '^', '%']
 comparison_operators = ['<', '<=', '>', '>=', '==', '!=']
 
 write_test(
-	f"test_100.xml",
 	"parse_arithmetic_expression",
 	arithmetic_operators,
 	arithmetic_operators,
