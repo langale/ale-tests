@@ -33,24 +33,24 @@
 #include <print>
 
 // n-ary nodes
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
-#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonLessThanNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonLessEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
-#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
-#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 #include <ale/ast/n_ary_nodes/CommaSeparatedGroupNode.hpp>
 #include <ale/ast/n_ary_nodes/ProgramNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscopeModifierNode.hpp>
 #include <ale/ast/n_ary_nodes/SubscriptedVariableNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticAdditionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticDivisionNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticExponentiationNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticModulusNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticMultiplicationNode.hpp>
+#include <ale/ast/n_ary_nodes/arithmetic/ArithmeticSubtractionNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonGreaterThanNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonLessEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonLessThanNode.hpp>
+#include <ale/ast/n_ary_nodes/comparison/ComparisonNotEqualNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalAndNode.hpp>
+#include <ale/ast/n_ary_nodes/logical/LogicalOrNode.hpp>
 // ternary nodes
 #include <ale/ast/ternary_nodes/IfElseNode.hpp>
 // binary nodes
@@ -63,19 +63,18 @@
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
 // zero ary nodes
-#include <ale/ast/zero_ary_nodes/literal_nodes/LiteralStringNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
 #include <ale/ast/zero_ary_nodes/FalseNode.hpp>
 #include <ale/ast/zero_ary_nodes/TrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/LiteralStringNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
+#include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
 
-#include <ale/lexer/utils/token_type_to_string.hpp>
 #include <ale/ast/utils/node_type_to_string.hpp>
 
-#include <parser/tester_xml/src/CompareResult.hpp>
-#include <parser/tester_xml/src/utils.hpp>
+#include "parser/tester_xml/src/CompareResult.hpp"
+#include "parser/tester_xml/src/utils.hpp"
 
 namespace tester {
 
