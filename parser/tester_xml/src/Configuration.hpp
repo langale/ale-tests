@@ -91,20 +91,14 @@ public:
 
 private:
 
-	// quiet messages
-	// 0: display full results
-	// 1: display directory progress
-	// 2: display directory results
-	// 3: display file progress
-	// 4: display file results
-	// 5: display test id progress
-	int m_verbosity = display_directory_progress;
+	// verbosity of progress messages
+	int m_verbosity = display_directory_results;
 
 	// quit program after first test/file/directory error/failure
 	bool m_quit_after_first_error = false;
 
 	// hide errors
-	bool m_display_errors = true;
+	bool m_display_errors = false;
 };
 
 [[nodiscard]] inline Configuration& get_configuration() noexcept

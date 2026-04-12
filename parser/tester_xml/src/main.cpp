@@ -575,7 +575,9 @@ void inspect_root_directory(
 
 	std::vector<std::string> test_directories;
 
-	std::filesystem::directory_iterator dir_iter(ALE_TESTS_ROOT_DIRECTORY_PARSER);
+	std::filesystem::directory_iterator dir_iter(
+		ALE_TESTS_ROOT_DIRECTORY_PARSER
+	);
 	for (const std::filesystem::directory_entry& dir : dir_iter) {
 		if (not dir.is_directory()) {
 			continue;
@@ -650,8 +652,8 @@ int main(int argc, char *argv[])
 			id_pattern = argv[i + 1];
 			++i;
 		}
-		else if (option == "--quiet-errors" or option == "-qe") {
-			config.set_display_errors(false);
+		else if (option == "--show-errors" or option == "-e") {
+			config.set_display_errors(true);
 		}
 		else if (option == "--quit-after-fail" or
 				 option == "--quit-after-first-fail") {
