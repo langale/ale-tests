@@ -4,9 +4,6 @@ message(STATUS "=================================")
 message(STATUS "Configuring tester from XML files")
 message(STATUS "=================================")
 
-include(CheckCXXCompilerFlag)
-include(GNUInstallDirs)
-
 project(tester_parser_xml VERSION "${ALE_TESTS_MAJOR}.${ALE_TESTS_MINOR}.${ALE_TESTS_PATCH}")
 project(tester_parser_xml DESCRIPTION "XML-based tester for ALE programming language")
 

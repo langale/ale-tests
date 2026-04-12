@@ -14,6 +14,9 @@ message(STATUS "ALE_TESTS_DIR: ${ALE_TESTS_DIR}")
 # ******************************************************************************
 # Custom functions
 
+include(CheckCXXCompilerFlag)
+include(GNUInstallDirs)
+
 function(add_compile_flag executable flag)
 	check_cxx_compiler_flag(${flag} CXX_HAS_FLAG_${flag})
 	if (CXX_HAS_FLAG_${flag})
