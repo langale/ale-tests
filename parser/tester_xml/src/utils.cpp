@@ -45,7 +45,7 @@
 #include <ale/parser/while_loop_statement.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
 
-#include <tests/parser/tester_xml/src/utils.hpp>
+#include <parser/tester_xml/src/utils.hpp>
 
 namespace tester {
 

@@ -47,8 +47,8 @@
 
 #include <ale/ast/utils/node_type_to_string.hpp>
 
-#include <tests/parser/tester_xml/src/tag_functions.hpp>
-#include <tests/parser/tester_xml/src/set_attributes.hpp>
+#include <parser/tester_xml/src/tag_functions.hpp>
+#include <parser/tester_xml/src/set_attributes.hpp>
 
 namespace tester {
 

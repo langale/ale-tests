@@ -45,12 +45,12 @@
 #include <ale/parser/utils/error_to_string.hpp>
 #include <ale/parser/utils/rule_to_string.hpp>
 
-#include <tests/parser/tester_xml/src/utils.hpp>
-#include <tests/parser/tester_xml/src/build_tree.hpp>
-#include <tests/parser/tester_xml/src/tag_functions.hpp>
-#include <tests/parser/tester_xml/src/compare_tree.hpp>
-#include <tests/parser/tester_xml/src/compare_errors.hpp>
-#include <tests/parser/tester_xml/src/Configuration.hpp>
+#include <parser/tester_xml/src/utils.hpp>
+#include <parser/tester_xml/src/build_tree.hpp>
+#include <parser/tester_xml/src/tag_functions.hpp>
+#include <parser/tester_xml/src/compare_tree.hpp>
+#include <parser/tester_xml/src/compare_errors.hpp>
+#include <parser/tester_xml/src/Configuration.hpp>
 
 [[nodiscard]] std::optional<pugi::xml_document>
 parse_fragment_file(const char *filename)
@@ -570,12 +570,12 @@ void inspect_root_directory(
 	std::println(ITALICS(GRAY) "============================" END_COLOR);
 	std::println(
 		"Inspect directories within base root path: {}.",
-		ROOT_DIRECTORY_TESTS_PARSER
+		ALE_TESTS_ROOT_DIRECTORY_PARSER
 	);
 
 	std::vector<std::string> test_directories;
 
-	std::filesystem::directory_iterator dir_iter(ROOT_DIRECTORY_TESTS_PARSER);
+	std::filesystem::directory_iterator dir_iter(ALE_TESTS_ROOT_DIRECTORY_PARSER);
 	for (const std::filesystem::directory_entry& dir : dir_iter) {
 		if (not dir.is_directory()) {
 			continue;
@@ -628,7 +628,7 @@ void inspect_root_directory(
 
 int main(int argc, char *argv[])
 {
-	std::println("Root directory: {}.", ROOT_DIRECTORY_TESTS_PARSER);
+	std::println("Root directory: {}.", ALE_TESTS_ROOT_DIRECTORY_PARSER);
 
 	tester::Configuration& config = tester::get_configuration();
 

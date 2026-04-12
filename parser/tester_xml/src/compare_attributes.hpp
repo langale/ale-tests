@@ -36,7 +36,7 @@
 
 #include <ale/ast/Node.hpp>
 
-#include <tests/parser/tester_xml/src/CompareResult.hpp>
+#include <parser/tester_xml/src/CompareResult.hpp>
 
 namespace tester {
 

@@ -45,9 +45,9 @@
 
 #include <ale/ast/utils/node_type_to_string.hpp>
 
-#include <tests/parser/tester_xml/src/utils.hpp>
-#include <tests/parser/tester_xml/src/compare_attributes.hpp>
-#include <tests/parser/tester_xml/src/CompareResult.hpp>
+#include <parser/tester_xml/src/utils.hpp>
+#include <parser/tester_xml/src/compare_attributes.hpp>
+#include <parser/tester_xml/src/CompareResult.hpp>
 
 namespace tester {
 

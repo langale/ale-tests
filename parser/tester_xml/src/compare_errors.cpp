@@ -40,8 +40,8 @@
 #include <ale/parser/utils/rule_to_string.hpp>
 #include <ale/parser/utils/error_to_string.hpp>
 
-#include <tests/parser/tester_xml/src/tag_functions.hpp>
-#include <tests/parser/tester_xml/src/CompareResult.hpp>
+#include <parser/tester_xml/src/tag_functions.hpp>
+#include <parser/tester_xml/src/CompareResult.hpp>
 
 namespace tester {
 

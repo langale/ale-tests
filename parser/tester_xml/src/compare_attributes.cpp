@@ -74,8 +74,8 @@
 #include <ale/lexer/utils/token_type_to_string.hpp>
 #include <ale/ast/utils/node_type_to_string.hpp>
 
-#include <tests/parser/tester_xml/src/CompareResult.hpp>
-#include <tests/parser/tester_xml/src/utils.hpp>
+#include <parser/tester_xml/src/CompareResult.hpp>
+#include <parser/tester_xml/src/utils.hpp>
 
 namespace tester {
 
