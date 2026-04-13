@@ -164,7 +164,8 @@ void print_error_list(
 
 	// Parse input
 
-	auto res_w = func(token_vector, 0);
+	ale::parser::Parser p(token_vector);
+	auto res_w = (p.*func)(ale::parser::ParseParams{.i = 0});
 
 	const auto res_str = tester::parse_result_to_string(res_w);
 

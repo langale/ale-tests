@@ -33,13 +33,14 @@
 
 #include <format>
 
-#include <ale/lexer/TokenVector.hpp>
 #include <ale/parser/utils/ParseResult.hpp>
+#include <ale/parser/ParseParams.hpp>
+#include <ale/parser/Parser.hpp>
 
 namespace tester {
 
 using ParsingFunction =
-	ale::parser::ParseResult (*)(ale::lexer::TokenVector&, size_t);
+	ale::parser::ParseResult (ale::parser::Parser::*)(ale::parser::ParseParams);
 
 [[nodiscard]] ParsingFunction make_function(const std::string_view s);
 
@@ -48,9 +49,8 @@ static constexpr auto MATCH_ERROR = "MatchError";
 static constexpr auto END_OF_PROGRAM = "EndOfProgram";
 static constexpr auto UNMATCHED_RULE = "UnmatchedRule";
 
-[[nodiscard]] std::string parse_result_to_string(
-	const ale::parser::ParseResult& res
-);
+[[nodiscard]] std::string
+parse_result_to_string(const ale::parser::ParseResult& res);
 
 } // namespace tester
 
