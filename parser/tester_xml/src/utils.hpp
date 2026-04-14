@@ -39,11 +39,6 @@
 
 namespace tester {
 
-using ParsingFunction =
-	ale::parser::ParseResult (ale::parser::Parser::*)(ale::parser::ParseParams);
-
-[[nodiscard]] ParsingFunction make_function(const std::string_view s);
-
 static constexpr auto MATCHED_RULE = "MatchedRule";
 static constexpr auto MATCH_ERROR = "MatchError";
 static constexpr auto END_OF_PROGRAM = "EndOfProgram";

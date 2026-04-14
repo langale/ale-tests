@@ -38,54 +38,6 @@
 
 namespace tester {
 
-ParsingFunction make_function(const std::string_view s)
-{
-	if (s == "parse_arithmetic_expression") {
-		return &ale::parser::Parser::parse_arithmetic_expression;
-	}
-	if (s == "parse_assignation") {
-		return &ale::parser::Parser::parse_assignation;
-	}
-	if (s == "parse_boolean_expression") {
-		return &ale::parser::Parser::parse_boolean_expression;
-	}
-	if (s == "parse_declaration") {
-		return &ale::parser::Parser::parse_declaration;
-	}
-	if (s == "parse_if_else_statement") {
-		return &ale::parser::Parser::parse_if_else_statement;
-	}
-	if (s == "parse_instruction_block") {
-		return &ale::parser::Parser::parse_instruction_block;
-	}
-	if (s == "parse_program") {
-		return &ale::parser::Parser::parse_program;
-	}
-	if (s == "parse_sequence") {
-		return &ale::parser::Parser::parse_sequence;
-	}
-	if (s == "parse_sequence_nested") {
-		return &ale::parser::Parser::parse_sequence_nested;
-	}
-	if (s == "parse_variable_literal_subscripted") {
-		return &ale::parser::Parser::parse_variable_literal_subscripted;
-	}
-	if (s == "parse_variable_literal") {
-		return &ale::parser::Parser::parse_variable_literal;
-	}
-	if (s == "parse_variable_literal_types") {
-		return &ale::parser::Parser::parse_variable_literal_types;
-	}
-	if (s == "parse_while_loop_statement") {
-		return &ale::parser::Parser::parse_while_loop_statement;
-	}
-
-	std::println("Test format error");
-	std::println("Unknown function '{}'.", s);
-
-	return nullptr;
-}
-
 std::string parse_result_to_string(const ale::parser::ParseResult& res)
 {
 	if (ale::parser::result_is_end_of_program(res)) {

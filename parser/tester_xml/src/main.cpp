@@ -102,7 +102,8 @@ void print_error_list(
 	static const std::string tab = "            ";
 
 	const auto id = test_node.find_attribute(tester::find_id).as_string();
-	const auto rule = test_node.find_attribute(tester::find_rule).as_string();
+	const auto rule_str =
+		test_node.find_attribute(tester::find_rule).as_string();
 	const auto input = test_node.find_attribute(tester::find_input).as_string();
 	const auto result =
 		test_node.find_attribute(tester::find_result).as_string();
@@ -121,7 +122,22 @@ void print_error_list(
 		}
 	}
 
-	tester::ParsingFunction func = tester::make_function(rule);
+	const auto r = ale::parser::string_to_rule(rule_str);
+	if (not r.has_value()) {
+		if (config.display_errors()) {
+			std::println(
+				COLOR(RED) "{}********************************" END_COLOR, tab
+			);
+			std::println("{}In file '{}'.", tab, filename);
+			std::println(
+				"{}In test {}/{}: {}.", tab, current_test, total_tests, id
+			);
+			std::println("");
+			std::println("{}    Rule value '{}' is not valid.", tab, rule_str);
+		}
+		return false;
+	}
+	ale::parser::ParsingFunction func = ale::parser::make_parsing_function(*r);
 
 	// Reading chars
 
