@@ -40,10 +40,11 @@
 #include "pugixml.hpp"
 
 #include <ale/lexer/lexer.hpp>
-#include <ale/utils/string_to_numeric.hpp>
 #include <ale/logger/colors.hpp>
+#include <ale/ast/utils/xml_tree.hpp>
 #include <ale/parser/utils/error_to_string.hpp>
 #include <ale/parser/utils/rule_to_string.hpp>
+#include <ale/utils/string_to_numeric.hpp>
 
 #include "parser/tester_xml/src/utils.hpp"
 #include "parser/tester_xml/src/build_tree.hpp"
@@ -259,11 +260,25 @@ void print_error_list(
 				std::println("{}    --------------", tab);
 				std::println("{}    Expected tree:", tab);
 				std::println("{}    --------------", tab);
-				expected_tree->print_tree_xml(std::cout, tab + "    ");
+				ale::ast::print_xml_tree(
+					expected_tree,
+					{.os = std::cout,
+					 .start = tab + "    ",
+					 .sep = "    ",
+					 .use_tab = true,
+					 .include_attributes = true}
+				);
 				std::println("{}    --------------", tab);
 				std::println("{}    Received tree:", tab);
 				std::println("{}    --------------", tab);
-				m.node->print_tree_xml(std::cout, tab + "    ");
+				ale::ast::print_xml_tree(
+					m.node,
+					{.os = std::cout,
+					 .start = tab + "    ",
+					 .sep = "    ",
+					 .use_tab = true,
+					 .include_attributes = true}
+				);
 				std::println("");
 			}
 			return false;
