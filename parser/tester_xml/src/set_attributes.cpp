@@ -68,8 +68,8 @@
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
-#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralFalseNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralTrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/utils/bits_to_string.hpp>
 #include <ale/utils/string_to_numeric.hpp>
@@ -130,7 +130,8 @@ void set_attrs(const xml&, ale::ast::IfElseNode&) { }
 void set_attrs(const xml&, ale::ast::AssignationNode&) { }
 void set_attrs(const xml& node, ale::ast::DeclarationNode& n)
 {
-	const auto var_type_str = node.find_attribute(find_variable_type).as_string();
+	const auto var_type_str =
+		node.find_attribute(find_variable_type).as_string();
 	n.set_variable_type(var_type_str);
 }
 void set_attrs(const xml& node, ale::ast::SequenceNode& n)
@@ -159,8 +160,8 @@ void set_attrs(const xml&, ale::ast::PositiveNode&) { }
 
 // Zero ary nodes
 
-void set_attrs(const xml&, ale::ast::TrueNode&) { }
-void set_attrs(const xml&, ale::ast::FalseNode&) { }
+void set_attrs(const xml&, ale::ast::LiteralTrueNode&) { }
+void set_attrs(const xml&, ale::ast::LiteralFalseNode&) { }
 void set_attrs(const xml& node, ale::ast::LiteralSignedIntegerNode& n)
 {
 	const auto value_str = node.find_attribute(find_value).as_string();
@@ -226,7 +227,7 @@ void set_attrs(const xml& node, ale::ast::VariableNode& n)
 	n.set_variable_name(value_str);
 }
 
-#define DYNAMIC_CAST(type, n) dynamic_cast<ale::ast::type *>(n.get())
+#define STATIC_CAST(type, n) static_cast<ale::ast::type *>(n.get())
 
 void set_attributes(
 	const pugi::xml_node& node, std::unique_ptr<ale::ast::Node>& n
@@ -236,117 +237,117 @@ void set_attributes(
 	switch (t) {
 		// n-ary nodes
 	case ale::ast::node_type_e::Arithmetic_Addition:
-		set_attrs(node, *DYNAMIC_CAST(ArithmeticAdditionNode, n));
+		set_attrs(node, *STATIC_CAST(ArithmeticAdditionNode, n));
 		break;
 	case ale::ast::node_type_e::Arithmetic_Subtraction:
-		set_attrs(node, *DYNAMIC_CAST(ArithmeticSubtractionNode, n));
+		set_attrs(node, *STATIC_CAST(ArithmeticSubtractionNode, n));
 		break;
 	case ale::ast::node_type_e::Arithmetic_Multiplication:
-		set_attrs(node, *DYNAMIC_CAST(ArithmeticMultiplicationNode, n));
+		set_attrs(node, *STATIC_CAST(ArithmeticMultiplicationNode, n));
 		break;
 	case ale::ast::node_type_e::Arithmetic_Division:
-		set_attrs(node, *DYNAMIC_CAST(ArithmeticDivisionNode, n));
+		set_attrs(node, *STATIC_CAST(ArithmeticDivisionNode, n));
 		break;
 	case ale::ast::node_type_e::Arithmetic_Exponentiation:
-		set_attrs(node, *DYNAMIC_CAST(ArithmeticExponentiationNode, n));
+		set_attrs(node, *STATIC_CAST(ArithmeticExponentiationNode, n));
 		break;
 	case ale::ast::node_type_e::Arithmetic_Modulus:
-		set_attrs(node, *DYNAMIC_CAST(ArithmeticModulusNode, n));
+		set_attrs(node, *STATIC_CAST(ArithmeticModulusNode, n));
 		break;
 	case ale::ast::node_type_e::Comparison_Equal:
-		set_attrs(node, *DYNAMIC_CAST(ComparisonEqualNode, n));
+		set_attrs(node, *STATIC_CAST(ComparisonEqualNode, n));
 		break;
 	case ale::ast::node_type_e::Comparison_Not_Equal:
-		set_attrs(node, *DYNAMIC_CAST(ComparisonNotEqualNode, n));
+		set_attrs(node, *STATIC_CAST(ComparisonNotEqualNode, n));
 		break;
 	case ale::ast::node_type_e::Comparison_Less_Equal:
-		set_attrs(node, *DYNAMIC_CAST(ComparisonLessEqualNode, n));
+		set_attrs(node, *STATIC_CAST(ComparisonLessEqualNode, n));
 		break;
 	case ale::ast::node_type_e::Comparison_Less_Than:
-		set_attrs(node, *DYNAMIC_CAST(ComparisonLessThanNode, n));
+		set_attrs(node, *STATIC_CAST(ComparisonLessThanNode, n));
 		break;
 	case ale::ast::node_type_e::Comparison_Greater_Equal:
-		set_attrs(node, *DYNAMIC_CAST(ComparisonGreaterEqualNode, n));
+		set_attrs(node, *STATIC_CAST(ComparisonGreaterEqualNode, n));
 		break;
 	case ale::ast::node_type_e::Comparison_Greater_Than:
-		set_attrs(node, *DYNAMIC_CAST(ComparisonGreaterThanNode, n));
+		set_attrs(node, *STATIC_CAST(ComparisonGreaterThanNode, n));
 		break;
 	case ale::ast::node_type_e::Logical_And:
-		set_attrs(node, *DYNAMIC_CAST(LogicalAndNode, n));
+		set_attrs(node, *STATIC_CAST(LogicalAndNode, n));
 		break;
 	case ale::ast::node_type_e::Logical_Or:
-		set_attrs(node, *DYNAMIC_CAST(LogicalOrNode, n));
+		set_attrs(node, *STATIC_CAST(LogicalOrNode, n));
 		break;
 	case ale::ast::node_type_e::Subscope_Modifier:
-		set_attrs(node, *DYNAMIC_CAST(SubscopeModifierNode, n));
+		set_attrs(node, *STATIC_CAST(SubscopeModifierNode, n));
 		break;
 	case ale::ast::node_type_e::Comma_Separated_Group:
-		set_attrs(node, *DYNAMIC_CAST(CommaSeparatedGroupNode, n));
+		set_attrs(node, *STATIC_CAST(CommaSeparatedGroupNode, n));
 		break;
 	case ale::ast::node_type_e::Subscripted_Variable:
-		set_attrs(node, *DYNAMIC_CAST(SubscriptedVariableNode, n));
+		set_attrs(node, *STATIC_CAST(SubscriptedVariableNode, n));
 		break;
 	case ale::ast::node_type_e::Program:
-		set_attrs(node, *DYNAMIC_CAST(ProgramNode, n));
+		set_attrs(node, *STATIC_CAST(ProgramNode, n));
 		break;
 
 		// ternary nodes
 
 	case ale::ast::node_type_e::If_Else_Statement:
-		set_attrs(node, *DYNAMIC_CAST(IfElseNode, n));
+		set_attrs(node, *STATIC_CAST(IfElseNode, n));
 		break;
 
 		// binary nodes
 
 	case ale::ast::node_type_e::Assignation:
-		set_attrs(node, *DYNAMIC_CAST(AssignationNode, n));
+		set_attrs(node, *STATIC_CAST(AssignationNode, n));
 		break;
 	case ale::ast::node_type_e::Declaration_Declare:
 	case ale::ast::node_type_e::Declaration_Const:
 	case ale::ast::node_type_e::Declaration_Let:
-		set_attrs(node, *DYNAMIC_CAST(DeclarationNode, n));
+		set_attrs(node, *STATIC_CAST(DeclarationNode, n));
 		break;
 	case ale::ast::node_type_e::Sequence:
-		set_attrs(node, *DYNAMIC_CAST(SequenceNode, n));
+		set_attrs(node, *STATIC_CAST(SequenceNode, n));
 		break;
 	case ale::ast::node_type_e::While_Loop:
-		set_attrs(node, *DYNAMIC_CAST(WhileLoopNode, n));
+		set_attrs(node, *STATIC_CAST(WhileLoopNode, n));
 		break;
 
 		// unary nodes
 
 	case ale::ast::node_type_e::Negation:
-		set_attrs(node, *DYNAMIC_CAST(NegationNode, n));
+		set_attrs(node, *STATIC_CAST(NegationNode, n));
 		break;
 	case ale::ast::node_type_e::Negative:
-		set_attrs(node, *DYNAMIC_CAST(NegativeNode, n));
+		set_attrs(node, *STATIC_CAST(NegativeNode, n));
 		break;
 	case ale::ast::node_type_e::Positive:
-		set_attrs(node, *DYNAMIC_CAST(PositiveNode, n));
+		set_attrs(node, *STATIC_CAST(PositiveNode, n));
 		break;
 
 		// zeroary nodes
 
 	case ale::ast::node_type_e::Literal_True:
-		set_attrs(node, *DYNAMIC_CAST(TrueNode, n));
+		set_attrs(node, *STATIC_CAST(LiteralTrueNode, n));
 		break;
 	case ale::ast::node_type_e::Literal_False:
-		set_attrs(node, *DYNAMIC_CAST(FalseNode, n));
+		set_attrs(node, *STATIC_CAST(LiteralFalseNode, n));
 		break;
 	case ale::ast::node_type_e::Literal_Signed_Integer:
-		set_attrs(node, *DYNAMIC_CAST(LiteralSignedIntegerNode, n));
+		set_attrs(node, *STATIC_CAST(LiteralSignedIntegerNode, n));
 		break;
 	case ale::ast::node_type_e::Literal_Unsigned_Integer:
-		set_attrs(node, *DYNAMIC_CAST(LiteralUnsignedIntegerNode, n));
+		set_attrs(node, *STATIC_CAST(LiteralUnsignedIntegerNode, n));
 		break;
 	case ale::ast::node_type_e::Literal_Decimal:
-		set_attrs(node, *DYNAMIC_CAST(LiteralDecimalNode, n));
+		set_attrs(node, *STATIC_CAST(LiteralDecimalNode, n));
 		break;
 	case ale::ast::node_type_e::Literal_String:
-		set_attrs(node, *DYNAMIC_CAST(LiteralStringNode, n));
+		set_attrs(node, *STATIC_CAST(LiteralStringNode, n));
 		break;
 	case ale::ast::node_type_e::Variable:
-		set_attrs(node, *DYNAMIC_CAST(VariableNode, n));
+		set_attrs(node, *STATIC_CAST(VariableNode, n));
 		break;
 
 		// others

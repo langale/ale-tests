@@ -63,8 +63,8 @@
 #include <ale/ast/unary_nodes/NegativeNode.hpp>
 #include <ale/ast/unary_nodes/PositiveNode.hpp>
 // zero ary nodes
-#include <ale/ast/zero_ary_nodes/FalseNode.hpp>
-#include <ale/ast/zero_ary_nodes/TrueNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralFalseNode.hpp>
+#include <ale/ast/zero_ary_nodes/LiteralTrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/LiteralStringNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
@@ -400,8 +400,8 @@ namespace tester {
 
 [[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
-	const ale::ast::TrueNode&,
-	const ale::ast::TrueNode&,
+	const ale::ast::LiteralTrueNode&,
+	const ale::ast::LiteralTrueNode&,
 	const std::string_view
 )
 {
@@ -409,8 +409,8 @@ namespace tester {
 }
 [[nodiscard]] CompareResult compare_attributes(
 	const std::vector<size_t>&,
-	const ale::ast::FalseNode&,
-	const ale::ast::FalseNode&,
+	const ale::ast::LiteralFalseNode&,
+	const ale::ast::LiteralFalseNode&,
 	const std::string_view
 )
 {
@@ -506,7 +506,7 @@ namespace tester {
 	return make_good_compare_result(true);
 }
 
-#define DYNAMIC_CAST(type, n) dynamic_cast<const ale::ast::type *>(n.get())
+#define STATIC_CAST(type, n) static_cast<const ale::ast::type *>(n.get())
 
 CompareResult compare_attributes(
 	const std::vector<size_t>& branch,
@@ -525,134 +525,134 @@ CompareResult compare_attributes(
 	case ale::ast::node_type_e::Arithmetic_Addition:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ArithmeticAdditionNode, received),
-			*DYNAMIC_CAST(ArithmeticAdditionNode, expected),
+			*STATIC_CAST(ArithmeticAdditionNode, received),
+			*STATIC_CAST(ArithmeticAdditionNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Arithmetic_Subtraction:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ArithmeticSubtractionNode, received),
-			*DYNAMIC_CAST(ArithmeticSubtractionNode, expected),
+			*STATIC_CAST(ArithmeticSubtractionNode, received),
+			*STATIC_CAST(ArithmeticSubtractionNode, expected),
 			tab
 		);
 
 	case ale::ast::node_type_e::Arithmetic_Multiplication:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ArithmeticMultiplicationNode, received),
-			*DYNAMIC_CAST(ArithmeticMultiplicationNode, expected),
+			*STATIC_CAST(ArithmeticMultiplicationNode, received),
+			*STATIC_CAST(ArithmeticMultiplicationNode, expected),
 			tab
 		);
 
 	case ale::ast::node_type_e::Arithmetic_Division:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ArithmeticDivisionNode, received),
-			*DYNAMIC_CAST(ArithmeticDivisionNode, expected),
+			*STATIC_CAST(ArithmeticDivisionNode, received),
+			*STATIC_CAST(ArithmeticDivisionNode, expected),
 			tab
 		);
 
 	case ale::ast::node_type_e::Arithmetic_Exponentiation:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ArithmeticExponentiationNode, received),
-			*DYNAMIC_CAST(ArithmeticExponentiationNode, expected),
+			*STATIC_CAST(ArithmeticExponentiationNode, received),
+			*STATIC_CAST(ArithmeticExponentiationNode, expected),
 			tab
 		);
 
 	case ale::ast::node_type_e::Arithmetic_Modulus:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ArithmeticModulusNode, received),
-			*DYNAMIC_CAST(ArithmeticModulusNode, expected),
+			*STATIC_CAST(ArithmeticModulusNode, received),
+			*STATIC_CAST(ArithmeticModulusNode, expected),
 			tab
 		);
 
 	case ale::ast::node_type_e::Comparison_Equal:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ComparisonEqualNode, received),
-			*DYNAMIC_CAST(ComparisonEqualNode, expected),
+			*STATIC_CAST(ComparisonEqualNode, received),
+			*STATIC_CAST(ComparisonEqualNode, expected),
 			tab
 		);
 
 	case ale::ast::node_type_e::Comparison_Not_Equal:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ComparisonNotEqualNode, received),
-			*DYNAMIC_CAST(ComparisonNotEqualNode, expected),
+			*STATIC_CAST(ComparisonNotEqualNode, received),
+			*STATIC_CAST(ComparisonNotEqualNode, expected),
 			tab
 		);
 
 	case ale::ast::node_type_e::Comparison_Less_Equal:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ComparisonLessEqualNode, received),
-			*DYNAMIC_CAST(ComparisonLessEqualNode, expected),
+			*STATIC_CAST(ComparisonLessEqualNode, received),
+			*STATIC_CAST(ComparisonLessEqualNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Comparison_Less_Than:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ComparisonLessThanNode, received),
-			*DYNAMIC_CAST(ComparisonLessThanNode, expected),
+			*STATIC_CAST(ComparisonLessThanNode, received),
+			*STATIC_CAST(ComparisonLessThanNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Comparison_Greater_Equal:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ComparisonGreaterEqualNode, received),
-			*DYNAMIC_CAST(ComparisonGreaterEqualNode, expected),
+			*STATIC_CAST(ComparisonGreaterEqualNode, received),
+			*STATIC_CAST(ComparisonGreaterEqualNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Comparison_Greater_Than:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ComparisonGreaterThanNode, received),
-			*DYNAMIC_CAST(ComparisonGreaterThanNode, expected),
+			*STATIC_CAST(ComparisonGreaterThanNode, received),
+			*STATIC_CAST(ComparisonGreaterThanNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Logical_And:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(LogicalAndNode, received),
-			*DYNAMIC_CAST(LogicalAndNode, expected),
+			*STATIC_CAST(LogicalAndNode, received),
+			*STATIC_CAST(LogicalAndNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Logical_Or:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(LogicalOrNode, received),
-			*DYNAMIC_CAST(LogicalOrNode, expected),
+			*STATIC_CAST(LogicalOrNode, received),
+			*STATIC_CAST(LogicalOrNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Subscope_Modifier:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(SubscopeModifierNode, received),
-			*DYNAMIC_CAST(SubscopeModifierNode, expected),
+			*STATIC_CAST(SubscopeModifierNode, received),
+			*STATIC_CAST(SubscopeModifierNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Comma_Separated_Group:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(CommaSeparatedGroupNode, received),
-			*DYNAMIC_CAST(CommaSeparatedGroupNode, expected),
+			*STATIC_CAST(CommaSeparatedGroupNode, received),
+			*STATIC_CAST(CommaSeparatedGroupNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Subscripted_Variable:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(SubscriptedVariableNode, received),
-			*DYNAMIC_CAST(SubscriptedVariableNode, expected),
+			*STATIC_CAST(SubscriptedVariableNode, received),
+			*STATIC_CAST(SubscriptedVariableNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Program:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(ProgramNode, received),
-			*DYNAMIC_CAST(ProgramNode, expected),
+			*STATIC_CAST(ProgramNode, received),
+			*STATIC_CAST(ProgramNode, expected),
 			tab
 		);
 
@@ -661,8 +661,8 @@ CompareResult compare_attributes(
 	case ale::ast::node_type_e::If_Else_Statement:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(IfElseNode, received),
-			*DYNAMIC_CAST(IfElseNode, expected),
+			*STATIC_CAST(IfElseNode, received),
+			*STATIC_CAST(IfElseNode, expected),
 			tab
 		);
 
@@ -671,8 +671,8 @@ CompareResult compare_attributes(
 	case ale::ast::node_type_e::Assignation:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(AssignationNode, received),
-			*DYNAMIC_CAST(AssignationNode, expected),
+			*STATIC_CAST(AssignationNode, received),
+			*STATIC_CAST(AssignationNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Declaration_Declare:
@@ -680,22 +680,22 @@ CompareResult compare_attributes(
 	case ale::ast::node_type_e::Declaration_Let:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(DeclarationNode, received),
-			*DYNAMIC_CAST(DeclarationNode, expected),
+			*STATIC_CAST(DeclarationNode, received),
+			*STATIC_CAST(DeclarationNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Sequence:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(SequenceNode, received),
-			*DYNAMIC_CAST(SequenceNode, expected),
+			*STATIC_CAST(SequenceNode, received),
+			*STATIC_CAST(SequenceNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::While_Loop:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(WhileLoopNode, received),
-			*DYNAMIC_CAST(WhileLoopNode, expected),
+			*STATIC_CAST(WhileLoopNode, received),
+			*STATIC_CAST(WhileLoopNode, expected),
 			tab
 		);
 
@@ -704,22 +704,22 @@ CompareResult compare_attributes(
 	case ale::ast::node_type_e::Negation:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(NegationNode, received),
-			*DYNAMIC_CAST(NegationNode, expected),
+			*STATIC_CAST(NegationNode, received),
+			*STATIC_CAST(NegationNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Negative:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(NegativeNode, received),
-			*DYNAMIC_CAST(NegativeNode, expected),
+			*STATIC_CAST(NegativeNode, received),
+			*STATIC_CAST(NegativeNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Positive:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(PositiveNode, received),
-			*DYNAMIC_CAST(PositiveNode, expected),
+			*STATIC_CAST(PositiveNode, received),
+			*STATIC_CAST(PositiveNode, expected),
 			tab
 		);
 
@@ -728,52 +728,52 @@ CompareResult compare_attributes(
 	case ale::ast::node_type_e::Literal_True:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(TrueNode, received),
-			*DYNAMIC_CAST(TrueNode, expected),
+			*STATIC_CAST(LiteralTrueNode, received),
+			*STATIC_CAST(LiteralTrueNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Literal_False:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(FalseNode, received),
-			*DYNAMIC_CAST(FalseNode, expected),
+			*STATIC_CAST(LiteralFalseNode, received),
+			*STATIC_CAST(LiteralFalseNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Literal_Signed_Integer:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(LiteralSignedIntegerNode, received),
-			*DYNAMIC_CAST(LiteralSignedIntegerNode, expected),
+			*STATIC_CAST(LiteralSignedIntegerNode, received),
+			*STATIC_CAST(LiteralSignedIntegerNode, expected),
 			tab
 		);
 
 	case ale::ast::node_type_e::Literal_Unsigned_Integer:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(LiteralUnsignedIntegerNode, received),
-			*DYNAMIC_CAST(LiteralUnsignedIntegerNode, expected),
+			*STATIC_CAST(LiteralUnsignedIntegerNode, received),
+			*STATIC_CAST(LiteralUnsignedIntegerNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Literal_Decimal:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(LiteralDecimalNode, received),
-			*DYNAMIC_CAST(LiteralDecimalNode, expected),
+			*STATIC_CAST(LiteralDecimalNode, received),
+			*STATIC_CAST(LiteralDecimalNode, expected),
 			tab
 		);
 	case ale::ast::node_type_e::Literal_String:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(LiteralStringNode, received),
-			*DYNAMIC_CAST(LiteralStringNode, expected),
+			*STATIC_CAST(LiteralStringNode, received),
+			*STATIC_CAST(LiteralStringNode, expected),
 			tab
 		);
 
 	case ale::ast::node_type_e::Variable:
 		return compare_attributes(
 			branch,
-			*DYNAMIC_CAST(VariableNode, received),
-			*DYNAMIC_CAST(VariableNode, expected),
+			*STATIC_CAST(VariableNode, received),
+			*STATIC_CAST(VariableNode, expected),
 			tab
 		);
 
