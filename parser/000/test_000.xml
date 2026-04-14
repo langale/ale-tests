@@ -31,7 +31,7 @@
 
 <test
 	id="0"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1"
 	result="MatchedRule"
 >
@@ -41,7 +41,7 @@
 </test>
 <test
 	id="1"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="2"
 	result="MatchedRule"
 >
@@ -51,7 +51,7 @@
 </test>
 <test
 	id="2"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="3"
 	result="MatchedRule"
 >
@@ -61,7 +61,7 @@
 </test>
 <test
 	id="3"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="-1"
 	result="MatchedRule"
 >
@@ -73,7 +73,7 @@
 </test>
 <test
 	id="4"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="-2"
 	result="MatchedRule"
 >
@@ -85,7 +85,7 @@
 </test>
 <test
 	id="5"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="-3"
 	result="MatchedRule"
 >
@@ -97,7 +97,7 @@
 </test>
 <test
 	id="6"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1.1"
 	result="MatchedRule"
 >
@@ -107,7 +107,7 @@
 </test>
 <test
 	id="7"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="2.1"
 	result="MatchedRule"
 >
@@ -117,7 +117,7 @@
 </test>
 <test
 	id="8"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="3.1"
 	result="MatchedRule"
 >
@@ -127,7 +127,7 @@
 </test>
 <test
 	id="9"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="-1.1"
 	result="MatchedRule"
 >
@@ -139,7 +139,7 @@
 </test>
 <test
 	id="10"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="-2.1"
 	result="MatchedRule"
 >
@@ -151,7 +151,7 @@
 </test>
 <test
 	id="11"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="-3.1"
 	result="MatchedRule"
 >

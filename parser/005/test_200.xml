@@ -31,7 +31,7 @@
 
 <test
 	id="0.0"
-	rule="parse_assignation"
+	rule="Parse_Assignation"
 	input="a_{50} , ... , b_{51} = 1;"
 	result="MatchedRule"
 >
@@ -52,7 +52,7 @@
 
 <test
 	id="0.1"
-	rule="parse_assignation"
+	rule="Parse_Assignation"
 	input="a_{50} , ... , b_{51} = -1;"
 	result="MatchedRule"
 >
@@ -73,7 +73,7 @@
 
 <test
 	id="1.0"
-	rule="parse_assignation"
+	rule="Parse_Assignation"
 	input="a_{50} , ... , b_{51}, c_{52} , ... , d_{53} = 1;"
 	result="MatchedRule"
 >
@@ -104,7 +104,7 @@
 
 <test
 	id="1.1"
-	rule="parse_assignation"
+	rule="Parse_Assignation"
 	input="a_{50} , ... , b_{51}, c_{52} , ... , d_{53} = -1;"
 	result="MatchedRule"
 >

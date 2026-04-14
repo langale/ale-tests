@@ -31,7 +31,7 @@
 
 <test
 		id="0"
-		rule="parse_instruction_block"
+		rule="Parse_Instruction_Block"
 		input="{ declare a: u64; }"
 		result="MatchedRule"
 >
@@ -46,7 +46,7 @@
 
 <test
 	id="1"
-	rule="parse_instruction_block"
+	rule="Parse_Instruction_Block"
 	input="{ declare a: u64; declare b: u32; }"
 	result="MatchedRule"
 >
@@ -64,7 +64,7 @@
 
 <test
 	id="2"
-	rule="parse_instruction_block"
+	rule="Parse_Instruction_Block"
 	input="{ declare a: u64; declare b: u32; declare c: u16; }"
 	result="MatchedRule"
 >

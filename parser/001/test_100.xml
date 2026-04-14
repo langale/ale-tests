@@ -31,7 +31,7 @@
 
 <test
 	id="0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(true)"
 	result="MatchedRule"
 >
@@ -42,7 +42,7 @@
 
 <test
 	id="1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(false)"
 	result="MatchedRule"
 >
@@ -53,7 +53,7 @@
 
 <test
 	id="2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(1)"
 	result="MatchedRule"
 >
@@ -64,7 +64,7 @@
 
 <test
 	id="3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(100)"
 	result="MatchedRule"
 >
@@ -75,7 +75,7 @@
 
 <test
 	id="4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(-5)"
 	result="MatchedRule"
 >
@@ -88,7 +88,7 @@
 
 <test
 	id="5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(-50)"
 	result="MatchedRule"
 >

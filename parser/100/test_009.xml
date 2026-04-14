@@ -31,7 +31,7 @@
 
 <test
 		id="0"
-		rule="parse_instruction_block"
+		rule="Parse_Instruction_Block"
 		input="{ let a: u64 = 1; "
 		result="MatchError"
 >
@@ -42,7 +42,7 @@
 
 <test
 		id="1"
-		rule="parse_instruction_block"
+		rule="Parse_Instruction_Block"
 		input="{ let a: u64 = 1 } "
 		result="MatchError"
 >
@@ -53,7 +53,7 @@
 
 <test
 		id="2"
-		rule="parse_instruction_block"
+		rule="Parse_Instruction_Block"
 		input="{ let a: u64 = 1; a = ; } "
 		result="MatchError"
 >

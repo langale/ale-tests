@@ -31,7 +31,7 @@
 
 <test
 	id="0"
-	rule="parse_variable_literal"
+	rule="Parse_Variable_Literal"
 	input="a"
 	result="MatchedRule"
 >
@@ -42,7 +42,7 @@
 
 <test
 	id="1.0"
-	rule="parse_variable_literal"
+	rule="Parse_Variable_Literal"
 	input="a_{1}"
 	result="MatchedRule"
 	exceptions="short_input"
@@ -54,7 +54,7 @@
 
 <test
 	id="1.1"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{1}"
 	result="MatchedRule"
 >
@@ -67,7 +67,7 @@
 
 <test
 	id="1.2"
-	rule="parse_variable_literal_types"
+	rule="Parse_Variable_Literal_Types"
 	input="a_{1}"
 	result="MatchedRule"
 >
@@ -80,7 +80,7 @@
 
 <test
 	id="2.0"
-	rule="parse_variable_literal"
+	rule="Parse_Variable_Literal"
 	input="a_{1}_{2}"
 	result="MatchedRule"
 	exceptions="short_input"
@@ -92,7 +92,7 @@
 
 <test
 	id="2.1"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{1}_{2}"
 	result="MatchedRule"
 >
@@ -106,7 +106,7 @@
 
 <test
 	id="2.2"
-	rule="parse_variable_literal_types"
+	rule="Parse_Variable_Literal_Types"
 	input="a_{1}_{2}"
 	result="MatchedRule"
 >
@@ -120,7 +120,7 @@
 
 <test
 	id="3.0"
-	rule="parse_variable_literal"
+	rule="Parse_Variable_Literal"
 	input="a_{1}_{2}_{3}"
 	result="MatchedRule"
 	exceptions="short_input"
@@ -132,7 +132,7 @@
 
 <test
 	id="3.1"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{1}_{2}_{3}"
 	result="MatchedRule"
 >
@@ -147,7 +147,7 @@
 
 <test
 	id="3.2"
-	rule="parse_variable_literal_types"
+	rule="Parse_Variable_Literal_Types"
 	input="a_{1}_{2}_{3}"
 	result="MatchedRule"
 >

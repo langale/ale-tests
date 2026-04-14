@@ -31,7 +31,7 @@
 
 <test
 	id="0.0"
-	rule="parse_sequence"
+	rule="Parse_Sequence"
 	input="a_{1} = ... = a_{10}"
 	result="MatchError"
 >
@@ -43,7 +43,7 @@
 
 <test
 	id="0.1"
-	rule="parse_sequence"
+	rule="Parse_Sequence"
 	input="a_{1} let ... let a_{10}"
 	result="MatchError"
 >
@@ -55,7 +55,7 @@
 
 <test
 	id="0.2"
-	rule="parse_sequence"
+	rule="Parse_Sequence"
 	input="a_{1} if ... if a_{10}"
 	result="MatchError"
 >

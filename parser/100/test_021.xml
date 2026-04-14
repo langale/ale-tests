@@ -31,7 +31,7 @@
 
 <test
 		id="0"
-		rule="parse_instruction_block"
+		rule="Parse_Instruction_Block"
 		input="{ declare a: u64; a = 4; }"
 		result="MatchedRule"
 >
@@ -50,7 +50,7 @@
 
 <test
 	id="1"
-	rule="parse_instruction_block"
+	rule="Parse_Instruction_Block"
 	input="{ declare a: u64; a = 5; declare b: u32; b = 3; }"
 	result="MatchedRule"
 >
@@ -76,7 +76,7 @@
 
 <test
 	id="2"
-	rule="parse_instruction_block"
+	rule="Parse_Instruction_Block"
 	input="{ declare a: u64; b = 5; declare b: u32; a = 3; }"
 	result="MatchedRule"
 >
@@ -102,7 +102,7 @@
 
 <test
 	id="3"
-	rule="parse_instruction_block"
+	rule="Parse_Instruction_Block"
 	input="{ declare a: u64; declare b: u32; a = 3; b = 5; }"
 	result="MatchedRule"
 >

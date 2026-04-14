@@ -31,7 +31,7 @@
 
 <test
 	id="0.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="true or not true"
 	result="MatchedRule"
 >
@@ -47,7 +47,7 @@
 
 <test
 	id="0.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not true or false"
 	result="MatchedRule"
 >

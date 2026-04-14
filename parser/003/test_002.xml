@@ -31,7 +31,7 @@
 
 <test
 	id="0"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{5} - ... - a_{10}"
 	result="MatchedRule"
 >
@@ -49,7 +49,7 @@
 
 <test
 	id="1"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{5} - ... - b_{10}"
 	result="MatchedRule"
 >

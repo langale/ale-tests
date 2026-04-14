@@ -31,7 +31,7 @@
 
 <test
 	id="0.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (a)"
 	result="MatchedRule"
 >
@@ -44,7 +44,7 @@
 
 <test
 	id="0.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not a)"
 	result="MatchedRule"
 >
@@ -59,7 +59,7 @@
 
 <test
 	id="0.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not not (not a)"
 	result="MatchedRule"
 >
@@ -76,7 +76,7 @@
 
 <test
 	id="0.3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not not a)"
 	result="MatchedRule"
 >
@@ -93,7 +93,7 @@
 
 <test
 	id="0.4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not (not a))"
 	result="MatchedRule"
 >
@@ -110,7 +110,7 @@
 
 <test
 	id="0.5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(not not (not a))"
 	result="MatchedRule"
 >
@@ -127,7 +127,7 @@
 
 <test
 	id="1.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (a_{1})"
 	result="MatchedRule"
 >
@@ -142,7 +142,7 @@
 
 <test
 	id="1.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not a_{1})"
 	result="MatchedRule"
 >
@@ -159,7 +159,7 @@
 
 <test
 	id="1.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not not (not a_{1})"
 	result="MatchedRule"
 >
@@ -178,7 +178,7 @@
 
 <test
 	id="1.3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not not a_{1})"
 	result="MatchedRule"
 >
@@ -197,7 +197,7 @@
 
 <test
 	id="1.4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not (not a_{1}))"
 	result="MatchedRule"
 >
@@ -216,7 +216,7 @@
 
 <test
 	id="1.5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(not not (not a_{1}))"
 	result="MatchedRule"
 >
@@ -235,7 +235,7 @@
 
 <test
 	id="2.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (a_{1}_{2})"
 	result="MatchedRule"
 >
@@ -251,7 +251,7 @@
 
 <test
 	id="2.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not a_{1}_{2})"
 	result="MatchedRule"
 >
@@ -269,7 +269,7 @@
 
 <test
 	id="2.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not not (not a_{1}_{2})"
 	result="MatchedRule"
 >
@@ -289,7 +289,7 @@
 
 <test
 	id="2.3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not not a_{1}_{2})"
 	result="MatchedRule"
 >
@@ -309,7 +309,7 @@
 
 <test
 	id="2.4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not (not a_{1}_{2}))"
 	result="MatchedRule"
 >
@@ -329,7 +329,7 @@
 
 <test
 	id="2.5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(not not (not a_{1}_{2}))"
 	result="MatchedRule"
 >
@@ -349,7 +349,7 @@
 
 <test
 	id="3.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (a_{1}_{2}_{3})"
 	result="MatchedRule"
 >
@@ -366,7 +366,7 @@
 
 <test
 	id="3.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not a_{1}_{2}_{3})"
 	result="MatchedRule"
 >
@@ -385,7 +385,7 @@
 
 <test
 	id="3.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not not (not a_{1}_{2}_{3})"
 	result="MatchedRule"
 >
@@ -406,7 +406,7 @@
 
 <test
 	id="3.3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not not a_{1}_{2}_{3})"
 	result="MatchedRule"
 >
@@ -427,7 +427,7 @@
 
 <test
 	id="3.4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="not (not (not a_{1}_{2}_{3}))"
 	result="MatchedRule"
 >
@@ -448,7 +448,7 @@
 
 <test
 	id="3.5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(not not (not a_{1}_{2}_{3}))"
 	result="MatchedRule"
 >

@@ -32,7 +32,7 @@
 
 <test
 	id="0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{1} + ... + b_{2} > 88"
 	result="MatchedRule"
 >
@@ -56,7 +56,7 @@
 
 <test
 	id="1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{1} - ... - b_{2} > 88"
 	result="MatchedRule"
 >
@@ -80,7 +80,7 @@
 
 <test
 	id="2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{1} * ... * b_{2} > 88"
 	result="MatchedRule"
 >
@@ -104,7 +104,7 @@
 
 <test
 	id="3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{1} / ... / b_{2} > 88"
 	result="MatchedRule"
 >
@@ -128,7 +128,7 @@
 
 <test
 	id="4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{1} ^ ... ^ b_{2} > 88"
 	result="MatchedRule"
 >
@@ -152,7 +152,7 @@
 
 <test
 	id="5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{1} % ... % b_{2} > 88"
 	result="MatchedRule"
 >

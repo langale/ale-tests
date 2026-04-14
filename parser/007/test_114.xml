@@ -31,7 +31,7 @@
 
 <test
 	id="0.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="50 == a"
 	result="MatchedRule"
 >
@@ -45,7 +45,7 @@
 
 <test
 	id="0.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == a) == 10"
 	result="MatchedRule"
 >
@@ -62,7 +62,7 @@
 
 <test
 	id="0.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="50 == (a == 10 == 20)"
 	result="MatchedRule"
 >
@@ -80,7 +80,7 @@
 
 <test
 	id="0.3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a == (50 == 10) == 20"
 	result="MatchedRule"
 >
@@ -98,7 +98,7 @@
 
 <test
 	id="0.4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == 5 == a == 20)"
 	result="MatchedRule"
 >
@@ -114,7 +114,7 @@
 
 <test
 	id="0.5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == (5 == a == 20))"
 	result="MatchedRule"
 >
@@ -132,7 +132,7 @@
 
 <test
 	id="1.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="50 == a_{1}"
 	result="MatchedRule"
 >
@@ -148,7 +148,7 @@
 
 <test
 	id="1.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == a_{1}) == 10"
 	result="MatchedRule"
 >
@@ -167,7 +167,7 @@
 
 <test
 	id="1.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="50 == (a_{1} == 10 == 20)"
 	result="MatchedRule"
 >
@@ -187,7 +187,7 @@
 
 <test
 	id="1.3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{1} == (50 == 10) == 20"
 	result="MatchedRule"
 >
@@ -207,7 +207,7 @@
 
 <test
 	id="1.4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == 5 == a_{1} == 20)"
 	result="MatchedRule"
 >
@@ -225,7 +225,7 @@
 
 <test
 	id="1.5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == (5 == a_{1} == 20))"
 	result="MatchedRule"
 >
@@ -245,7 +245,7 @@
 
 <test
 	id="2.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="50 == a_{1}_{2}"
 	result="MatchedRule"
 >
@@ -262,7 +262,7 @@
 
 <test
 	id="2.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == a_{1}_{2}) == 10"
 	result="MatchedRule"
 >
@@ -282,7 +282,7 @@
 
 <test
 	id="2.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="50 == (a_{1}_{2} == 10 == 20)"
 	result="MatchedRule"
 >
@@ -303,7 +303,7 @@
 
 <test
 	id="2.3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{1}_{2} == (50 == 10) == 20"
 	result="MatchedRule"
 >
@@ -324,7 +324,7 @@
 
 <test
 	id="2.4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == 5 == a_{1}_{2} == 20)"
 	result="MatchedRule"
 >
@@ -343,7 +343,7 @@
 
 <test
 	id="2.5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == (5 == a_{1}_{2} == 20))"
 	result="MatchedRule"
 >
@@ -364,7 +364,7 @@
 
 <test
 	id="3.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="50 == a_{1}_{2}_{3}"
 	result="MatchedRule"
 >
@@ -382,7 +382,7 @@
 
 <test
 	id="3.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == a_{1}_{2}_{3}) == 10"
 	result="MatchedRule"
 >
@@ -403,7 +403,7 @@
 
 <test
 	id="3.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="50 == (a_{1}_{2}_{3} == 10 == 20)"
 	result="MatchedRule"
 >
@@ -425,7 +425,7 @@
 
 <test
 	id="3.3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{1}_{2}_{3} == (50 == 10) == 20"
 	result="MatchedRule"
 >
@@ -447,7 +447,7 @@
 
 <test
 	id="3.4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == 5 == a_{1}_{2}_{3} == 20)"
 	result="MatchedRule"
 >
@@ -467,7 +467,7 @@
 
 <test
 	id="3.5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(50 == (5 == a_{1}_{2}_{3} == 20))"
 	result="MatchedRule"
 >

@@ -31,7 +31,7 @@
 
 <test
 	id="0.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a > 150"
 	result="MatchedRule"
 >
@@ -51,7 +51,7 @@
 
 <test
 	id="0.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a and b > 150"
 	result="MatchedRule"
 >
@@ -71,7 +71,7 @@
 
 <test
 	id="1.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a > 150"
 	result="MatchedRule"
 >
@@ -92,7 +92,7 @@
 
 <test
 	id="1.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a and b > 150"
 	result="MatchedRule"
 >
@@ -113,7 +113,7 @@
 
 <test
 	id="2.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a > 150 > 200"
 	result="MatchedRule"
 >
@@ -134,7 +134,7 @@
 
 <test
 	id="2.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a and b > 150 > 200"
 	result="MatchedRule"
 >
@@ -155,7 +155,7 @@
 
 <test
 	id="3.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a > 150 > 200"
 	result="MatchedRule"
 >
@@ -177,7 +177,7 @@
 
 <test
 	id="3.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a and b > 150 > 200"
 	result="MatchedRule"
 >
@@ -199,7 +199,7 @@
 
 <test
 	id="4.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a_{1} > 150"
 	result="MatchedRule"
 >
@@ -223,7 +223,7 @@
 
 <test
 	id="4.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a_{1} and b_{2} > 150"
 	result="MatchedRule"
 >
@@ -247,7 +247,7 @@
 
 <test
 	id="5.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a_{1} > 150"
 	result="MatchedRule"
 >
@@ -272,7 +272,7 @@
 
 <test
 	id="5.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a_{1} and b_{2} > 150"
 	result="MatchedRule"
 >
@@ -297,7 +297,7 @@
 
 <test
 	id="6.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a_{1} > 150 > 200"
 	result="MatchedRule"
 >
@@ -322,7 +322,7 @@
 
 <test
 	id="6.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a_{1} and b_{2} > 150 > 200"
 	result="MatchedRule"
 >
@@ -347,7 +347,7 @@
 
 <test
 	id="7.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a_{1} > 150 > 200"
 	result="MatchedRule"
 >
@@ -373,7 +373,7 @@
 
 <test
 	id="7.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a_{1} and b_{2} > 150 > 200"
 	result="MatchedRule"
 >
@@ -399,7 +399,7 @@
 
 <test
 	id="8.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a_{1}_{2} > 150"
 	result="MatchedRule"
 >
@@ -425,7 +425,7 @@
 
 <test
 	id="8.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a_{1}_{2} and b_{3}_{4} > 150"
 	result="MatchedRule"
 >
@@ -451,7 +451,7 @@
 
 <test
 	id="9.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a_{1}_{2} > 150"
 	result="MatchedRule"
 >
@@ -478,7 +478,7 @@
 
 <test
 	id="9.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a_{1}_{2} and b_{3}_{4} > 150"
 	result="MatchedRule"
 >
@@ -505,7 +505,7 @@
 
 <test
 	id="10.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a_{1}_{2} > 150 > 200"
 	result="MatchedRule"
 >
@@ -532,7 +532,7 @@
 
 <test
 	id="10.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < a_{1}_{2} and b_{3}_{4} > 150 > 200"
 	result="MatchedRule"
 >
@@ -559,7 +559,7 @@
 
 <test
 	id="11.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a_{1}_{2} > 150 > 200"
 	result="MatchedRule"
 >
@@ -587,7 +587,7 @@
 
 <test
 	id="11.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 < 50 < a_{1}_{2} and b_{3}_{4} > 150 > 200"
 	result="MatchedRule"
 >

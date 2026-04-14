@@ -31,7 +31,7 @@
 
 <test
 	id="0.0"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -47,7 +47,7 @@
 
 <test
 	id="1.0"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -67,7 +67,7 @@
 
 <test
 	id="1.1"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -87,7 +87,7 @@
 
 <test
 	id="2.0"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 5 * 6 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -111,7 +111,7 @@
 
 <test
 	id="2.1"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 3 - 4 }_{ 5 * 6 }"
 	result="MatchedRule"
 >
@@ -135,7 +135,7 @@
 
 <test
 	id="2.2"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 5 * 6 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -159,7 +159,7 @@
 
 <test
 	id="2.3"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 3 - 4 }_{ 5 * 6 }"
 	result="MatchedRule"
 >
@@ -183,7 +183,7 @@
 
 <test
 	id="2.4"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 1 + 2 }_{ 5 * 6 }"
 	result="MatchedRule"
 >
@@ -207,7 +207,7 @@
 
 <test
 	id="2.5"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 1 + 2 }_{ 5 * 6 }"
 	result="MatchedRule"
 >
@@ -231,7 +231,7 @@
 
 <test
 	id="2.6"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 5 * 6 }_{ 3 - 4 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -255,7 +255,7 @@
 
 <test
 	id="2.7"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 3 - 4 }_{ 5 * 6 }"
 	result="MatchedRule"
 >
@@ -279,7 +279,7 @@
 
 <test
 	id="2.8"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 5 * 6 }_{ 3 - 4 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -303,7 +303,7 @@
 
 <test
 	id="2.9"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 5 * 6 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -327,7 +327,7 @@
 
 <test
 	id="3.0"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 7 / 8 }_{ 5 * 6 }_{ 1 + 2 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -355,7 +355,7 @@
 
 <test
 	id="3.1"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 5 * 6 }_{ 3 - 4 }_{ 7 / 8 }"
 	result="MatchedRule"
 >
@@ -383,7 +383,7 @@
 
 <test
 	id="3.2"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 5 * 6 }_{ 7 / 8 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -411,7 +411,7 @@
 
 <test
 	id="3.3"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 1 + 2 }_{ 7 / 8 }_{ 5 * 6 }"
 	result="MatchedRule"
 >
@@ -439,7 +439,7 @@
 
 <test
 	id="3.4"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 7 / 8 }_{ 5 * 6 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -467,7 +467,7 @@
 
 <test
 	id="3.5"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 7 / 8 }_{ 5 * 6 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -495,7 +495,7 @@
 
 <test
 	id="3.6"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 3 - 4 }_{ 7 / 8 }_{ 5 * 6 }"
 	result="MatchedRule"
 >
@@ -523,7 +523,7 @@
 
 <test
 	id="3.7"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 5 * 6 }_{ 1 + 2 }_{ 7 / 8 }"
 	result="MatchedRule"
 >
@@ -551,7 +551,7 @@
 
 <test
 	id="3.8"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 7 / 8 }_{ 5 * 6 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -579,7 +579,7 @@
 
 <test
 	id="3.9"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 5 * 6 }_{ 7 / 8 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -607,7 +607,7 @@
 
 <test
 	id="4.0"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 5 * 6 }_{ 9 ^ 10 }_{ 1 + 2 }_{ 7 / 8 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -639,7 +639,7 @@
 
 <test
 	id="4.1"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 5 * 6 }_{ 7 / 8 }_{ 1 + 2 }_{ 9 ^ 10 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -671,7 +671,7 @@
 
 <test
 	id="4.2"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 7 / 8 }_{ 5 * 6 }_{ 3 - 4 }_{ 9 ^ 10 }"
 	result="MatchedRule"
 >
@@ -703,7 +703,7 @@
 
 <test
 	id="4.3"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 9 ^ 10 }_{ 5 * 6 }_{ 1 + 2 }_{ 7 / 8 }"
 	result="MatchedRule"
 >
@@ -735,7 +735,7 @@
 
 <test
 	id="4.4"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 9 ^ 10 }_{ 5 * 6 }_{ 3 - 4 }_{ 7 / 8 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -767,7 +767,7 @@
 
 <test
 	id="4.5"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 5 * 6 }_{ 9 ^ 10 }_{ 3 - 4 }_{ 7 / 8 }"
 	result="MatchedRule"
 >
@@ -799,7 +799,7 @@
 
 <test
 	id="4.6"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 5 * 6 }_{ 1 + 2 }_{ 9 ^ 10 }_{ 7 / 8 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -831,7 +831,7 @@
 
 <test
 	id="4.7"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 5 * 6 }_{ 7 / 8 }_{ 9 ^ 10 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -863,7 +863,7 @@
 
 <test
 	id="4.8"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 1 + 2 }_{ 9 ^ 10 }_{ 5 * 6 }_{ 3 - 4 }_{ 7 / 8 }"
 	result="MatchedRule"
 >
@@ -895,7 +895,7 @@
 
 <test
 	id="4.9"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 9 ^ 10 }_{ 5 * 6 }_{ 3 - 4 }_{ 1 + 2 }_{ 7 / 8 }"
 	result="MatchedRule"
 >
@@ -927,7 +927,7 @@
 
 <test
 	id="5.0"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 7 / 8 }_{ 1 + 2 }_{ 5 * 6 }_{ 3 - 4 }_{ 11 % 12 }_{ 9 ^ 10 }"
 	result="MatchedRule"
 >
@@ -963,7 +963,7 @@
 
 <test
 	id="5.1"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 11 % 12 }_{ 5 * 6 }_{ 9 ^ 10 }_{ 7 / 8 }_{ 1 + 2 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -999,7 +999,7 @@
 
 <test
 	id="5.2"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 5 * 6 }_{ 7 / 8 }_{ 1 + 2 }_{ 11 % 12 }_{ 9 ^ 10 }"
 	result="MatchedRule"
 >
@@ -1035,7 +1035,7 @@
 
 <test
 	id="5.3"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 9 ^ 10 }_{ 5 * 6 }_{ 7 / 8 }_{ 11 % 12 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -1071,7 +1071,7 @@
 
 <test
 	id="5.4"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 9 ^ 10 }_{ 11 % 12 }_{ 7 / 8 }_{ 1 + 2 }_{ 5 * 6 }"
 	result="MatchedRule"
 >
@@ -1107,7 +1107,7 @@
 
 <test
 	id="5.5"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 9 ^ 10 }_{ 7 / 8 }_{ 3 - 4 }_{ 11 % 12 }_{ 5 * 6 }_{ 1 + 2 }"
 	result="MatchedRule"
 >
@@ -1143,7 +1143,7 @@
 
 <test
 	id="5.6"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 11 % 12 }_{ 9 ^ 10 }_{ 5 * 6 }_{ 7 / 8 }_{ 1 + 2 }_{ 3 - 4 }"
 	result="MatchedRule"
 >
@@ -1179,7 +1179,7 @@
 
 <test
 	id="5.7"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 9 ^ 10 }_{ 11 % 12 }_{ 5 * 6 }_{ 1 + 2 }_{ 3 - 4 }_{ 7 / 8 }"
 	result="MatchedRule"
 >
@@ -1215,7 +1215,7 @@
 
 <test
 	id="5.8"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 7 / 8 }_{ 1 + 2 }_{ 3 - 4 }_{ 5 * 6 }_{ 9 ^ 10 }_{ 11 % 12 }"
 	result="MatchedRule"
 >
@@ -1251,7 +1251,7 @@
 
 <test
 	id="5.9"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{ 3 - 4 }_{ 7 / 8 }_{ 9 ^ 10 }_{ 11 % 12 }_{ 1 + 2 }_{ 5 * 6 }"
 	result="MatchedRule"
 >

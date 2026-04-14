@@ -32,7 +32,7 @@
 
 <test
 	id="0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="Q and a_{1} and ... and b_{2} and P_{88}_{99}"
 	result="MatchedRule"
 >
@@ -60,7 +60,7 @@
 
 <test
 	id="1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="Q and a_{1} or ... or b_{2} and P_{88}_{99}"
 	result="MatchedRule"
 >

@@ -31,7 +31,7 @@
 
 <test
 	id="0.0"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{50}"
 	result="MatchedRule"
 >
@@ -44,7 +44,7 @@
 
 <test
 	id="0.1"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1 * a_{50}"
 	result="MatchedRule"
 >
@@ -60,7 +60,7 @@
 
 <test
 	id="0.2"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{50} * 1"
 	result="MatchedRule"
 >
@@ -76,7 +76,7 @@
 
 <test
 	id="0.3"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1 * a_{50} * 2"
 	result="MatchedRule"
 >
@@ -93,7 +93,7 @@
 
 <test
 	id="0.4"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1 * 2 * a_{50}"
 	result="MatchedRule"
 >
@@ -110,7 +110,7 @@
 
 <test
 	id="0.5"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{50} * 1 * 2"
 	result="MatchedRule"
 >
@@ -127,7 +127,7 @@
 
 <test
 	id="0.6"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="3 * a_{50} * 1 * 2"
 	result="MatchedRule"
 >
@@ -145,7 +145,7 @@
 
 <test
 	id="0.7"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="3 * 1 * 2 * a_{50}"
 	result="MatchedRule"
 >
@@ -163,7 +163,7 @@
 
 <test
 	id="1.0"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{50}_{51}"
 	result="MatchedRule"
 >
@@ -177,7 +177,7 @@
 
 <test
 	id="1.1"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1 * a_{50}_{51}"
 	result="MatchedRule"
 >
@@ -194,7 +194,7 @@
 
 <test
 	id="1.2"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{50}_{51} * 1"
 	result="MatchedRule"
 >
@@ -211,7 +211,7 @@
 
 <test
 	id="1.3"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1 * a_{50}_{51} * 2"
 	result="MatchedRule"
 >
@@ -229,7 +229,7 @@
 
 <test
 	id="1.4"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1 * 2 * a_{50}_{51}"
 	result="MatchedRule"
 >
@@ -247,7 +247,7 @@
 
 <test
 	id="1.5"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{50}_{51} * 1 * 2"
 	result="MatchedRule"
 >
@@ -265,7 +265,7 @@
 
 <test
 	id="1.6"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="3 * a_{50}_{51} * 1 * 2"
 	result="MatchedRule"
 >
@@ -284,7 +284,7 @@
 
 <test
 	id="1.7"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="3 * 1 * 2 * a_{50}_{51}"
 	result="MatchedRule"
 >
@@ -303,7 +303,7 @@
 
 <test
 	id="2.0"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{50}_{51}_{52}"
 	result="MatchedRule"
 >
@@ -318,7 +318,7 @@
 
 <test
 	id="2.1"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1 * a_{50}_{51}_{52}"
 	result="MatchedRule"
 >
@@ -336,7 +336,7 @@
 
 <test
 	id="2.2"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{50}_{51}_{52} * 1"
 	result="MatchedRule"
 >
@@ -354,7 +354,7 @@
 
 <test
 	id="2.3"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1 * a_{50}_{51}_{52} * 2"
 	result="MatchedRule"
 >
@@ -373,7 +373,7 @@
 
 <test
 	id="2.4"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="1 * 2 * a_{50}_{51}_{52}"
 	result="MatchedRule"
 >
@@ -392,7 +392,7 @@
 
 <test
 	id="2.5"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="a_{50}_{51}_{52} * 1 * 2"
 	result="MatchedRule"
 >
@@ -411,7 +411,7 @@
 
 <test
 	id="2.6"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="3 * a_{50}_{51}_{52} * 1 * 2"
 	result="MatchedRule"
 >
@@ -431,7 +431,7 @@
 
 <test
 	id="2.7"
-	rule="parse_arithmetic_expression"
+	rule="Parse_Expression_Arithmetic"
 	input="3 * 1 * 2 * a_{50}_{51}_{52}"
 	result="MatchedRule"
 >

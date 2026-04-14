@@ -31,7 +31,7 @@
 
 <test
 	id="0.0.0.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 and a_{1} and ... and b_{2} < c_{3} and ... and d_{4}"
 	result="MatchedRule"
 >
@@ -62,7 +62,7 @@
 
 <test
 	id="0.0.0.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 and (a_{1} and ... and b_{2} < c_{3} and ... and d_{4})"
 	result="MatchedRule"
 >
@@ -93,7 +93,7 @@
 
 <test
 	id="0.0.1.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 or a_{1} and ... and b_{2} < c_{3} and ... and d_{4}"
 	result="MatchedRule"
 >
@@ -124,7 +124,7 @@
 
 <test
 	id="0.0.1.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 or (a_{1} and ... and b_{2} < c_{3} and ... and d_{4})"
 	result="MatchedRule"
 >
@@ -155,7 +155,7 @@
 
 <test
 	id="0.1.0.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 and a_{1} and ... and b_{2} < c_{3} or ... or d_{4}"
 	result="MatchedRule"
 >
@@ -186,7 +186,7 @@
 
 <test
 	id="0.1.0.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 and (a_{1} and ... and b_{2} < c_{3} or ... or d_{4})"
 	result="MatchedRule"
 >
@@ -217,7 +217,7 @@
 
 <test
 	id="0.1.1.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 or a_{1} and ... and b_{2} < c_{3} or ... or d_{4}"
 	result="MatchedRule"
 >
@@ -248,7 +248,7 @@
 
 <test
 	id="0.1.1.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 or (a_{1} and ... and b_{2} < c_{3} or ... or d_{4})"
 	result="MatchedRule"
 >
@@ -279,7 +279,7 @@
 
 <test
 	id="1.0.0.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 and a_{1} or ... or b_{2} < c_{3} and ... and d_{4}"
 	result="MatchedRule"
 >
@@ -310,7 +310,7 @@
 
 <test
 	id="1.0.0.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 and (a_{1} or ... or b_{2} < c_{3} and ... and d_{4})"
 	result="MatchedRule"
 >
@@ -341,7 +341,7 @@
 
 <test
 	id="1.0.1.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 or a_{1} or ... or b_{2} < c_{3} and ... and d_{4}"
 	result="MatchedRule"
 >
@@ -372,7 +372,7 @@
 
 <test
 	id="1.0.1.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 or (a_{1} or ... or b_{2} < c_{3} and ... and d_{4})"
 	result="MatchedRule"
 >
@@ -403,7 +403,7 @@
 
 <test
 	id="1.1.0.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 and a_{1} or ... or b_{2} < c_{3} or ... or d_{4}"
 	result="MatchedRule"
 >
@@ -434,7 +434,7 @@
 
 <test
 	id="1.1.0.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 and (a_{1} or ... or b_{2} < c_{3} or ... or d_{4})"
 	result="MatchedRule"
 >
@@ -465,7 +465,7 @@
 
 <test
 	id="1.1.1.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 or a_{1} or ... or b_{2} < c_{3} or ... or d_{4}"
 	result="MatchedRule"
 >
@@ -496,7 +496,7 @@
 
 <test
 	id="1.1.1.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="77 or (a_{1} or ... or b_{2} < c_{3} or ... or d_{4})"
 	result="MatchedRule"
 >

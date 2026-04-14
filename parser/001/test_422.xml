@@ -31,7 +31,7 @@
 
 <test
 	id="0.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= true <= 150"
 	result="MatchedRule"
 >
@@ -51,7 +51,7 @@
 
 <test
 	id="0.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= true and false <= 150"
 	result="MatchedRule"
 >
@@ -71,7 +71,7 @@
 
 <test
 	id="1.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 50 >= true <= 150"
 	result="MatchedRule"
 >
@@ -92,7 +92,7 @@
 
 <test
 	id="1.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 50 >= true and false <= 150"
 	result="MatchedRule"
 >
@@ -113,7 +113,7 @@
 
 <test
 	id="2.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= true <= 150 <= 200"
 	result="MatchedRule"
 >
@@ -134,7 +134,7 @@
 
 <test
 	id="2.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= true and false <= 150 <= 200"
 	result="MatchedRule"
 >
@@ -155,7 +155,7 @@
 
 <test
 	id="3.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 50 >= true <= 150 <= 200"
 	result="MatchedRule"
 >
@@ -177,7 +177,7 @@
 
 <test
 	id="3.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 50 >= true and false <= 150 <= 200"
 	result="MatchedRule"
 >
@@ -199,7 +199,7 @@
 
 <test
 	id="4.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 1 <= 150"
 	result="MatchedRule"
 >
@@ -219,7 +219,7 @@
 
 <test
 	id="4.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 1 and 100 <= 150"
 	result="MatchedRule"
 >
@@ -239,7 +239,7 @@
 
 <test
 	id="5.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 50 >= -5 <= 150"
 	result="MatchedRule"
 >
@@ -264,7 +264,7 @@
 
 <test
 	id="5.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 50 >= -5 and 100 <= 150"
 	result="MatchedRule"
 >
@@ -287,7 +287,7 @@
 
 <test
 	id="6.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 50 <= 150 <= 200"
 	result="MatchedRule"
 >
@@ -308,7 +308,7 @@
 
 <test
 	id="6.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 50 and -50 <= 150 <= 200"
 	result="MatchedRule"
 >
@@ -331,7 +331,7 @@
 
 <test
 	id="7.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 50 >= -40 <= 150 <= 200"
 	result="MatchedRule"
 >
@@ -357,7 +357,7 @@
 
 <test
 	id="7.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="10 >= 50 >= -40 and -90 <= 150 <= 200"
 	result="MatchedRule"
 >

@@ -31,7 +31,7 @@
 
 <test
 	id="1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="9 != true and true != 7"
 	result="MatchedRule"
 >
@@ -51,7 +51,7 @@
 
 <test
 	id="2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="9 != true and false != 7"
 	result="MatchedRule"
 >
@@ -71,7 +71,7 @@
 
 <test
 	id="3"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="9 != false and true != 7"
 	result="MatchedRule"
 >
@@ -91,7 +91,7 @@
 
 <test
 	id="4"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="9 != false and false != 7"
 	result="MatchedRule"
 >
@@ -111,7 +111,7 @@
 
 <test
 	id="5"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="9 != 1 and 100 != 7"
 	result="MatchedRule"
 >
@@ -131,7 +131,7 @@
 
 <test
 	id="6"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="9 != -5 and 100 != 7"
 	result="MatchedRule"
 >
@@ -153,7 +153,7 @@
 
 <test
 	id="7"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="9 != 100 and -50 != 7"
 	result="MatchedRule"
 >
@@ -175,7 +175,7 @@
 
 <test
 	id="8"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="9 != -100 and -50 != 7"
 	result="MatchedRule"
 >

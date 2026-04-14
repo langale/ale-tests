@@ -31,7 +31,7 @@
 
 <test
 	id="0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{5} and ... and a_{10}"
 	result="MatchedRule"
 >
@@ -49,7 +49,7 @@
 
 <test
 	id="1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="a_{5} and ... and b_{10}"
 	result="MatchedRule"
 >

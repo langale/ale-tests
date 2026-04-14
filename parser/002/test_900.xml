@@ -31,89 +31,89 @@
 
 <test
 	id="0"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a"
 	result="UnmatchedRule"
 >
 	<error_list>
-		<value rule="Parse_Variable_Subscripted"></value>
+		<value rule="Parse_Variable_Literal_Subscripted"></value>
 	</error_list>
 </test>
 
 <test
 	id="1"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_"
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Variable_Subscripted" type="Unexpected_End_Of_Program" token_number="2"></value>
+		<value rule="Parse_Variable_Literal_Subscripted" type="Unexpected_End_Of_Program" token_number="2"></value>
 	</error_list>
 </test>
 
 <test
 	id="2"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{"
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Variable_Subscripted" type="Unexpected_End_Of_Program" token_number="3"></value>
+		<value rule="Parse_Variable_Literal_Subscripted" type="Unexpected_End_Of_Program" token_number="3"></value>
 	</error_list>
 </test>
 
 <test
 	id="3"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{1"
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Variable_Subscripted" type="Unexpected_End_Of_Program" token_number="4"></value>
+		<value rule="Parse_Variable_Literal_Subscripted" type="Unexpected_End_Of_Program" token_number="4"></value>
 	</error_list>
 </test>
 
 <test
 	id="4"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{1)"
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Variable_Subscripted" type="Expected_Curly_Bracket_Right" token_number="4"></value>
+		<value rule="Parse_Variable_Literal_Subscripted" type="Expected_Curly_Bracket_Right" token_number="4"></value>
 	</error_list>
 </test>
 
 <test
 	id="5"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{1}_{2)"
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Variable_Subscripted" type="Expected_Curly_Bracket_Right" token_number="8"></value>
+		<value rule="Parse_Variable_Literal_Subscripted" type="Expected_Curly_Bracket_Right" token_number="8"></value>
 	</error_list>
 </test>
 
 <test
 	id="6"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{1_"
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Variable_Subscripted" type="Expected_Curly_Bracket_Right" token_number="4"></value>
+		<value rule="Parse_Variable_Literal_Subscripted" type="Expected_Curly_Bracket_Right" token_number="4"></value>
 	</error_list>
 </test>
 
 <test
 	id="7"
-	rule="parse_variable_literal_subscripted"
+	rule="Parse_Variable_Literal_Subscripted"
 	input="a_{1}_"
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Variable_Subscripted" type="Unexpected_End_Of_Program" token_number="6"></value>
+		<value rule="Parse_Variable_Literal_Subscripted" type="Unexpected_End_Of_Program" token_number="6"></value>
 	</error_list>
 </test>
 
