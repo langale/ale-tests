@@ -8,7 +8,7 @@ from gen_utils.utils import *
 def print_test(f):
 	writeln(f, f'<test')
 	writeln(f, f'    id="0"')
-	writeln(f, f'    rule="parse_variable_literal_subscripted"')
+	writeln(f, f'    rule="Parse_Variable_Literal_Subscripted"')
 	writeln(f, f'    input="a"')
 	writeln(f, f'    result="UnmatchedRule"')
 	writeln(f, f'>')
@@ -21,7 +21,7 @@ def print_test(f):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="1"')
-	writeln(f, f'    rule="parse_variable_literal_subscripted"')
+	writeln(f, f'    rule="Parse_Variable_Literal_Subscripted"')
 	writeln(f, f'    input="a_"')
 	writeln(f, f'    result="MatchError"')
 	writeln(f, f'>')
@@ -33,7 +33,7 @@ def print_test(f):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="2"')
-	writeln(f, f'    rule="parse_variable_literal_subscripted"')
+	writeln(f, f'    rule="Parse_Variable_Literal_Subscripted"')
 	writeln(f, f'    input="a_{{"')
 	writeln(f, f'    result="MatchError"')
 	writeln(f, f'>')
@@ -46,7 +46,7 @@ def print_test(f):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="3"')
-	writeln(f, f'    rule="parse_variable_literal_subscripted"')
+	writeln(f, f'    rule="Parse_Variable_Literal_Subscripted"')
 	writeln(f, f'    input="a_{{1"')
 	writeln(f, f'    result="MatchError"')
 	writeln(f, f'>')
@@ -59,7 +59,7 @@ def print_test(f):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="4"')
-	writeln(f, f'    rule="parse_variable_literal_subscripted"')
+	writeln(f, f'    rule="Parse_Variable_Literal_Subscripted"')
 	writeln(f, f'    input="a_{{1)"')
 	writeln(f, f'    result="MatchError"')
 	writeln(f, f'>')
@@ -72,7 +72,7 @@ def print_test(f):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="5"')
-	writeln(f, f'    rule="parse_variable_literal_subscripted"')
+	writeln(f, f'    rule="Parse_Variable_Literal_Subscripted"')
 	writeln(f, f'    input="a_{{1}}_{{2)"')
 	writeln(f, f'    result="MatchError"')
 	writeln(f, f'>')
@@ -85,7 +85,7 @@ def print_test(f):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="6"')
-	writeln(f, f'    rule="parse_variable_literal_subscripted"')
+	writeln(f, f'    rule="Parse_Variable_Literal_Subscripted"')
 	writeln(f, f'    input="a_{{1_"')
 	writeln(f, f'    result="MatchError"')
 	writeln(f, f'>')
@@ -98,7 +98,7 @@ def print_test(f):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="7"')
-	writeln(f, f'    rule="parse_variable_literal_subscripted"')
+	writeln(f, f'    rule="Parse_Variable_Literal_Subscripted"')
 	writeln(f, f'    input="a_{{1}}_"')
 	writeln(f, f'    result="MatchError"')
 	writeln(f, f'>')

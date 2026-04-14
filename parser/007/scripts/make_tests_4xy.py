@@ -19,7 +19,7 @@ def print_double_test(f, identifier, op1, op2, left, var1, var2, right):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}.0"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="{input1}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -41,7 +41,7 @@ def print_double_test(f, identifier, op1, op2, left, var1, var2, right):
 	input2 = f"{left_str} {op1} {var1} and {var2} {op2} {right_str}"
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}.1"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="{input2}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -95,7 +95,7 @@ def print_triple_test(f, identifier, op1, op2, op3, left, var1, var2, right, thi
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}.0"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="{input1}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -121,7 +121,7 @@ def print_triple_test(f, identifier, op1, op2, op3, left, var1, var2, right, thi
 	input2 = f"{left_str} {op1} {var1} and {var2} {op2} {right_str} {op3} {third_str}"
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}.1"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="{input2}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

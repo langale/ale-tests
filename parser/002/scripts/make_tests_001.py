@@ -32,7 +32,7 @@ def print_test(f, idstr, exprs_):
 		
 		writeln(f, f'<test')
 		writeln(f, f'    id="{idstr}.{i}"')
-		writeln(f, f'    rule="parse_variable_literal_subscripted"')
+		writeln(f, f'    rule="Parse_Variable_Literal_Subscripted"')
 		writeln(f, f'    input="{expr_str}"')
 		writeln(f, f'    result="MatchedRule"')
 		writeln(f, f'>')

@@ -12,7 +12,7 @@ def print_simple(f, identifier, D):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}.0"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="a_{{1}} {D} ... {D} b_{{2}}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -28,7 +28,7 @@ def print_test_left(f, identifier, C, D):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="77 {C} a_{{1}} {D} ... {D} b_{{2}}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -50,7 +50,7 @@ def print_test_right(f, identifier, C, D):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="a_{{1}} {D} ... {D} b_{{2}} {C} 88"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -72,7 +72,7 @@ def print_test_both(f, identifier, C, D):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="77 {C} a_{{1}} {D} ... {D} b_{{2}} {C} 88"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -100,7 +100,7 @@ def print_test_both_opposite(f, identifier, C, D):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="77 {C} a_{{1}} {D} ... {D} b_{{2}} {C_opposite} 88"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -127,7 +127,7 @@ def print_test_left_var(f, identifier, C, D):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="V {C} a_{{1}} {D} ... {D} b_{{2}}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -150,7 +150,7 @@ def print_test_right_var(f, identifier, C, D):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="a_{{1}} {D} ... {D} b_{{2}} {C} W_{{88}}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -174,7 +174,7 @@ def print_test_both_var(f, identifier, C, D):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="Q {C} a_{{1}} {D} ... {D} b_{{2}} {C} P_{{88}}_{{99}}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -204,7 +204,7 @@ def print_test_both_opposite_var(f, identifier, C, D):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{identifier}"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="S {C} a_{{1}} {D} ... {D} b_{{2}} {C_opposite} A"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

@@ -15,7 +15,7 @@ def print_test(f, idstring, main_op, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstring}.0"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="({u1} {op} {v1}) {main_op} ... {main_op} ({un} {op} {vn})"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -36,7 +36,7 @@ def print_test(f, idstring, main_op, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstring}.1"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{u1} {op} {v1} {main_op} ... {main_op} {un} {op} {vn}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -55,7 +55,7 @@ def print_test(f, idstring, main_op, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstring}.2"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{u1} {op} ({v1} {main_op} ... {main_op} {un}) {op} {vn}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

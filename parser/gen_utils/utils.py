@@ -308,7 +308,7 @@ def _print_float(f, base_tab, value):
 	else:
 		writeln(f, f'{base_tab}<node type="Literal_Decimal" value="{value}" bits="64"></node>')
 
-def _idxs_order_list_to_string(l):
+def idxs_order_list_to_string(l):
 	idxs_str = str(l).replace('[', '').replace(']', '')
 	while idxs_str.find(' ') != -1:
 		idxs_str = idxs_str.replace(' ', '')
@@ -318,7 +318,7 @@ def _print_var(f, base_tab, var):
 	assert isinstance(var, variable)
 	
 	if len(var.get_indices()) > 0:
-		idxs_str = _idxs_order_list_to_string(var.get_indices_order())
+		idxs_str = idxs_order_list_to_string(var.get_indices_order())
 		
 		writeln(f, f'{base_tab}<node type="Subscripted_Variable" name="{var.get_name()}" indices_order="{idxs_str}">')
 		for idx in var.get_indices():

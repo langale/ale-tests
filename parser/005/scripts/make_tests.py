@@ -13,7 +13,7 @@ def print_test(f, idstr, variables):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.0"')
-	writeln(f, f'    rule="parse_assignation"')
+	writeln(f, f'    rule="Parse_Assignation"')
 	writeln(f, f'    input="{var_list} = 1;"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -33,7 +33,7 @@ def print_test(f, idstr, variables):
 	writeln(f, f'')
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.1"')
-	writeln(f, f'    rule="parse_assignation"')
+	writeln(f, f'    rule="Parse_Assignation"')
 	writeln(f, f'    input="{var_list} = -1;"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

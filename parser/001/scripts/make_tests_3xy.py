@@ -10,7 +10,7 @@ def print_test(f, idstr, arithm1, value1, comp1, log, value2, comp2, arithm2):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="{input_str}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

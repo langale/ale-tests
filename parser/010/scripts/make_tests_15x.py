@@ -311,7 +311,7 @@ arithmetic_operators = ['+', '-', '*', '/', '^', '%']
 comparison_operators = ['<', '<=', '>', '>=', '==', '!=']
 
 write_test(
-	"parse_boolean_expression",
+	"Parse_Expression_Boolean",
 	comparison_operators,
 	arithmetic_operators,
 	comparison_operators

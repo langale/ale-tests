@@ -10,7 +10,7 @@ def print_test_logical(f, idstr, op1, op2):
 	if op2 == "not":
 		writeln(f, f'<test')
 		writeln(f, f'    id="{idstr}.0"')
-		writeln(f, f'    rule="parse_boolean_expression"')
+		writeln(f, f'    rule="Parse_Expression_Boolean"')
 		writeln(f, f'    input="true {op1} {op2} true"')
 		writeln(f, f'    result="MatchedRule"')
 		writeln(f, f'>')
@@ -26,7 +26,7 @@ def print_test_logical(f, idstr, op1, op2):
 		writeln(f, f'')
 		writeln(f, f'<test')
 		writeln(f, f'    id="{idstr}.1"')
-		writeln(f, f'    rule="parse_boolean_expression"')
+		writeln(f, f'    rule="Parse_Expression_Boolean"')
 		writeln(f, f'    input="{op2} true {op1} false"')
 		writeln(f, f'    result="MatchedRule"')
 		writeln(f, f'>')
@@ -44,7 +44,7 @@ def print_test_logical(f, idstr, op1, op2):
 	else:
 		writeln(f, f'<test')
 		writeln(f, f'    id="{idstr}.0"')
-		writeln(f, f'    rule="parse_boolean_expression"')
+		writeln(f, f'    rule="Parse_Expression_Boolean"')
 		writeln(f, f'    input="true {op1} false {op2} true"')
 		writeln(f, f'    result="MatchedRule"')
 		writeln(f, f'>')
@@ -71,7 +71,7 @@ def print_test_comparison(f, idstr, log, comp, value1, value2):
 	input_str = f""
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}"')
-	writeln(f, f'    rule="parse_boolean_expression"')
+	writeln(f, f'    rule="Parse_Expression_Boolean"')
 	writeln(f, f'    input="9 {comp} {value1} {log} {value2} {comp} 7"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

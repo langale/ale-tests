@@ -18,7 +18,7 @@ def print_let_const(f, idstr, decl, t, variables):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.0"')
-	writeln(f, f'    rule="parse_declaration"')
+	writeln(f, f'    rule="Parse_Declaration"')
 	writeln(f, f'    input="{decl} {var_list}: {t} = {value};"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -45,7 +45,7 @@ def print_declare(f, idstr, t, variables):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.0"')
-	writeln(f, f'    rule="parse_declaration"')
+	writeln(f, f'    rule="Parse_Declaration"')
 	writeln(f, f'    input="declare {var_list}: {t};"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

@@ -14,7 +14,7 @@ def print_10x(f, idstr, value1, op1, value2, op2, value3):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.0"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{value1} {op1} {value2} {op2} {value3}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -49,7 +49,7 @@ def print_10x(f, idstr, value1, op1, value2, op2, value3):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.1"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{value1} {op1} ({value2} {op2} {value3})"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -67,7 +67,7 @@ def print_10x(f, idstr, value1, op1, value2, op2, value3):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.2"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="({value1} {op1} {value2}) {op2} {value3}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

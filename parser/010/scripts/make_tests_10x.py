@@ -249,7 +249,7 @@ arithmetic_operators = ['+', '-', '*', '/', '^', '%']
 comparison_operators = ['<', '<=', '>', '>=', '==', '!=']
 
 write_test(
-	"parse_arithmetic_expression",
+	"Parse_Expression_Arithmetic",
 	arithmetic_operators,
 	arithmetic_operators,
 	arithmetic_operators

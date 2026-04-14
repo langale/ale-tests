@@ -8,7 +8,7 @@ from gen_utils.utils import *
 def print_000(f, idstr, value):
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{value}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -44,7 +44,7 @@ def print_00x(f, idstr, values, op):
 		
 		writeln(f, f'<test')
 		writeln(f, f'    id="{idstr}.{i}"')
-		writeln(f, f'    rule="parse_arithmetic_expression"')
+		writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 		writeln(f, f'    input="{input_str}"')
 		writeln(f, f'    result="MatchedRule"')
 		writeln(f, f'>')
@@ -78,7 +78,7 @@ def write_00x_file(filename, op):
 def print_01x_2(f, idstr, val1, val2, op):
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.1"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{val1} {op} ({val2})"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -92,7 +92,7 @@ def print_01x_2(f, idstr, val1, val2, op):
 	writeln(f, f'')
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.2"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="({val1}) {op} {val2}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -106,7 +106,7 @@ def print_01x_2(f, idstr, val1, val2, op):
 	writeln(f, f'')
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.3"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="({val1}) {op} ({val2})"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -122,7 +122,7 @@ def print_01x_2(f, idstr, val1, val2, op):
 def print_01x_3(f, idstr, val1, val2, val3, op):
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.0"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{val1} {op} ({val2}) {op} {val3}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -138,7 +138,7 @@ def print_01x_3(f, idstr, val1, val2, val3, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.1"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="({val1}) {op} ({val2}) {op} {val3}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -154,7 +154,7 @@ def print_01x_3(f, idstr, val1, val2, val3, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.2"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{val1} {op} ({val2}) {op} ({val3})"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -170,7 +170,7 @@ def print_01x_3(f, idstr, val1, val2, val3, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.3"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{val1} {op} ({val2} {op} {val3})"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -195,7 +195,7 @@ def print_01x_3(f, idstr, val1, val2, val3, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.4"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="({val1} {op} {val2}) {op} {val3}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -220,7 +220,7 @@ def print_01x_3(f, idstr, val1, val2, val3, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.5"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="({val1} {op} {val2} {op} {val3})"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -237,7 +237,7 @@ def print_01x_3(f, idstr, val1, val2, val3, op):
 def print_01x_4(f, idstr, val1, val2, val3, val4, op):
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.0"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{val1} {op} ({val2}) {op} {val3} {op} {val4}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -254,7 +254,7 @@ def print_01x_4(f, idstr, val1, val2, val3, val4, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.1"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="({val1}) {op} ({val2}) {op} {val3} {op} ({val4})"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -271,7 +271,7 @@ def print_01x_4(f, idstr, val1, val2, val3, val4, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.2"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{val1} {op} ({val2}) {op} ({val3}) {op} {val4}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -288,7 +288,7 @@ def print_01x_4(f, idstr, val1, val2, val3, val4, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.3"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{val1} {op} ({val2} {op} {val3}) {op} {val4}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -315,7 +315,7 @@ def print_01x_4(f, idstr, val1, val2, val3, val4, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.4"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="({val1} {op} {val2}) {op} {val3} {op} {val4}"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
@@ -342,7 +342,7 @@ def print_01x_4(f, idstr, val1, val2, val3, val4, op):
 	
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}.5"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="({val1} {op} {val2} {op} {val3} {op} {val4})"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')

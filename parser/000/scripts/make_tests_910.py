@@ -11,7 +11,7 @@ def make_unexpected_error(op):
 def print_910(f, idstr, val1, op1, op2, val2):
 	writeln(f, f'<test')
 	writeln(f, f'    id="{idstr}"')
-	writeln(f, f'    rule="parse_arithmetic_expression"')
+	writeln(f, f'    rule="Parse_Expression_Arithmetic"')
 	writeln(f, f'    input="{val1} {op1} ( {op2} {val2} )"')
 	writeln(f, f'    result="MatchError"')
 	writeln(f, f'>')
