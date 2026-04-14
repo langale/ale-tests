@@ -181,7 +181,7 @@ void print_error_list(
 	// Parse input
 
 	ale::parser::Parser p(token_vector);
-	auto res_w = (p.*func)(ale::parser::ParseParams{.i = 0});
+	auto res_w = (p.*func)({});
 
 	const auto res_str = tester::parse_result_to_string(res_w);
 
