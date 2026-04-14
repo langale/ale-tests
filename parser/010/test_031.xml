@@ -31,7 +31,7 @@
 
 <test
 	id="0.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(u_{1} < v_{2}) <= ... <= (w_{n} < x_{m})"
 	result="MatchedRule"
 >
@@ -59,7 +59,7 @@
 
 <test
 	id="0.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} < v_{2} <= ... <= w_{n} < x_{m}"
 	result="MatchedRule"
 >
@@ -95,7 +95,7 @@
 
 <test
 	id="0.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} < (v_{2} <= ... <= w_{n}) < x_{m}"
 	result="MatchedRule"
 >
@@ -121,7 +121,7 @@
 
 <test
 	id="1.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(u_{1} <= v_{2}) <= ... <= (w_{n} <= x_{m})"
 	result="MatchedRule"
 >
@@ -149,7 +149,7 @@
 
 <test
 	id="1.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} <= v_{2} <= ... <= w_{n} <= x_{m}"
 	result="MatchedRule"
 >
@@ -185,7 +185,7 @@
 
 <test
 	id="1.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} <= (v_{2} <= ... <= w_{n}) <= x_{m}"
 	result="MatchedRule"
 >
@@ -211,7 +211,7 @@
 
 <test
 	id="2.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(u_{1} > v_{2}) <= ... <= (w_{n} > x_{m})"
 	result="MatchedRule"
 >
@@ -239,7 +239,7 @@
 
 <test
 	id="2.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} > v_{2} <= ... <= w_{n} > x_{m}"
 	result="MatchedRule"
 >
@@ -275,7 +275,7 @@
 
 <test
 	id="2.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} > (v_{2} <= ... <= w_{n}) > x_{m}"
 	result="MatchedRule"
 >
@@ -301,7 +301,7 @@
 
 <test
 	id="3.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(u_{1} >= v_{2}) <= ... <= (w_{n} >= x_{m})"
 	result="MatchedRule"
 >
@@ -329,7 +329,7 @@
 
 <test
 	id="3.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} >= v_{2} <= ... <= w_{n} >= x_{m}"
 	result="MatchedRule"
 >
@@ -365,7 +365,7 @@
 
 <test
 	id="3.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} >= (v_{2} <= ... <= w_{n}) >= x_{m}"
 	result="MatchedRule"
 >
@@ -391,7 +391,7 @@
 
 <test
 	id="4.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(u_{1} == v_{2}) <= ... <= (w_{n} == x_{m})"
 	result="MatchedRule"
 >
@@ -419,7 +419,7 @@
 
 <test
 	id="4.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} == v_{2} <= ... <= w_{n} == x_{m}"
 	result="MatchedRule"
 >
@@ -455,7 +455,7 @@
 
 <test
 	id="4.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} == (v_{2} <= ... <= w_{n}) == x_{m}"
 	result="MatchedRule"
 >
@@ -481,7 +481,7 @@
 
 <test
 	id="5.0"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="(u_{1} != v_{2}) <= ... <= (w_{n} != x_{m})"
 	result="MatchedRule"
 >
@@ -509,7 +509,7 @@
 
 <test
 	id="5.1"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} != v_{2} <= ... <= w_{n} != x_{m}"
 	result="MatchedRule"
 >
@@ -545,7 +545,7 @@
 
 <test
 	id="5.2"
-	rule="parse_boolean_expression"
+	rule="Parse_Expression_Boolean"
 	input="u_{1} != (v_{2} <= ... <= w_{n}) != x_{m}"
 	result="MatchedRule"
 >
