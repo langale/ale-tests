@@ -69,7 +69,7 @@
 		result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Expression_Arithmetic_4" type="Unexpected_Semicolon" token_number="8"></value>
-		<value rule="Parse_Expression_Arithmetic_3" type="Expected_Expression_Arithmetic" token_number="8"></value>
+		<value rule="Parse_Expression_Arithmetic_7" type="Unexpected_Semicolon" token_number="8"></value>
+		<value rule="Parse_Expression_Boolean_6" type="Expected_Expression_Boolean" token_number="8"></value>
 	</error_list>
 </test>
