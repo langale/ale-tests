@@ -30,7 +30,7 @@
 -->
 
 <test
-	id="0.0.0"
+	id="0.0"
 	rule="Parse_Declaration"
 	input="declare a, b: u8;"
 	result="MatchedRule"
@@ -46,7 +46,7 @@
 </test>
 
 <test
-	id="0.1.0"
+	id="0.1"
 	rule="Parse_Declaration"
 	input="declare a, b, c: u8;"
 	result="MatchedRule"
@@ -63,7 +63,7 @@
 </test>
 
 <test
-	id="0.2.0"
+	id="0.2"
 	rule="Parse_Declaration"
 	input="declare a, b, c, d: u8;"
 	result="MatchedRule"
@@ -81,7 +81,7 @@
 </test>
 
 <test
-	id="0.3.0"
+	id="0.3"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}: u8;"
 	result="MatchedRule"
@@ -101,7 +101,7 @@
 </test>
 
 <test
-	id="0.4.0"
+	id="0.4"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}: u8;"
 	result="MatchedRule"
@@ -124,7 +124,7 @@
 </test>
 
 <test
-	id="0.5.0"
+	id="0.5"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}, d_{53}: u8;"
 	result="MatchedRule"
@@ -150,7 +150,7 @@
 </test>
 
 <test
-	id="0.6.0"
+	id="0.6"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}: u8;"
 	result="MatchedRule"
@@ -172,7 +172,7 @@
 </test>
 
 <test
-	id="0.7.0"
+	id="0.7"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}: u8;"
 	result="MatchedRule"
@@ -198,7 +198,7 @@
 </test>
 
 <test
-	id="0.8.0"
+	id="0.8"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}, d_{56}_{57}: u8;"
 	result="MatchedRule"
@@ -228,7 +228,7 @@
 </test>
 
 <test
-	id="0.9.0"
+	id="0.9"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}: u8;"
 	result="MatchedRule"
@@ -252,7 +252,7 @@
 </test>
 
 <test
-	id="0.10.0"
+	id="0.10"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}: u8;"
 	result="MatchedRule"
@@ -281,7 +281,7 @@
 </test>
 
 <test
-	id="0.11.0"
+	id="0.11"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}, d_{59}_{60}_{61}: u8;"
 	result="MatchedRule"
@@ -315,7 +315,7 @@
 </test>
 
 <test
-	id="1.0.0"
+	id="1.0"
 	rule="Parse_Declaration"
 	input="declare a, b: u16;"
 	result="MatchedRule"
@@ -331,7 +331,7 @@
 </test>
 
 <test
-	id="1.1.0"
+	id="1.1"
 	rule="Parse_Declaration"
 	input="declare a, b, c: u16;"
 	result="MatchedRule"
@@ -348,7 +348,7 @@
 </test>
 
 <test
-	id="1.2.0"
+	id="1.2"
 	rule="Parse_Declaration"
 	input="declare a, b, c, d: u16;"
 	result="MatchedRule"
@@ -366,7 +366,7 @@
 </test>
 
 <test
-	id="1.3.0"
+	id="1.3"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}: u16;"
 	result="MatchedRule"
@@ -386,7 +386,7 @@
 </test>
 
 <test
-	id="1.4.0"
+	id="1.4"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}: u16;"
 	result="MatchedRule"
@@ -409,7 +409,7 @@
 </test>
 
 <test
-	id="1.5.0"
+	id="1.5"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}, d_{53}: u16;"
 	result="MatchedRule"
@@ -435,7 +435,7 @@
 </test>
 
 <test
-	id="1.6.0"
+	id="1.6"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}: u16;"
 	result="MatchedRule"
@@ -457,7 +457,7 @@
 </test>
 
 <test
-	id="1.7.0"
+	id="1.7"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}: u16;"
 	result="MatchedRule"
@@ -483,7 +483,7 @@
 </test>
 
 <test
-	id="1.8.0"
+	id="1.8"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}, d_{56}_{57}: u16;"
 	result="MatchedRule"
@@ -513,7 +513,7 @@
 </test>
 
 <test
-	id="1.9.0"
+	id="1.9"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}: u16;"
 	result="MatchedRule"
@@ -537,7 +537,7 @@
 </test>
 
 <test
-	id="1.10.0"
+	id="1.10"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}: u16;"
 	result="MatchedRule"
@@ -566,7 +566,7 @@
 </test>
 
 <test
-	id="1.11.0"
+	id="1.11"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}, d_{59}_{60}_{61}: u16;"
 	result="MatchedRule"
@@ -600,7 +600,7 @@
 </test>
 
 <test
-	id="2.0.0"
+	id="2.0"
 	rule="Parse_Declaration"
 	input="declare a, b: u32;"
 	result="MatchedRule"
@@ -616,7 +616,7 @@
 </test>
 
 <test
-	id="2.1.0"
+	id="2.1"
 	rule="Parse_Declaration"
 	input="declare a, b, c: u32;"
 	result="MatchedRule"
@@ -633,7 +633,7 @@
 </test>
 
 <test
-	id="2.2.0"
+	id="2.2"
 	rule="Parse_Declaration"
 	input="declare a, b, c, d: u32;"
 	result="MatchedRule"
@@ -651,7 +651,7 @@
 </test>
 
 <test
-	id="2.3.0"
+	id="2.3"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}: u32;"
 	result="MatchedRule"
@@ -671,7 +671,7 @@
 </test>
 
 <test
-	id="2.4.0"
+	id="2.4"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}: u32;"
 	result="MatchedRule"
@@ -694,7 +694,7 @@
 </test>
 
 <test
-	id="2.5.0"
+	id="2.5"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}, d_{53}: u32;"
 	result="MatchedRule"
@@ -720,7 +720,7 @@
 </test>
 
 <test
-	id="2.6.0"
+	id="2.6"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}: u32;"
 	result="MatchedRule"
@@ -742,7 +742,7 @@
 </test>
 
 <test
-	id="2.7.0"
+	id="2.7"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}: u32;"
 	result="MatchedRule"
@@ -768,7 +768,7 @@
 </test>
 
 <test
-	id="2.8.0"
+	id="2.8"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}, d_{56}_{57}: u32;"
 	result="MatchedRule"
@@ -798,7 +798,7 @@
 </test>
 
 <test
-	id="2.9.0"
+	id="2.9"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}: u32;"
 	result="MatchedRule"
@@ -822,7 +822,7 @@
 </test>
 
 <test
-	id="2.10.0"
+	id="2.10"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}: u32;"
 	result="MatchedRule"
@@ -851,7 +851,7 @@
 </test>
 
 <test
-	id="2.11.0"
+	id="2.11"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}, d_{59}_{60}_{61}: u32;"
 	result="MatchedRule"
@@ -885,7 +885,7 @@
 </test>
 
 <test
-	id="3.0.0"
+	id="3.0"
 	rule="Parse_Declaration"
 	input="declare a, b: u64;"
 	result="MatchedRule"
@@ -901,7 +901,7 @@
 </test>
 
 <test
-	id="3.1.0"
+	id="3.1"
 	rule="Parse_Declaration"
 	input="declare a, b, c: u64;"
 	result="MatchedRule"
@@ -918,7 +918,7 @@
 </test>
 
 <test
-	id="3.2.0"
+	id="3.2"
 	rule="Parse_Declaration"
 	input="declare a, b, c, d: u64;"
 	result="MatchedRule"
@@ -936,7 +936,7 @@
 </test>
 
 <test
-	id="3.3.0"
+	id="3.3"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}: u64;"
 	result="MatchedRule"
@@ -956,7 +956,7 @@
 </test>
 
 <test
-	id="3.4.0"
+	id="3.4"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}: u64;"
 	result="MatchedRule"
@@ -979,7 +979,7 @@
 </test>
 
 <test
-	id="3.5.0"
+	id="3.5"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}, d_{53}: u64;"
 	result="MatchedRule"
@@ -1005,7 +1005,7 @@
 </test>
 
 <test
-	id="3.6.0"
+	id="3.6"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}: u64;"
 	result="MatchedRule"
@@ -1027,7 +1027,7 @@
 </test>
 
 <test
-	id="3.7.0"
+	id="3.7"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}: u64;"
 	result="MatchedRule"
@@ -1053,7 +1053,7 @@
 </test>
 
 <test
-	id="3.8.0"
+	id="3.8"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}, d_{56}_{57}: u64;"
 	result="MatchedRule"
@@ -1083,7 +1083,7 @@
 </test>
 
 <test
-	id="3.9.0"
+	id="3.9"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}: u64;"
 	result="MatchedRule"
@@ -1107,7 +1107,7 @@
 </test>
 
 <test
-	id="3.10.0"
+	id="3.10"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}: u64;"
 	result="MatchedRule"
@@ -1136,7 +1136,7 @@
 </test>
 
 <test
-	id="3.11.0"
+	id="3.11"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}, d_{59}_{60}_{61}: u64;"
 	result="MatchedRule"
@@ -1170,7 +1170,7 @@
 </test>
 
 <test
-	id="4.0.0"
+	id="4.0"
 	rule="Parse_Declaration"
 	input="declare a, b: i8;"
 	result="MatchedRule"
@@ -1186,7 +1186,7 @@
 </test>
 
 <test
-	id="4.1.0"
+	id="4.1"
 	rule="Parse_Declaration"
 	input="declare a, b, c: i8;"
 	result="MatchedRule"
@@ -1203,7 +1203,7 @@
 </test>
 
 <test
-	id="4.2.0"
+	id="4.2"
 	rule="Parse_Declaration"
 	input="declare a, b, c, d: i8;"
 	result="MatchedRule"
@@ -1221,7 +1221,7 @@
 </test>
 
 <test
-	id="4.3.0"
+	id="4.3"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}: i8;"
 	result="MatchedRule"
@@ -1241,7 +1241,7 @@
 </test>
 
 <test
-	id="4.4.0"
+	id="4.4"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}: i8;"
 	result="MatchedRule"
@@ -1264,7 +1264,7 @@
 </test>
 
 <test
-	id="4.5.0"
+	id="4.5"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}, d_{53}: i8;"
 	result="MatchedRule"
@@ -1290,7 +1290,7 @@
 </test>
 
 <test
-	id="4.6.0"
+	id="4.6"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}: i8;"
 	result="MatchedRule"
@@ -1312,7 +1312,7 @@
 </test>
 
 <test
-	id="4.7.0"
+	id="4.7"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}: i8;"
 	result="MatchedRule"
@@ -1338,7 +1338,7 @@
 </test>
 
 <test
-	id="4.8.0"
+	id="4.8"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}, d_{56}_{57}: i8;"
 	result="MatchedRule"
@@ -1368,7 +1368,7 @@
 </test>
 
 <test
-	id="4.9.0"
+	id="4.9"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}: i8;"
 	result="MatchedRule"
@@ -1392,7 +1392,7 @@
 </test>
 
 <test
-	id="4.10.0"
+	id="4.10"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}: i8;"
 	result="MatchedRule"
@@ -1421,7 +1421,7 @@
 </test>
 
 <test
-	id="4.11.0"
+	id="4.11"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}, d_{59}_{60}_{61}: i8;"
 	result="MatchedRule"
@@ -1455,7 +1455,7 @@
 </test>
 
 <test
-	id="5.0.0"
+	id="5.0"
 	rule="Parse_Declaration"
 	input="declare a, b: i16;"
 	result="MatchedRule"
@@ -1471,7 +1471,7 @@
 </test>
 
 <test
-	id="5.1.0"
+	id="5.1"
 	rule="Parse_Declaration"
 	input="declare a, b, c: i16;"
 	result="MatchedRule"
@@ -1488,7 +1488,7 @@
 </test>
 
 <test
-	id="5.2.0"
+	id="5.2"
 	rule="Parse_Declaration"
 	input="declare a, b, c, d: i16;"
 	result="MatchedRule"
@@ -1506,7 +1506,7 @@
 </test>
 
 <test
-	id="5.3.0"
+	id="5.3"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}: i16;"
 	result="MatchedRule"
@@ -1526,7 +1526,7 @@
 </test>
 
 <test
-	id="5.4.0"
+	id="5.4"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}: i16;"
 	result="MatchedRule"
@@ -1549,7 +1549,7 @@
 </test>
 
 <test
-	id="5.5.0"
+	id="5.5"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}, d_{53}: i16;"
 	result="MatchedRule"
@@ -1575,7 +1575,7 @@
 </test>
 
 <test
-	id="5.6.0"
+	id="5.6"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}: i16;"
 	result="MatchedRule"
@@ -1597,7 +1597,7 @@
 </test>
 
 <test
-	id="5.7.0"
+	id="5.7"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}: i16;"
 	result="MatchedRule"
@@ -1623,7 +1623,7 @@
 </test>
 
 <test
-	id="5.8.0"
+	id="5.8"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}, d_{56}_{57}: i16;"
 	result="MatchedRule"
@@ -1653,7 +1653,7 @@
 </test>
 
 <test
-	id="5.9.0"
+	id="5.9"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}: i16;"
 	result="MatchedRule"
@@ -1677,7 +1677,7 @@
 </test>
 
 <test
-	id="5.10.0"
+	id="5.10"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}: i16;"
 	result="MatchedRule"
@@ -1706,7 +1706,7 @@
 </test>
 
 <test
-	id="5.11.0"
+	id="5.11"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}, d_{59}_{60}_{61}: i16;"
 	result="MatchedRule"
@@ -1740,7 +1740,7 @@
 </test>
 
 <test
-	id="6.0.0"
+	id="6.0"
 	rule="Parse_Declaration"
 	input="declare a, b: i32;"
 	result="MatchedRule"
@@ -1756,7 +1756,7 @@
 </test>
 
 <test
-	id="6.1.0"
+	id="6.1"
 	rule="Parse_Declaration"
 	input="declare a, b, c: i32;"
 	result="MatchedRule"
@@ -1773,7 +1773,7 @@
 </test>
 
 <test
-	id="6.2.0"
+	id="6.2"
 	rule="Parse_Declaration"
 	input="declare a, b, c, d: i32;"
 	result="MatchedRule"
@@ -1791,7 +1791,7 @@
 </test>
 
 <test
-	id="6.3.0"
+	id="6.3"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}: i32;"
 	result="MatchedRule"
@@ -1811,7 +1811,7 @@
 </test>
 
 <test
-	id="6.4.0"
+	id="6.4"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}: i32;"
 	result="MatchedRule"
@@ -1834,7 +1834,7 @@
 </test>
 
 <test
-	id="6.5.0"
+	id="6.5"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}, d_{53}: i32;"
 	result="MatchedRule"
@@ -1860,7 +1860,7 @@
 </test>
 
 <test
-	id="6.6.0"
+	id="6.6"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}: i32;"
 	result="MatchedRule"
@@ -1882,7 +1882,7 @@
 </test>
 
 <test
-	id="6.7.0"
+	id="6.7"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}: i32;"
 	result="MatchedRule"
@@ -1908,7 +1908,7 @@
 </test>
 
 <test
-	id="6.8.0"
+	id="6.8"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}, d_{56}_{57}: i32;"
 	result="MatchedRule"
@@ -1938,7 +1938,7 @@
 </test>
 
 <test
-	id="6.9.0"
+	id="6.9"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}: i32;"
 	result="MatchedRule"
@@ -1962,7 +1962,7 @@
 </test>
 
 <test
-	id="6.10.0"
+	id="6.10"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}: i32;"
 	result="MatchedRule"
@@ -1991,7 +1991,7 @@
 </test>
 
 <test
-	id="6.11.0"
+	id="6.11"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}, d_{59}_{60}_{61}: i32;"
 	result="MatchedRule"
@@ -2025,7 +2025,7 @@
 </test>
 
 <test
-	id="7.0.0"
+	id="7.0"
 	rule="Parse_Declaration"
 	input="declare a, b: i64;"
 	result="MatchedRule"
@@ -2041,7 +2041,7 @@
 </test>
 
 <test
-	id="7.1.0"
+	id="7.1"
 	rule="Parse_Declaration"
 	input="declare a, b, c: i64;"
 	result="MatchedRule"
@@ -2058,7 +2058,7 @@
 </test>
 
 <test
-	id="7.2.0"
+	id="7.2"
 	rule="Parse_Declaration"
 	input="declare a, b, c, d: i64;"
 	result="MatchedRule"
@@ -2076,7 +2076,7 @@
 </test>
 
 <test
-	id="7.3.0"
+	id="7.3"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}: i64;"
 	result="MatchedRule"
@@ -2096,7 +2096,7 @@
 </test>
 
 <test
-	id="7.4.0"
+	id="7.4"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}: i64;"
 	result="MatchedRule"
@@ -2119,7 +2119,7 @@
 </test>
 
 <test
-	id="7.5.0"
+	id="7.5"
 	rule="Parse_Declaration"
 	input="declare a_{50}, b_{51}, c_{52}, d_{53}: i64;"
 	result="MatchedRule"
@@ -2145,7 +2145,7 @@
 </test>
 
 <test
-	id="7.6.0"
+	id="7.6"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}: i64;"
 	result="MatchedRule"
@@ -2167,7 +2167,7 @@
 </test>
 
 <test
-	id="7.7.0"
+	id="7.7"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}: i64;"
 	result="MatchedRule"
@@ -2193,7 +2193,7 @@
 </test>
 
 <test
-	id="7.8.0"
+	id="7.8"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}, b_{52}_{53}, c_{54}_{55}, d_{56}_{57}: i64;"
 	result="MatchedRule"
@@ -2223,7 +2223,7 @@
 </test>
 
 <test
-	id="7.9.0"
+	id="7.9"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}: i64;"
 	result="MatchedRule"
@@ -2247,7 +2247,7 @@
 </test>
 
 <test
-	id="7.10.0"
+	id="7.10"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}: i64;"
 	result="MatchedRule"
@@ -2276,7 +2276,7 @@
 </test>
 
 <test
-	id="7.11.0"
+	id="7.11"
 	rule="Parse_Declaration"
 	input="declare a_{50}_{51}_{52}, b_{53}_{54}_{55}, c_{56}_{57}_{58}, d_{59}_{60}_{61}: i64;"
 	result="MatchedRule"
