@@ -1,0 +1,3551 @@
+<!--------------------------------------------------------------------
+
+ Tests for the ALE language
+ Copyright (C) 2024 - 2026 Lluís Alemany Puig
+
+ This file is part of the implementation of ALE. The full code is
+ available at:
+
+     https://github.com/langale/ale
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published
+ by the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ Contact:
+
+     Lluís Alemany Puig
+     lluis.alemany.puig@gmail.com
+     https://github.com/lluisalemanypuig
+
+-->
+
+<test
+	id="0.0"
+	rule="Parse_Declaration"
+	input="let a, b: u8 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.1"
+	rule="Parse_Declaration"
+	input="let a, b: u8 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.2"
+	rule="Parse_Declaration"
+	input="let a, b: u8 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.3"
+	rule="Parse_Declaration"
+	input="let a, b: u8 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.4"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u8 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.5"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u8 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.6"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u8 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.7"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u8 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.8"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u8 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.9"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u8 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.10"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u8 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.11"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u8 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.12"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u8 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.13"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u8 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.14"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u8 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.15"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u8 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.0"
+	rule="Parse_Declaration"
+	input="let a, b: u16 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.1"
+	rule="Parse_Declaration"
+	input="let a, b: u16 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.2"
+	rule="Parse_Declaration"
+	input="let a, b: u16 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.3"
+	rule="Parse_Declaration"
+	input="let a, b: u16 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.4"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u16 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.5"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u16 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.6"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u16 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.7"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u16 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.8"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u16 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.9"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u16 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.10"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u16 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.11"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u16 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.12"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u16 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.13"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u16 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.14"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u16 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.15"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u16 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.0"
+	rule="Parse_Declaration"
+	input="let a, b: u32 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.1"
+	rule="Parse_Declaration"
+	input="let a, b: u32 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.2"
+	rule="Parse_Declaration"
+	input="let a, b: u32 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.3"
+	rule="Parse_Declaration"
+	input="let a, b: u32 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.4"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u32 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.5"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u32 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.6"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u32 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.7"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u32 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.8"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u32 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.9"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u32 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.10"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u32 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.11"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u32 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.12"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u32 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.13"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u32 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.14"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u32 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="2.15"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u32 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.0"
+	rule="Parse_Declaration"
+	input="let a, b: u64 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.1"
+	rule="Parse_Declaration"
+	input="let a, b: u64 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.2"
+	rule="Parse_Declaration"
+	input="let a, b: u64 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.3"
+	rule="Parse_Declaration"
+	input="let a, b: u64 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.4"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u64 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.5"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u64 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.6"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u64 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.7"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: u64 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.8"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u64 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.9"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u64 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.10"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u64 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.11"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: u64 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.12"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u64 = 1,2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.13"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u64 = 1,2,3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.14"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u64 = 1,2,3,4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="3.15"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: u64 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="u64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.0"
+	rule="Parse_Declaration"
+	input="let a, b: i8 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.1"
+	rule="Parse_Declaration"
+	input="let a, b: i8 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.2"
+	rule="Parse_Declaration"
+	input="let a, b: i8 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.3"
+	rule="Parse_Declaration"
+	input="let a, b: i8 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.4"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i8 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.5"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i8 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.6"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i8 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.7"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i8 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.8"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i8 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.9"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i8 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.10"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i8 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.11"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i8 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.12"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i8 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.13"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i8 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.14"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i8 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="4.15"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i8 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i8">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.0"
+	rule="Parse_Declaration"
+	input="let a, b: i16 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.1"
+	rule="Parse_Declaration"
+	input="let a, b: i16 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.2"
+	rule="Parse_Declaration"
+	input="let a, b: i16 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.3"
+	rule="Parse_Declaration"
+	input="let a, b: i16 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.4"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i16 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.5"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i16 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.6"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i16 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.7"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i16 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.8"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i16 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.9"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i16 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.10"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i16 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.11"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i16 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.12"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i16 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.13"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i16 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.14"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i16 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="5.15"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i16 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i16">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.0"
+	rule="Parse_Declaration"
+	input="let a, b: i32 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.1"
+	rule="Parse_Declaration"
+	input="let a, b: i32 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.2"
+	rule="Parse_Declaration"
+	input="let a, b: i32 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.3"
+	rule="Parse_Declaration"
+	input="let a, b: i32 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.4"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i32 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.5"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i32 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.6"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i32 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.7"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i32 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.8"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i32 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.9"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i32 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.10"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i32 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.11"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i32 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.12"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i32 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.13"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i32 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.14"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i32 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="6.15"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i32 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i32">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.0"
+	rule="Parse_Declaration"
+	input="let a, b: i64 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.1"
+	rule="Parse_Declaration"
+	input="let a, b: i64 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.2"
+	rule="Parse_Declaration"
+	input="let a, b: i64 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.3"
+	rule="Parse_Declaration"
+	input="let a, b: i64 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Variable" name="a"></node>
+				<node type="Variable" name="b"></node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.4"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i64 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.5"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i64 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.6"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i64 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.7"
+	rule="Parse_Declaration"
+	input="let a_{50}, b_{51}: i64 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="0">
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.8"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i64 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.9"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i64 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.10"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i64 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.11"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}, b_{52}_{53}: i64 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="1,0">
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.12"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i64 = -1,-2;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.13"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i64 = -1,-2,-3;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.14"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i64 = -1,-2,-3,-4;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="7.15"
+	rule="Parse_Declaration"
+	input="let a_{50}_{51}_{52}, b_{53}_{54}_{55}: i64 = 1 , ... , 5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Declaration_Let" variable_type="i64">
+			<node type="Comma_Separated_Group">
+				<node type="Subscripted_Variable" name="a" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+				</node>
+				<node type="Subscripted_Variable" name="b" indices_order="2,1,0">
+					<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+					<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+				</node>
+			</node>
+			<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
