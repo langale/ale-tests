@@ -5,48 +5,18 @@ from gen_utils.utils import *
 
 # ----------------------------------------------------------------------
 
-def print_test(f, idstr, variables):
-	
-	var_list = str(variables[0])
-	for var in variables[1:]:
-		var_list += ", " + str(var)
+def print_test(f, idstr, variables, values):
 	
 	writeln(f, f'<test')
-	writeln(f, f'    id="{idstr}.0"')
+	writeln(f, f'    id="{idstr}"')
 	writeln(f, f'    rule="Parse_Assignation"')
-	writeln(f, f'    input="{var_list} = 1;"')
+	writeln(f, f'    input="{variables} = {values};"')
 	writeln(f, f'    result="MatchedRule"')
 	writeln(f, f'>')
 	writeln(f, f'    <tree>')
 	writeln(f, f'        <node type="Assignation">')
-	if len(variables) > 1:
-		writeln(f, f'            <node type="Comma_Separated_Group">')
-		for var in variables:
-			prntval(f, f'                ', var)
-		writeln(f, f'            </node>')
-	else:
-		prntval(f, f'            ', variables[0])
-	prntval(f, f'            ', 1)
-	writeln(f, f'        </node>')
-	writeln(f, f'    </tree>')
-	writeln(f, f'</test>')
-	writeln(f, f'')
-	writeln(f, f'<test')
-	writeln(f, f'    id="{idstr}.1"')
-	writeln(f, f'    rule="Parse_Assignation"')
-	writeln(f, f'    input="{var_list} = -1;"')
-	writeln(f, f'    result="MatchedRule"')
-	writeln(f, f'>')
-	writeln(f, f'    <tree>')
-	writeln(f, f'        <node type="Assignation">')
-	if len(variables) > 1:
-		writeln(f, f'            <node type="Comma_Separated_Group">')
-		for var in variables:
-			prntval(f, f'                ', var)
-		writeln(f, f'            </node>')
-	else:
-		prntval(f, f'            ', variables[0])
-	prntval(f, f'            ', 1)
+	prntval(f, f'            ', variables)
+	prntval(f, f'            ', values)
 	writeln(f, f'        </node>')
 	writeln(f, f'    </tree>')
 	writeln(f, f'</test>')
@@ -74,47 +44,196 @@ b_53_54_55 = variable("b", [53, 54, 55])
 c_56_57_58 = variable("c", [56, 57, 58])
 d_59_60_61 = variable("d", [59, 60, 61])
 
+values5 = commaseparatedgroup([1, 2, 3, 4, 5])
+valuesm5 = commaseparatedgroup([-5, -4, -3, -2, -1])
+
+seqA = sequence(a_50, ",", b_51)
+seqB = sequence(c_52, ",", d_53)
+
+seq1to5 = sequence(1, ",", 5)
+valuesseq = commaseparatedgroup([1, 2, seq1to5, 4, 5])
+valuesmseq = commaseparatedgroup([-5, -4, seq1to5, -2, -1])
+
+
 with open("test_000.xml", 'w') as f:
 	print_header(f)
-	print_test(f, "0", [a])
-	print_test(f, "1", [a_50])
-	print_test(f, "2", [a_50_51])
-	print_test(f, "3", [a_50_51_52])
+	
+	print_test(f, "0.0", commaseparatedgroup([a]), 1)
+	print_test(f, "0.1", commaseparatedgroup([a]), -1)
+	print_test(f, "1.0", commaseparatedgroup([a_50]), 1)
+	print_test(f, "1.1", commaseparatedgroup([a_50]), -1)
+	print_test(f, "2.0", commaseparatedgroup([a_50_51]), 1)
+	print_test(f, "2.1", commaseparatedgroup([a_50_51]), -1)
+	print_test(f, "3.0", commaseparatedgroup([a_50_51_52]), 1)
+	print_test(f, "3.1", commaseparatedgroup([a_50_51_52]), -1)
 
 with open("test_100.xml", 'w') as f:
 	print_header(f)
-	print_test(f, "0", [a, b])
-	print_test(f, "1", [a, b, c])
-	print_test(f, "2", [a_50, b_51])
-	print_test(f, "3", [a_50, b_51, c_52])
-	print_test(f, "4", [a_50_51, b_52_53])
-	print_test(f, "5", [a_50_51_52, b_53_54_55, c_56_57_58])
+	
+	print_test(f, "0.0", commaseparatedgroup([a, b]), 1)
+	print_test(f, "0.1", commaseparatedgroup([a, b]), -1)
+	print_test(f, "1.0", commaseparatedgroup([a, b, c]), 1)
+	print_test(f, "1.1", commaseparatedgroup([a, b, c]), -1)
+	print_test(f, "2.0", commaseparatedgroup([a_50, b_51]), 1)
+	print_test(f, "2.1", commaseparatedgroup([a_50, b_51]), -1)
+	print_test(f, "3.0", commaseparatedgroup([a_50, b_51, c_52]), 1)
+	print_test(f, "3.1", commaseparatedgroup([a_50, b_51, c_52]), -1)
+	print_test(f, "4.0", commaseparatedgroup([a_50_51, b_52_53]), 1)
+	print_test(f, "4.1", commaseparatedgroup([a_50_51, b_52_53]), -1)
+	print_test(f, "5.0", commaseparatedgroup([a_50_51_52, b_53_54_55, c_56_57_58]), 1)
+	print_test(f, "5.1", commaseparatedgroup([a_50_51_52, b_53_54_55, c_56_57_58]), -1)
 
 with open("test_200.xml", 'w') as f:
-	seqA = sequence(a_50, ",", b_51)
-	seqB = sequence(c_52, ",", d_53)
 	print_header(f)
-	print_test(f, "0", [seqA])
-	print_test(f, "1", [seqA, seqB])
+	
+	print_test(f, "0.0", commaseparatedgroup([seqA]), 1)
+	print_test(f, "0.1", commaseparatedgroup([seqA]), -1)
+	print_test(f, "1.0", commaseparatedgroup([seqA, seqB]), 1)
+	print_test(f, "1.1", commaseparatedgroup([seqA, seqB]), -1)
 
 with open("test_300.xml", 'w') as f:
-	seqA = sequence(a_50, ",", b_51)
-	seqB = sequence(c_52, ",", d_53)
 	print_header(f)
-	print_test(f, "0", [c, seqA])
-	print_test(f, "1", [b, seqA])
-	print_test(f, "2", [seqA, c])
-	print_test(f, "3", [seqA, b])
-	print_test(f, "4", [b, seqA, c])
-	print_test(f, "5", [c, seqA, b])
 	
-	print_test(f, "6",  [c, seqA, seqB])
-	print_test(f, "7",  [seqA, seqB, d])
-	print_test(f, "8",  [c, seqA, seqB, d])
+	print_test(f, "0.0", commaseparatedgroup([c, seqA]), 1)
+	print_test(f, "0.1", commaseparatedgroup([c, seqA]), -1)
+	print_test(f, "1.0", commaseparatedgroup([b, seqA]), 1)
+	print_test(f, "1.1", commaseparatedgroup([b, seqA]), -1)
+	print_test(f, "2.0", commaseparatedgroup([seqA, c]), 1)
+	print_test(f, "2.1", commaseparatedgroup([seqA, c]), -1)
+	print_test(f, "3.0", commaseparatedgroup([seqA, b]), 1)
+	print_test(f, "3.1", commaseparatedgroup([seqA, b]), -1)
+	print_test(f, "4.0", commaseparatedgroup([b, seqA, c]), 1)
+	print_test(f, "4.1", commaseparatedgroup([b, seqA, c]), -1)
+	print_test(f, "5.0", commaseparatedgroup([c, seqA, b]), 1)
+	print_test(f, "5.1", commaseparatedgroup([c, seqA, b]), -1)
 	
-	print_test(f, "9",  [seqA, c, seqB])
-	print_test(f, "10", [seqA, d, seqB])
+	print_test(f, "6.0", commaseparatedgroup([c, seqA, seqB]), 1)
+	print_test(f, "6.1", commaseparatedgroup([c, seqA, seqB]), -1)
+	print_test(f, "7.0", commaseparatedgroup([seqA, seqB, d]), 1)
+	print_test(f, "7.1", commaseparatedgroup([seqA, seqB, d]), -1)
+	print_test(f, "8.0", commaseparatedgroup([c, seqA, seqB, d]), 1)
+	print_test(f, "8.1", commaseparatedgroup([c, seqA, seqB, d]), -1)
 	
-	print_test(f, "11", [seqA, d_53, seqB])
-	print_test(f, "12", [seqA, d_56_57, seqB])
-	print_test(f, "13", [seqA, d_59_60_61, seqB])
+	print_test(f, "9.0", commaseparatedgroup([seqA, c, seqB]), 1)
+	print_test(f, "9.1", commaseparatedgroup([seqA, c, seqB]), -1)
+	print_test(f, "10.0", commaseparatedgroup([seqA, d, seqB]), 1)
+	print_test(f, "10.1", commaseparatedgroup([seqA, d, seqB]), -1)
+	
+	print_test(f, "11.0", commaseparatedgroup([seqA, d_53, seqB]), 1)
+	print_test(f, "11.1", commaseparatedgroup([seqA, d_53, seqB]), -1)
+	print_test(f, "12.0", commaseparatedgroup([seqA, d_56_57, seqB]), 1)
+	print_test(f, "12.1", commaseparatedgroup([seqA, d_56_57, seqB]), -1)
+	print_test(f, "13.0", commaseparatedgroup([seqA, d_59_60_61, seqB]), 1)
+	print_test(f, "13.1", commaseparatedgroup([seqA, d_59_60_61, seqB]), -1)
+
+
+with open("test_400.xml", 'w') as f:
+	print_header(f)
+	
+	print_test(f, "0.0", commaseparatedgroup([a, b]), values5)
+	print_test(f, "0.1", commaseparatedgroup([a, b]), valuesm5)
+	print_test(f, "1.0", commaseparatedgroup([a, b, c]), values5)
+	print_test(f, "1.1", commaseparatedgroup([a, b, c]), valuesm5)
+	print_test(f, "2.0", commaseparatedgroup([a_50, b_51]), values5)
+	print_test(f, "2.1", commaseparatedgroup([a_50, b_51]), valuesm5)
+	print_test(f, "3.0", commaseparatedgroup([a_50, b_51, c_52]), values5)
+	print_test(f, "3.1", commaseparatedgroup([a_50, b_51, c_52]), valuesm5)
+	print_test(f, "4.0", commaseparatedgroup([a_50_51, b_52_53]), values5)
+	print_test(f, "4.1", commaseparatedgroup([a_50_51, b_52_53]), valuesm5)
+	print_test(f, "5.0", commaseparatedgroup([a_50_51_52, b_53_54_55, c_56_57_58]), values5)
+	print_test(f, "5.1", commaseparatedgroup([a_50_51_52, b_53_54_55, c_56_57_58]), valuesm5)
+
+with open("test_500.xml", 'w') as f:
+	print_header(f)
+	
+	print_test(f, "0.0", commaseparatedgroup([seqA]), values5)
+	print_test(f, "0.1", commaseparatedgroup([seqA]), valuesm5)
+	print_test(f, "1.0", commaseparatedgroup([seqA, seqB]), values5)
+	print_test(f, "1.1", commaseparatedgroup([seqA, seqB]), valuesm5)
+
+with open("test_600.xml", 'w') as f:
+	print_header(f)
+	
+	print_test(f, "0.0", commaseparatedgroup([c, seqA]), values5)
+	print_test(f, "0.1", commaseparatedgroup([c, seqA]), valuesm5)
+	print_test(f, "0.2", commaseparatedgroup([c, seqA]), seq1to5)
+	print_test(f, "0.3", commaseparatedgroup([c, seqA]), valuesseq)
+	print_test(f, "0.4", commaseparatedgroup([c, seqA]), valuesmseq)
+	
+	print_test(f, "1.0", commaseparatedgroup([b, seqA]), values5)
+	print_test(f, "1.1", commaseparatedgroup([b, seqA]), valuesm5)
+	print_test(f, "1.2", commaseparatedgroup([b, seqA]), seq1to5)
+	print_test(f, "1.3", commaseparatedgroup([b, seqA]), valuesseq)
+	print_test(f, "1.4", commaseparatedgroup([b, seqA]), valuesmseq)
+	
+	print_test(f, "2.0", commaseparatedgroup([seqA, c]), values5)
+	print_test(f, "2.1", commaseparatedgroup([seqA, c]), valuesm5)
+	print_test(f, "2.2", commaseparatedgroup([seqA, c]), seq1to5)
+	print_test(f, "2.3", commaseparatedgroup([seqA, c]), valuesseq)
+	print_test(f, "2.4", commaseparatedgroup([seqA, c]), valuesmseq)
+	
+	print_test(f, "3.0", commaseparatedgroup([seqA, b]), values5)
+	print_test(f, "3.1", commaseparatedgroup([seqA, b]), valuesm5)
+	print_test(f, "3.2", commaseparatedgroup([seqA, b]), seq1to5)
+	print_test(f, "3.3", commaseparatedgroup([seqA, b]), valuesseq)
+	print_test(f, "3.4", commaseparatedgroup([seqA, b]), valuesmseq)
+	
+	print_test(f, "4.0", commaseparatedgroup([b, seqA, c]), values5)
+	print_test(f, "4.1", commaseparatedgroup([b, seqA, c]), valuesm5)
+	print_test(f, "4.2", commaseparatedgroup([b, seqA, c]), seq1to5)
+	print_test(f, "4.3", commaseparatedgroup([b, seqA, c]), valuesseq)
+	print_test(f, "4.4", commaseparatedgroup([b, seqA, c]), valuesmseq)
+	
+	print_test(f, "5.0", commaseparatedgroup([c, seqA, b]), values5)
+	print_test(f, "5.1", commaseparatedgroup([c, seqA, b]), valuesm5)
+	print_test(f, "5.2", commaseparatedgroup([c, seqA, b]), seq1to5)
+	print_test(f, "5.3", commaseparatedgroup([c, seqA, b]), valuesseq)
+	print_test(f, "5.4", commaseparatedgroup([c, seqA, b]), valuesmseq)
+	
+	print_test(f, "6.0", commaseparatedgroup([c, seqA, seqB]), values5)
+	print_test(f, "6.1", commaseparatedgroup([c, seqA, seqB]), valuesm5)
+	print_test(f, "6.2", commaseparatedgroup([c, seqA, seqB]), seq1to5)
+	print_test(f, "6.3", commaseparatedgroup([c, seqA, seqB]), valuesseq)
+	print_test(f, "6.4", commaseparatedgroup([c, seqA, seqB]), valuesmseq)
+	
+	print_test(f, "7.0", commaseparatedgroup([seqA, seqB, d]), values5)
+	print_test(f, "7.1", commaseparatedgroup([seqA, seqB, d]), valuesm5)
+	print_test(f, "7.2", commaseparatedgroup([seqA, seqB, d]), seq1to5)
+	print_test(f, "7.3", commaseparatedgroup([seqA, seqB, d]), valuesseq)
+	print_test(f, "7.4", commaseparatedgroup([seqA, seqB, d]), valuesmseq)
+	
+	print_test(f, "8.0", commaseparatedgroup([c, seqA, seqB, d]), values5)
+	print_test(f, "8.1", commaseparatedgroup([c, seqA, seqB, d]), valuesm5)
+	print_test(f, "8.2", commaseparatedgroup([c, seqA, seqB, d]), seq1to5)
+	print_test(f, "8.3", commaseparatedgroup([c, seqA, seqB, d]), valuesseq)
+	print_test(f, "8.4", commaseparatedgroup([c, seqA, seqB, d]), valuesmseq)
+	
+	print_test(f, "9.0", commaseparatedgroup([seqA, c, seqB]), values5)
+	print_test(f, "9.1", commaseparatedgroup([seqA, c, seqB]), valuesm5)
+	print_test(f, "9.2", commaseparatedgroup([seqA, c, seqB]), seq1to5)
+	print_test(f, "9.3", commaseparatedgroup([seqA, c, seqB]), valuesseq)
+	print_test(f, "9.4", commaseparatedgroup([seqA, c, seqB]), valuesmseq)
+	
+	print_test(f, "10.0", commaseparatedgroup([seqA, d, seqB]), values5)
+	print_test(f, "10.1", commaseparatedgroup([seqA, d, seqB]), valuesm5)
+	print_test(f, "10.2", commaseparatedgroup([seqA, d, seqB]), seq1to5)
+	print_test(f, "10.3", commaseparatedgroup([seqA, d, seqB]), valuesseq)
+	print_test(f, "10.4", commaseparatedgroup([seqA, d, seqB]), valuesmseq)
+	
+	print_test(f, "11.0", commaseparatedgroup([seqA, d_53, seqB]), values5)
+	print_test(f, "11.1", commaseparatedgroup([seqA, d_53, seqB]), valuesm5)
+	print_test(f, "11.2", commaseparatedgroup([seqA, d_53, seqB]), seq1to5)
+	print_test(f, "11.3", commaseparatedgroup([seqA, d_53, seqB]), valuesseq)
+	print_test(f, "11.4", commaseparatedgroup([seqA, d_53, seqB]), valuesmseq)
+	
+	print_test(f, "12.0", commaseparatedgroup([seqA, d_56_57, seqB]), values5)
+	print_test(f, "12.1", commaseparatedgroup([seqA, d_56_57, seqB]), valuesm5)
+	print_test(f, "12.2", commaseparatedgroup([seqA, d_56_57, seqB]), seq1to5)
+	print_test(f, "12.3", commaseparatedgroup([seqA, d_56_57, seqB]), valuesseq)
+	print_test(f, "12.4", commaseparatedgroup([seqA, d_56_57, seqB]), valuesmseq)
+	
+	print_test(f, "13.0", commaseparatedgroup([seqA, d_59_60_61, seqB]), values5)
+	print_test(f, "13.1", commaseparatedgroup([seqA, d_59_60_61, seqB]), valuesm5)
+	print_test(f, "13.2", commaseparatedgroup([seqA, d_59_60_61, seqB]), seq1to5)
+	print_test(f, "13.3", commaseparatedgroup([seqA, d_59_60_61, seqB]), valuesseq)
+	print_test(f, "13.4", commaseparatedgroup([seqA, d_59_60_61, seqB]), valuesmseq)
