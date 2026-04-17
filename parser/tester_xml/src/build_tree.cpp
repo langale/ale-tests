@@ -52,8 +52,8 @@
 
 namespace tester {
 
-#define DYNAMIC_CAST(var, type, N)                                             \
-	auto var = dynamic_cast<ale::ast::type *>(N.get());
+#define STATIC_CAST(var, type, N)                                              \
+	auto var = static_cast<ale::ast::type *>(N.get());
 
 [[nodiscard]] std::unique_ptr<ale::ast::Node>
 make_root(const pugi::xml_node& node)
@@ -84,7 +84,7 @@ construct_tree(const pugi::xml_node& node)
 	const auto t = n->get_node_type();
 
 	if (ale::ast::is_node_n_ary(t)) {
-		DYNAMIC_CAST(nn, NAryNode, n);
+		STATIC_CAST(nn, NAryNode, n);
 		for (const auto& child : node.children()) {
 			auto subtree = construct_tree(child);
 			nn->push_node(std::move(subtree), false);
@@ -93,7 +93,7 @@ construct_tree(const pugi::xml_node& node)
 	else if (ale::ast::is_node_ternary(t)) {
 		size_t num_children = 0;
 
-		DYNAMIC_CAST(nn, TernaryNode, n);
+		STATIC_CAST(nn, TernaryNode, n);
 		for (const auto& child : node.children()) {
 			auto subtree = construct_tree(child);
 #if defined DEBUG
@@ -119,7 +119,7 @@ construct_tree(const pugi::xml_node& node)
 	else if (ale::ast::is_node_binary(t)) {
 		size_t num_children = 0;
 
-		DYNAMIC_CAST(nn, BinaryNode, n);
+		STATIC_CAST(nn, BinaryNode, n);
 		for (const auto& child : node.children()) {
 			auto subtree = construct_tree(child);
 #if defined DEBUG
@@ -143,7 +143,7 @@ construct_tree(const pugi::xml_node& node)
 	else if (ale::ast::is_node_unary(t)) {
 		size_t num_children = 0;
 
-		DYNAMIC_CAST(nn, UnaryNode, n);
+		STATIC_CAST(nn, UnaryNode, n);
 		for (const auto& child : node.children()) {
 			auto subtree = construct_tree(child);
 #if defined DEBUG
