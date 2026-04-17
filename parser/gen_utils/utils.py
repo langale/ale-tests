@@ -253,11 +253,25 @@ class sequence:
 	
 	def __str__(self):
 		op = self.operator
+		s = ""
 		
 		if isinstance(self.value1, variable):
-			return f"{self.value1} {op} ... {op} {self.value2}"
+			s += f"{self.value1}"
+		elif isinstance(self.value1, int) or isinstance(self.value1, float):
+			s += f"{self.value1}"
+		elif isinstance(self.value1, sequence):
+			s += f"({self.value1})"
 		
-		return f"({self.value1}) {op} ... {op} ({self.value2})"
+		s += f" {op} ... {op} "
+		
+		if isinstance(self.value2, variable):
+			s += f"{self.value2}"
+		elif isinstance(self.value2, int) or isinstance(self.value2, float):
+			s += f"{self.value2}"
+		elif isinstance(self.value2, sequence):
+			s += f"({self.value2})"
+		
+		return s
 	
 	def __repr__(self): return str(self)
 	
@@ -265,6 +279,22 @@ class sequence:
 	def get_operator(self): return self.operator
 	def get_value2(self): return self.value2
 	def get_depth(self): return self.depth
+
+class commaseparatedgroup:
+	def __init__(self, l):
+		self.items = l
+	
+	def get_items(self):
+		return self.items
+	
+	def __str__(self):
+		s = self.items[0].__repr__()
+		for item in self.items[1:]:
+			s += "," + item.__repr__()
+		return s
+	
+	def __repr__(self):
+		return str(self)
 
 def writeln(f, l):
 	# replace sequences of four spaces with tabs to save some space
@@ -352,15 +382,24 @@ def _print_sequence(f, base_tab, seq):
 	d = seq.get_depth()
 	
 	writeln(f, f'{base_tab}<node type="Sequence" operator="{op_type}" depth="{d}">')
-	if isinstance(value1, variable):
-		_print_var(f, base_tab + "    ", value1)
-		_print_var(f, base_tab + "    ", value2)
-	else:
-		_print_sequence(f, base_tab + "    ", value1)
-		_print_sequence(f, base_tab + "    ", value2)
+	prntval(f, base_tab + "    ", value1)
+	prntval(f, base_tab + "    ", value2)
+	writeln(f, f'{base_tab}</node>')
+
+def _print_commaseparated_group(f, base_tab, group):
+	assert isinstance(group, commaseparatedgroup)
+	
+	writeln(f, f'{base_tab}<node type="Comma_Separated_Group">')
+	for item in group.get_items():
+		prntval(f, base_tab + "    ", item)
 	writeln(f, f'{base_tab}</node>')
 
 def prntval(f, base_tab, value):
+	
+	if isinstance(value, commaseparatedgroup):
+		_print_commaseparated_group(f, base_tab, value)
+		return
+	
 	if isinstance(value, bool):
 		_print_bool(f, base_tab, value)
 		return
