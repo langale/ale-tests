@@ -1,6 +1,6 @@
-#/bin/bash
+#!/bin/bash
 
-echo "    Running 000"
-python3 make_tests.py all
-
-
+for f in make_*.py; do
+	echo "    Running $f"
+	python3 $f all
+done

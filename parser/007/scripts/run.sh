@@ -1,10 +1,6 @@
-#/bin/bash
+#!/bin/bash
 
-for i in `seq 0 9`; do
-	name=make_tests_"$i"xy.py
-	if [ -f $name ]; then
-		echo "    Running $name"
-		python3 $name all
-	fi
+for f in make_*.py; do
+	echo "    Running $f"
+	python3 $f
 done
-
