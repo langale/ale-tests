@@ -389,10 +389,14 @@ def _print_sequence(f, base_tab, seq):
 def _print_commaseparated_group(f, base_tab, group):
 	assert isinstance(group, commaseparatedgroup)
 	
-	writeln(f, f'{base_tab}<node type="Comma_Separated_Group">')
-	for item in group.get_items():
-		prntval(f, base_tab + "    ", item)
-	writeln(f, f'{base_tab}</node>')
+	items = group.get_items()
+	if len(items) == 1:
+		prntval(f, base_tab, items[0])
+	else:
+		writeln(f, f'{base_tab}<node type="Comma_Separated_Group">')
+		for item in group.get_items():
+			prntval(f, base_tab + "    ", item)
+		writeln(f, f'{base_tab}</node>')
 
 def prntval(f, base_tab, value):
 	
