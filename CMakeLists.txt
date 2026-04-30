@@ -16,6 +16,7 @@ message(STATUS "ALE_TESTS_DIR: ${ALE_TESTS_DIR}")
 
 include(CheckCXXCompilerFlag)
 include(GNUInstallDirs)
+include(CTest)
 
 function(add_compile_flag thing flag)
 	check_cxx_compiler_flag(${flag} CXX_HAS_FLAG_${flag})
@@ -47,6 +48,8 @@ function(configure_object thing)
 
 	# Definitions
 
+	define_symbol(${thing} -DALE_TESTS_PROJECT_DIRECTORY="${ALE_TESTS_DIR}")
+
 	# Warning flags
 
 	add_compile_flag(${thing} -Wall)
@@ -72,7 +75,6 @@ function(configure_object thing)
 
 	# Compile-mode dependent flags
 
-	define_symbol(${thing} -DALE_TESTS_PROJECT_DIRECTORY="${ALE_TESTS_DIR}")
 	if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
 		add_compile_flag(${thing} -g)
 		add_compile_flag(${thing} -Og)
@@ -113,7 +115,22 @@ function(configure_object thing)
 	target_include_directories(${thing} PRIVATE ${ALE_DIR})
 	target_include_directories(${thing} PRIVATE ${ALE_TESTS_DIR})
 
+
+	target_link_libraries(${thing} ${ALE_LIB_DIR}/lib${ALE_LIB_NAME}.so)
+
+
 endfunction(configure_object)
+
+function(configure_test executable)
+
+
+
+
+	configure_object(${executable})
+
+	add_test(NAME ${executable} COMMAND ${executable})
+
+endfunction(configure_test)
 
 # ******************************************************************************
 # Set default build type
@@ -152,11 +169,22 @@ if (NOT DEFINED ALE_DIR)
 	message(FATAL_ERROR "Please, read the last few lines above and follow the instructions given.")
 endif()
 
+
+
+
+
+
+
+
+
+
+
+
 # ******************************************************************************
 # Set libraries names
 
 message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
-get_filename_component(TESTS_BUILD_DIR "${CMAKE_BINARY_DIR}" NAME)
+get_filename_component(BUILD_TYPE_DIR "${CMAKE_BINARY_DIR}" NAME)
 
 if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
 	set(ALE_LIB_NAME ale)
@@ -171,12 +199,30 @@ else()
 endif()
 
 message(STATUS "Compile against ALE:")
-set(ALE_LIB_DIR ${ALE_DIR}/${TESTS_BUILD_DIR}/ale)
+set(ALE_LIB_DIR ${ALE_DIR}/${BUILD_TYPE_DIR}/ale)
 message(STATUS "    ALE_DIR:      ${ALE_DIR}")
 message(STATUS "    ALE_LIB_DIR:  ${ALE_LIB_DIR}")
 message(STATUS "    ALE_LIB_NAME: ${ALE_LIB_NAME}")
 
-# *******************************************************************************
+message(STATUS "Compile ALE tests:")
+message(STATUS "    BUILD_DIR:          ${BUILD_TYPE_DIR}")
+message(STATUS "    ALE_TESTS_LIB_DIR:  ${ALE_TESTS_LIB_DIR}")
+message(STATUS "    ALE_TESTS_LIB_NAME: ${ALE_TESTS_LIB_NAME}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# ******************************************************************************
 # Build-dependent options
 
 message(STATUS "Build-depdendent options:")
@@ -201,7 +247,7 @@ endif()
 
 message(STATUS "    Enable ASAN (-DENABLE_ASAN=ON/OFF)? ${ENABLE_ASAN}")
 
-# *******************************************************************************
+# ******************************************************************************
 # Add subdirectories
 
 #add_subdirectory(lexer)
