@@ -1,23 +1,21 @@
 cmake_minimum_required(VERSION 3.16)
 
 message(STATUS "=================================")
-message(STATUS "Configuring tester from XML files")
+message(STATUS "Configuring parser tests from XML")
 message(STATUS "=================================")
 
-project(tester_parser_xml VERSION "${ALE_TESTS_MAJOR}.${ALE_TESTS_MINOR}.${ALE_TESTS_PATCH}")
-project(tester_parser_xml DESCRIPTION "XML-based tester for ALE programming language")
+project(parser_tester_xml VERSION "${ALE_TESTS_MAJOR}.${ALE_TESTS_MINOR}.${ALE_TESTS_PATCH}")
+project(parser_tester_xml DESCRIPTION "XML-based tester for ALE programming language")
+
+set(PARSER_TESTER_XML_EXE_DIR ${ALE_TESTS_DIR}/${BUILD_TYPE_DIR}/parser/tester_xml)
+message(STATUS "    PARSER_TESTER_XML_EXE_DIR:    ${PARSER_TESTER_XML_EXE_DIR}")
 
 # ******************************************************************************
 
 function(configure_tester_executable executable)
-	#add_dependencies(${executable} ${ALE_LIB_NAME})
-
-	message(STATUS "ALE_TESTS_ROOT_DIRECTORY_PARSER=${ALE_TESTS_DIR}/parser")
-	define_symbol(${executable} -DALE_TESTS_ROOT_DIRECTORY_PARSER="${ALE_TESTS_DIR}/parser")
+	define_symbol(${executable} -DALE_PARSER_XML_TESTS_ROOT_DIRECTORY="${ALE_TESTS_DIR}/parser")
 
 	target_link_libraries(${executable} pugixml::pugixml)
-	
-	message(STATUS "Link library: ${ALE_LIB_DIR}/lib${ALE_LIB_NAME}.so")
 	target_link_libraries(${executable} ${ALE_LIB_DIR}/lib${ALE_LIB_NAME}.so)
 
 	configure_object(${executable})
@@ -37,5 +35,5 @@ FetchContent_MakeAvailable(pugixml)
 
 file(GLOB_RECURSE TESTER_SOURCES ${ALE_TESTS_DIR}/parser/tester_xml/src/*)
 
-add_executable(tester_parser_xml ${TESTER_SOURCES})
-configure_tester_executable(tester_parser_xml)
+add_executable(parser_tester_xml ${TESTER_SOURCES})
+configure_tester_executable(parser_tester_xml)
