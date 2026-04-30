@@ -601,14 +601,14 @@ void inspect_root_directory(
 
 	std::println(ITALICS(GRAY) "============================" END_COLOR);
 	std::println(
-		"Inspect directories within base root path: {}.",
-		ALE_TESTS_ROOT_DIRECTORY_PARSER
+		"Inspect directories within base root path: '{}'.",
+		ALE_PARSER_XML_TESTS_ROOT_DIRECTORY
 	);
 
 	std::vector<std::string> test_directories;
 
 	std::filesystem::directory_iterator dir_iter(
-		ALE_TESTS_ROOT_DIRECTORY_PARSER
+		ALE_PARSER_XML_TESTS_ROOT_DIRECTORY
 	);
 	for (const std::filesystem::directory_entry& dir : dir_iter) {
 		if (not dir.is_directory()) {
@@ -662,7 +662,7 @@ void inspect_root_directory(
 
 int main(int argc, char *argv[])
 {
-	std::println("Root directory: {}.", ALE_TESTS_ROOT_DIRECTORY_PARSER);
+	std::println("Root directory: '{}'.", ALE_PARSER_XML_TESTS_ROOT_DIRECTORY);
 
 	tester::Configuration& config = tester::get_configuration();
 
