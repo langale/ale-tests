@@ -1,0 +1,255 @@
+<!--------------------------------------------------------------------
+
+ Tests for the ALE language
+ Copyright (C) 2024 - 2026 Lluís Alemany Puig
+
+ This file is part of the implementation of ALE. The full code is
+ available at:
+
+     https://github.com/langale/ale
+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU Affero General Public License as published
+ by the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ GNU Affero General Public License for more details.
+
+ You should have received a copy of the GNU Affero General Public License
+ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ Contact:
+
+     Lluís Alemany Puig
+     lluis.alemany.puig@gmail.com
+     https://github.com/lluisalemanypuig
+
+-->
+
+<test
+	id="0.0"
+	rule="Parse_Assignation"
+	input="(a_{50}_{51} , ... , b_{52}_{53}) , ... , (c_{54}_{55} , ... , d_{56}_{57}),c_{52} , ... , d_{53} = 1,2,3,4,5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Assignation">
+			<node type="Comma_Separated_Group">
+				<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+					<node type="Sequence" operator="Comma_Separated_Group" depth="1">
+						<node type="Subscripted_Variable" name="a" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+						</node>
+						<node type="Subscripted_Variable" name="b" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+						</node>
+					</node>
+					<node type="Sequence" operator="Comma_Separated_Group" depth="1">
+						<node type="Subscripted_Variable" name="c" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+						</node>
+						<node type="Subscripted_Variable" name="d" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="56" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="57" bits="64"></node>
+						</node>
+					</node>
+				</node>
+				<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+					<node type="Subscripted_Variable" name="c" indices_order="0">
+						<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" name="d" indices_order="0">
+						<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					</node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="0.1"
+	rule="Parse_Assignation"
+	input="(a_{50}_{51} , ... , b_{52}_{53}) , ... , (c_{54}_{55} , ... , d_{56}_{57}),c_{52} , ... , d_{53} = -5,-4,-3,-2,-1;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Assignation">
+			<node type="Comma_Separated_Group">
+				<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+					<node type="Sequence" operator="Comma_Separated_Group" depth="1">
+						<node type="Subscripted_Variable" name="a" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+						</node>
+						<node type="Subscripted_Variable" name="b" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+						</node>
+					</node>
+					<node type="Sequence" operator="Comma_Separated_Group" depth="1">
+						<node type="Subscripted_Variable" name="c" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+						</node>
+						<node type="Subscripted_Variable" name="d" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="56" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="57" bits="64"></node>
+						</node>
+					</node>
+				</node>
+				<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+					<node type="Subscripted_Variable" name="c" indices_order="0">
+						<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" name="d" indices_order="0">
+						<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					</node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.0"
+	rule="Parse_Assignation"
+	input="c_{52} , ... , d_{53},(a_{50}_{51} , ... , b_{52}_{53}) , ... , (c_{54}_{55} , ... , d_{56}_{57}) = 1,2,3,4,5;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Assignation">
+			<node type="Comma_Separated_Group">
+				<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+					<node type="Subscripted_Variable" name="c" indices_order="0">
+						<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" name="d" indices_order="0">
+						<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					</node>
+				</node>
+				<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+					<node type="Sequence" operator="Comma_Separated_Group" depth="1">
+						<node type="Subscripted_Variable" name="a" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+						</node>
+						<node type="Subscripted_Variable" name="b" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+						</node>
+					</node>
+					<node type="Sequence" operator="Comma_Separated_Group" depth="1">
+						<node type="Subscripted_Variable" name="c" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+						</node>
+						<node type="Subscripted_Variable" name="d" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="56" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="57" bits="64"></node>
+						</node>
+					</node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+			</node>
+		</node>
+	</tree>
+</test>
+
+<test
+	id="1.1"
+	rule="Parse_Assignation"
+	input="c_{52} , ... , d_{53},(a_{50}_{51} , ... , b_{52}_{53}) , ... , (c_{54}_{55} , ... , d_{56}_{57}) = -5,-4,-3,-2,-1;"
+	result="MatchedRule"
+>
+	<tree>
+		<node type="Assignation">
+			<node type="Comma_Separated_Group">
+				<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+					<node type="Subscripted_Variable" name="c" indices_order="0">
+						<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+					</node>
+					<node type="Subscripted_Variable" name="d" indices_order="0">
+						<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+					</node>
+				</node>
+				<node type="Sequence" operator="Comma_Separated_Group" depth="0">
+					<node type="Sequence" operator="Comma_Separated_Group" depth="1">
+						<node type="Subscripted_Variable" name="a" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="50" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="51" bits="64"></node>
+						</node>
+						<node type="Subscripted_Variable" name="b" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="52" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="53" bits="64"></node>
+						</node>
+					</node>
+					<node type="Sequence" operator="Comma_Separated_Group" depth="1">
+						<node type="Subscripted_Variable" name="c" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="54" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="55" bits="64"></node>
+						</node>
+						<node type="Subscripted_Variable" name="d" indices_order="1,0">
+							<node type="Literal_Unsigned_Integer" value="56" bits="64"></node>
+							<node type="Literal_Unsigned_Integer" value="57" bits="64"></node>
+						</node>
+					</node>
+				</node>
+			</node>
+			<node type="Comma_Separated_Group">
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="5" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="4" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="3" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="2" bits="64"></node>
+				</node>
+				<node type="Negative">
+					<node type="Literal_Unsigned_Integer" value="1" bits="64"></node>
+				</node>
+			</node>
+		</node>
+	</tree>
+</test>
+
