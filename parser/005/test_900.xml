@@ -47,7 +47,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Comma_List_Variables" type="Expected_Identifier" token_number="2"></value>
+		<value rule="Parse_Comma_List_Variables" type="Expected_Variable_Type" token_number="2"></value>
 	</error_list>
 </test>
 
@@ -58,7 +58,7 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Comma_List_Variables" type="Expected_Identifier" token_number="6"></value>
+		<value rule="Parse_Comma_List_Variables" type="Expected_Variable_Type" token_number="6"></value>
 	</error_list>
 </test>
 
@@ -69,6 +69,6 @@
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Comma_List_Variables" type="Expected_Identifier" token_number="14"></value>
+		<value rule="Parse_Comma_List_Variables" type="Expected_Variable_Type" token_number="14"></value>
 	</error_list>
 </test>
