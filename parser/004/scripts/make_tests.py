@@ -429,7 +429,7 @@ b_52_53 = variable("b", [52, 53])
 c_54_55 = variable("c", [54, 55])
 d_56_57 = variable("d", [56, 57])
 
-seqAA = sequence(a_50_51, ",", b_52_53)
+seqAA = sequence(sequence(a_50_51, ",", b_52_53), ",", sequence(c_54_55, ",", d_56_57))
 
 a_50_51_52 = variable("a", [50, 51, 52])
 b_53_54_55 = variable("b", [53, 54, 55])
