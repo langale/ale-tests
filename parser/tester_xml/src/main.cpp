@@ -472,9 +472,20 @@ void display_message(
 		passed_tests += res;
 
 		if (config.verbosity() >= config.display_test_id_results) {
-			std::println(
-				"{}        Test {}: {}.", tab, id, res ? "Passed" : "Failed"
-			);
+			if (res) {
+				std::println(
+					"{}        Test {}: " COLOR(GREEN) "Passed" END_COLOR ".",
+					tab,
+					id
+				);
+			}
+			else {
+				std::println(
+					"{}        Test {}: " COLOR(RED) "Failed" END_COLOR ".",
+					tab,
+					id
+				);
+			}
 		}
 
 		++current_test;
