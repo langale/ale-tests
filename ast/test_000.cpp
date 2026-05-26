@@ -69,6 +69,8 @@
 #include <ale/ast/zero_ary_nodes/LiteralTrueNode.hpp>
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 
+#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
+
 #include <ale/ast/utils/node_is_type.hpp>
 
 using namespace ale::ast;
@@ -120,6 +122,8 @@ static_assert(get_node_type<ProgramNode>() == node_type_e::Program);
 static_assert(get_node_type<SubscopeModifierNode>() == node_type_e::Subscope_Modifier);
 static_assert(get_node_type<SubscriptedVariableNode>() == node_type_e::Subscripted_Variable);
 
+static_assert(get_node_type<FunctionNode>() == node_type_e::Function);
+
 // ----------------------------------------------------------------------
 
 static_assert(is_node_zeroary(get_node_type<VariableNode>()));
@@ -161,6 +165,8 @@ static_assert(not is_node_zeroary(get_node_type<CommaSeparatedGroupNode>()));
 static_assert(not is_node_zeroary(get_node_type<ProgramNode>()));
 static_assert(not is_node_zeroary(get_node_type<SubscopeModifierNode>()));
 static_assert(not is_node_zeroary(get_node_type<SubscriptedVariableNode>()));
+
+static_assert(not is_node_zeroary(get_node_type<FunctionNode>()));
 
 // ----------------------------------------------------------------------
 
@@ -204,6 +210,8 @@ static_assert(not is_node_numerical_literal(get_node_type<ProgramNode>()));
 static_assert(not is_node_numerical_literal(get_node_type<SubscopeModifierNode>()));
 static_assert(not is_node_numerical_literal(get_node_type<SubscriptedVariableNode>()));
 
+static_assert(not is_node_numerical_literal(get_node_type<FunctionNode>()));
+
 // ----------------------------------------------------------------------
 
 static_assert(not is_node_unary(get_node_type<VariableNode>()));
@@ -245,6 +253,8 @@ static_assert(not is_node_unary(get_node_type<CommaSeparatedGroupNode>()));
 static_assert(not is_node_unary(get_node_type<ProgramNode>()));
 static_assert(not is_node_unary(get_node_type<SubscopeModifierNode>()));
 static_assert(not is_node_unary(get_node_type<SubscriptedVariableNode>()));
+
+static_assert(not is_node_unary(get_node_type<FunctionNode>()));
 
 // ----------------------------------------------------------------------
 
@@ -288,6 +298,8 @@ static_assert(not is_node_binary(get_node_type<ProgramNode>()));
 static_assert(not is_node_binary(get_node_type<SubscopeModifierNode>()));
 static_assert(not is_node_binary(get_node_type<SubscriptedVariableNode>()));
 
+static_assert(not is_node_binary(get_node_type<FunctionNode>()));
+
 // ----------------------------------------------------------------------
 
 static_assert(not is_node_ternary(get_node_type<VariableNode>()));
@@ -329,6 +341,8 @@ static_assert(not is_node_ternary(get_node_type<CommaSeparatedGroupNode>()));
 static_assert(not is_node_ternary(get_node_type<ProgramNode>()));
 static_assert(not is_node_ternary(get_node_type<SubscopeModifierNode>()));
 static_assert(not is_node_ternary(get_node_type<SubscriptedVariableNode>()));
+
+static_assert(not is_node_ternary(get_node_type<FunctionNode>()));
 
 // ----------------------------------------------------------------------
 
@@ -372,6 +386,8 @@ static_assert(is_node_n_ary(get_node_type<ProgramNode>()));
 static_assert(is_node_n_ary(get_node_type<SubscopeModifierNode>()));
 static_assert(is_node_n_ary(get_node_type<SubscriptedVariableNode>()));
 
+static_assert(not is_node_n_ary(get_node_type<FunctionNode>()));
+
 // ----------------------------------------------------------------------
 
 static_assert(not is_node_arithmetic(get_node_type<VariableNode>()));
@@ -413,6 +429,8 @@ static_assert(not is_node_arithmetic(get_node_type<CommaSeparatedGroupNode>()));
 static_assert(not is_node_arithmetic(get_node_type<ProgramNode>()));
 static_assert(not is_node_arithmetic(get_node_type<SubscopeModifierNode>()));
 static_assert(not is_node_arithmetic(get_node_type<SubscriptedVariableNode>()));
+
+static_assert(not is_node_arithmetic(get_node_type<FunctionNode>()));
 
 // ----------------------------------------------------------------------
 
@@ -456,6 +474,8 @@ static_assert(not is_node_comparison(get_node_type<ProgramNode>()));
 static_assert(not is_node_comparison(get_node_type<SubscopeModifierNode>()));
 static_assert(not is_node_comparison(get_node_type<SubscriptedVariableNode>()));
 
+static_assert(not is_node_comparison(get_node_type<FunctionNode>()));
+
 // ----------------------------------------------------------------------
 
 static_assert(not is_node_logical(get_node_type<VariableNode>()));
@@ -497,6 +517,52 @@ static_assert(not is_node_logical(get_node_type<CommaSeparatedGroupNode>()));
 static_assert(not is_node_logical(get_node_type<ProgramNode>()));
 static_assert(not is_node_logical(get_node_type<SubscopeModifierNode>()));
 static_assert(not is_node_logical(get_node_type<SubscriptedVariableNode>()));
+
+static_assert(not is_node_logical(get_node_type<FunctionNode>()));
+
+// ----------------------------------------------------------------------
+
+static_assert(not is_node_hybrid(get_node_type<VariableNode>()));
+static_assert(not is_node_hybrid(get_node_type<LiteralTrueNode>()));
+static_assert(not is_node_hybrid(get_node_type<LiteralFalseNode>()));
+static_assert(not is_node_hybrid(get_node_type<LiteralStringNode>()));
+static_assert(not is_node_hybrid(get_node_type<LiteralUnsignedIntegerNode>()));
+static_assert(not is_node_hybrid(get_node_type<LiteralSignedIntegerNode>()));
+static_assert(not is_node_hybrid(get_node_type<LiteralDecimalNode>()));
+
+static_assert(not is_node_hybrid(get_node_type<PositiveNode>()));
+static_assert(not is_node_hybrid(get_node_type<NegativeNode>()));
+static_assert(not is_node_hybrid(get_node_type<NegationNode>()));
+
+static_assert(not is_node_hybrid(get_node_type<SequenceNode>()));
+static_assert(not is_node_hybrid(get_node_type<WhileLoopNode>()));
+static_assert(not is_node_hybrid(get_node_type<AssignationNode>()));
+static_assert(not is_node_hybrid(get_node_type<DeclarationLetNode>()));
+static_assert(not is_node_hybrid(get_node_type<DeclarationDeclareNode>()));
+static_assert(not is_node_hybrid(get_node_type<DeclarationConstNode>()));
+
+static_assert(not is_node_hybrid(get_node_type<IfElseNode>()));
+
+static_assert(not is_node_hybrid(get_node_type<ArithmeticAdditionNode>()));
+static_assert(not is_node_hybrid(get_node_type<ArithmeticSubtractionNode>()));
+static_assert(not is_node_hybrid(get_node_type<ArithmeticMultiplicationNode>()));
+static_assert(not is_node_hybrid(get_node_type<ArithmeticDivisionNode>()));
+static_assert(not is_node_hybrid(get_node_type<ArithmeticExponentiationNode>()));
+static_assert(not is_node_hybrid(get_node_type<ArithmeticModulusNode>()));
+static_assert(not is_node_hybrid(get_node_type<ComparisonEqualNode>()));
+static_assert(not is_node_hybrid(get_node_type<ComparisonNotEqualNode>()));
+static_assert(not is_node_hybrid(get_node_type<ComparisonLessThanNode>()));
+static_assert(not is_node_hybrid(get_node_type<ComparisonLessEqualNode>()));
+static_assert(not is_node_hybrid(get_node_type<ComparisonGreaterThanNode>()));
+static_assert(not is_node_hybrid(get_node_type<ComparisonGreaterEqualNode>()));
+static_assert(not is_node_hybrid(get_node_type<LogicalAndNode>()));
+static_assert(not is_node_hybrid(get_node_type<LogicalOrNode>()));
+static_assert(not is_node_hybrid(get_node_type<CommaSeparatedGroupNode>()));
+static_assert(not is_node_hybrid(get_node_type<ProgramNode>()));
+static_assert(not is_node_hybrid(get_node_type<SubscopeModifierNode>()));
+static_assert(not is_node_hybrid(get_node_type<SubscriptedVariableNode>()));
+
+static_assert(is_node_hybrid(get_node_type<FunctionNode>()));
 
 int main() {
 	return 0;
