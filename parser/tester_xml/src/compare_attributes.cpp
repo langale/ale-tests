@@ -70,6 +70,8 @@
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralDecimalNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralSignedIntegerNode.hpp>
 #include <ale/ast/zero_ary_nodes/literal_nodes/numeric_nodes/LiteralUnsignedIntegerNode.hpp>
+// function nodes
+#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
 
 #include <ale/ast/utils/node_type_to_string.hpp>
 
@@ -506,6 +508,36 @@ namespace tester {
 	return make_good_compare_result(true);
 }
 
+// Hybrid nodes
+
+[[nodiscard]] CompareResult compare_attributes(
+	const std::vector<size_t>& branch,
+	const ale::ast::FunctionNode& f1,
+	const ale::ast::FunctionNode& f2,
+	const std::string_view tab
+)
+{
+	if (f1.get_name() != f2.get_name()) {
+		return make_bad_compare_result(
+			FORMAT(
+				"{}In branch {}, mismatch in the function names.\n", tab, branch
+			) +
+			FORMAT("{}    Received: {}.\n", tab, f1.get_name()) +
+			FORMAT("{}    Expected: {}.\n", tab, f2.get_name())
+		);
+	}
+	if (f1.get_return_type() != f2.get_return_type()) {
+		return make_bad_compare_result(
+			FORMAT(
+				"{}In branch {}, mismatch in the return type.\n", tab, branch
+			) +
+			FORMAT("{}    Received: {}.\n", tab, f1.get_return_type()) +
+			FORMAT("{}    Expected: {}.\n", tab, f2.get_return_type())
+		);
+	}
+	return true;
+}
+
 #define STATIC_CAST(type, n) static_cast<const ale::ast::type *>(n.get())
 
 CompareResult compare_attributes(
@@ -774,6 +806,16 @@ CompareResult compare_attributes(
 			branch,
 			*STATIC_CAST(VariableNode, received),
 			*STATIC_CAST(VariableNode, expected),
+			tab
+		);
+
+		// hybrid nodes
+
+	case ale::ast::node_type_e::Function:
+		return compare_attributes(
+			branch,
+			*STATIC_CAST(FunctionNode, received),
+			*STATIC_CAST(FunctionNode, expected),
 			tab
 		);
 

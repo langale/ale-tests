@@ -73,6 +73,8 @@
 #include <ale/ast/zero_ary_nodes/VariableNode.hpp>
 #include <ale/ast/utils/bits_to_string.hpp>
 #include <ale/utils/string_to_numeric.hpp>
+// zero ary nodes
+#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
 
 #include <ale/ast/utils/node_type_to_string.hpp>
 
@@ -223,8 +225,19 @@ void set_attrs(const xml& node, ale::ast::LiteralStringNode& n)
 }
 void set_attrs(const xml& node, ale::ast::VariableNode& n)
 {
-	auto value_str = node.find_attribute(find_name).as_string();
+	const auto value_str = node.find_attribute(find_name).as_string();
 	n.set_variable_name(value_str);
+}
+
+// Hybrid nodes
+
+void set_attrs(const xml& node, ale::ast::FunctionNode& n)
+{
+	const auto name_str = node.find_attribute(find_name).as_string();
+	n.set_name(name_str);
+
+	const auto return_type = node.find_attribute(find_return_type).as_string();
+	n.set_return_type(return_type);
 }
 
 #define STATIC_CAST(type, n) static_cast<ale::ast::type *>(n.get())
@@ -348,6 +361,12 @@ void set_attributes(
 		break;
 	case ale::ast::node_type_e::Variable:
 		set_attrs(node, *STATIC_CAST(VariableNode, n));
+		break;
+
+		// hybrid
+
+	case ale::ast::node_type_e::Function:
+		set_attrs(node, *STATIC_CAST(FunctionNode, n));
 		break;
 
 		// others

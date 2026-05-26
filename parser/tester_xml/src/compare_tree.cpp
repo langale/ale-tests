@@ -41,7 +41,7 @@
 #include <ale/ast/BinaryNode.hpp>
 #include <ale/ast/UnaryNode.hpp>
 #include <ale/ast/utils/node_is_type.hpp>
-
+#include <ale/ast/hybrid_nodes/FunctionNode.hpp>
 #include <ale/ast/utils/node_type_to_string.hpp>
 
 #include "parser/tester_xml/src/utils.hpp"
@@ -50,8 +50,8 @@
 
 namespace tester {
 
-#define DYNAMIC_CAST(var, type, N)                                             \
-	auto var = dynamic_cast<ale::ast::type *>(N.get());
+#define STATIC_CAST(var, type, N)                                              \
+	auto var = static_cast<ale::ast::type *>(N.get());
 
 #define FORMAT(...)                                                            \
 	std::string                                                                \
@@ -60,7 +60,40 @@ namespace tester {
 	}
 
 CompareResult compare_trees(
-	std::vector<size_t> branch,
+	std::vector<size_t>& branch,
+	const std::unique_ptr<ale::ast::Node>& received_tree,
+	const std::unique_ptr<ale::ast::Node>& expected_tree,
+	const std::string_view tab
+);
+
+CompareResult compare_nodes(
+	[[maybe_unused]] std::vector<size_t>& branch,
+	[[maybe_unused]] const ale::ast::FunctionNode& received_tree,
+	[[maybe_unused]] const ale::ast::FunctionNode& expected_tree,
+	[[maybe_unused]] const std::string_view tab
+)
+{
+	/// TODO: implement comparison
+	/*
+	const size_t N = received_tree.get_num_paramaters();
+	for (size_t i = 0; i < N; ++i) {
+		const auto& rec_child = received_tree.get_parameter(i);
+		const auto& exo_child = expected_tree.get_parameter(i);
+
+		branch.push_back(i);
+		auto res = compare_trees(branch, rec_child, exp_child, tab);
+		branch.pop_back();
+
+		if (not res) {
+			return make_bad_compare_result(std::move(res.error()));
+		}
+	}
+	*/
+	return make_good_compare_result(true);
+}
+
+CompareResult compare_trees(
+	std::vector<size_t>& branch,
 	const std::unique_ptr<ale::ast::Node>& received_tree,
 	const std::unique_ptr<ale::ast::Node>& expected_tree,
 	const std::string_view tab
@@ -100,8 +133,8 @@ CompareResult compare_trees(
 	}
 
 	if (ale::ast::is_node_n_ary(received_type)) {
-		DYNAMIC_CAST(const received_node, NAryNode, received_tree);
-		DYNAMIC_CAST(const expected_node, NAryNode, expected_tree);
+		STATIC_CAST(const received_node, NAryNode, received_tree);
+		STATIC_CAST(const expected_node, NAryNode, expected_tree);
 #if defined DEBUG
 		assert(received_node != nullptr);
 		assert(expected_node != nullptr);
@@ -137,8 +170,8 @@ CompareResult compare_trees(
 		branch.pop_back();
 	}
 	else if (ale::ast::is_node_ternary(received_type)) {
-		DYNAMIC_CAST(const received_node, TernaryNode, received_tree);
-		DYNAMIC_CAST(const expected_node, TernaryNode, expected_tree);
+		STATIC_CAST(const received_node, TernaryNode, received_tree);
+		STATIC_CAST(const expected_node, TernaryNode, expected_tree);
 #if defined DEBUG
 		assert(received_node != nullptr);
 		assert(expected_node != nullptr);
@@ -218,8 +251,8 @@ CompareResult compare_trees(
 		}
 	}
 	else if (ale::ast::is_node_binary(received_type)) {
-		DYNAMIC_CAST(const received_node, BinaryNode, received_tree);
-		DYNAMIC_CAST(const expected_node, BinaryNode, expected_tree);
+		STATIC_CAST(const received_node, BinaryNode, received_tree);
+		STATIC_CAST(const expected_node, BinaryNode, expected_tree);
 #if defined DEBUG
 		assert(received_node != nullptr);
 		assert(expected_node != nullptr);
@@ -274,8 +307,8 @@ CompareResult compare_trees(
 		}
 	}
 	else if (ale::ast::is_node_unary(received_type)) {
-		DYNAMIC_CAST(received_node, UnaryNode, received_tree);
-		DYNAMIC_CAST(expected_node, UnaryNode, expected_tree);
+		STATIC_CAST(received_node, UnaryNode, received_tree);
+		STATIC_CAST(expected_node, UnaryNode, expected_tree);
 #if defined DEBUG
 		assert(received_node != nullptr);
 		assert(expected_node != nullptr);
@@ -305,6 +338,17 @@ CompareResult compare_trees(
 			}
 		}
 	}
+	else if (ale::ast::is_node_hybrid(received_type)) {
+		if (received_type == ale::ast::node_type_e::Function) {
+			STATIC_CAST(received_node, FunctionNode, received_tree);
+			STATIC_CAST(expected_node, FunctionNode, expected_tree);
+			auto res =
+				compare_nodes(branch, *received_node, *expected_node, tab);
+			if (not res) {
+				return res;
+			}
+		}
+	}
 
 	return make_good_compare_result(true);
 }
@@ -315,6 +359,7 @@ CompareResult compare_trees(
 	const std::string_view tab
 )
 {
-	return compare_trees({}, received_tree, expected_tree, tab);
+	std::vector<size_t> branch;
+	return compare_trees(branch, received_tree, expected_tree, tab);
 }
 } // namespace tester

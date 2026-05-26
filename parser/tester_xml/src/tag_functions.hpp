@@ -61,6 +61,11 @@ find_tag(const pugi::xml_attribute& attr, const std::string_view t)
 	return find_tag(attr, "result");
 }
 
+[[nodiscard]] inline bool find_return_type(const pugi::xml_attribute& attr)
+{
+	return find_tag(attr, "return_type");
+}
+
 [[nodiscard]] inline bool find_exceptions(const pugi::xml_attribute& attr)
 {
 	return find_tag(attr, "exceptions");
