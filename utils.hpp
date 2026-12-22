@@ -40,7 +40,7 @@
 
 #if defined ALE_LOGGING_MESSAGES
 
-#include <ale/logger/Logger.hpp>
+#include <ale/logger/logger.hpp>
 
 #define MAIN_TESTS                                                             \
 	int main(int argc, char **argv)                                            \
@@ -106,12 +106,12 @@ struct StringMaker<std::vector<type_t>> {
 
 } // namespace doctest
 
-#include <ale/lexer/utils/token_type_enum.hpp>
+#include <ale/lexer/utils/token-type-enum.hpp>
 #include <ale/lexer/lexer.hpp>
 
-#include <ale/parser/utils/error_enum.hpp>
-#include <ale/parser/utils/rule_enum.hpp>
-#include <ale/parser/utils/ParseResult.hpp>
+#include <ale/parser/utils/error-enum.hpp>
+#include <ale/parser/utils/rule-enum.hpp>
+#include <ale/parser/utils/parse-result.hpp>
 
 using MatchError = ale::parser::MatchError;
 using MatchedRule = ale::parser::MatchedRule;

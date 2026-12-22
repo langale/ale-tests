@@ -1,6 +1,6 @@
 # Tests for ALE's parser
 
-Some of these tests are run by an XML-based tester in `tester_xml`.
+Some of these tests are run by an XML-based tester in `tester-xml`.
 
 Arithmetic, Boolean expressions, and declarations and assignments of variables. 
 

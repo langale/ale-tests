@@ -1,3 +1,3 @@
 cmake_minimum_required(VERSION 3.16)
 
-add_subdirectory(tester_xml)
+add_subdirectory(tester-xml)
