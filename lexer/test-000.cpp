@@ -37,8 +37,6 @@
 
 #include <ale/lexer/lexer.hpp>
 
-namespace {
-
 using ale::lexer::Token;
 using ale::lexer::token_type_e;
 using ale::lexer::TokenType;
@@ -69,8 +67,6 @@ void check_tokens(
 		++i;
 	}
 }
-
-} // namespace
 
 TEST_CASE("Lexer tokenizes literals and identifiers")
 {
