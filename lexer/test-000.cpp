@@ -167,6 +167,22 @@ TEST_CASE("Lexer tokenizes keywords")
 	);
 }
 
+TEST_CASE("Lexer tokenizes identifiers beginning with keywords")
+{
+	check_tokens(
+		"ifasdf whilecounting letqqqq constvalue declarethis elsewhere fnmain",
+		{
+			{token_type_e::Identifier, "ifasdf"},
+			{token_type_e::Identifier, "whilecounting"},
+			{token_type_e::Identifier, "letqqqq"},
+			{token_type_e::Identifier, "constvalue"},
+			{token_type_e::Identifier, "declarethis"},
+			{token_type_e::Identifier, "elsewhere"},
+			{token_type_e::Identifier, "fnmain"},
+		}
+	);
+}
+
 TEST_CASE("Lexer rejects unrecognized characters")
 {
 	const auto read_result = ale::lexer::read_chars("@");
