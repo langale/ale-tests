@@ -22,5 +22,8 @@ endfunction(configure_tester_executable)
 
 # ******************************************************************************
 
-add_executable(test-000 ${ALE_TESTS_DIR}/ast/test-000.cpp)
-configure_tester_executable(test-000)
+set(test_set_id ast)
+set(test_name test-${test_set_id}-000)
+
+add_executable(${test_name} ${ALE_TESTS_DIR}/ast/test-000.cpp)
+configure_tester_executable(${test_name})
