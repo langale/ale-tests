@@ -367,7 +367,7 @@ void display_message(
 
 		if (subtotal == total) {
 			std::println(
-				COLOR(GREEN) "{}{}: {}/{} ({:.4}%)." END_COLOR,
+				COLOR(GREEN) "{}{}: {}/{} ({:.6}%)." END_COLOR,
 				tab,
 				msg,
 				subtotal,
@@ -377,7 +377,7 @@ void display_message(
 		}
 		else if (perc >= 50) {
 			std::println(
-				COLOR(YELLOW) "{}{}: {}/{} ({:.4}%)." END_COLOR,
+				COLOR(YELLOW) "{}{}: {}/{} ({:.6}%)." END_COLOR,
 				tab,
 				msg,
 				subtotal,
@@ -387,7 +387,7 @@ void display_message(
 		}
 		else {
 			std::println(
-				COLOR(RED) "{}{}: {}/{} ({:.4}%)." END_COLOR,
+				COLOR(RED) "{}{}: {}/{} ({:.6}%)." END_COLOR,
 				tab,
 				msg,
 				subtotal,
@@ -512,7 +512,7 @@ inspect_test_directory(
 {
 	const tester::Configuration& config = tester::get_configuration();
 	static const std::string tab = "    ";
-	static const std::regex is_test_file(R"(^test_.*\.xml$)");
+	static const std::regex is_test_file(R"(^test-.*\.xml$)");
 
 	std::regex file_regexp;
 	try {
