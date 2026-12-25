@@ -251,5 +251,5 @@ message(STATUS "    Enable ASAN (-DENABLE_ASAN=ON/OFF)? ${ENABLE_ASAN}")
 # Add subdirectories
 
 add_subdirectory(ast)
-#add_subdirectory(lexer)
+add_subdirectory(lexer)
 add_subdirectory(parser)
