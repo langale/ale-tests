@@ -56,7 +56,7 @@
 <test
 	id="1.0"
 	rule="Parse_Sequence_Nested"
-	input="[a_{1}_{2} + ... + a_{3}_{4}] * ... * [a_{5}_{6} + ... - a_{7}_{8}]"
+	input="(a_{1}_{2} + ... + a_{3}_{4}) * ... * (a_{5}_{6} + ... - a_{7}_{8})"
 	result="MatchError"
 >
 	<error_list>
@@ -68,7 +68,7 @@
 <test
 	id="1.1"
 	rule="Parse_Sequence_Nested"
-	input="[a_{1}_{2} + ... + a_{3}_{4}] * ... % [a_{5}_{6} + ... - a_{7}_{8}]"
+	input="(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... - a_{7}_{8})"
 	result="MatchError"
 >
 	<error_list>
@@ -80,7 +80,7 @@
 <test
 	id="1.2"
 	rule="Parse_Sequence_Nested"
-	input="[a_{1}_{2} + ... + a_{3}_{4}] * ... % [a_{5}_{6} + ... + a_{7}_{8}]"
+	input="(a_{1}_{2} + ... + a_{3}_{4}) * ... % (a_{5}_{6} + ... + a_{7}_{8})"
 	result="MatchError"
 >
 	<error_list>
@@ -92,11 +92,11 @@
 <test
 	id="1.3"
 	rule="Parse_Sequence_Nested"
-	input="[a_{1}_{2} + ... + a_{3}_{4}] <= ... <= [a_{5}_{6} + ... + a_{7}_{8})]"
+	input="(a_{1}_{2} + ... + a_{3}_{4}) <= ... <= (a_{5}_{6} + ... + a_{7}_{8}]"
 	result="MatchError"
 >
 	<error_list>
-		<value rule="Parse_Sequence" type="Expected_Square_Bracket_Right" token_number="48"></value>
-		<value rule="Parse_Sequence" type="Unexpected_Parenthesis_Right" token_number="48"></value>
+		<value rule="Parse_Sequence" type="Expected_Parenthesis_Right" token_number="48"></value>
+		<value rule="Parse_Sequence" type="Unexpected_Square_Bracket_Right" token_number="48"></value>
 	</error_list>
 </test>
