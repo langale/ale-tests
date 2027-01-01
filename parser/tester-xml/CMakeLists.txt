@@ -16,7 +16,7 @@ function(configure_tester_executable executable)
 	define_symbol(${executable} -DALE_PARSER_XML_TESTS_ROOT_DIRECTORY="${ALE_TESTS_DIR}/parser")
 
 	target_link_libraries(${executable} pugixml::pugixml)
-	target_link_libraries(${executable} ${ALE_LIB_DIR}/lib${ALE_LIB_NAME}.so)
+	target_link_libraries(${executable} ${ALE_LIB_NAME})
 
 	configure_object(${executable})
 endfunction(configure_tester_executable)
