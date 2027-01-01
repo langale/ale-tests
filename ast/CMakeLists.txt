@@ -15,7 +15,7 @@ message(STATUS "    AST_TESTER_EXE_DIR:    ${AST_TESTER_EXE_DIR}")
 function(configure_tester_executable executable)
 	define_symbol(${executable} -DALE_AST_TESTS_ROOT_DIRECTORY="${ALE_TESTS_DIR}/ast")
 
-	target_link_libraries(${executable} ${ALE_LIB_DIR}/lib${ALE_LIB_NAME}.so)
+	target_link_libraries(${executable} ${ALE_LIB_NAME})
 
 	configure_object(${executable})
 endfunction(configure_tester_executable)

@@ -8,7 +8,7 @@ set(ALE_TESTS_MINOR 99)
 set(ALE_TESTS_PATCH 99)
 set(ALE_TESTS_VERSION "${ALE_TESTS_MAJOR}.${ALE_TESTS_MINOR}.${ALE_TESTS_PATCH}")
 
-set(ALE_TESTS_DIR ${CMAKE_SOURCE_DIR})
+set(ALE_TESTS_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 message(STATUS "ALE_TESTS_DIR: ${ALE_TESTS_DIR}")
 
 # ******************************************************************************
@@ -116,7 +116,7 @@ function(configure_object thing)
 	target_include_directories(${thing} PRIVATE ${ALE_TESTS_DIR})
 
 
-	target_link_libraries(${thing} ${ALE_LIB_DIR}/lib${ALE_LIB_NAME}.so)
+	target_link_libraries(${thing} ${ALE_LIB_NAME})
 
 
 endfunction(configure_object)
@@ -199,7 +199,7 @@ else()
 endif()
 
 message(STATUS "Compile against ALE:")
-set(ALE_LIB_DIR ${ALE_DIR}/${BUILD_TYPE_DIR}/ale)
+set(ALE_LIB_DIR ${CMAKE_BINARY_DIR}/ale/ale)
 message(STATUS "    ALE_DIR:      ${ALE_DIR}")
 message(STATUS "    ALE_LIB_DIR:  ${ALE_LIB_DIR}")
 message(STATUS "    ALE_LIB_NAME: ${ALE_LIB_NAME}")
